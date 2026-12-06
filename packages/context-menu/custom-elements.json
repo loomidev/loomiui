@@ -441,6 +441,28 @@
           "kind": "class",
           "description": "`<loomi-context-menu>` — a right-click action menu for target content.",
           "name": "LoomiContextMenu",
+          "cssProperties": [
+            {
+              "description": "Overrides the focus ring.",
+              "name": "--loomi-context-menu-focus-ring"
+            },
+            {
+              "description": "Overrides the target radius.",
+              "name": "--loomi-context-menu-target-radius"
+            },
+            {
+              "description": "Overrides the x.",
+              "name": "--loomi-context-menu-x"
+            },
+            {
+              "description": "Overrides the y.",
+              "name": "--loomi-context-menu-y"
+            },
+            {
+              "description": "Default: `var(--loomi-dropmenu-z-index, 1000)`.",
+              "name": "--loomi-context-menu-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The region that opens the menu on contextmenu, ContextMenu, or Shift+F10.",

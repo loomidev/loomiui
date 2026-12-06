@@ -1,6 +1,12 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, accentVars, loomiStyles, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  accentVars,
+  loomiStyles,
+  type LoomiColor,
+  booleanAttribute,
+} from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 export type LoomiTimerDirection = "up" | "down";
@@ -38,11 +44,11 @@ export class LoomiTimer extends LoomiElement {
   @property({ type: Number, attribute: "start-value" }) startValue = 0;
   @property() label = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
-  @property({ type: Boolean, attribute: "auto-start" }) autoStart = false;
-  @property({ type: Boolean, attribute: "show-controls" }) showControls = false;
-  @property({ type: Boolean, attribute: "show-border" }) showBorder = false;
-  @property({ type: Boolean }) animated = true;
-  @property({ type: Boolean, reflect: true }) running = false;
+  @property({ converter: booleanAttribute, attribute: "auto-start" }) autoStart = false;
+  @property({ converter: booleanAttribute, attribute: "show-controls" }) showControls = false;
+  @property({ converter: booleanAttribute, attribute: "show-border" }) showBorder = false;
+  @property({ converter: booleanAttribute }) animated = true;
+  @property({ converter: booleanAttribute, reflect: true }) running = false;
 
   @state() private displayMs = this.initialDisplayMs;
   @state() private complete = false;

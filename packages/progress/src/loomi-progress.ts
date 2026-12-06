@@ -9,6 +9,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -47,16 +48,17 @@ export class LoomiProgressBar extends LoomiElement {
   @property() locale = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
   @property() shade: "faint" | "dark" = "faint";
-  @property({ type: Boolean, attribute: "show-percentage-label" }) showLabel = false;
-  @property({ type: Boolean, attribute: "show-percentage-tooltip" }) showTooltip = false;
+  @property({ converter: booleanAttribute, attribute: "show-percentage-label" }) showLabel = false;
+  @property({ converter: booleanAttribute, attribute: "show-percentage-tooltip" }) showTooltip =
+    false;
   @property({ attribute: "show-percentage-label-inline", converter: booleanAttributeConverter })
   inline = true;
   @property({ attribute: "percentage-label-position" }) labelPosition: LoomiProgressLabelPosition =
     "top-left";
   @property({ attribute: "percentage-prefix" }) prefix = "";
   @property({ attribute: "percentage-suffix" }) suffix = "";
-  @property({ type: Boolean }) striped = false;
-  @property({ type: Boolean }) animated = false;
+  @property({ converter: booleanAttribute }) striped = false;
+  @property({ converter: booleanAttribute }) animated = false;
 
   private get pct(): number {
     return Math.min(100, Math.max(0, this.percentage));
@@ -119,8 +121,8 @@ export class LoomiProgressCircle extends LoomiElement {
   @property() shade: "faint" | "dark" = "faint";
   /** Diameter: `tiny` | `small` | `regular` | `big` | `huge`, or a number of pixels. */
   @property() size: LoomiSize | number = "regular";
-  @property({ type: Boolean, attribute: "show-label" }) showLabel = false;
-  @property({ type: Boolean, attribute: "show-percent" }) showPercent = false;
+  @property({ converter: booleanAttribute, attribute: "show-label" }) showLabel = false;
+  @property({ converter: booleanAttribute, attribute: "show-percent" }) showPercent = false;
   @property({ type: Number, attribute: "circle-width" }) circleWidth = 10;
   /** Accessible name for the progress circle. Falls back to a translated "Progress". */
   @property() label = "";
@@ -268,13 +270,13 @@ export class LoomiProgressStep extends LoomiElement {
   @property() href = "";
   @property() state: LoomiProgressStepState = "upcoming";
   @property({ type: Number }) value = 0;
-  @property({ type: Boolean, reflect: true }) active = false;
-  @property({ type: Boolean, reflect: true }) completed = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) error = false;
-  @property({ type: Boolean, reflect: true }) clickable = false;
-  @property({ type: Boolean, reflect: true }) last = false;
-  @property({ type: Boolean, attribute: "hide-index" }) hideIndex = false;
+  @property({ converter: booleanAttribute, reflect: true }) active = false;
+  @property({ converter: booleanAttribute, reflect: true }) completed = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) clickable = false;
+  @property({ converter: booleanAttribute, reflect: true }) last = false;
+  @property({ converter: booleanAttribute, attribute: "hide-index" }) hideIndex = false;
   @property({ type: Number, attribute: "step-index" }) stepIndex = 0;
   @property({ reflect: true }) orientation: LoomiProgressStepsOrientation = "horizontal";
   @property() color: LoomiColor = "primary" as LoomiColor;
@@ -285,10 +287,11 @@ export class LoomiProgressStep extends LoomiElement {
 
   /** Whether this step body is hidden by an interactive group. */
   @property({ attribute: false }) contentHidden = false;
-  @property({ type: Boolean, reflect: true, attribute: "panel-layout" }) panelLayout = false;
+  @property({ converter: booleanAttribute, reflect: true, attribute: "panel-layout" }) panelLayout =
+    false;
 
   private get computedState(): LoomiProgressStepState {
-    if (this.error || this.state === "error") return "error";
+    if (this.invalid || this.state === "error") return "error";
     if (this.completed || this.state === "complete") return "complete";
     if (this.active || this.state === "current") return "current";
     return "upcoming";
@@ -412,12 +415,12 @@ export class LoomiProgressSteps extends LoomiElement {
   /** Marker size: `small` | `regular`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiProgressStepsVariant = "circle";
-  @property({ type: Boolean }) clickable = false;
+  @property({ converter: booleanAttribute }) clickable = false;
 
   /** Selectable steps and current-step-only content. Default `true`; set `interactive="false"` to keep all step content visible and headers non-clickable. */
   @property({ converter: booleanAttributeConverter }) interactive = true;
   /** Check native and custom form controls before moving forward. */
-  @property({ type: Boolean }) validate = false;
+  @property({ converter: booleanAttribute }) validate = false;
   /** Optional synchronous or asynchronous forward-navigation validator. */
   @property({ attribute: false }) validateStep?: (
     step: LoomiProgressStep,
@@ -437,7 +440,7 @@ export class LoomiProgressSteps extends LoomiElement {
     this.navigating = true;
     try {
       if (next > current && source) {
-        if ((source.error && !this.validationErrors.has(source)) || source.state === "error")
+        if ((source.invalid && !this.validationErrors.has(source)) || source.state === "error")
           return false;
         let valid = true;
         if (this.validate) {
@@ -460,14 +463,14 @@ export class LoomiProgressSteps extends LoomiElement {
           return false;
         if (!valid) {
           this.validationErrors.add(source);
-          source.error = true;
+          source.invalid = true;
           return false;
         }
         if (this.validationErrors.has(source)) {
-          source.error = false;
+          source.invalid = false;
           this.validationErrors.delete(source);
         }
-        if (source.error || String(source.state) === "error") return false;
+        if (source.invalid || String(source.state) === "error") return false;
       }
       this.current = next;
       this.syncSteps();
@@ -482,7 +485,7 @@ export class LoomiProgressSteps extends LoomiElement {
     } catch {
       if (source && this.current === current) {
         this.validationErrors.add(source);
-        source.error = true;
+        source.invalid = true;
       }
       return false;
     } finally {

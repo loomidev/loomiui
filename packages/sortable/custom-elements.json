@@ -282,13 +282,13 @@
             },
             {
               "kind": "field",
-              "name": "animation",
+              "name": "animationDuration",
               "type": {
                 "text": "number"
               },
               "default": "150",
               "description": "Reorder animation duration in ms. `0` disables the animation.",
-              "attribute": "animation"
+              "attribute": "animation-duration"
             },
             {
               "kind": "field",
@@ -1431,13 +1431,13 @@
               "fieldName": "swapClass"
             },
             {
-              "name": "animation",
+              "name": "animation-duration",
               "type": {
                 "text": "number"
               },
               "default": "150",
               "description": "Reorder animation duration in ms. `0` disables the animation.",
-              "fieldName": "animation"
+              "fieldName": "animationDuration"
             }
           ],
           "superclass": {

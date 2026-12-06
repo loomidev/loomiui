@@ -18,7 +18,7 @@ import {
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
-/** Like `type: Boolean`, but `attr="false"` reads as false — for attributes that default to true. */
+/** Like `converter: booleanAttribute`, but `attr="false"` reads as false — for attributes that default to true. */
 const booleanAttribute = {
   fromAttribute(value: string | null): boolean {
     return value !== null && value.toLowerCase() !== "false";
@@ -78,12 +78,13 @@ export class LoomiNumber extends LoomiElement {
   @property() variant: LoomiNumberVariant = "default";
   @property({ type: Boolean, attribute: "transparent-icons", converter: booleanAttribute })
   transparentIcons = true;
-  @property({ type: Boolean, attribute: "with-dots" }) withDots = true;
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, attribute: "with-dots" }) withDots = true;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection, a failed async
    * check). Shows the field invalid with this message below it straight away, sets a

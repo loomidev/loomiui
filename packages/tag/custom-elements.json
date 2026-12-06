@@ -103,12 +103,12 @@
             },
             {
               "kind": "field",
-              "name": "canClose",
+              "name": "showCloseIcon",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "attribute": "can-close"
+              "attribute": "show-close-icon"
             },
             {
               "kind": "field",
@@ -192,10 +192,10 @@
               "kind": "field",
               "name": "iconPosition",
               "type": {
-                "text": "\"prefix\" | \"suffix\""
+                "text": "\"left\" | \"right\""
               },
-              "default": "\"prefix\"",
-              "description": "`prefix` (default) or `suffix`.",
+              "default": "\"left\"",
+              "description": "`left` (default) or `right`.",
               "attribute": "icon-position"
             },
             {
@@ -263,12 +263,12 @@
               "fieldName": "shade"
             },
             {
-              "name": "can-close",
+              "name": "show-close-icon",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "fieldName": "canClose"
+              "fieldName": "showCloseIcon"
             },
             {
               "name": "outline",
@@ -341,10 +341,10 @@
             {
               "name": "icon-position",
               "type": {
-                "text": "\"prefix\" | \"suffix\""
+                "text": "\"left\" | \"right\""
               },
-              "default": "\"prefix\"",
-              "description": "`prefix` (default) or `suffix`.",
+              "default": "\"left\"",
+              "description": "`left` (default) or `right`.",
               "fieldName": "iconPosition"
             }
           ],

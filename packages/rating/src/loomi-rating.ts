@@ -10,6 +10,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -55,7 +56,7 @@ export class LoomiRating extends LoomiElement {
   override formStateRestoreCallback(state: unknown): void {
     if (typeof state === "string" && state !== "") this.rating = Number(state) || 0;
   }
-  @property({ type: Boolean }) clickable = true;
+  @property({ converter: booleanAttribute }) clickable = true;
   @property() locale = "";
 
   @state() private hover = 0;

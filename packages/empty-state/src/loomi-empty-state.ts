@@ -6,6 +6,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -58,7 +59,7 @@ export class LoomiEmptyState extends LoomiElement {
   @property({ attribute: "button-href" }) buttonHref = "";
   /** Link target for `button-href`. */
   @property({ attribute: "button-target" }) buttonTarget = "";
-  @property({ type: Boolean, attribute: "show-image" }) showImage = true;
+  @property({ converter: booleanAttribute, attribute: "show-image" }) showImage = true;
   @property() image = "";
   /** Illustration width: `small` | `regular` | `big` | `huge` | `omg`. */
   @property({ attribute: "image-size" }) imageSize: LoomiSize = "regular";

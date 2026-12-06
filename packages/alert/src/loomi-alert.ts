@@ -70,7 +70,7 @@ export class LoomiAlert extends LoomiElement {
   iconPlacement: LoomiAlertIconPlacement = "center";
   @property() avatar = "";
   @property() locale = "";
-  @property({ type: Boolean, attribute: "show-ring" }) showRing = false;
+  @property({ converter: booleanAttribute, attribute: "show-ring" }) showRing = false;
 
   @state() private dismissed = false;
 

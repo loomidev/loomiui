@@ -39,7 +39,7 @@ export class LoomiPagination extends LoomiElement {
   @property({ converter: booleanConverter, attribute: "show-total" }) showTotal = true;
   @property({ converter: booleanConverter, attribute: "show-page-number" }) showPageNumber = true;
   @property({ converter: booleanConverter, attribute: "show-total-pages" }) showTotalPages = true;
-  @property({ attribute: "total-label" }) totalLabel = DEFAULT_TOTAL_LABEL;
+  @property({ attribute: "total-label" }) totalLabel: string = DEFAULT_TOTAL_LABEL;
   @property() locale = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
   /**

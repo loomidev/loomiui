@@ -1,6 +1,6 @@
 import { css, html, nothing, type PropertyValues } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, onClickOutside } from "@loomidev/core";
+import { LoomiElement, loomiStyles, onClickOutside, booleanAttribute } from "@loomidev/core";
 import "@loomidev/button/loomi-button.js";
 import "@loomidev/datepicker/loomi-datepicker.js";
 import type {
@@ -106,13 +106,16 @@ function createDefaultPresets(referenceDate = new Date()): DateRangePreset[] {
  * @fires loomi-date-range-change - `detail: { value, presetId }` whenever the range changes.
  * @fires loomi-date-range-apply - `detail: { value, presetId }` when the range is applied.
  * @fires loomi-date-range-open-change - `detail: { open }` when the panel opens or closes.
+ * @cssprop --loomi-date-range-picker-x - Overrides the x.
+ * @cssprop --loomi-date-range-picker-y - Overrides the y.
+ * @cssprop --loomi-date-range-picker-z-index - Overrides the z index.
  */
 @customElement("loomi-date-range-picker")
 export class LoomiDateRangePicker extends LoomiElement {
   static properties = {
     ...LoomiElement.properties,
     presets: { attribute: false },
-    open: { type: Boolean, reflect: true },
+    open: { converter: booleanAttribute, reflect: true },
     startDate: { attribute: "start-date", reflect: true },
     endDate: { attribute: "end-date", reflect: true },
     compareStartDate: { attribute: "compare-start-date" },
@@ -122,8 +125,8 @@ export class LoomiDateRangePicker extends LoomiElement {
     placeholder: {},
     min: {},
     max: {},
-    comparison: { type: Boolean, reflect: true },
-    showPresets: { attribute: "show-presets", type: Boolean, reflect: true },
+    comparison: { converter: booleanAttribute, reflect: true },
+    showPresets: { attribute: "show-presets", converter: booleanAttribute, reflect: true },
   };
 
   static override styles = loomiStyles(css`

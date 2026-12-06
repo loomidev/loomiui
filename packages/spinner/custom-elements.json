@@ -33,6 +33,24 @@
           "kind": "class",
           "description": "`<loomi-spinner>` — a themeable loading spinner.",
           "name": "LoomiSpinner",
+          "cssProperties": [
+            {
+              "description": "Overrides the label color.",
+              "name": "--loomi-spinner-label-color"
+            },
+            {
+              "description": "Overrides the label gap.",
+              "name": "--loomi-spinner-label-gap"
+            },
+            {
+              "description": "Overrides the size.",
+              "name": "--loomi-spinner-size"
+            },
+            {
+              "description": "Overrides the speed.",
+              "name": "--loomi-spinner-speed"
+            }
+          ],
           "members": [
             {
               "kind": "field",

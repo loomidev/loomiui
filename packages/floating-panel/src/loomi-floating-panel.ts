@@ -77,6 +77,8 @@ if (typeof window !== "undefined") {
  * @fires loomi-resize - `detail: { top, left, width, height }` after the panel is resized.
  * @fires loomi-minimize - `detail: { minimized }` when the minimize button is toggled.
  * @fires loomi-maximize - `detail: { maximized }` when the maximize button (or header double-click) is toggled.
+ * @cssprop --loomi-floating-panel-duration - Overrides the duration.
+ * @cssprop --loomi-floating-panel-z-index - Overrides the z index.
  */
 @customElement("loomi-floating-panel")
 export class LoomiFloatingPanel extends LoomiElement {
@@ -85,25 +87,25 @@ export class LoomiFloatingPanel extends LoomiElement {
   @property() name = "";
   @property() title = "";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) open = false;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
   @property({ type: Boolean, attribute: "show-close-icon", converter: booleanAttribute })
   showCloseIcon = true;
   /** Enables the eight drag handles along the edges/corners. */
   @property({ type: Boolean, converter: booleanAttribute }) resizable = true;
   /** Disables moving the panel by dragging (or arrow-keying) its header. */
-  @property({ type: Boolean, attribute: "no-drag" }) noDrag = false;
+  @property({ converter: booleanAttribute, attribute: "no-drag" }) noDrag = false;
   /** Keeps the panel's edges within the viewport while dragging/resizing. */
   @property({ type: Boolean, converter: booleanAttribute }) bounded = true;
   /** Shows a header button that collapses the panel to just its title bar. */
-  @property({ type: Boolean }) minimize = false;
+  @property({ converter: booleanAttribute }) minimize = false;
   /** Shows a header button that expands the panel to fill the viewport. */
-  @property({ type: Boolean }) maximize = false;
+  @property({ converter: booleanAttribute }) maximize = false;
   /** Restricts dragging to a dedicated grip in the header instead of the whole header. */
-  @property({ type: Boolean, attribute: "drag-handle" }) dragHandle = false;
+  @property({ converter: booleanAttribute, attribute: "drag-handle" }) dragHandle = false;
   /** Whether the panel is currently collapsed to its title bar. */
-  @property({ type: Boolean, reflect: true }) minimized = false;
+  @property({ converter: booleanAttribute, reflect: true }) minimized = false;
   /** Whether the panel is currently filling the viewport. */
-  @property({ type: Boolean, reflect: true }) maximized = false;
+  @property({ converter: booleanAttribute, reflect: true }) maximized = false;
   /** Initial position; any CSS length. Left unset, the panel opens centered. */
   @property() top = "";
   @property() left = "";
@@ -112,8 +114,8 @@ export class LoomiFloatingPanel extends LoomiElement {
   @property() height = "";
   @property({ type: Number, attribute: "min-width" }) minWidth = 220;
   @property({ type: Number, attribute: "min-height" }) minHeight = 140;
-  @property({ type: Number, attribute: "max-width" }) maxWidth = Infinity;
-  @property({ type: Number, attribute: "max-height" }) maxHeight = Infinity;
+  @property({ type: Number, attribute: "max-width" }) maxWidth: number = Infinity;
+  @property({ type: Number, attribute: "max-height" }) maxHeight: number = Infinity;
   /** Persists position/size to `localStorage` under this key across reloads. */
   @property({ attribute: "auto-save-id" }) autoSaveId = "";
 

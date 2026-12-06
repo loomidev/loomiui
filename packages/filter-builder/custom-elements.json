@@ -131,41 +131,41 @@
               "kind": "field",
               "name": "title",
               "privacy": "public",
-              "default": "\"Filters\"",
-              "attribute": "title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Filters\"",
+              "attribute": "title"
             },
             {
               "kind": "field",
               "name": "addLabel",
               "privacy": "public",
-              "default": "\"Add filter\"",
-              "attribute": "add-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Add filter\"",
+              "attribute": "add-label"
             },
             {
               "kind": "field",
               "name": "applyLabel",
               "privacy": "public",
-              "default": "\"Apply filters\"",
-              "attribute": "apply-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Apply filters\"",
+              "attribute": "apply-label"
             },
             {
               "kind": "field",
               "name": "emptyLabel",
               "privacy": "public",
-              "default": "\"No filters added\"",
-              "attribute": "empty-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No filters added\"",
+              "attribute": "empty-label"
             },
             {
               "kind": "field",
@@ -424,21 +424,33 @@
             },
             {
               "name": "title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_TITLE",
               "fieldName": "title"
             },
             {
               "name": "add-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_ADD_LABEL",
               "fieldName": "addLabel"
             },
             {
               "name": "apply-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_APPLY_LABEL",
               "fieldName": "applyLabel"
             },
             {
               "name": "empty-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_LABEL",
               "fieldName": "emptyLabel"
             },

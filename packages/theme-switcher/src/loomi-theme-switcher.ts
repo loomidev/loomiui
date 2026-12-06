@@ -1,6 +1,12 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, loomiDefaultText, loomiStyles, loomiT } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiDefaultText,
+  loomiStyles,
+  loomiT,
+  booleanAttribute,
+} from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import sunIcon from "@loomidev/icons/heroicons/outline/sun.js";
 import moonIcon from "@loomidev/icons/heroicons/outline/moon.js";
@@ -54,20 +60,21 @@ export function getLoomiTheme(): LoomiTheme {
  * localStorage and toggles the `dark` class on `<html>`.
  *
  * @fires loomi-theme-change - `detail: { theme }` when the theme is changed.
+ * @cssprop --loomi-theme-switcher-menu-z-index - Overrides the menu z index.
  */
 @customElement("loomi-theme-switcher")
 export class LoomiThemeSwitcher extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ attribute: "light-text" }) lightText = DEFAULT_LIGHT_TEXT;
-  @property({ attribute: "dark-text" }) darkText = DEFAULT_DARK_TEXT;
-  @property({ attribute: "system-text" }) systemText = DEFAULT_SYSTEM_TEXT;
+  @property({ attribute: "light-text" }) lightText: string = DEFAULT_LIGHT_TEXT;
+  @property({ attribute: "dark-text" }) darkText: string = DEFAULT_DARK_TEXT;
+  @property({ attribute: "system-text" }) systemText: string = DEFAULT_SYSTEM_TEXT;
   @property() locale = "";
   @property({ attribute: "light-icon" }) lightIcon = "sun";
   @property({ attribute: "dark-icon" }) darkIcon = "moon";
   @property({ attribute: "system-icon" }) systemIcon = "computer-desktop";
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
-  @property({ type: Boolean, attribute: "show-labels" }) showLabels = false;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, attribute: "show-labels" }) showLabels = false;
   @property() variant: LoomiThemeSwitcherVariant = "horizontal";
 
   @state() private mode: LoomiTheme = getLoomiTheme();

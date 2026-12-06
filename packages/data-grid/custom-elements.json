@@ -848,6 +848,70 @@
               "description": "Background of an invalid always-open input.",
               "name": "--loomi-data-grid-invalid-bg",
               "default": "rgba(220, 38, 38, 0.08)"
+            },
+            {
+              "description": "Overrides the accent.",
+              "name": "--loomi-data-grid-accent"
+            },
+            {
+              "description": "Overrides the accent soft.",
+              "name": "--loomi-data-grid-accent-soft"
+            },
+            {
+              "description": "Overrides the accent softer.",
+              "name": "--loomi-data-grid-accent-softer"
+            },
+            {
+              "description": "Overrides the accent strong.",
+              "name": "--loomi-data-grid-accent-strong"
+            },
+            {
+              "description": "Overrides the border.",
+              "name": "--loomi-data-grid-border"
+            },
+            {
+              "description": "Overrides the border subtle.",
+              "name": "--loomi-data-grid-border-subtle"
+            },
+            {
+              "description": "Overrides the divider.",
+              "name": "--loomi-data-grid-divider"
+            },
+            {
+              "description": "Overrides the faint.",
+              "name": "--loomi-data-grid-faint"
+            },
+            {
+              "description": "Overrides the heading bg.",
+              "name": "--loomi-data-grid-heading-bg"
+            },
+            {
+              "description": "Overrides the muted.",
+              "name": "--loomi-data-grid-muted"
+            },
+            {
+              "description": "Overrides the spacer height.",
+              "name": "--loomi-data-grid-spacer-height"
+            },
+            {
+              "description": "Overrides the surface.",
+              "name": "--loomi-data-grid-surface"
+            },
+            {
+              "description": "Overrides the surface hover.",
+              "name": "--loomi-data-grid-surface-hover"
+            },
+            {
+              "description": "Overrides the surface muted.",
+              "name": "--loomi-data-grid-surface-muted"
+            },
+            {
+              "description": "Overrides the text.",
+              "name": "--loomi-data-grid-text"
+            },
+            {
+              "description": "Overrides the text secondary.",
+              "name": "--loomi-data-grid-text-secondary"
             }
           ],
           "cssParts": [
@@ -923,21 +987,21 @@
               "kind": "field",
               "name": "emptyTitle",
               "privacy": "public",
-              "default": "\"No rows found\"",
-              "attribute": "empty-title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No rows found\"",
+              "attribute": "empty-title"
             },
             {
               "kind": "field",
               "name": "emptyDescription",
               "privacy": "public",
-              "default": "\"Try changing the filters or search term.\"",
-              "attribute": "empty-description",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Try changing the filters or search term.\"",
+              "attribute": "empty-description"
             },
             {
               "kind": "field",
@@ -2070,11 +2134,17 @@
             },
             {
               "name": "empty-title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_TITLE",
               "fieldName": "emptyTitle"
             },
             {
               "name": "empty-description",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_DESCRIPTION",
               "fieldName": "emptyDescription"
             },

@@ -6,6 +6,7 @@ import {
   onClickOutside,
   deepActiveElement,
   supportsPopover,
+  booleanAttribute,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import informationCircleIcon from "@loomidev/icons/heroicons/outline/information-circle.js";
@@ -42,7 +43,7 @@ export class LoomiPopover extends LoomiElement {
   @property() placement: LoomiPopoverPlacement = "bottom";
   @property() title = "";
   @property({ type: Number }) width = 280;
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   @state() private open = false;
   /** The side the panel actually settled on, after flipping away from a viewport edge. */

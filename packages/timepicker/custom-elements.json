@@ -131,12 +131,12 @@
             },
             {
               "kind": "field",
-              "name": "format",
+              "name": "hourFormat",
               "type": {
                 "text": "\"12\" | \"24\""
               },
               "default": "\"12\"",
-              "attribute": "format"
+              "attribute": "hour-format"
             },
             {
               "kind": "field",
@@ -170,11 +170,11 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"HH:MM\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"HH:MM\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -355,7 +355,7 @@
                   }
                 }
               ],
-              "description": "Reads `h:mm`, `hh:mm` or either with an `AM`/`PM` suffix, converting to the current\n`format` — so `\"15:30\"` shows as 3:30PM in 12-hour mode and `\"3:30PM\"` as 15:30 in\n24-hour mode."
+              "description": "Reads `h:mm`, `hh:mm` or either with an `AM`/`PM` suffix, converting to the current\n`hour-format` — so `\"15:30\"` shows as 3:30PM in 12-hour mode and `\"3:30PM\"` as 15:30 in\n24-hour mode."
             },
             {
               "kind": "field",
@@ -606,12 +606,12 @@
               "fieldName": "tpStyle"
             },
             {
-              "name": "format",
+              "name": "hour-format",
               "type": {
                 "text": "\"12\" | \"24\""
               },
               "default": "\"12\"",
-              "fieldName": "format"
+              "fieldName": "hourFormat"
             },
             {
               "name": "selected-value",
@@ -639,6 +639,9 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },

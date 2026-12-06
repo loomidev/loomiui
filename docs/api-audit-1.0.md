@@ -1,5 +1,11 @@
 # 1.0 API audit
 
+> **Status:** items 1–4 and 6–10 are done (PR #216). Item 5 is done except `loomi-slider`'s
+> numeric `selected`, which stays because `value` is already the native-style string accessor
+> (`"40"` or `"20 - 80"`). Item 6 went with documenting `="false"` and making every boolean
+> attribute honour it. In item 10, `error`/`invalid` turned out not to be synonyms (message
+> string vs. boolean state), so both stay and the README documents the pair.
+
 Source: every `packages/*/custom-elements.json` (107 elements, 1,242 attributes, 171 events,
 77 parts, 89 slots, 7 CSS properties). Regenerate the raw inventory with the scripts noted at
 the bottom. Items are ordered by how much they'd hurt to change after 1.0.

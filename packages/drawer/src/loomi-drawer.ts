@@ -95,6 +95,11 @@ if (typeof window !== "undefined") {
  *
  * @slot - The drawer body.
  * @fires loomi-open - Shown. @fires loomi-close - Dismissed (fires as the close animation starts).
+ * @cssprop --loomi-drawer-duration - Default: `0.3s`.
+ * @cssprop --loomi-drawer-easing - Default: `cubic-bezier(0.32, 0.72, 0, 1)`.
+ * @cssprop --loomi-drawer-enter-animation - Default: `loomi-drawer-in-<placement>`.
+ * @cssprop --loomi-drawer-exit-animation - Default: `loomi-drawer-out-<placement>`.
+ * @cssprop --loomi-drawer-z-index - Overrides the z index.
  */
 @customElement("loomi-drawer")
 export class LoomiDrawer extends LoomiElement {
@@ -109,7 +114,7 @@ export class LoomiDrawer extends LoomiElement {
   /** Panel width (left/right) or height (top/bottom): `small` | `regular` | `big`. */
   @property() size: LoomiSize = "regular";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) open = false;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
   @property({ type: Boolean, attribute: "show-close-icon", converter: booleanAttribute })
   showCloseIcon = true;
   @property({ type: Boolean, attribute: "backdrop", converter: booleanAttribute })

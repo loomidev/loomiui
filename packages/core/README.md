@@ -137,7 +137,7 @@ framework-specific code in the library.
 | `<loomi-select>`                     | `value`   | Selected value; comma-joined when `multiple` (also `values: string[]`)                                        | On each pick                                |
 | `<loomi-checkcards>`                 | `value`   | Selected card values, comma-joined (also `values: string[]`)                                                  | On each card click                          |
 | `<loomi-datepicker>`                 | `value`   | ISO `yyyy-mm-dd` whatever `format` shows (`displayValue` has the shown text); range as `start - end`          | On each day picked                          |
-| `<loomi-timepicker>`                 | `value`   | `h:mmAM`/`h:mmPM`, or `hh:mm` with `format="24"`; setting accepts either                                      | When a pick completes a new time            |
+| `<loomi-timepicker>`                 | `value`   | `h:mmAM`/`h:mmPM`, or `hh:mm` with `hour-format="24"`; setting accepts either                                 | When a pick completes a new time            |
 | `<loomi-slider>`                     | `value`   | Number as a string, range as `start - end`                                                                    | On releasing a handle, or a keyboard step   |
 | `<loomi-filepicker>`                 | `value`   | `C:\fakepath\<name>` of the first file, plus `files` (`FileList`) and `type` (`"file"`); only `""` can be set | When files are added or removed             |
 | `<loomi-checkbox>`, `<loomi-toggle>` | `checked` | Submits `value` (default `"on"`) when checked                                                                 | On each toggle                              |

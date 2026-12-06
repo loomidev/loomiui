@@ -14,7 +14,7 @@ describe("loomi-tag", () => {
 
   it("removes itself when its close button is clicked", async () => {
     const host = await fixture(html`
-      <div><loomi-tag label="Draft" can-close></loomi-tag></div>
+      <div><loomi-tag label="Draft" show-close-icon></loomi-tag></div>
     `);
     const tag = host.querySelector("loomi-tag") as LoomiTag;
     (tag.shadowRoot!.querySelector(".loomi-close") as HTMLElement).click();
@@ -24,7 +24,7 @@ describe("loomi-tag", () => {
 
   it("stays in the DOM when close is prevented", async () => {
     const host = await fixture(html`
-      <div><loomi-tag label="Draft" can-close></loomi-tag></div>
+      <div><loomi-tag label="Draft" show-close-icon></loomi-tag></div>
     `);
     const tag = host.querySelector("loomi-tag") as LoomiTag;
     tag.addEventListener("loomi-close", (e) => e.preventDefault());
@@ -34,7 +34,7 @@ describe("loomi-tag", () => {
     expect(host.querySelector("loomi-tag"), "preventDefault keeps the tag").to.exist;
   });
 
-  it("renders no close button unless can-close is set", async () => {
+  it("renders no close button unless show-close-icon is set", async () => {
     const el = await fixture<LoomiTag>(html`<loomi-tag label="Draft"></loomi-tag>`);
     expect(el.shadowRoot!.querySelector(".loomi-close")).to.not.exist;
   });

@@ -38,3 +38,17 @@ export function multiValueFormValue(
   for (const value of values) data.append(name, value);
   return data;
 }
+
+/**
+ * Lit attribute converter for boolean attributes that can also be switched off in markup.
+ * A bare attribute (or any value) is `true`; no attribute, `"false"` or `"0"` is `false`.
+ * This is what lets `has-shadow="false"` turn off a default-on feature.
+ */
+export const booleanAttribute = {
+  fromAttribute(value: string | null): boolean {
+    return value !== null && value.toLowerCase() !== "false" && value !== "0";
+  },
+  toAttribute(value: boolean): string | null {
+    return value ? "" : null;
+  },
+};

@@ -462,6 +462,9 @@ this.dispatchEvent(
 );
 ```
 
+Boolean properties use `booleanAttribute` from `@loomidev/core` as their converter (not
+`type: Boolean`), so a default-on feature can be switched off in markup with `="false"`.
+
 Form controls use form-associated custom elements:
 
 ```ts

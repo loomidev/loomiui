@@ -49,6 +49,12 @@
           "kind": "class",
           "description": "`<loomi-otp>` — a one-time-passcode input of N boxes with auto-advance and paste support.\nForm-associated: submits the joined code under `name`. `type` controls the accepted\ncharacters: `numeric` (default, digits only — the classic PIN), `alphanumeric`, or `text`.",
           "name": "LoomiOtp",
+          "cssProperties": [
+            {
+              "description": "Overrides the size.",
+              "name": "--loomi-otp-size"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -177,12 +183,13 @@
             },
             {
               "kind": "field",
-              "name": "separator",
+              "name": "showSeparator",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "attribute": "separator",
+              "description": "Show a divider between the two halves of the code.",
+              "attribute": "show-separator",
               "reflects": true
             },
             {
@@ -207,15 +214,6 @@
             },
             {
               "kind": "field",
-              "name": "mask",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "mask"
-            },
-            {
-              "kind": "field",
               "name": "noImplicitSubmit",
               "type": {
                 "text": "boolean"
@@ -227,11 +225,11 @@
             {
               "kind": "field",
               "name": "errorMessage",
-              "default": "\"Verification code is invalid\"",
-              "attribute": "error-message",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Verification code is invalid\"",
+              "attribute": "error-message"
             },
             {
               "kind": "field",
@@ -662,12 +660,13 @@
               "fieldName": "type"
             },
             {
-              "name": "separator",
+              "name": "show-separator",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "fieldName": "separator"
+              "description": "Show a divider between the two halves of the code.",
+              "fieldName": "showSeparator"
             },
             {
               "name": "fluid",
@@ -687,14 +686,6 @@
               "fieldName": "hideDigits"
             },
             {
-              "name": "mask",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "mask"
-            },
-            {
               "name": "no-implicit-submit",
               "type": {
                 "text": "boolean"
@@ -705,6 +696,9 @@
             },
             {
               "name": "error-message",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_ERROR_MESSAGE",
               "fieldName": "errorMessage"
             },

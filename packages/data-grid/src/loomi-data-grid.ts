@@ -1,6 +1,13 @@
 import { html, nothing, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, watchDarkMode, loomiT, loomiDefaultText } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  watchDarkMode,
+  loomiT,
+  loomiDefaultText,
+  booleanAttribute,
+} from "@loomidev/core";
 import { dataGridStyles } from "./data-grid-styles.js";
 import type {
   DataGridHost,
@@ -64,6 +71,22 @@ const DEFAULT_EMPTY_DESCRIPTION = "Try changing the filters or search term.";
  *
  * @cssprop [--loomi-data-grid-invalid-color=#dc2626] - Underline colour of an invalid always-open input.
  * @cssprop [--loomi-data-grid-invalid-bg=rgba(220, 38, 38, 0.08)] - Background of an invalid always-open input.
+ * @cssprop --loomi-data-grid-accent - Overrides the accent.
+ * @cssprop --loomi-data-grid-accent-soft - Overrides the accent soft.
+ * @cssprop --loomi-data-grid-accent-softer - Overrides the accent softer.
+ * @cssprop --loomi-data-grid-accent-strong - Overrides the accent strong.
+ * @cssprop --loomi-data-grid-border - Overrides the border.
+ * @cssprop --loomi-data-grid-border-subtle - Overrides the border subtle.
+ * @cssprop --loomi-data-grid-divider - Overrides the divider.
+ * @cssprop --loomi-data-grid-faint - Overrides the faint.
+ * @cssprop --loomi-data-grid-heading-bg - Overrides the heading bg.
+ * @cssprop --loomi-data-grid-muted - Overrides the muted.
+ * @cssprop --loomi-data-grid-spacer-height - Overrides the spacer height.
+ * @cssprop --loomi-data-grid-surface - Overrides the surface.
+ * @cssprop --loomi-data-grid-surface-hover - Overrides the surface hover.
+ * @cssprop --loomi-data-grid-surface-muted - Overrides the surface muted.
+ * @cssprop --loomi-data-grid-text - Overrides the text.
+ * @cssprop --loomi-data-grid-text-secondary - Overrides the text secondary.
  */
 @customElement("loomi-data-grid")
 export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
@@ -85,11 +108,11 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
     page: { type: Number },
     pageSize: { attribute: "page-size", type: Number },
     totalRows: { attribute: "total-rows", type: Number },
-    selectable: { type: Boolean, reflect: true },
-    loading: { type: Boolean, reflect: true },
-    pagination: { type: Boolean, reflect: true },
-    serverSide: { attribute: "server-side", type: Boolean, reflect: true },
-    stickyHeader: { attribute: "sticky-header", type: Boolean, reflect: true },
+    selectable: { converter: booleanAttribute, reflect: true },
+    loading: { converter: booleanAttribute, reflect: true },
+    pagination: { converter: booleanAttribute, reflect: true },
+    serverSide: { attribute: "server-side", converter: booleanAttribute, reflect: true },
+    stickyHeader: { attribute: "sticky-header", converter: booleanAttribute, reflect: true },
     sort: { attribute: false },
     columnWidths: { attribute: false },
     _activeCell: { state: true },
@@ -105,8 +128,8 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
   selectedKeys: string[] = [];
   rowKey = "id";
   density: DataGridDensity = "comfortable";
-  emptyTitle = DEFAULT_EMPTY_TITLE;
-  emptyDescription = DEFAULT_EMPTY_DESCRIPTION;
+  emptyTitle: string = DEFAULT_EMPTY_TITLE;
+  emptyDescription: string = DEFAULT_EMPTY_DESCRIPTION;
   locale = "";
   /** CSS max-height for the scroll container, e.g. `"420px"`. Pairs with `sticky-header` and virtual scrolling. */
   maxHeight = "";

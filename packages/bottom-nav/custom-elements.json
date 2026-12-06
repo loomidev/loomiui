@@ -144,7 +144,7 @@
                 "text": "string"
               },
               "default": "\"\"",
-              "description": "Identifier matched against the parent's `active` attribute. Falls back to `name`, then slot text.",
+              "description": "Identifier matched against the parent's `value` attribute. Falls back to `name`, then slot text.",
               "attribute": "value"
             },
             {
@@ -356,7 +356,7 @@
                 "text": "string"
               },
               "default": "\"\"",
-              "description": "Identifier matched against the parent's `active` attribute. Falls back to `name`, then slot text.",
+              "description": "Identifier matched against the parent's `value` attribute. Falls back to `name`, then slot text.",
               "fieldName": "value"
             },
             {
@@ -425,6 +425,36 @@
           "kind": "class",
           "description": "`<loomi-bottom-nav>` — a mobile bottom navigation bar. Fixed to the viewport bottom by\ndefault (safe-area aware); set `variant=\"floating\"` for a detached, rounded, elevated\nisland instead. Set `mobile-only` to hide it at tablet width and up.\n\n`active` is a controlled identifier — set it to a child's `value`/`name` (or update it\nfrom a router) and every `<loomi-bottom-nav-item>` recomputes its own active state.\nClicking an (enabled) item also updates `active` locally for immediate feedback, and\nalways fires `loomi-change` so a router can take over.",
           "name": "LoomiBottomNav",
+          "cssProperties": [
+            {
+              "description": "Default: the `color` accent's soft tint.",
+              "name": "--loomi-bottom-nav-active-bg"
+            },
+            {
+              "description": "Default: the `color` accent.",
+              "name": "--loomi-bottom-nav-active-border"
+            },
+            {
+              "description": "Default: the `color` accent's foreground shade.",
+              "name": "--loomi-bottom-nav-active-color"
+            },
+            {
+              "description": "Default: `6px`.",
+              "name": "--loomi-bottom-nav-active-dot-size"
+            },
+            {
+              "description": "Default: `999px`.",
+              "name": "--loomi-bottom-nav-active-radius"
+            },
+            {
+              "description": "Default: `var(--loomi-error-600)`.",
+              "name": "--loomi-bottom-nav-badge-bg"
+            },
+            {
+              "description": "Default: `var(--loomi-white)`.",
+              "name": "--loomi-bottom-nav-badge-color"
+            }
+          ],
           "cssParts": [
             {
               "description": "The internal `<nav>` element.",
@@ -440,13 +470,13 @@
           "members": [
             {
               "kind": "field",
-              "name": "active",
+              "name": "value",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
               "description": "The active item's `value`/`name`. Set this from your router to control which item is highlighted.",
-              "attribute": "active",
+              "attribute": "value",
               "reflects": true
             },
             {
@@ -556,13 +586,13 @@
           ],
           "attributes": [
             {
-              "name": "active",
+              "name": "value",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
               "description": "The active item's `value`/`name`. Set this from your router to control which item is highlighted.",
-              "fieldName": "active"
+              "fieldName": "value"
             },
             {
               "name": "active-style",

@@ -57,6 +57,12 @@
           "kind": "class",
           "description": "`<loomi-datepicker>` — a calendar date picker (single or range). `popup` (input +\npanel) or `inline` (calendar always visible, no triggering input). Locale-aware\nmonth and weekday names. Form-associated: submits ISO `yyyy-mm-dd` date(s) under `name`,\nlike a native `<input type=\"date\">`, whatever `format` displays.\n`selected-value`/`min-date`/`max-date` are parsed as ISO `yyyy-mm-dd`.",
           "name": "LoomiDatepicker",
+          "cssProperties": [
+            {
+              "description": "Overrides the z index.",
+              "name": "--loomi-datepicker-z-index"
+            }
+          ],
           "cssParts": [
             {
               "description": "The text showing the picked date (or the placeholder) inside the field.",
@@ -180,11 +186,11 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"Select a date\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Select a date\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -785,6 +791,9 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },

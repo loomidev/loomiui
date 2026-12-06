@@ -81,6 +81,20 @@
           "kind": "class",
           "description": "`<loomi-table>` — a BladewindUI-inspired data table with manual slots, dynamic\nrows, search, sorting, grouping, selection, checkboxes, pagination, empty states,\ncustom row templates and action icons.",
           "name": "LoomiTable",
+          "cssProperties": [
+            {
+              "description": "Overrides the divider.",
+              "name": "--loomi-table-divider"
+            },
+            {
+              "description": "Overrides the heading bg.",
+              "name": "--loomi-table-heading-bg"
+            },
+            {
+              "description": "Overrides the row tint.",
+              "name": "--loomi-table-row-tint"
+            }
+          ],
           "cssParts": [
             {
               "description": "Every `<tr>` (header, body and footer).",
@@ -222,12 +236,12 @@
             },
             {
               "kind": "field",
-              "name": "divider",
+              "name": "dividerStyle",
               "type": {
                 "text": "\"regular\" | \"thin\""
               },
               "default": "\"regular\"",
-              "attribute": "divider"
+              "attribute": "divider-style"
             },
             {
               "kind": "field",
@@ -313,11 +327,11 @@
             {
               "kind": "field",
               "name": "searchPlaceholder",
-              "default": "\"Search table below...\"",
-              "attribute": "search-placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Search table below...\"",
+              "attribute": "search-placeholder"
             },
             {
               "kind": "field",
@@ -430,11 +444,11 @@
             {
               "kind": "field",
               "name": "totalLabel",
-              "default": "\"Showing :a to :b of :c records\"",
-              "attribute": "total-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Showing :a to :b of :c records\"",
+              "attribute": "total-label"
             },
             {
               "kind": "field",
@@ -484,20 +498,20 @@
             {
               "kind": "field",
               "name": "actionsTitle",
-              "default": "\"actions\"",
-              "attribute": "actions-title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"actions\"",
+              "attribute": "actions-title"
             },
             {
               "kind": "field",
               "name": "noDataMessage",
-              "default": "\"No records to display\"",
-              "attribute": "no-data-message",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No records to display\"",
+              "attribute": "no-data-message"
             },
             {
               "kind": "field",
@@ -1388,12 +1402,12 @@
               "fieldName": "divided"
             },
             {
-              "name": "divider",
+              "name": "divider-style",
               "type": {
                 "text": "\"regular\" | \"thin\""
               },
               "default": "\"regular\"",
-              "fieldName": "divider"
+              "fieldName": "dividerStyle"
             },
             {
               "name": "has-hover",
@@ -1469,6 +1483,9 @@
             },
             {
               "name": "search-placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_SEARCH_PLACEHOLDER",
               "fieldName": "searchPlaceholder"
             },
@@ -1570,6 +1587,9 @@
             },
             {
               "name": "total-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_TOTAL_LABEL",
               "fieldName": "totalLabel"
             },
@@ -1615,11 +1635,17 @@
             },
             {
               "name": "actions-title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_ACTIONS_TITLE",
               "fieldName": "actionsTitle"
             },
             {
               "name": "no-data-message",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_NO_DATA_MESSAGE",
               "fieldName": "noDataMessage"
             },

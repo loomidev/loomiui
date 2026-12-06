@@ -70,7 +70,7 @@ export class LoomiFabItem extends LoomiElement {
   @property() value = "";
 
   /** Disable this item — excluded from click, keyboard nav, and styled as inactive. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   /** Fallback icon source inherited from the parent `<loomi-fab>`. Set internally — not a public API. */
   @property({ attribute: false }) hostIconSource: LoomiIconSource = "heroicons";
@@ -147,6 +147,22 @@ export class LoomiFabItem extends LoomiElement {
  *
  * @slot - `<loomi-fab-item>` children.
  * @fires loomi-open - The speed-dial menu opened. @fires loomi-close - It closed.
+ * @cssprop --loomi-fab-backdrop - Default: `rgba(15, 23, 42, 0.45)` - matches `<loomi-modal>`'s backdrop tint.
+ * @cssprop --loomi-fab-backdrop-blur - Default: `blur(5px)` - matches `<loomi-modal>`'s default `blur-size="regular"`.
+ * @cssprop --loomi-fab-bg - Default: derived from `color`.
+ * @cssprop --loomi-fab-bg-hover - Default: derived from `color`.
+ * @cssprop --loomi-fab-diameter - Default: `2.75rem` / `3.75rem` / `4.25rem` per `size`.
+ * @cssprop --loomi-fab-fg - Default: `var(--loomi-text-on-primary)`.
+ * @cssprop --loomi-fab-gap - Default: `0.875rem` - space between items.
+ * @cssprop --loomi-fab-icon-size - Default: `1.125rem` / `1.25rem` / `1.5rem` per `size`.
+ * @cssprop --loomi-fab-item-delay - Overrides the item delay.
+ * @cssprop --loomi-fab-item-diameter - Default: `2rem` / `2.5rem` / `2.75rem` per `size`.
+ * @cssprop --loomi-fab-item-icon-size - Default: `0.9rem` / `1rem` / `1.125rem` per `size`.
+ * @cssprop --loomi-fab-offset - Default: `1.5rem` - distance from the viewport edge (`variant="floating"`).
+ * @cssprop --loomi-fab-open - Overrides the open.
+ * @cssprop --loomi-fab-shadow - Default: a soft drop shadow.
+ * @cssprop --loomi-fab-trigger-gap - Default: `calc(var(--loomi-fab-gap) + 0.375rem)` - space between the trigger and the menu (a bit more than `--loomi-fab-gap`, since the trigger's bigger and more heavily shadowed).
+ * @cssprop --loomi-fab-z-index - Default: `1000`.
  */
 @customElement("loomi-fab")
 export class LoomiFab extends LoomiElement {
@@ -180,16 +196,17 @@ export class LoomiFab extends LoomiElement {
   @property({ attribute: "icon-source" }) iconSource: LoomiIconSource = "heroicons";
 
   /** Show only the icon on every item, with its `label` as a `<loomi-tooltip>` instead of visible text. */
-  @property({ type: Boolean, attribute: "icons-only", reflect: true }) iconsOnly = false;
+  @property({ converter: booleanAttribute, attribute: "icons-only", reflect: true }) iconsOnly =
+    false;
 
   /** Accessible label for the trigger button and the menu. Defaults to a localized "Actions". */
   @property() label = "";
 
   /** Menu open state (reflected). Only meaningful when there are `<loomi-fab-item>` children. */
-  @property({ type: Boolean, reflect: true }) open = false;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
 
   /** Disable the trigger entirely. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   /** Close the menu after an item is selected. */
   @property({ type: Boolean, attribute: "close-on-select", converter: booleanAttribute })

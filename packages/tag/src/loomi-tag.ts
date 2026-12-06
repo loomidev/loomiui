@@ -7,6 +7,7 @@ import {
   accentVars,
   multiValueFormValue,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
 import { componentStyles } from "./generated/styles.css.js";
@@ -30,21 +31,21 @@ export class LoomiTag extends LoomiElement {
   /** Any loomi color plus `info` (maps to blue). */
   @property() color = "primary";
   @property() shade: "faint" | "dark" | "light" = "faint";
-  @property({ type: Boolean, attribute: "can-close" }) canClose = false;
-  @property({ type: Boolean }) outline = false;
-  @property({ type: Boolean }) rounded = false;
-  @property({ type: Boolean }) tiny = false;
-  @property({ type: Boolean }) uppercasing = false;
+  @property({ converter: booleanAttribute, attribute: "show-close-icon" }) showCloseIcon = false;
+  @property({ converter: booleanAttribute }) outline = false;
+  @property({ converter: booleanAttribute }) rounded = false;
+  @property({ converter: booleanAttribute }) tiny = false;
+  @property({ converter: booleanAttribute }) uppercasing = false;
   /** Value submitted when inside `<loomi-tags>`. */
   @property() value = "";
   /** Set by the parent `<loomi-tags>` when selected. */
-  @property({ type: Boolean, reflect: true }) selected = false;
+  @property({ converter: booleanAttribute, reflect: true }) selected = false;
   /** Set by the parent `<loomi-tags>` to show pointer cursor and hover. */
-  @property({ type: Boolean, reflect: true }) selectable = false;
+  @property({ converter: booleanAttribute, reflect: true }) selectable = false;
   /** Heroicons icon name to display. */
   @property() icon = "";
-  /** `prefix` (default) or `suffix`. */
-  @property({ attribute: "icon-position" }) iconPosition: "prefix" | "suffix" = "prefix";
+  /** `left` (default) or `right`. */
+  @property({ attribute: "icon-position" }) iconPosition: "left" | "right" = "left";
 
   private get resolvedColor(): string {
     return this.color === "info" ? "primary" : this.color;
@@ -86,11 +87,11 @@ export class LoomiTag extends LoomiElement {
       : nothing;
 
     return html`<span class=${cls} style=${accentVars(this.resolvedColor)} @click=${this.value ? this.onTagClick : nothing}>
-      ${this.icon && this.iconPosition === "prefix" ? iconEl : nothing}
+      ${this.icon && this.iconPosition === "left" ? iconEl : nothing}
       <slot>${this.label}</slot>
-      ${this.icon && this.iconPosition === "suffix" ? iconEl : nothing}
+      ${this.icon && this.iconPosition === "right" ? iconEl : nothing}
       ${
-        this.canClose
+        this.showCloseIcon
           ? html`<button type="button" class="loomi-close" aria-label=${loomiT("common.remove", {}, this.locale)} @click=${this.onClose}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">${X}</svg>
           </button>`
@@ -124,7 +125,7 @@ export class LoomiTags extends LoomiElement {
   @property({ reflect: true }) name = "";
   @property({ type: Number }) max = 0;
   @property({ attribute: "selected-value" }) selectedValue = "";
-  @property({ type: Boolean }) required = false;
+  @property({ converter: booleanAttribute }) required = false;
   /** Color propagated to child tags that have no explicit `color`. */
   @property() color = "";
 

@@ -7,16 +7,11 @@ import {
   accentVars,
   type LoomiColor,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 const FILL_TRANSITION_MS = 600;
-
-const booleanAttribute = {
-  fromAttribute(value: string | null): boolean {
-    return value !== null && value.toLowerCase() !== "false" && value !== "0";
-  },
-};
 
 // Registering these as <percentage> custom properties (rather than the untyped default)
 // is what makes the browser interpolate them smoothly for the entrance transition below,
@@ -63,8 +58,8 @@ export class LoomiSlider extends LoomiElement {
   @property({ type: Number }) step = 1;
   @property({ type: Number }) selected = 0;
   @property({ type: Number, attribute: "selected-end" }) selectedEnd = 100;
-  @property({ type: Boolean, reflect: true }) range = false;
-  @property({ type: Boolean, reflect: true }) vertical = false;
+  @property({ converter: booleanAttribute, reflect: true }) range = false;
+  @property({ converter: booleanAttribute, reflect: true }) vertical = false;
   @property() marks: string | number[] = "";
   @property({ attribute: "handle-width" }) handleWidth = "";
   @property({ attribute: "track-radius" }) trackRadius = "999px";

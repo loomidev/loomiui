@@ -252,22 +252,22 @@
             {
               "kind": "field",
               "name": "thumbSize",
-              "default": "160",
-              "description": "Grid thumbnail size in pixels. Adjusted by the zoom in/out buttons.",
-              "attribute": "thumb-size",
               "type": {
                 "text": "number"
-              }
+              },
+              "default": "160",
+              "description": "Grid thumbnail size in pixels. Adjusted by the zoom in/out buttons.",
+              "attribute": "thumb-size"
             },
             {
               "kind": "field",
               "name": "slideshowInterval",
-              "default": "3000",
-              "description": "Milliseconds between slides while the slideshow is running.",
-              "attribute": "slideshow-interval",
               "type": {
                 "text": "number"
-              }
+              },
+              "default": "3000",
+              "description": "Milliseconds between slides while the slideshow is running.",
+              "attribute": "slideshow-interval"
             },
             {
               "kind": "field",
@@ -1010,12 +1010,18 @@
             },
             {
               "name": "thumb-size",
+              "type": {
+                "text": "number"
+              },
               "default": "DEFAULT_THUMB_SIZE",
               "description": "Grid thumbnail size in pixels. Adjusted by the zoom in/out buttons.",
               "fieldName": "thumbSize"
             },
             {
               "name": "slideshow-interval",
+              "type": {
+                "text": "number"
+              },
               "default": "DEFAULT_SLIDESHOW_INTERVAL",
               "description": "Milliseconds between slides while the slideshow is running.",
               "fieldName": "slideshowInterval"

@@ -1,6 +1,6 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute } from "@loomidev/core";
 import { loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import checkIcon from "@loomidev/icons/heroicons/outline/check.js";
 import { componentStyles } from "./generated/styles.css.js";
@@ -36,7 +36,7 @@ export class LoomiClipboard extends LoomiElement {
   @property({ attribute: "copied-label" }) copiedLabel = "Copied";
 
   /** Disable the copy button. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   @state() private status: LoomiClipboardStatus = "idle";
 

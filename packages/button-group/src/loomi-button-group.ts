@@ -10,6 +10,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LOOMI_CONTROL_SIZES,
+  booleanAttribute,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon } from "@loomidev/icons";
 import type { LoomiTooltipPlacement } from "@loomidev/tooltip";
@@ -68,26 +69,27 @@ export class LoomiButtonGroupItem extends LoomiElement {
   @property() icon = "";
 
   /** Place the icon after the label instead of before it. */
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
 
   /** Visually hide the label and render this item as a square icon button. */
-  @property({ type: Boolean, attribute: "icon-only", reflect: true }) iconOnly = false;
+  @property({ converter: booleanAttribute, attribute: "icon-only", reflect: true }) iconOnly =
+    false;
 
   /**
    * Render this item as a circle: square icon button with a full radius, overriding
    * the group's `radius` preset. Implies `icon-only`. Intended ONLY for icon items —
    * set `icon` and an `aria-label` for the accessible name.
    */
-  @property({ type: Boolean, reflect: true }) circle = false;
+  @property({ converter: booleanAttribute, reflect: true }) circle = false;
 
   /** Accessible label for icon-only buttons. Falls back to label, slot text, or value. */
   @property({ attribute: "aria-label" }) accessibilityLabel = "";
 
   /** Mark this item as the selected / active item. */
-  @property({ type: Boolean, reflect: true }) selected = false;
+  @property({ converter: booleanAttribute, reflect: true }) selected = false;
 
   /** Disable this individual item. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   /** Value surfaced in the `loomi-button-group-change` event. Falls back to `label`. */
   @property() value = "";
@@ -229,23 +231,24 @@ export class LoomiButtonGroup extends LoomiElement {
   @property({ reflect: true }) radius: LoomiButtonGroupRadius = "medium";
 
   /** Render as an outline-only segmented control with no filled track or active fill. */
-  @property({ type: Boolean, reflect: true }) outline = false;
+  @property({ converter: booleanAttribute, reflect: true }) outline = false;
 
   /** Visually hide labels for every item and render the buttons as square icon buttons. */
-  @property({ type: Boolean, attribute: "icon-only", reflect: true }) iconOnly = false;
+  @property({ converter: booleanAttribute, attribute: "icon-only", reflect: true }) iconOnly =
+    false;
 
   /**
    * Render every item as a circle: square icon buttons with a full radius, overriding
    * `radius`. Implies `icon-only`. Intended ONLY for icon items — set `icon` and an
    * `aria-label` on each item for its accessible name.
    */
-  @property({ type: Boolean, reflect: true }) circle = false;
+  @property({ converter: booleanAttribute, reflect: true }) circle = false;
 
   /** Accessible label for the internal `role="group"` wrapper. */
   @property({ attribute: "aria-label" }) accessibilityLabel = "";
 
   /** Disable all items in the group at once. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   private get items(): LoomiButtonGroupItem[] {
     // Light DOM is not readable during server rendering; hydration fills this in on the client.

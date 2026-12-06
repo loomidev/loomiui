@@ -73,6 +73,20 @@
           "kind": "class",
           "description": "`<loomi-date-range-picker>` — a two-month range picker with presets and an optional\ncomparison range.",
           "name": "LoomiDateRangePicker",
+          "cssProperties": [
+            {
+              "description": "Overrides the x.",
+              "name": "--loomi-date-range-picker-x"
+            },
+            {
+              "description": "Overrides the y.",
+              "name": "--loomi-date-range-picker-y"
+            },
+            {
+              "description": "Overrides the z index.",
+              "name": "--loomi-date-range-picker-z-index"
+            }
+          ],
           "members": [
             {
               "kind": "field",

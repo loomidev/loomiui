@@ -35,6 +35,10 @@ const SPINNER_SIZES = [
 
 /**
  * `<loomi-spinner>` — a themeable loading spinner.
+ * @cssprop --loomi-spinner-label-color - Overrides the label color.
+ * @cssprop --loomi-spinner-label-gap - Overrides the label gap.
+ * @cssprop --loomi-spinner-size - Overrides the size.
+ * @cssprop --loomi-spinner-speed - Overrides the speed.
  */
 @customElement("loomi-spinner")
 export class LoomiSpinner extends LoomiElement {

@@ -98,6 +98,9 @@ function fillTemplate(template: string, row: Row): string {
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
  * @fires loomi-empty-action - `detail: { action }` when the empty-state button is clicked.
  * @fires loomi-page-change - `detail: { page }` when the page changes.
+ * @cssprop --loomi-table-divider - Overrides the divider.
+ * @cssprop --loomi-table-heading-bg - Overrides the heading bg.
+ * @cssprop --loomi-table-row-tint - Overrides the row tint.
  */
 @customElement("loomi-table")
 export class LoomiTable extends LoomiElement {
@@ -115,7 +118,7 @@ export class LoomiTable extends LoomiElement {
 
   @property({ converter: booleanConverter }) striped = false;
   @property({ converter: booleanConverter }) divided = true;
-  @property() divider: "regular" | "thin" = "regular";
+  @property({ attribute: "divider-style" }) dividerStyle: "regular" | "thin" = "regular";
   @property({ converter: booleanConverter, attribute: "has-hover" }) hasHover = false;
   @property({ converter: booleanConverter, attribute: "has-shadow" }) hasShadow = true;
   @property({ converter: booleanConverter, attribute: "has-border" }) hasBorder = false;
@@ -126,7 +129,8 @@ export class LoomiTable extends LoomiElement {
 
   @property({ converter: booleanConverter }) searchable = false;
   @property({ attribute: "search-container" }) searchContainer = "";
-  @property({ attribute: "search-placeholder" }) searchPlaceholder = DEFAULT_SEARCH_PLACEHOLDER;
+  @property({ attribute: "search-placeholder" }) searchPlaceholder: string =
+    DEFAULT_SEARCH_PLACEHOLDER;
   @property() locale = "";
   @property({ converter: booleanConverter }) sortable = false;
   @property({ attribute: "sortable-columns" }) sortableColumns = "";
@@ -140,7 +144,7 @@ export class LoomiTable extends LoomiElement {
   @property({ converter: booleanConverter, attribute: "show-total-pages" }) showTotalPages = false;
   @property({ type: Number, attribute: "default-page" }) defaultPage = 1;
   @property({ type: Number }) limit = 0;
-  @property({ attribute: "total-label" }) totalLabel = DEFAULT_TOTAL_LABEL;
+  @property({ attribute: "total-label" }) totalLabel: string = DEFAULT_TOTAL_LABEL;
 
   @property({ converter: booleanConverter }) selectable = false;
   @property({ converter: booleanConverter }) checkable = false;
@@ -148,8 +152,8 @@ export class LoomiTable extends LoomiElement {
   @property({ attribute: "selected-value" }) selectedValue = "";
 
   @property({ type: Array, attribute: "action-icons" }) actionIcons: LoomiActionIcon[] = [];
-  @property({ attribute: "actions-title" }) actionsTitle = DEFAULT_ACTIONS_TITLE;
-  @property({ attribute: "no-data-message" }) noDataMessage = DEFAULT_NO_DATA_MESSAGE;
+  @property({ attribute: "actions-title" }) actionsTitle: string = DEFAULT_ACTIONS_TITLE;
+  @property({ attribute: "no-data-message" }) noDataMessage: string = DEFAULT_NO_DATA_MESSAGE;
   @property({ converter: booleanConverter, attribute: "message-as-empty-state" })
   messageAsEmptyState = false;
   @property() image = "empty-state.svg";
@@ -730,7 +734,7 @@ export class LoomiTable extends LoomiElement {
     const tableCls = [
       this.striped ? "striped" : "",
       this.divided ? "divided" : "",
-      this.divider === "thin" ? "thin" : "",
+      this.dividerStyle === "thin" ? "thin" : "",
       this.hasHover ? "hoverable" : "",
       this.compact ? "compact" : "",
       this.celled ? "celled" : "",

@@ -37,8 +37,8 @@ Useful for removable selections, like a list of chosen filters. The tag removes 
 from the DOM on click by default.
 
 ```html
-<loomi-tag label="pending" can-close></loomi-tag>
-<loomi-tag label="pending" can-close color="warning"></loomi-tag>
+<loomi-tag label="pending" show-close-icon></loomi-tag>
+<loomi-tag label="pending" show-close-icon color="warning"></loomi-tag>
 ```
 
 Intercept the removal by listening for the cancelable `close` event:
@@ -63,7 +63,7 @@ Handy as a small hint next to a menu item - e.g. flagging what's new.
 
 ```html
 <loomi-tag label="pending" rounded></loomi-tag>
-<loomi-tag label="pending" can-close rounded color="warning"></loomi-tag>
+<loomi-tag label="pending" show-close-icon rounded color="warning"></loomi-tag>
 ```
 
 ## Outline Tags
@@ -73,7 +73,7 @@ dark the outline is.
 
 ```html
 <loomi-tag label="pending" outline color="warning"></loomi-tag>
-<loomi-tag label="pending" can-close outline color="warning" shade="dark"></loomi-tag>
+<loomi-tag label="pending" show-close-icon outline color="warning" shade="dark"></loomi-tag>
 ```
 
 ## Selectable Tags
@@ -126,17 +126,17 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ### `<loomi-tag>`
 
-| Attribute     | Default   | Description                                 |
-| ------------- | --------- | ------------------------------------------- |
-| `label`       | _(blank)_ | Tag text (or use the default slot).         |
-| `color`       | `primary` | Any loomi color.                            |
-| `shade`       | `faint`   | `light` \| `faint` \| `dark`                |
-| `outline`     | `false`   | Outline only, no fill. _(boolean)_          |
-| `rounded`     | `false`   | Fully rounded. _(boolean)_                  |
-| `tiny`        | `false`   | Tiny size. _(boolean)_                      |
-| `uppercasing` | `false`   | Uppercase the text. _(boolean)_             |
-| `can-close`   | `false`   | Show a close button. _(boolean)_            |
-| `value`       | _(blank)_ | Submitted value when inside `<loomi-tags>`. |
+| Attribute         | Default   | Description                                 |
+| ----------------- | --------- | ------------------------------------------- |
+| `label`           | _(blank)_ | Tag text (or use the default slot).         |
+| `color`           | `primary` | Any loomi color.                            |
+| `shade`           | `faint`   | `light` \| `faint` \| `dark`                |
+| `outline`         | `false`   | Outline only, no fill. _(boolean)_          |
+| `rounded`         | `false`   | Fully rounded. _(boolean)_                  |
+| `tiny`            | `false`   | Tiny size. _(boolean)_                      |
+| `uppercasing`     | `false`   | Uppercase the text. _(boolean)_             |
+| `show-close-icon` | `false`   | Show a close button. _(boolean)_            |
+| `value`           | _(blank)_ | Submitted value when inside `<loomi-tags>`. |
 
 ### `<loomi-tags>` (selectable group)
 
@@ -166,7 +166,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ```html
 <loomi-tags name="stack" color="warning" max="3" required>
-  <loomi-tag label="accounting" value="accounting" can-close rounded outline shade="dark"></loomi-tag>
+  <loomi-tag label="accounting" value="accounting" show-close-icon rounded outline shade="dark"></loomi-tag>
   <loomi-tag label="marketing" value="marketing"></loomi-tag>
   <loomi-tag label="tech" value="tech"></loomi-tag>
 </loomi-tags>

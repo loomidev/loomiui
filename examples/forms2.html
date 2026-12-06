@@ -61,18 +61,28 @@
       <loomi-slider selected="70" color="success" min="0" max="100"></loomi-slider>
     </div>
 
-    <h2>Verification code <span class="mut">— entered: <b id="pin">…</b></span></h2>
+    <h2>
+      Verification code <span class="mut">— entered: <b id="pin">…</b></span>
+    </h2>
     <div class="row">
       <loomi-otp total-digits="4"></loomi-otp>
-      <loomi-otp total-digits="7" size="big" hide-digits separator></loomi-otp>
+      <loomi-otp total-digits="7" size="big" hide-digits show-separator></loomi-otp>
     </div>
 
-    <h2>Checkcards <span class="mut">— selected: <b id="cc">(none)</b></span></h2>
+    <h2>
+      Checkcards <span class="mut">— selected: <b id="cc">(none)</b></span>
+    </h2>
     <loomi-checkcards name="hosting" max="2" color="primary" selected-value="aws">
       <div class="grid3">
-        <loomi-checkcard value="aws" title="AWS" icon="cloud-arrow-up">Amazon Web Services backup.</loomi-checkcard>
-        <loomi-checkcard value="gcp" title="Google Cloud" icon="circle-stack">Google Cloud backup.</loomi-checkcard>
-        <loomi-checkcard value="azure" title="Azure" icon="bolt">Microsoft Azure backup.</loomi-checkcard>
+        <loomi-checkcard value="aws" title="AWS" icon="cloud-arrow-up"
+          >Amazon Web Services backup.</loomi-checkcard
+        >
+        <loomi-checkcard value="gcp" title="Google Cloud" icon="circle-stack"
+          >Google Cloud backup.</loomi-checkcard
+        >
+        <loomi-checkcard value="azure" title="Azure" icon="bolt"
+          >Microsoft Azure backup.</loomi-checkcard
+        >
       </div>
     </loomi-checkcards>
 
@@ -89,7 +99,8 @@
         department="Tech"
         email="mike@loomi.dev"
         mobile="+233 123 456 789"
-        birthday="01 May"></loomi-contact-card>
+        birthday="01 May"
+      ></loomi-contact-card>
     </div>
 
     <h2>Centered content</h2>

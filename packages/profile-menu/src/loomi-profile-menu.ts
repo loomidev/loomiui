@@ -7,6 +7,7 @@ import {
   LOOMI_SIZES,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import type { LoomiDropmenu } from "@loomidev/dropmenu";
 import chevronDownIcon from "@loomidev/icons/heroicons/outline/chevron-down.js";
@@ -70,6 +71,7 @@ function initials(name: string): string {
  * @csspart chevron - The trailing chevron icon.
  * @cssprop --loomi-profile-menu-min-width - Minimum trigger width when not compact.
  *   Defaults to `min(14rem, 100vw)`; set `0` to let the name truncate in a tight container.
+ * @cssprop --loomi-profile-menu-radius - Overrides the radius.
  */
 @customElement("loomi-profile-menu")
 export class LoomiProfileMenu extends LoomiElement {
@@ -89,19 +91,20 @@ export class LoomiProfileMenu extends LoomiElement {
   avatarPosition: LoomiProfileMenuAvatarPosition = "left";
   @property({ reflect: true, converter: compactConverter })
   compact: LoomiProfileMenuCompact = "off";
-  @property({ type: Boolean }) dotted = false;
-  @property({ type: Boolean, attribute: "pulse-dot" }) pulseDot = false;
+  @property({ converter: booleanAttribute }) dotted = false;
+  @property({ converter: booleanAttribute, attribute: "pulse-dot" }) pulseDot = false;
   @property({ attribute: "dot-color" }) dotColor: LoomiColor = "success" as LoomiColor;
   @property({ attribute: "dot-position" }) dotPosition: "top" | "bottom" = "bottom";
-  @property({ type: Boolean }) verified = false;
-  @property({ type: Boolean, attribute: "has-hover", reflect: true }) hasHover = false;
-  @property({ type: Boolean }) transparent = false;
+  @property({ converter: booleanAttribute }) verified = false;
+  @property({ converter: booleanAttribute, attribute: "has-hover", reflect: true }) hasHover =
+    false;
+  @property({ converter: booleanAttribute }) transparent = false;
   @property({ attribute: "trigger-label" }) triggerLabel = "";
   @property() placement: LoomiProfileMenuPlacement = "right";
-  @property({ type: Boolean, reflect: true }) divided = false;
-  @property({ type: Boolean }) scrollable = false;
+  @property({ converter: booleanAttribute, reflect: true }) divided = false;
+  @property({ converter: booleanAttribute }) scrollable = false;
   @property({ type: Number }) height = 200;
-  @property({ type: Boolean, attribute: "hide-after-click" }) hideAfterClick = true;
+  @property({ converter: booleanAttribute, attribute: "hide-after-click" }) hideAfterClick = true;
 
   @query("loomi-dropmenu") private dropmenuEl?: LoomiDropmenu;
   @query(".loomi-pm-trigger") private triggerEl?: HTMLElement;

@@ -8,6 +8,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -17,6 +18,7 @@ const BELL = svg`<path stroke-linecap="round" stroke-linejoin="round" d="M14.857
 
 /**
  * `<loomi-bell>` — a notification bell with an optional (optionally animated) status dot.
+ * @cssprop --loomi-bell-size - Overrides the size.
  */
 @customElement("loomi-bell")
 export class LoomiBell extends LoomiElement {
@@ -28,9 +30,9 @@ export class LoomiBell extends LoomiElement {
   @property() color: LoomiColor = "primary" as LoomiColor;
   /** Icon size: `regular` | `big`. */
   @property() size: LoomiSize = "regular";
-  @property({ type: Boolean, attribute: "show-dot" }) showDot = true;
-  @property({ type: Boolean, attribute: "animate-dot" }) animateDot = false;
-  @property({ type: Boolean }) invert = false;
+  @property({ converter: booleanAttribute, attribute: "show-dot" }) showDot = true;
+  @property({ converter: booleanAttribute, attribute: "animate-dot" }) animateDot = false;
+  @property({ converter: booleanAttribute }) invert = false;
 
   override render(): TemplateResult {
     return html`<span class="loomi-bell size-${resolveLoomiSize(this.size, BELL_SIZES)} ${this.invert ? "invert" : ""}" style=${accentVars(this.color)}>

@@ -89,6 +89,7 @@ if (typeof window !== "undefined") {
  *
  * @slot - The modal body.
  * @fires loomi-ok - Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.
+ * @cssprop --loomi-modal-z-index - Overrides the z index.
  */
 @customElement("loomi-modal")
 export class LoomiModal extends LoomiElement {
@@ -108,9 +109,9 @@ export class LoomiModal extends LoomiElement {
   /** Dialog width: `tiny` | `small` | `regular` | `big` | `huge` | `omg` (full width). */
   @property() size: LoomiSize = "regular";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) open = false;
-  @property({ attribute: "ok-button-label" }) okButtonLabel = DEFAULT_OK_LABEL;
-  @property({ attribute: "cancel-button-label" }) cancelButtonLabel = DEFAULT_CANCEL_LABEL;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
+  @property({ attribute: "ok-button-label" }) okButtonLabel: string = DEFAULT_OK_LABEL;
+  @property({ attribute: "cancel-button-label" }) cancelButtonLabel: string = DEFAULT_CANCEL_LABEL;
   @property({ type: Boolean, attribute: "show-action-buttons", converter: booleanAttribute })
   showActionButtons = true;
   @property({ type: Boolean, attribute: "show-close-icon", converter: booleanAttribute })

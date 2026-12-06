@@ -47,8 +47,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "`<loomi-side-nav-item>` — one link or button in a `<loomi-side-nav>`.",
           "name": "LoomiSideNavItem",
+          "slots": [
+            {
+              "description": "Item label. Falls back to the `label` attribute.",
+              "name": ""
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -159,8 +165,32 @@
         },
         {
           "kind": "class",
-          "description": "",
+          "description": "`<loomi-side-nav>` — vertical navigation for app sidebars.",
           "name": "LoomiSideNav",
+          "cssProperties": [
+            {
+              "description": "Overrides the current width.",
+              "name": "--loomi-side-nav-current-width"
+            },
+            {
+              "description": "Overrides the icon width.",
+              "name": "--loomi-side-nav-icon-width"
+            },
+            {
+              "description": "Overrides the item icon size.",
+              "name": "--loomi-side-nav-item-icon-size"
+            },
+            {
+              "description": "Overrides the width.",
+              "name": "--loomi-side-nav-width"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<loomi-side-nav-item>` elements.",
+              "name": ""
+            }
+          ],
           "members": [
             {
               "kind": "field",

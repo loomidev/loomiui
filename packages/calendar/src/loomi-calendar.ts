@@ -187,6 +187,28 @@ interface SlotDragState {
  * is dispatched from a callback the analyzer cannot follow, so it is documented here.
  *
  * @fires loomi-reminder-create - `detail: { reminder }` when a reminder is created.
+ * @cssprop --loomi-calendar-accent - Overrides the accent.
+ * @cssprop --loomi-calendar-accent-soft - Overrides the accent soft.
+ * @cssprop --loomi-calendar-accent-softer - Overrides the accent softer.
+ * @cssprop --loomi-calendar-accent-strong - Overrides the accent strong.
+ * @cssprop --loomi-calendar-border - Overrides the border.
+ * @cssprop --loomi-calendar-border-subtle - Overrides the border subtle.
+ * @cssprop --loomi-calendar-hour-count - Overrides the hour count.
+ * @cssprop --loomi-calendar-hour-height - Overrides the hour height.
+ * @cssprop --loomi-calendar-now - Overrides the now.
+ * @cssprop --loomi-calendar-radius - Overrides the radius.
+ * @cssprop --loomi-calendar-radius-sm - Overrides the radius sm.
+ * @cssprop --loomi-calendar-resource-label-width - Overrides the resource label width.
+ * @cssprop --loomi-calendar-shadow - Overrides the shadow.
+ * @cssprop --loomi-calendar-surface - Overrides the surface.
+ * @cssprop --loomi-calendar-surface-hover - Overrides the surface hover.
+ * @cssprop --loomi-calendar-surface-muted - Overrides the surface muted.
+ * @cssprop --loomi-calendar-text - Overrides the text.
+ * @cssprop --loomi-calendar-text-faint - Overrides the text faint.
+ * @cssprop --loomi-calendar-text-muted - Overrides the text muted.
+ * @cssprop --loomi-calendar-text-secondary - Overrides the text secondary.
+ * @cssprop --loomi-calendar-time-axis-width - Overrides the time axis width.
+ * @cssprop --loomi-calendar-transition - Overrides the transition.
  */
 @customElement("loomi-calendar")
 export class LoomiCalendar extends LoomiElement {
@@ -203,12 +225,12 @@ export class LoomiCalendar extends LoomiElement {
     showTimezone: { attribute: "show-timezone", type: Boolean, converter: booleanAttribute },
     showWeekends: { attribute: "show-weekends", type: Boolean, converter: booleanAttribute },
     editable: { type: Boolean, reflect: true, converter: booleanAttribute },
-    loading: { type: Boolean, reflect: true },
+    loading: { converter: booleanAttribute, reflect: true },
     startHour: { attribute: "start-hour", type: Number },
     endHour: { attribute: "end-hour", type: Number },
     slotMinutes: { attribute: "slot-minutes", type: Number },
-    showSidebar: { attribute: "show-sidebar", type: Boolean },
-    sidebarOpen: { attribute: "sidebar-open", type: Boolean, reflect: true },
+    showSidebar: { attribute: "show-sidebar", converter: booleanAttribute },
+    sidebarOpen: { attribute: "sidebar-open", converter: booleanAttribute, reflect: true },
     _dragState: { state: true },
     _slotDragState: { state: true },
     _miniCalendarDate: { state: true },

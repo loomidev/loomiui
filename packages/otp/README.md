@@ -59,7 +59,7 @@ keyboard.
 Hide the entered characters and show large dots, like a password field.
 
 ```html
-<loomi-otp mask></loomi-otp>
+<loomi-otp hide-digits></loomi-otp>
 <loomi-otp hide-digits></loomi-otp>
 ```
 
@@ -69,8 +69,8 @@ Add `separator` to split the inputs around a dash. Even counts split equally. Od
 put the smaller group on the left and the larger group on the right.
 
 ```html
-<loomi-otp total-digits="6" separator></loomi-otp>
-<loomi-otp total-digits="7" separator></loomi-otp>
+<loomi-otp total-digits="6" show-separator></loomi-otp>
+<loomi-otp total-digits="7" show-separator></loomi-otp>
 ```
 
 ## Reacting to a Completed Code
@@ -235,9 +235,8 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `size`               | `regular`                      | `regular` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing).                                                                                     |
 | `fluid`              | `false`                        | Shrink the boxes evenly to fit the host's width, never past the `size` maximum. The gap stays fixed.                                                                                                |
 | `variant`            | `default`                      | `default` \| `minimal` (bottom border only, no box)                                                                                                                                                 |
-| `separator`          | `false`                        | Show a dash separator between the left and right input groups. _(boolean)_                                                                                                                          |
+| `show-separator`     | `false`                        | Show a dash separator between the left and right input groups. _(boolean)_                                                                                                                          |
 | `hide-digits`        | `false`                        | Hide entered characters and show large dots. _(boolean)_                                                                                                                                            |
-| `mask`               | `false`                        | Alias for hiding entered characters. _(boolean)_                                                                                                                                                    |
 | `no-implicit-submit` | `false`                        | Stops Enter in the field from submitting its form. _(boolean)_                                                                                                                                      |
 | `error-message`      | `Verification code is invalid` | Shown when `showError()` is called. The red border shows either way, even if this is left blank.                                                                                                    |
 | `show-error-inline`  | `false`                        | Render `error-message` beneath the boxes. When `false`, a failed validation shows it as a `loomi-notification` toast instead. _(boolean)_                                                           |
@@ -318,7 +317,7 @@ Use the CDN version for prototypes, documentation pages, or a quick reproduction
 </script>
 <script type="module" src="https://esm.sh/@loomidev/otp"></script>
 
-<loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+<loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
 ```
 
 </loomi-tab>
@@ -349,7 +348,7 @@ import "@loomidev/otp";
 ```
 
 ```blade
-<loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+<loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
 ```
 
 </loomi-tab>
@@ -361,7 +360,7 @@ React can render Loomi tags directly. If you are on React 18, or if you need to 
 import "@loomidev/otp";
 
 export function LoomiExample() {
-  return <loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>;
+  return <loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>;
 }
 ```
 
@@ -378,7 +377,7 @@ import "@loomidev/otp";
 </script>
 
 <template>
-  <loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+  <loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
 </template>
 ```
 
@@ -399,7 +398,7 @@ import "@loomidev/otp";
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-  <loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+  <loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
   `,
 })
 export class AppComponent {}
@@ -415,7 +414,7 @@ Svelte can import the package inside a component script. Astro can import it in 
   import "@loomidev/otp";
 </script>
 
-<loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+<loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
 ```
 
 ```astro
@@ -423,7 +422,7 @@ Svelte can import the package inside a component script. Astro can import it in 
 import "@loomidev/otp";
 ---
 
-<loomi-otp name="otp" total-digits="6" hide-digits separator></loomi-otp>
+<loomi-otp name="otp" total-digits="6" hide-digits show-separator></loomi-otp>
 ```
 
 </loomi-tab>

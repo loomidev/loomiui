@@ -96,6 +96,12 @@
           "kind": "class",
           "description": "`<loomi-autocomplete>` — a text field with a filtered suggestion list.\nForm-associated: submits `value` under `name`.",
           "name": "LoomiAutocomplete",
+          "cssProperties": [
+            {
+              "description": "Overrides the panel z index.",
+              "name": "--loomi-autocomplete-panel-z-index"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -205,11 +211,11 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"Search...\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Search...\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -753,6 +759,9 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },

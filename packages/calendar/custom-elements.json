@@ -1587,6 +1587,96 @@
           "kind": "class",
           "description": "`<loomi-calendar>` — month, week, day, and agenda views with events and reminders.\n\nMost of its events are picked up from the source automatically; `loomi-reminder-create`\nis dispatched from a callback the analyzer cannot follow, so it is documented here.",
           "name": "LoomiCalendar",
+          "cssProperties": [
+            {
+              "description": "Overrides the accent.",
+              "name": "--loomi-calendar-accent"
+            },
+            {
+              "description": "Overrides the accent soft.",
+              "name": "--loomi-calendar-accent-soft"
+            },
+            {
+              "description": "Overrides the accent softer.",
+              "name": "--loomi-calendar-accent-softer"
+            },
+            {
+              "description": "Overrides the accent strong.",
+              "name": "--loomi-calendar-accent-strong"
+            },
+            {
+              "description": "Overrides the border.",
+              "name": "--loomi-calendar-border"
+            },
+            {
+              "description": "Overrides the border subtle.",
+              "name": "--loomi-calendar-border-subtle"
+            },
+            {
+              "description": "Overrides the hour count.",
+              "name": "--loomi-calendar-hour-count"
+            },
+            {
+              "description": "Overrides the hour height.",
+              "name": "--loomi-calendar-hour-height"
+            },
+            {
+              "description": "Overrides the now.",
+              "name": "--loomi-calendar-now"
+            },
+            {
+              "description": "Overrides the radius.",
+              "name": "--loomi-calendar-radius"
+            },
+            {
+              "description": "Overrides the radius sm.",
+              "name": "--loomi-calendar-radius-sm"
+            },
+            {
+              "description": "Overrides the resource label width.",
+              "name": "--loomi-calendar-resource-label-width"
+            },
+            {
+              "description": "Overrides the shadow.",
+              "name": "--loomi-calendar-shadow"
+            },
+            {
+              "description": "Overrides the surface.",
+              "name": "--loomi-calendar-surface"
+            },
+            {
+              "description": "Overrides the surface hover.",
+              "name": "--loomi-calendar-surface-hover"
+            },
+            {
+              "description": "Overrides the surface muted.",
+              "name": "--loomi-calendar-surface-muted"
+            },
+            {
+              "description": "Overrides the text.",
+              "name": "--loomi-calendar-text"
+            },
+            {
+              "description": "Overrides the text faint.",
+              "name": "--loomi-calendar-text-faint"
+            },
+            {
+              "description": "Overrides the text muted.",
+              "name": "--loomi-calendar-text-muted"
+            },
+            {
+              "description": "Overrides the text secondary.",
+              "name": "--loomi-calendar-text-secondary"
+            },
+            {
+              "description": "Overrides the time axis width.",
+              "name": "--loomi-calendar-time-axis-width"
+            },
+            {
+              "description": "Overrides the transition.",
+              "name": "--loomi-calendar-transition"
+            }
+          ],
           "members": [
             {
               "kind": "field",

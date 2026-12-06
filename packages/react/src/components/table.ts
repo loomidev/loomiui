@@ -26,6 +26,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];
     rowTemplate?: JSX.IntrinsicElements["loomi-table"]["row-template"];
+    dividerStyle?: JSX.IntrinsicElements["loomi-table"]["divider-style"];
     hasHover?: JSX.IntrinsicElements["loomi-table"]["has-hover"];
     hasShadow?: JSX.IntrinsicElements["loomi-table"]["has-shadow"];
     hasBorder?: JSX.IntrinsicElements["loomi-table"]["has-border"];
@@ -67,6 +68,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns: "include-columns",
     columnAliases: "column-aliases",
     rowTemplate: "row-template",
+    dividerStyle: "divider-style",
     hasHover: "has-hover",
     hasShadow: "has-shadow",
     hasBorder: "has-border",
@@ -113,6 +115,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];
     rowTemplate?: JSX.IntrinsicElements["loomi-table"]["row-template"];
+    dividerStyle?: JSX.IntrinsicElements["loomi-table"]["divider-style"];
     hasHover?: JSX.IntrinsicElements["loomi-table"]["has-hover"];
     hasShadow?: JSX.IntrinsicElements["loomi-table"]["has-shadow"];
     hasBorder?: JSX.IntrinsicElements["loomi-table"]["has-border"];

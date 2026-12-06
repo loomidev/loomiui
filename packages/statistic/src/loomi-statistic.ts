@@ -45,7 +45,7 @@ export class LoomiStatistic extends LoomiElement {
     true;
   @property({ type: Boolean, attribute: "has-border", converter: booleanAttribute }) hasBorder =
     true;
-  @property({ type: Boolean, attribute: "show-spinner" }) showSpinner = false;
+  @property({ converter: booleanAttribute, attribute: "show-spinner" }) showSpinner = false;
   @property() radius: LoomiStatRadius = "medium";
   /** Make the tile a real link. */
   @property() url = "";

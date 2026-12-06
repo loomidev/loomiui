@@ -116,11 +116,11 @@
             {
               "kind": "field",
               "name": "totalLabel",
-              "default": "\"Showing :a to :b of :c\"",
-              "attribute": "total-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Showing :a to :b of :c\"",
+              "attribute": "total-label"
             },
             {
               "kind": "field",
@@ -365,6 +365,9 @@
             },
             {
               "name": "total-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_TOTAL_LABEL",
               "fieldName": "totalLabel"
             },

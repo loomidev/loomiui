@@ -41,6 +41,12 @@
           "kind": "class",
           "description": "`<loomi-tag-input>` — a form-associated tag entry control styled like\n`<loomi-input>`. Press Enter to turn the current draft text into a removable\ngray outline tag.",
           "name": "LoomiTagInput",
+          "cssProperties": [
+            {
+              "description": "Overrides the autocomplete z index.",
+              "name": "--loomi-tag-input-autocomplete-z-index"
+            }
+          ],
           "cssParts": [
             {
               "description": "The bordered field container.",

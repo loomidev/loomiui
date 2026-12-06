@@ -41,7 +41,7 @@ staff list is reused across every variant below.
 ```html
 <loomi-table id="s1" striped></loomi-table>
 <loomi-table id="s2" divided="false"></loomi-table>
-<loomi-table id="s3" divider="thin"></loomi-table>
+<loomi-table id="s3" divider-style="thin"></loomi-table>
 <loomi-table id="s4" has-hover></loomi-table>
 <loomi-table id="s5" compact></loomi-table>
 <loomi-table id="s6" celled></loomi-table>
@@ -526,7 +526,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `has-hover`              | `false`                          | Highlights rows on hover. _(boolean)_                                                 |
 | `has-shadow`             | `true`                           | Outer drop shadow. _(boolean)_                                                        |
 | `has-border`             | `false`                          | Outer border. _(boolean)_                                                             |
-| `divider`                | `regular`                        | `regular` \| `thin`                                                                   |
+| `divider-style`          | `regular`                        | `regular` \| `thin`                                                                   |
 | `no-data-message`        | `No records to display`          | Shown when there are no rows.                                                         |
 | `message-as-empty-state` | `false`                          | Render no-data content as an empty state. _(boolean)_                                 |
 | `image`                  | `empty-state.svg`                | Empty-state image URL.                                                                |
@@ -567,7 +567,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
   id="staff-table"
   striped
   divided
-  divider="thin"
+  divider-style="thin"
   has-shadow
   has-border
   compact

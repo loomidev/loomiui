@@ -41,32 +41,76 @@
 
     <h2>Datepicker</h2>
     <div class="row">
-      <div class="col"><loomi-datepicker id="d1" label="Single date" placeholder="Pick a date"></loomi-datepicker></div>
-      <div class="col"><loomi-datepicker id="d2" range label="Date range" format="dd/mm/yyyy"></loomi-datepicker></div>
-      <div class="col"><loomi-datepicker id="d3" label="With default" selected-value="2026-06-22" format="D d M, Y"></loomi-datepicker></div>
+      <div class="col">
+        <loomi-datepicker id="d1" label="Single date" placeholder="Pick a date"></loomi-datepicker>
+      </div>
+      <div class="col">
+        <loomi-datepicker id="d2" range label="Date range" format="dd/mm/yyyy"></loomi-datepicker>
+      </div>
+      <div class="col">
+        <loomi-datepicker
+          id="d3"
+          label="With default"
+          selected-value="2026-06-22"
+          format="D d M, Y"
+        ></loomi-datepicker>
+      </div>
     </div>
 
     <h2>Timepicker</h2>
     <div class="row">
       <div class="col"><loomi-timepicker label="Popup 12h"></loomi-timepicker></div>
-      <div class="col"><loomi-timepicker label="Popup 24h" format="24" selected-value="14:30"></loomi-timepicker></div>
-      <div class="col"><loomi-timepicker tp-style="inline" label="Inline 12h" selected-value="3:25PM"></loomi-timepicker></div>
-      <div class="col"><loomi-timepicker tp-style="clock" label="Clock 12h"></loomi-timepicker></div>
-      <div class="col"><loomi-timepicker tp-style="clock" label="Clock 24h" format="24" selected-value="14:30"></loomi-timepicker></div>
+      <div class="col">
+        <loomi-timepicker
+          label="Popup 24h"
+          hour-format="24"
+          selected-value="14:30"
+        ></loomi-timepicker>
+      </div>
+      <div class="col">
+        <loomi-timepicker
+          tp-style="inline"
+          label="Inline 12h"
+          selected-value="3:25PM"
+        ></loomi-timepicker>
+      </div>
+      <div class="col">
+        <loomi-timepicker tp-style="clock" label="Clock 12h"></loomi-timepicker>
+      </div>
+      <div class="col">
+        <loomi-timepicker
+          tp-style="clock"
+          label="Clock 24h"
+          hour-format="24"
+          selected-value="14:30"
+        ></loomi-timepicker>
+      </div>
     </div>
 
     <h2>Colorpicker</h2>
     <div class="row">
       <loomi-colorpicker show-value selected-value="#16a34a"></loomi-colorpicker>
-      <loomi-colorpicker show-value colors="#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899" selected-value="#3b82f6"></loomi-colorpicker>
+      <loomi-colorpicker
+        show-value
+        colors="#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899"
+        selected-value="#3b82f6"
+      ></loomi-colorpicker>
       <loomi-colorpicker size="big"></loomi-colorpicker>
     </div>
 
     <h2>Timezonepicker</h2>
     <div class="row">
       <div class="col"><loomi-timezonepicker id="tz1" label="Timezone"></loomi-timezonepicker></div>
-      <div class="col"><loomi-timezonepicker id="tz2" label="With default" selection="Africa/Accra"></loomi-timezonepicker></div>
-      <div class="col"><loomi-timezonepicker id="tz3" label="Required" required size="big"></loomi-timezonepicker></div>
+      <div class="col">
+        <loomi-timezonepicker
+          id="tz2"
+          label="With default"
+          selection="Africa/Accra"
+        ></loomi-timezonepicker>
+      </div>
+      <div class="col">
+        <loomi-timezonepicker id="tz3" label="Required" required size="big"></loomi-timezonepicker>
+      </div>
     </div>
     <p class="mut" id="tz-out"></p>
   </body>

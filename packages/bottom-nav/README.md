@@ -13,7 +13,7 @@ import "@loomidev/bottom-nav";
 ```
 
 ```html
-<loomi-bottom-nav active="home" active-style="pill">
+<loomi-bottom-nav value="home" active-style="pill">
   <loomi-bottom-nav-item name="home" icon="home" href="/home">Home</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="orders" icon="archive-box" href="/orders">Orders</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="profile" icon="user" href="/profile">Profile</loomi-bottom-nav-item>
@@ -61,7 +61,7 @@ every route change) and the matching item recomputes its active state. Clicking 
 `border` · `minimal`.
 
 ```html
-<loomi-bottom-nav active="cart" active-style="dot">
+<loomi-bottom-nav value="cart" active-style="dot">
   <loomi-bottom-nav-item name="home" icon="home">Home</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="cart" icon="shopping-cart" badge="3">Cart</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="account" icon="user">Account</loomi-bottom-nav-item>
@@ -85,7 +85,7 @@ Set `badge` on any item for a small count/label pill anchored to its icon:
 ## Variant: floating
 
 ```html
-<loomi-bottom-nav active="cart" variant="floating" active-style="pill">
+<loomi-bottom-nav value="cart" variant="floating" active-style="pill">
   <loomi-bottom-nav-item name="home" icon="home">Home</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="cart" icon="shopping-cart" badge="3">Cart</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="account" icon="user">Account</loomi-bottom-nav-item>
@@ -103,7 +103,7 @@ that one. The `iconsax` and `untitledui` sets are opt-in: import each one you us
 with `import "@loomidev/icons/iconsax";`.
 
 ```html
-<loomi-bottom-nav icon-source="iconsax" active="home">
+<loomi-bottom-nav icon-source="iconsax" value="home">
   <loomi-bottom-nav-item name="home" icon="home-2">Home</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="star" icon="star" icon-source="heroicons">Star</loomi-bottom-nav-item>
 </loomi-bottom-nav>
@@ -112,7 +112,7 @@ with `import "@loomidev/icons/iconsax";`.
 ## Colors and disabled state
 
 ```html
-<loomi-bottom-nav color="success" active="home">
+<loomi-bottom-nav color="success" value="home">
   <loomi-bottom-nav-item name="home" icon="home">Home</loomi-bottom-nav-item>
   <loomi-bottom-nav-item name="orders" icon="archive-box" disabled>Orders</loomi-bottom-nav-item>
 </loomi-bottom-nav>
@@ -160,7 +160,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 | Attribute      | Default     | Description                                                                                           |
 | -------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `active`       | _(blank)_   | The active item's `value`/`name`. Controlled - set it from your router.                               |
+| `value`        | _(blank)_   | The active item's `value`/`name`. Controlled - set it from your router.                               |
 | `active-style` | `pill`      | `pill` \| `underline` \| `top-line` \| `background` \| `icon-only` \| `dot` \| `border` \| `minimal`. |
 | `variant`      | `fixed`     | `fixed` (edge-to-edge dock) \| `floating` (rounded, elevated island).                                 |
 | `color`        | `primary`   | Accent for the active item's color/background/border/dot. Any loomi color.                            |

@@ -132,18 +132,18 @@ export class LoomiTimepicker extends LoomiElement {
   @property({ reflect: true }) name = "";
   /** `popup` (input + panel) or `inline`. Attribute is `tp-style` (`style` is reserved). */
   @property({ attribute: "tp-style" }) tpStyle: "popup" | "inline" | "clock" = "popup";
-  @property() format: "12" | "24" = "12";
+  @property({ attribute: "hour-format" }) hourFormat: "12" | "24" = "12";
   @property({ attribute: "selected-value" }) selectedValue = "";
   @property({ reflect: true }) label = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiTextFieldLabelPosition = "default";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property() locale = "";
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiTimepickerVariant = "default";
-  @property({ type: Boolean, reflect: true }) required = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   @property({ type: Boolean, attribute: "show-focus-ring", converter: booleanAttribute })
   showFocusRing = true;
 
@@ -197,7 +197,7 @@ export class LoomiTimepicker extends LoomiElement {
 
   /**
    * Reads `h:mm`, `hh:mm` or either with an `AM`/`PM` suffix, converting to the current
-   * `format` — so `"15:30"` shows as 3:30PM in 12-hour mode and `"3:30PM"` as 15:30 in
+   * `hour-format` — so `"15:30"` shows as 3:30PM in 12-hour mode and `"3:30PM"` as 15:30 in
    * 24-hour mode.
    */
   private parse(v: string): void {
@@ -207,7 +207,7 @@ export class LoomiTimepicker extends LoomiElement {
     const minute = parseInt(m[2], 10);
     const period = m[3]?.toUpperCase() as "AM" | "PM" | undefined;
     if (hour > 23 || minute > 59 || (period && (hour < 1 || hour > 12))) return;
-    if (this.format === "24") {
+    if (this.hourFormat === "24") {
       if (period) hour = period === "PM" ? (hour % 12) + 12 : hour % 12;
     } else {
       this.ampm = period ?? (hour >= 12 ? "PM" : "AM");
@@ -224,7 +224,7 @@ export class LoomiTimepicker extends LoomiElement {
    */
   get value(): string {
     if (this.hour === null || this.minute === null) return "";
-    return this.format === "24"
+    return this.hourFormat === "24"
       ? `${pad(this.hour)}:${pad(this.minute)}`
       : `${this.hour}:${pad(this.minute)}${this.ampm}`;
   }
@@ -311,7 +311,7 @@ export class LoomiTimepicker extends LoomiElement {
 
   private renderSelects(): TemplateResult {
     const hours =
-      this.format === "24"
+      this.hourFormat === "24"
         ? Array.from({ length: 24 }, (_, i) => i)
         : Array.from({ length: 12 }, (_, i) => i + 1);
     return html`<div class="loomi-selects">
@@ -323,7 +323,7 @@ export class LoomiTimepicker extends LoomiElement {
         this.commit();
       }}>
         <option value="" ?selected=${this.hour === null}>HH</option>
-        ${hours.map((h) => html`<option value=${h} ?selected=${this.hour === h}>${this.format === "24" ? pad(h) : h}</option>`)}
+        ${hours.map((h) => html`<option value=${h} ?selected=${this.hour === h}>${this.hourFormat === "24" ? pad(h) : h}</option>`)}
       </select>
       <span class="loomi-colon">:</span>
       <select aria-label=${loomiT("timepicker.minute", {}, this.locale)} @blur=${this.showValidation} @input=${stopEvent} @change=${(
@@ -337,7 +337,7 @@ export class LoomiTimepicker extends LoomiElement {
         ${Array.from({ length: 60 }, (_, i) => i).map((m) => html`<option value=${m} ?selected=${this.minute === m}>${pad(m)}</option>`)}
       </select>
       ${
-        this.format === "12"
+        this.hourFormat === "12"
           ? html`<select aria-label=${loomiT("timepicker.ampm", {}, this.locale)} @blur=${this.showValidation} @input=${stopEvent} @change=${(
               e: Event,
             ) => {
@@ -359,7 +359,7 @@ export class LoomiTimepicker extends LoomiElement {
   }
 
   private selectClockMinute(minute: number): void {
-    if (this.hour === null) this.hour = this.format === "24" ? 0 : 12;
+    if (this.hour === null) this.hour = this.hourFormat === "24" ? 0 : 12;
     this.minute = minute;
     this.commit();
   }
@@ -367,7 +367,7 @@ export class LoomiTimepicker extends LoomiElement {
   /** Toggles 12h/24h format from the clock's center button, converting the currently
    * selected hour (and am/pm) so the underlying time doesn't change. */
   private toggleFormat(): void {
-    const next = this.format === "12" ? "24" : "12";
+    const next = this.hourFormat === "12" ? "24" : "12";
     if (this.hour !== null) {
       if (next === "24") {
         this.hour = this.ampm === "PM" ? (this.hour % 12) + 12 : this.hour % 12;
@@ -377,7 +377,7 @@ export class LoomiTimepicker extends LoomiElement {
         this.hour = h12 === 0 ? 12 : h12;
       }
     }
-    this.format = next;
+    this.hourFormat = next;
     this.commit();
   }
 
@@ -394,7 +394,7 @@ export class LoomiTimepicker extends LoomiElement {
 
   private renderClock(): TemplateResult {
     const hours =
-      this.format === "24"
+      this.hourFormat === "24"
         ? Array.from({ length: 24 }, (_, i) => i)
         : Array.from({ length: 12 }, (_, i) => i + 1);
     const minuteMarks = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
@@ -416,7 +416,7 @@ export class LoomiTimepicker extends LoomiElement {
               class="loomi-clock-hour ${this.hour === hour ? "active" : ""}"
               style=${`--loomi-clock-angle:${angle}deg`}
               @click=${() => this.selectClockHour(hour)}
-            >${this.format === "24" ? pad(hour) : hour}</button>`;
+            >${this.hourFormat === "24" ? pad(hour) : hour}</button>`;
           })}
         </div>
         <div class="loomi-clock-ring minutes" role="group" aria-label=${loomiT("timepicker.minute", {}, this.locale)} @click=${this.onMinuteRingClick}>
@@ -438,10 +438,10 @@ export class LoomiTimepicker extends LoomiElement {
           class="loomi-clock-center"
           aria-label=${loomiT("timepicker.toggleFormat", {}, this.locale)}
           @click=${() => this.toggleFormat()}
-        >${this.format}H</button>
+        >${this.hourFormat}H</button>
       </div>
       ${
-        this.format === "12"
+        this.hourFormat === "12"
           ? html`<div class="loomi-clock-ampm">
             ${(["AM", "PM"] as const).map(
               (period) =>

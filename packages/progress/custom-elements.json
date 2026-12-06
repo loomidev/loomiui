@@ -885,12 +885,12 @@
             },
             {
               "kind": "field",
-              "name": "error",
+              "name": "invalid",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "attribute": "error",
+              "attribute": "invalid",
               "reflects": true
             },
             {
@@ -1146,12 +1146,12 @@
               "fieldName": "disabled"
             },
             {
-              "name": "error",
+              "name": "invalid",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
-              "fieldName": "error"
+              "fieldName": "invalid"
             },
             {
               "name": "clickable",

@@ -7,6 +7,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import chevronDoubleLeftIcon from "@loomidev/icons/heroicons/outline/chevron-double-left.js";
@@ -35,12 +36,11 @@ const ICON_SIZES: Record<(typeof SIDE_NAV_ICON_SIZES)[number], string> = {
   medium: "1.35rem",
   big: "1.6rem",
 };
-const booleanAttribute = {
-  fromAttribute(value: string | null): boolean {
-    return value !== null && value !== "false";
-  },
-};
-
+/**
+ * `<loomi-side-nav-item>` — one link or button in a `<loomi-side-nav>`.
+ *
+ * @slot - Item label. Falls back to the `label` attribute.
+ */
 @customElement("loomi-side-nav-item")
 export class LoomiSideNavItem extends LoomiElement {
   static override styles = [
@@ -108,8 +108,8 @@ export class LoomiSideNavItem extends LoomiElement {
   @property() href = "";
   @property() icon = "";
   @property() label = "";
-  @property({ type: Boolean, reflect: true }) active = false;
-  @property({ type: Boolean, reflect: true }) compact = false;
+  @property({ converter: booleanAttribute, reflect: true }) active = false;
+  @property({ converter: booleanAttribute, reflect: true }) compact = false;
 
   private renderIcon(): TemplateResult | typeof nothing {
     if (!this.icon) return nothing;
@@ -125,6 +125,15 @@ export class LoomiSideNavItem extends LoomiElement {
   }
 }
 
+/**
+ * `<loomi-side-nav>` — vertical navigation for app sidebars.
+ *
+ * @slot - `<loomi-side-nav-item>` elements.
+ * @cssprop --loomi-side-nav-current-width - Overrides the current width.
+ * @cssprop --loomi-side-nav-icon-width - Overrides the icon width.
+ * @cssprop --loomi-side-nav-item-icon-size - Overrides the item icon size.
+ * @cssprop --loomi-side-nav-width - Overrides the width.
+ */
 @customElement("loomi-side-nav")
 export class LoomiSideNav extends LoomiElement {
   /** Size names this component supports, from the canonical `LoomiSize` scale. */

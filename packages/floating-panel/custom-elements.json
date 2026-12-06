@@ -109,6 +109,16 @@
           "kind": "class",
           "description": "`<loomi-floating-panel>` — a draggable, resizable panel that floats above the page,\nunanchored to any trigger. Open/close via `name` with `showLoomiFloatingPanel()` /\n`hideLoomiFloatingPanel()`, or the instance `show()` / `hide()` methods.",
           "name": "LoomiFloatingPanel",
+          "cssProperties": [
+            {
+              "description": "Overrides the duration.",
+              "name": "--loomi-floating-panel-duration"
+            },
+            {
+              "description": "Overrides the z index.",
+              "name": "--loomi-floating-panel-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The panel body.",
@@ -303,12 +313,18 @@
             {
               "kind": "field",
               "name": "maxWidth",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "attribute": "max-width"
             },
             {
               "kind": "field",
               "name": "maxHeight",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "attribute": "max-height"
             },
@@ -739,11 +755,17 @@
             },
             {
               "name": "max-width",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "fieldName": "maxWidth"
             },
             {
               "name": "max-height",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "fieldName": "maxHeight"
             },

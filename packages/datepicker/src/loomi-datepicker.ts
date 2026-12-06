@@ -22,6 +22,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -76,6 +77,7 @@ const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
  *
  * @fires input - Fired when the user picks a date, after `value` has updated (composed).
  * @fires change - `detail: { value, dates }` when the user picks a date (composed).
+ * @cssprop --loomi-datepicker-z-index - Overrides the z index.
  */
 @customElement("loomi-datepicker")
 export class LoomiDatepicker extends LoomiElement {
@@ -102,17 +104,17 @@ export class LoomiDatepicker extends LoomiElement {
   @property({ reflect: true }) name = "";
   /** `popup` (input + panel) or `inline`. Attribute is `dp-style` (`style` is reserved). */
   @property({ attribute: "dp-style" }) dpStyle: LoomiDatepickerStyle = "popup";
-  @property({ type: Boolean }) range = false;
+  @property({ converter: booleanAttribute }) range = false;
   @property({ attribute: "selected-value" }) selectedValue = "";
   @property({ attribute: "min-date" }) minDate = "";
   @property({ attribute: "max-date" }) maxDate = "";
   @property() format: LoomiDateFormat = "yyyy-mm-dd";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property({ reflect: true }) label = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiTextFieldLabelPosition = "default";
   @property() locale = "";
-  @property({ type: Boolean }) required = false;
+  @property({ converter: booleanAttribute }) required = false;
   @property({ attribute: "week-starts" }) weekStarts: "sunday" | "monday" = "sunday";
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";

@@ -93,31 +93,31 @@
               "kind": "field",
               "name": "placeholder",
               "privacy": "public",
-              "default": "\"Search commands\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Search commands\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
               "name": "emptyTitle",
               "privacy": "public",
-              "default": "\"No commands found\"",
-              "attribute": "empty-title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No commands found\"",
+              "attribute": "empty-title"
             },
             {
               "kind": "field",
               "name": "emptyDescription",
               "privacy": "public",
-              "default": "\"Try a different search term.\"",
-              "attribute": "empty-description",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Try a different search term.\"",
+              "attribute": "empty-description"
             },
             {
               "kind": "field",
@@ -362,16 +362,25 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },
             {
               "name": "empty-title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_TITLE",
               "fieldName": "emptyTitle"
             },
             {
               "name": "empty-description",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_DESCRIPTION",
               "fieldName": "emptyDescription"
             },

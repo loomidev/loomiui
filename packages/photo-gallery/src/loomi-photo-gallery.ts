@@ -100,20 +100,18 @@ export class LoomiPhotoGallery extends LoomiElement {
   @property({ attribute: "album-view" }) albumView: LoomiPhotoGalleryAlbumView = "sidebar";
   /** Force every grid thumbnail to a 1:1 square crop instead of its natural aspect ratio. */
   @property({
-    type: Boolean,
     attribute: "square-thumbnails",
     reflect: true,
     converter: booleanAttribute,
   })
   squareThumbnails = false;
   /** Grid thumbnail size in pixels. Adjusted by the zoom in/out buttons. */
-  @property({ type: Number, attribute: "thumb-size" }) thumbSize = DEFAULT_THUMB_SIZE;
+  @property({ type: Number, attribute: "thumb-size" }) thumbSize: number = DEFAULT_THUMB_SIZE;
   /** Milliseconds between slides while the slideshow is running. */
-  @property({ type: Number, attribute: "slideshow-interval" }) slideshowInterval =
+  @property({ type: Number, attribute: "slideshow-interval" }) slideshowInterval: number =
     DEFAULT_SLIDESHOW_INTERVAL;
   /** Whether the album list panel is currently open. Only rendered when there's more than one album. */
   @property({
-    type: Boolean,
     attribute: "album-panel-open",
     reflect: true,
     converter: booleanAttribute,

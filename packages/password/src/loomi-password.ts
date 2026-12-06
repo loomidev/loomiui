@@ -29,7 +29,7 @@ import eyeSlashIcon from "@loomidev/icons/heroicons/outline/eye-slash.js";
 import checkCircleIcon from "@loomidev/icons/heroicons/outline/check-circle.js";
 import { componentStyles } from "./generated/styles.css.js";
 
-/** Like `type: Boolean`, but `attr="false"` reads as false — for attributes that default to true. */
+/** Like `converter: booleanAttribute`, but `attr="false"` reads as false — for attributes that default to true. */
 const booleanAttribute = {
   fromAttribute(value: string | null): boolean {
     return value !== null && value.toLowerCase() !== "false";
@@ -70,6 +70,7 @@ const STRENGTH_ORDER: LoomiPasswordStrengthToken[] = ["A", "a", "1", "#"];
  * @csspart input - The native `<input>`.
  * @fires input - Native input event (composed).
  * @fires change - Native change event (composed).
+ * @cssprop --loomi-password-strength-color - Overrides the strength color.
  */
 @customElement("loomi-password")
 export class LoomiPassword extends LoomiElement {
@@ -109,11 +110,12 @@ export class LoomiPassword extends LoomiElement {
   set value(value: string) {
     this._value = toControlValue(value);
   }
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiPasswordVariant = "default";
@@ -123,14 +125,16 @@ export class LoomiPassword extends LoomiElement {
   @property({ attribute: "prefix-icon" }) prefixIcon = "";
   @property({ type: Boolean, attribute: "transparent-prefix", converter: booleanAttribute })
   transparentPrefix = true;
-  @property({ type: Boolean }) viewable = true;
-  @property({ type: Boolean }) clearable = false;
+  @property({ converter: booleanAttribute }) viewable = true;
+  @property({ converter: booleanAttribute }) clearable = false;
   @property() strength = "";
   @property({ attribute: "strength-color" }) strengthColor = "";
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, attribute: "show-placeholder-always" }) showPlaceholderAlways = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, attribute: "show-placeholder-always" })
+  showPlaceholderAlways = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection). Shows the field
    * invalid with this message below it straight away, sets a `customError` validity, and

@@ -1,6 +1,12 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, accentVars, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  accentVars,
+  type LoomiColor,
+  booleanAttribute,
+} from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 const CHEVRON = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />`;
@@ -16,12 +22,13 @@ const CHEVRON = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m19.
 export class LoomiAccordionItem extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean, reflect: true }) open = false;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
   @property() title = "";
   @property() color: LoomiColor | "" = "";
-  @property({ type: Boolean, reflect: true, attribute: "no-padding" }) noPadding = false;
+  @property({ converter: booleanAttribute, reflect: true, attribute: "no-padding" }) noPadding =
+    false;
   /** Set by the parent: true => standalone card styling. */
-  @property({ type: Boolean, reflect: true }) standalone = false;
+  @property({ converter: booleanAttribute, reflect: true }) standalone = false;
 
   private toggle = (): void => {
     this.open = !this.open;
@@ -53,8 +60,9 @@ export class LoomiAccordionItem extends LoomiElement {
 export class LoomiAccordion extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean }) grouped = true;
-  @property({ type: Boolean, attribute: "can-open-multiple" }) canOpenMultiple = false;
+  @property({ converter: booleanAttribute }) grouped = true;
+  @property({ converter: booleanAttribute, attribute: "can-open-multiple" }) canOpenMultiple =
+    false;
   @property() color: LoomiColor | "" = "";
 
   private get items(): LoomiAccordionItem[] {
