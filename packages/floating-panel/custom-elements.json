@@ -545,14 +545,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "Shown. @fires close - Dismissed."
+              "description": "Shown. @fires loomi-close - Dismissed."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }

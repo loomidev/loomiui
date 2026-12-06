@@ -18,7 +18,7 @@ const X = svg`<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6
  * rounded, tiny, and a close button.
  *
  * @slot - Tag content (falls back to the `label` attribute).
- * @fires close - Fired when the close button is clicked (the tag removes itself unless prevented).
+ * @fires loomi-close - Fired when the close button is clicked (the tag removes itself unless prevented).
  * @fires loomi-tag-click - Internal event bubbled to `<loomi-tags>` for selection handling.
  */
 @customElement("loomi-tag")
@@ -52,7 +52,7 @@ export class LoomiTag extends LoomiElement {
 
   private onClose = (e: Event): void => {
     e.stopPropagation();
-    const ev = new CustomEvent("close", { bubbles: true, composed: true, cancelable: true });
+    const ev = new CustomEvent("loomi-close", { bubbles: true, composed: true, cancelable: true });
     const proceed = this.dispatchEvent(ev);
     if (proceed) this.remove();
   };
@@ -232,7 +232,7 @@ export interface LoomiTagsChangeDetail {
  * `<loomi-tags>` (`change`). `close` is cancelable — calling `preventDefault()`
  * keeps the tag in the DOM — and carries no detail. */
 export interface LoomiTagEventMap {
-  close: CustomEvent<null>;
+  "loomi-close": CustomEvent<null>;
   "loomi-tag-click": CustomEvent<LoomiTagClickDetail>;
   change: CustomEvent<LoomiTagsChangeDetail>;
 }

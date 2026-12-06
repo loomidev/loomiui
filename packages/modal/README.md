@@ -180,10 +180,10 @@ Loomi modals fire real DOM events - listen for `ok`/`cancel` on the modal elemen
 
 <script type="module">
   const modal = document.querySelector('loomi-modal[name="confirm-delete"]');
-  modal.addEventListener("ok", () => {
+  modal.addEventListener("loomi-ok", () => {
     deleteUser().then(() => modal.hide());
   });
-  modal.addEventListener("cancel", () => console.log("kept the user"));
+  modal.addEventListener("loomi-cancel", () => console.log("kept the user"));
 </script>
 ```
 
@@ -337,12 +337,12 @@ Boolean attributes can be omitted, present, or set to `"false"` in HTML, for exa
 
 ## Events
 
-| Event    | Description                                 |
-| -------- | ------------------------------------------- |
-| `cancel` | Fired when the cancel action is activated.  |
-| `close`  | Fired when the component closes.            |
-| `ok`     | Fired when the confirm action is activated. |
-| `open`   | Fired when the component opens.             |
+| Event          | Description                                 |
+| -------------- | ------------------------------------------- |
+| `loomi-cancel` | Fired when the cancel action is activated.  |
+| `loomi-close`  | Fired when the component closes.            |
+| `loomi-ok`     | Fired when the confirm action is activated. |
+| `loomi-open`   | Fired when the component opens.             |
 
 ## Full Example
 

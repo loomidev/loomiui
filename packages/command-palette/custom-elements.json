@@ -390,14 +390,6 @@
               },
               "default": "\"\"",
               "fieldName": "locale"
-            },
-            {
-              "name": "_activeIndex",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "fieldName": "_activeIndex"
             }
           ],
           "superclass": {

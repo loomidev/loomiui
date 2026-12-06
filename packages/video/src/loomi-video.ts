@@ -98,7 +98,7 @@ export class LoomiVideo extends LoomiElement {
    * `play()` into its own native fullscreen player — which would hide our control bar
    * entirely. Set `playsinline="false"` to opt back into that native behavior. */
   @property({ type: Boolean, converter: booleanAttribute }) playsinline = true;
-  @property() crossOrigin: LoomiVideoCrossOrigin = "";
+  @property({ attribute: "crossorigin" }) crossOrigin: LoomiVideoCrossOrigin = "";
   /** Accent color for the control bar (play button, seek/volume sliders, focus ring). */
   @property() color: LoomiColor = "primary" as LoomiColor;
   @property({ attribute: "aspect-ratio" }) aspectRatio = "16 / 9";

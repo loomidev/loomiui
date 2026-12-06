@@ -1876,15 +1876,6 @@
             },
             {
               "kind": "field",
-              "name": "show_weekends",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "show_weekends"
-            },
-            {
-              "kind": "field",
               "name": "cleanupDarkWatch",
               "type": {
                 "text": "() => void | undefined"
@@ -3650,13 +3641,6 @@
               "fieldName": "showWeekends"
             },
             {
-              "name": "show_weekends",
-              "type": {
-                "text": "boolean"
-              },
-              "fieldName": "show_weekends"
-            },
-            {
               "name": "editable",
               "type": {
                 "text": "boolean"
@@ -3711,71 +3695,6 @@
               },
               "default": "false",
               "fieldName": "sidebarOpen"
-            },
-            {
-              "name": "_dragState",
-              "type": {
-                "text": "DragState | undefined"
-              },
-              "fieldName": "_dragState"
-            },
-            {
-              "name": "_slotDragState",
-              "type": {
-                "text": "SlotDragState | undefined"
-              },
-              "fieldName": "_slotDragState"
-            },
-            {
-              "name": "_miniCalendarDate",
-              "type": {
-                "text": "Date | undefined"
-              },
-              "fieldName": "_miniCalendarDate"
-            },
-            {
-              "name": "_eventDraft",
-              "type": {
-                "text": "EventDraft | undefined"
-              },
-              "fieldName": "_eventDraft"
-            },
-            {
-              "name": "_reminderDraft",
-              "type": {
-                "text": "ReminderDraft | undefined"
-              },
-              "fieldName": "_reminderDraft"
-            },
-            {
-              "name": "_deleteTarget",
-              "type": {
-                "text": "CalendarSelection | undefined"
-              },
-              "fieldName": "_deleteTarget"
-            },
-            {
-              "name": "_contextTarget",
-              "type": {
-                "text": "CalendarSelection | undefined"
-              },
-              "fieldName": "_contextTarget"
-            },
-            {
-              "name": "selectedEventId",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedEventId"
-            },
-            {
-              "name": "selectedReminderId",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedReminderId"
             }
           ],
           "superclass": {

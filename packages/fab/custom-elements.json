@@ -656,14 +656,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "The speed-dial menu opened. @fires close - It closed."
+              "description": "The speed-dial menu opened. @fires loomi-close - It closed."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }

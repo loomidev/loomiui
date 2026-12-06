@@ -6,8 +6,8 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/empty-state";
 
 export const EmptyState: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-empty-state"], "onAction"> & {
-    onAction?: (e: Event) => void;
+  Omit<JSX.IntrinsicElements["loomi-empty-state"], "onLoomiAction"> & {
+    onLoomiAction?: (e: Event) => void;
     buttonLabel?: JSX.IntrinsicElements["loomi-empty-state"]["button-label"];
     buttonHref?: JSX.IntrinsicElements["loomi-empty-state"]["button-href"];
     buttonTarget?: JSX.IntrinsicElements["loomi-empty-state"]["button-target"];
@@ -16,7 +16,7 @@ export const EmptyState: ForwardRefExoticComponent<
   }
 > = createComponent(
   "loomi-empty-state",
-  { action: "onAction" },
+  { "loomi-action": "onLoomiAction" },
   {
     buttonLabel: "button-label",
     buttonHref: "button-href",
@@ -25,8 +25,8 @@ export const EmptyState: ForwardRefExoticComponent<
     imageSize: "image-size",
   },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-empty-state"], "onAction"> & {
-    onAction?: (e: Event) => void;
+  Omit<JSX.IntrinsicElements["loomi-empty-state"], "onLoomiAction"> & {
+    onLoomiAction?: (e: Event) => void;
     buttonLabel?: JSX.IntrinsicElements["loomi-empty-state"]["button-label"];
     buttonHref?: JSX.IntrinsicElements["loomi-empty-state"]["button-href"];
     buttonTarget?: JSX.IntrinsicElements["loomi-empty-state"]["button-target"];

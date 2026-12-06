@@ -986,8 +986,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Whether this step body is hidden by an interactive group.",
-              "attribute": "contentHidden"
+              "description": "Whether this step body is hidden by an interactive group."
             },
             {
               "kind": "field",
@@ -1226,15 +1225,6 @@
               },
               "default": "\"\"",
               "fieldName": "locale"
-            },
-            {
-              "name": "contentHidden",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether this step body is hidden by an interactive group.",
-              "fieldName": "contentHidden"
             },
             {
               "name": "panel-layout",

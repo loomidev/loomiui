@@ -146,7 +146,7 @@ export class LoomiFabItem extends LoomiElement {
  * button; add `<loomi-fab-item>` children and it becomes a speed-dial menu.
  *
  * @slot - `<loomi-fab-item>` children.
- * @fires open - The speed-dial menu opened. @fires close - It closed.
+ * @fires loomi-open - The speed-dial menu opened. @fires loomi-close - It closed.
  */
 @customElement("loomi-fab")
 export class LoomiFab extends LoomiElement {
@@ -244,7 +244,7 @@ export class LoomiFab extends LoomiElement {
   show(): void {
     if (this.disabled || !this.hasItems || this.open) return;
     this.open = true;
-    this.dispatchEvent(new Event("open", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-open", { bubbles: true, composed: true }));
     this.cleanupOutsideClick = onClickOutside(this, () => this.hide());
   }
 
@@ -252,7 +252,7 @@ export class LoomiFab extends LoomiElement {
   hide(): void {
     if (!this.open) return;
     this.open = false;
-    this.dispatchEvent(new Event("close", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-close", { bubbles: true, composed: true }));
     this.cleanupOutsideClick?.();
     this.cleanupOutsideClick = null;
   }

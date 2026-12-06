@@ -36,17 +36,10 @@ export class LoomiPagination extends LoomiElement {
   @property({ type: Number, attribute: "page-size" }) pageSize = 10;
   @property({ type: Number }) page = 1;
   @property({ attribute: "pagination-style" }) paginationStyle: LoomiPaginationStyle = "arrows";
-  @property({ attribute: "pagination_style" }) paginationStyleAlias: LoomiPaginationStyle | "" = "";
   @property({ converter: booleanConverter, attribute: "show-total" }) showTotal = true;
-  @property({ converter: booleanConverter, attribute: "show_total" }) showTotalAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "show-page-number" }) showPageNumber = true;
-  @property({ converter: booleanConverter, attribute: "show_page_number" })
-  showPageNumberAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "show-total-pages" }) showTotalPages = true;
-  @property({ converter: booleanConverter, attribute: "show_total_pages" })
-  showTotalPagesAlias?: boolean;
   @property({ attribute: "total-label" }) totalLabel = DEFAULT_TOTAL_LABEL;
-  @property({ attribute: "total_label" }) totalLabelAlias = "";
   @property() locale = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
   /**
@@ -93,7 +86,7 @@ export class LoomiPagination extends LoomiElement {
     const a = (this.page - 1) * this.pageSize + 1;
     const b = Math.min(this.total, this.page * this.pageSize);
     return loomiDefaultText(
-      this.totalLabelAlias || this.totalLabel,
+      this.totalLabel,
       DEFAULT_TOTAL_LABEL,
       "pagination.totalLabel",
       this.locale,
@@ -173,9 +166,9 @@ export class LoomiPagination extends LoomiElement {
     const prev = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${PREV}</svg>`;
     const next = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${NEXT}</svg>`;
 
-    const paginationStyle = this.paginationStyleAlias || this.paginationStyle;
-    const showPageNumber = this.showPageNumberAlias ?? this.showPageNumber;
-    const showTotalPages = this.showTotalPagesAlias ?? this.showTotalPages;
+    const paginationStyle = this.paginationStyle;
+    const showPageNumber = this.showPageNumber;
+    const showTotalPages = this.showTotalPages;
 
     if (paginationStyle === "dropdown") {
       return html`<span class="loomi-controls">
@@ -216,7 +209,7 @@ export class LoomiPagination extends LoomiElement {
 
   override render(): TemplateResult {
     return html`<div class="loomi-pagination" style=${accentVars(this.color)}>
-      ${(this.showTotalAlias ?? this.showTotal) ? html`<span class="loomi-total">${this.totalText()}</span>` : nothing}
+      ${this.showTotal ? html`<span class="loomi-total">${this.totalText()}</span>` : nothing}
       ${this.renderControls()}
     </div>`;
   }

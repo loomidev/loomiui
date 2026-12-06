@@ -91,7 +91,7 @@ describe("loomi-modal", () => {
     const btn = el.shadowRoot!.querySelector(
       ".loomi-footer loomi-button:not([type='secondary'])",
     ) as HTMLElement;
-    const okEvent = oneEvent(el, "ok");
+    const okEvent = oneEvent(el, "loomi-ok");
     btn.click();
     await okEvent;
     await el.updateComplete;

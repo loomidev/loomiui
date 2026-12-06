@@ -178,7 +178,7 @@
                 "text": "LoomiVideoCrossOrigin"
               },
               "default": "\"\"",
-              "attribute": "crossOrigin"
+              "attribute": "crossorigin"
             },
             {
               "kind": "field",
@@ -1020,7 +1020,7 @@
               "fieldName": "playsinline"
             },
             {
-              "name": "crossOrigin",
+              "name": "crossorigin",
               "type": {
                 "text": "LoomiVideoCrossOrigin"
               },

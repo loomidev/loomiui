@@ -485,20 +485,20 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               }
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }
             },
             {
-              "description": "Primary button clicked. @fires cancel - Secondary button clicked. @fires close - Dismissed.",
-              "name": "ok"
+              "description": "Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.",
+              "name": "loomi-ok"
             }
           ],
           "attributes": [

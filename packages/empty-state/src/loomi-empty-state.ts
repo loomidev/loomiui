@@ -42,7 +42,7 @@ const EMPTY_IMAGE_SIZES = [
  *
  * @slot - With `show-image="false"`, replaces the whole layout. Otherwise it is rendered
  *   in the actions row, after the built-in button: extra actions or links go here.
- * @fires action - Fired when the action button is clicked (not when `button-href` makes it a link).
+ * @fires loomi-action - Fired when the action button is clicked (not when `button-href` makes it a link).
  */
 @customElement("loomi-empty-state")
 export class LoomiEmptyState extends LoomiElement {
@@ -90,7 +90,7 @@ export class LoomiEmptyState extends LoomiElement {
         rel=${this.buttonTarget === "_blank" ? "noopener noreferrer" : nothing}
       >${this.buttonLabel}</a>`;
     }
-    return html`<button class="loomi-btn" part="button" type="button" @click=${() => this.dispatchEvent(new Event("action", { bubbles: true, composed: true }))}>${this.buttonLabel}</button>`;
+    return html`<button class="loomi-btn" part="button" type="button" @click=${() => this.dispatchEvent(new Event("loomi-action", { bubbles: true, composed: true }))}>${this.buttonLabel}</button>`;
   }
 
   override render(): TemplateResult {

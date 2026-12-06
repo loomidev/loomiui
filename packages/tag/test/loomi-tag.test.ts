@@ -27,7 +27,7 @@ describe("loomi-tag", () => {
       <div><loomi-tag label="Draft" can-close></loomi-tag></div>
     `);
     const tag = host.querySelector("loomi-tag") as LoomiTag;
-    tag.addEventListener("close", (e) => e.preventDefault());
+    tag.addEventListener("loomi-close", (e) => e.preventDefault());
 
     (tag.shadowRoot!.querySelector(".loomi-close") as HTMLElement).click();
     await nextFrame();

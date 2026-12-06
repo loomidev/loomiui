@@ -2158,22 +2158,6 @@
               },
               "default": "true",
               "fieldName": "stickyHeader"
-            },
-            {
-              "name": "_activeCell",
-              "type": {
-                "text": "DataGridActiveCell | null"
-              },
-              "default": "null",
-              "fieldName": "_activeCell"
-            },
-            {
-              "name": "_resizingKey",
-              "type": {
-                "text": "string | null"
-              },
-              "default": "null",
-              "fieldName": "_resizingKey"
             }
           ],
           "superclass": {

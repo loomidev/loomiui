@@ -383,14 +383,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "Shown. @fires close - Dismissed (fires as the close animation starts)."
+              "description": "Shown. @fires loomi-close - Dismissed (fires as the close animation starts)."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }

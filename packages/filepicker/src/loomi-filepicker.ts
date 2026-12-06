@@ -592,9 +592,9 @@ export class LoomiFilepicker extends LoomiElement {
       ok-button-label=${loomiT("filepicker.cropApply", {}, this.locale)}
       cancel-button-label=${loomiT("filepicker.cropCancel", {}, this.locale)}
       close-after-action="false"
-      @ok=${() => this.applyCrop()}
-      @cancel=${() => this.cancelCrop()}
-      @close=${this.onCropModalDismiss}
+      @loomi-ok=${() => this.applyCrop()}
+      @loomi-cancel=${() => this.cancelCrop()}
+      @loomi-close=${this.onCropModalDismiss}
     >
       ${
         session

@@ -202,7 +202,6 @@ export class LoomiCalendar extends LoomiElement {
     timezone: { type: String },
     showTimezone: { attribute: "show-timezone", type: Boolean, converter: booleanAttribute },
     showWeekends: { attribute: "show-weekends", type: Boolean, converter: booleanAttribute },
-    show_weekends: { attribute: "show_weekends", type: Boolean, converter: booleanAttribute },
     editable: { type: Boolean, reflect: true, converter: booleanAttribute },
     loading: { type: Boolean, reflect: true },
     startHour: { attribute: "start-hour", type: Number },
@@ -270,14 +269,6 @@ export class LoomiCalendar extends LoomiElement {
       this.requestUpdate();
     }
   };
-
-  get show_weekends() {
-    return this.showWeekends;
-  }
-
-  set show_weekends(value: boolean) {
-    this.showWeekends = value;
-  }
 
   private cleanupDarkWatch?: () => void;
 
@@ -545,9 +536,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleEventDraftSave}
-        @cancel=${this.handleCreateEventCancel}
-        @close=${this.handleCreateEventCancel}
+        @loomi-ok=${this.handleEventDraftSave}
+        @loomi-cancel=${this.handleCreateEventCancel}
+        @loomi-close=${this.handleCreateEventCancel}
       >
         <div class="event-form">
           <loomi-input
@@ -703,9 +694,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleReminderDraftSave}
-        @cancel=${this.handleReminderDraftCancel}
-        @close=${this.handleReminderDraftCancel}
+        @loomi-ok=${this.handleReminderDraftSave}
+        @loomi-cancel=${this.handleReminderDraftCancel}
+        @loomi-close=${this.handleReminderDraftCancel}
       >
         <div class="event-form">
           <loomi-input
@@ -789,9 +780,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleConfirmDeleteEvent}
-        @cancel=${this.handleDeleteEventCancel}
-        @close=${this.handleDeleteEventCancel}
+        @loomi-ok=${this.handleConfirmDeleteEvent}
+        @loomi-cancel=${this.handleDeleteEventCancel}
+        @loomi-close=${this.handleDeleteEventCancel}
       >
         <p class="delete-copy">Delete <strong>${name}</strong>?</p>
       </loomi-modal>

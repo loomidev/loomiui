@@ -83,7 +83,7 @@ describe("loomi-drawer", () => {
     await el.updateComplete;
     expect(el.open).to.be.true;
 
-    const closeEvent = oneEvent(el, "close");
+    const closeEvent = oneEvent(el, "loomi-close");
     hideLoomiDrawer("test-drawer");
     await closeEvent;
     // `open` drops when the exit animation ends (500ms fallback); a fixed wait raced it on slow runners.
@@ -252,7 +252,7 @@ describe("loomi-drawer", () => {
     const el = await fixture<LoomiDrawer>(html`<loomi-drawer></loomi-drawer>`);
     el.show();
     await el.updateComplete;
-    const closeEvent = oneEvent(el, "close");
+    const closeEvent = oneEvent(el, "loomi-close");
     (el.shadowRoot!.querySelector(".loomi-close") as HTMLElement).click();
     await closeEvent;
     // `open` drops when the exit animation ends (500ms fallback); a fixed wait raced it on slow runners.

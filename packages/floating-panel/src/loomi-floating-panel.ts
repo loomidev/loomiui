@@ -72,7 +72,7 @@ if (typeof window !== "undefined") {
  * `hideLoomiFloatingPanel()`, or the instance `show()` / `hide()` methods.
  *
  * @slot - The panel body.
- * @fires open - Shown. @fires close - Dismissed.
+ * @fires loomi-open - Shown. @fires loomi-close - Dismissed.
  * @fires loomi-drag - `detail: { top, left }` after the panel is moved.
  * @fires loomi-resize - `detail: { top, left, width, height }` after the panel is resized.
  * @fires loomi-minimize - `detail: { minimized }` when the minimize button is toggled.
@@ -170,7 +170,7 @@ export class LoomiFloatingPanel extends LoomiElement {
     this.moveToDocumentBody();
     this.open = true;
     this.bringToFront();
-    this.dispatchEvent(new Event("open", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-open", { bubbles: true, composed: true }));
     this.updateComplete.then(() => {
       const header = this.shadowRoot?.querySelector<HTMLElement>(".loomi-header");
       (header ?? this).focus();
@@ -180,7 +180,7 @@ export class LoomiFloatingPanel extends LoomiElement {
   hide(): void {
     if (!this.open) return;
     this.open = false;
-    this.dispatchEvent(new Event("close", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-close", { bubbles: true, composed: true }));
     this.restoreOriginalPosition();
     this.previouslyFocused?.focus();
     this.previouslyFocused = null;

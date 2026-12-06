@@ -44,7 +44,7 @@ from the DOM on click by default.
 Intercept the removal by listening for the cancelable `close` event:
 
 ```js
-document.querySelector("loomi-tag").addEventListener("close", (e) => {
+document.querySelector("loomi-tag").addEventListener("loomi-close", (e) => {
   e.preventDefault(); // stop it from removing itself
   console.log("user wants to remove this tag - confirm first?");
 });
@@ -159,7 +159,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | Event             | Description                                   |
 | ----------------- | --------------------------------------------- |
 | `change`          | Fired when the value is committed or changed. |
-| `close`           | Fired when the component closes.              |
+| `loomi-close`     | Fired when the component closes.              |
 | `loomi-tag-click` | Fired when a tag is activated.                |
 
 ## Full Example

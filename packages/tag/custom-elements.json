@@ -221,7 +221,7 @@
           "events": [
             {
               "description": "Fired when the close button is clicked (the tag removes itself unless prevented).",
-              "name": "close"
+              "name": "loomi-close"
             },
             {
               "description": "Internal event bubbled to `<loomi-tags>` for selection handling.",

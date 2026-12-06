@@ -45,7 +45,7 @@ import "@loomidev/empty-state";
 ## Reacting to the Action Button
 
 ```js
-document.querySelector("loomi-empty-state").addEventListener("action", () => {
+document.querySelector("loomi-empty-state").addEventListener("loomi-action", () => {
   router.push("/gists/new");
 });
 ```
@@ -159,9 +159,9 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Events
 
-| Event    | Description                                             |
-| -------- | ------------------------------------------------------- |
-| `action` | Fired when the component's primary action is activated. |
+| Event          | Description                                             |
+| -------------- | ------------------------------------------------------- |
+| `loomi-action` | Fired when the component's primary action is activated. |
 
 ## Full Example
 

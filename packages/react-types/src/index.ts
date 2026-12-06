@@ -643,6 +643,7 @@ interface LoomiTableAttributes {
   "button-label"?: string;
   "column-aliases"?: LoomiAttributeValue;
   "default-page"?: number;
+  "empty-action"?: string;
   "exclude-columns"?: string;
   "group-by"?: string;
   "has-border"?: boolean;

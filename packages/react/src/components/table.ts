@@ -48,6 +48,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState?: JSX.IntrinsicElements["loomi-table"]["message-as-empty-state"];
     buttonLabel?: JSX.IntrinsicElements["loomi-table"]["button-label"];
     showImage?: JSX.IntrinsicElements["loomi-table"]["show-image"];
+    emptyAction?: JSX.IntrinsicElements["loomi-table"]["empty-action"];
     groupBy?: JSX.IntrinsicElements["loomi-table"]["group-by"];
     ariaLabel?: JSX.IntrinsicElements["loomi-table"]["aria-label"];
   }
@@ -88,6 +89,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState: "message-as-empty-state",
     buttonLabel: "button-label",
     showImage: "show-image",
+    emptyAction: "empty-action",
     groupBy: "group-by",
     ariaLabel: "aria-label",
   },
@@ -133,6 +135,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState?: JSX.IntrinsicElements["loomi-table"]["message-as-empty-state"];
     buttonLabel?: JSX.IntrinsicElements["loomi-table"]["button-label"];
     showImage?: JSX.IntrinsicElements["loomi-table"]["show-image"];
+    emptyAction?: JSX.IntrinsicElements["loomi-table"]["empty-action"];
     groupBy?: JSX.IntrinsicElements["loomi-table"]["group-by"];
     ariaLabel?: JSX.IntrinsicElements["loomi-table"]["aria-label"];
   }

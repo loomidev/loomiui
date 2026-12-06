@@ -168,15 +168,6 @@
             },
             {
               "kind": "field",
-              "name": "excludeColumnsAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "exclude_columns"
-            },
-            {
-              "kind": "field",
               "name": "includeColumns",
               "type": {
                 "text": "string"
@@ -186,29 +177,12 @@
             },
             {
               "kind": "field",
-              "name": "includeColumnsAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "include_columns"
-            },
-            {
-              "kind": "field",
               "name": "columnAliases",
               "type": {
                 "text": "Record<string, string>"
               },
               "default": "{}",
               "attribute": "column-aliases"
-            },
-            {
-              "kind": "field",
-              "name": "columnAliasesAlias",
-              "type": {
-                "text": "Record<\n    string,\n    string\n  > | undefined"
-              },
-              "attribute": "column_aliases"
             },
             {
               "kind": "field",
@@ -227,15 +201,6 @@
               },
               "default": "\"\"",
               "attribute": "row-template"
-            },
-            {
-              "kind": "field",
-              "name": "rowTemplateAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "row_template"
             },
             {
               "kind": "field",
@@ -275,14 +240,6 @@
             },
             {
               "kind": "field",
-              "name": "hasHoverAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "has_hover"
-            },
-            {
-              "kind": "field",
               "name": "hasShadow",
               "type": {
                 "text": "boolean"
@@ -292,28 +249,12 @@
             },
             {
               "kind": "field",
-              "name": "hasShadowAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "has_shadow"
-            },
-            {
-              "kind": "field",
               "name": "hasBorder",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "attribute": "has-border"
-            },
-            {
-              "kind": "field",
-              "name": "hasBorderAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "has_border"
             },
             {
               "kind": "field",
@@ -380,15 +321,6 @@
             },
             {
               "kind": "field",
-              "name": "searchPlaceholderAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "search_placeholder"
-            },
-            {
-              "kind": "field",
               "name": "locale",
               "type": {
                 "text": "string"
@@ -416,15 +348,6 @@
             },
             {
               "kind": "field",
-              "name": "sortableColumnsAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "sortable_columns"
-            },
-            {
-              "kind": "field",
               "name": "paginated",
               "type": {
                 "text": "boolean"
@@ -443,29 +366,12 @@
             },
             {
               "kind": "field",
-              "name": "pageSizeAlias",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "page_size"
-            },
-            {
-              "kind": "field",
               "name": "paginationStyle",
               "type": {
                 "text": "string"
               },
               "default": "\"arrows\"",
               "attribute": "pagination-style"
-            },
-            {
-              "kind": "field",
-              "name": "paginationStyleAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "pagination_style"
             },
             {
               "kind": "field",
@@ -478,28 +384,12 @@
             },
             {
               "kind": "field",
-              "name": "showRowNumbersAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_row_numbers"
-            },
-            {
-              "kind": "field",
               "name": "showTotal",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
               "attribute": "show-total"
-            },
-            {
-              "kind": "field",
-              "name": "showTotalAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_total"
             },
             {
               "kind": "field",
@@ -512,14 +402,6 @@
             },
             {
               "kind": "field",
-              "name": "showPageNumberAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_page_number"
-            },
-            {
-              "kind": "field",
               "name": "showTotalPages",
               "type": {
                 "text": "boolean"
@@ -529,28 +411,12 @@
             },
             {
               "kind": "field",
-              "name": "showTotalPagesAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_total_pages"
-            },
-            {
-              "kind": "field",
               "name": "defaultPage",
               "type": {
                 "text": "number"
               },
               "default": "1",
               "attribute": "default-page"
-            },
-            {
-              "kind": "field",
-              "name": "defaultPageAlias",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "default_page"
             },
             {
               "kind": "field",
@@ -569,15 +435,6 @@
               "type": {
                 "text": "string"
               }
-            },
-            {
-              "kind": "field",
-              "name": "totalLabelAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "total_label"
             },
             {
               "kind": "field",
@@ -608,30 +465,12 @@
             },
             {
               "kind": "field",
-              "name": "idKeyAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "id_key"
-            },
-            {
-              "kind": "field",
               "name": "selectedValue",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
               "attribute": "selected-value"
-            },
-            {
-              "kind": "field",
-              "name": "selectedValueAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "selected_value"
             },
             {
               "kind": "field",
@@ -644,29 +483,12 @@
             },
             {
               "kind": "field",
-              "name": "actionIconsAlias",
-              "type": {
-                "text": "LoomiActionIcon[] | undefined"
-              },
-              "attribute": "action_icons"
-            },
-            {
-              "kind": "field",
               "name": "actionsTitle",
               "default": "\"actions\"",
               "attribute": "actions-title",
               "type": {
                 "text": "string"
               }
-            },
-            {
-              "kind": "field",
-              "name": "actionsTitleAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "actions_title"
             },
             {
               "kind": "field",
@@ -679,29 +501,12 @@
             },
             {
               "kind": "field",
-              "name": "noDataMessageAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "no_data_message"
-            },
-            {
-              "kind": "field",
               "name": "messageAsEmptyState",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "attribute": "message-as-empty-state"
-            },
-            {
-              "kind": "field",
-              "name": "messageAsEmptyStateAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "message_as_empty_state"
             },
             {
               "kind": "field",
@@ -732,15 +537,6 @@
             },
             {
               "kind": "field",
-              "name": "buttonLabelAlias",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "button_label"
-            },
-            {
-              "kind": "field",
               "name": "showImage",
               "type": {
                 "text": "boolean"
@@ -750,33 +546,16 @@
             },
             {
               "kind": "field",
-              "name": "showImageAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_image"
-            },
-            {
-              "kind": "field",
-              "name": "emptyOnclick",
+              "name": "emptyAction",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
-              "attribute": "onclick"
+              "attribute": "empty-action"
             },
             {
               "kind": "field",
               "name": "groupBy",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "attribute": "groupby"
-            },
-            {
-              "kind": "field",
-              "name": "groupByAlias",
               "type": {
                 "text": "string"
               },
@@ -1561,14 +1340,6 @@
               "fieldName": "excludeColumns"
             },
             {
-              "name": "exclude_columns",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "excludeColumnsAlias"
-            },
-            {
               "name": "include-columns",
               "type": {
                 "text": "string"
@@ -1577,27 +1348,12 @@
               "fieldName": "includeColumns"
             },
             {
-              "name": "include_columns",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "includeColumnsAlias"
-            },
-            {
               "name": "column-aliases",
               "type": {
                 "text": "Record<string, string>"
               },
               "default": "{}",
               "fieldName": "columnAliases"
-            },
-            {
-              "name": "column_aliases",
-              "type": {
-                "text": "Record<\n    string,\n    string\n  > | undefined"
-              },
-              "fieldName": "columnAliasesAlias"
             },
             {
               "name": "layout",
@@ -1614,14 +1370,6 @@
               },
               "default": "\"\"",
               "fieldName": "rowTemplate"
-            },
-            {
-              "name": "row_template",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "rowTemplateAlias"
             },
             {
               "name": "striped",
@@ -1656,13 +1404,6 @@
               "fieldName": "hasHover"
             },
             {
-              "name": "has_hover",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "hasHoverAlias"
-            },
-            {
               "name": "has-shadow",
               "type": {
                 "text": "boolean"
@@ -1671,26 +1412,12 @@
               "fieldName": "hasShadow"
             },
             {
-              "name": "has_shadow",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "hasShadowAlias"
-            },
-            {
               "name": "has-border",
               "type": {
                 "text": "boolean"
               },
               "default": "false",
               "fieldName": "hasBorder"
-            },
-            {
-              "name": "has_border",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "hasBorderAlias"
             },
             {
               "name": "compact",
@@ -1746,14 +1473,6 @@
               "fieldName": "searchPlaceholder"
             },
             {
-              "name": "search_placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "searchPlaceholderAlias"
-            },
-            {
               "name": "locale",
               "type": {
                 "text": "string"
@@ -1778,14 +1497,6 @@
               "fieldName": "sortableColumns"
             },
             {
-              "name": "sortable_columns",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "sortableColumnsAlias"
-            },
-            {
               "name": "paginated",
               "type": {
                 "text": "boolean"
@@ -1802,27 +1513,12 @@
               "fieldName": "pageSize"
             },
             {
-              "name": "page_size",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "pageSizeAlias"
-            },
-            {
               "name": "pagination-style",
               "type": {
                 "text": "string"
               },
               "default": "\"arrows\"",
               "fieldName": "paginationStyle"
-            },
-            {
-              "name": "pagination_style",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "paginationStyleAlias"
             },
             {
               "name": "show-row-numbers",
@@ -1833,26 +1529,12 @@
               "fieldName": "showRowNumbers"
             },
             {
-              "name": "show_row_numbers",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showRowNumbersAlias"
-            },
-            {
               "name": "show-total",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
               "fieldName": "showTotal"
-            },
-            {
-              "name": "show_total",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showTotalAlias"
             },
             {
               "name": "show-page-number",
@@ -1863,13 +1545,6 @@
               "fieldName": "showPageNumber"
             },
             {
-              "name": "show_page_number",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showPageNumberAlias"
-            },
-            {
               "name": "show-total-pages",
               "type": {
                 "text": "boolean"
@@ -1878,26 +1553,12 @@
               "fieldName": "showTotalPages"
             },
             {
-              "name": "show_total_pages",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showTotalPagesAlias"
-            },
-            {
               "name": "default-page",
               "type": {
                 "text": "number"
               },
               "default": "1",
               "fieldName": "defaultPage"
-            },
-            {
-              "name": "default_page",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "defaultPageAlias"
             },
             {
               "name": "limit",
@@ -1911,14 +1572,6 @@
               "name": "total-label",
               "default": "DEFAULT_TOTAL_LABEL",
               "fieldName": "totalLabel"
-            },
-            {
-              "name": "total_label",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "totalLabelAlias"
             },
             {
               "name": "selectable",
@@ -1945,28 +1598,12 @@
               "fieldName": "idKey"
             },
             {
-              "name": "id_key",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "idKeyAlias"
-            },
-            {
               "name": "selected-value",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
               "fieldName": "selectedValue"
-            },
-            {
-              "name": "selected_value",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedValueAlias"
             },
             {
               "name": "action-icons",
@@ -1977,37 +1614,14 @@
               "fieldName": "actionIcons"
             },
             {
-              "name": "action_icons",
-              "type": {
-                "text": "LoomiActionIcon[] | undefined"
-              },
-              "fieldName": "actionIconsAlias"
-            },
-            {
               "name": "actions-title",
               "default": "DEFAULT_ACTIONS_TITLE",
               "fieldName": "actionsTitle"
             },
             {
-              "name": "actions_title",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "actionsTitleAlias"
-            },
-            {
               "name": "no-data-message",
               "default": "DEFAULT_NO_DATA_MESSAGE",
               "fieldName": "noDataMessage"
-            },
-            {
-              "name": "no_data_message",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "noDataMessageAlias"
             },
             {
               "name": "message-as-empty-state",
@@ -2016,13 +1630,6 @@
               },
               "default": "false",
               "fieldName": "messageAsEmptyState"
-            },
-            {
-              "name": "message_as_empty_state",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "messageAsEmptyStateAlias"
             },
             {
               "name": "image",
@@ -2049,14 +1656,6 @@
               "fieldName": "buttonLabel"
             },
             {
-              "name": "button_label",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "buttonLabelAlias"
-            },
-            {
               "name": "show-image",
               "type": {
                 "text": "boolean"
@@ -2065,27 +1664,12 @@
               "fieldName": "showImage"
             },
             {
-              "name": "show_image",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showImageAlias"
-            },
-            {
-              "name": "onclick",
+              "name": "empty-action",
               "type": {
                 "text": "string"
               },
               "default": "\"\"",
-              "fieldName": "emptyOnclick"
-            },
-            {
-              "name": "groupby",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "groupBy"
+              "fieldName": "emptyAction"
             },
             {
               "name": "group-by",
@@ -2093,7 +1677,7 @@
                 "text": "string"
               },
               "default": "\"\"",
-              "fieldName": "groupByAlias"
+              "fieldName": "groupBy"
             },
             {
               "name": "clickable",

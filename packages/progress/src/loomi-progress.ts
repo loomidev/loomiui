@@ -284,7 +284,7 @@ export class LoomiProgressStep extends LoomiElement {
   @property() locale = "";
 
   /** Whether this step body is hidden by an interactive group. */
-  @property({ type: Boolean }) contentHidden = false;
+  @property({ attribute: false }) contentHidden = false;
   @property({ type: Boolean, reflect: true, attribute: "panel-layout" }) panelLayout = false;
 
   private get computedState(): LoomiProgressStepState {

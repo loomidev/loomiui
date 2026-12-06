@@ -513,10 +513,10 @@ export class LoomiTimepicker extends LoomiElement {
         size="regular"
         locale=${this.locale}
         cancel-button-label=""
-        @open=${() => {
+        @loomi-open=${() => {
           this.open = true;
         }}
-        @close=${() => {
+        @loomi-close=${() => {
           this.open = false;
           this.showValidation();
         }}

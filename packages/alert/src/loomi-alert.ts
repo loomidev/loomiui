@@ -52,7 +52,7 @@ const booleanAttribute = {
  * dismiss button.
  *
  * @slot - The alert message (may contain HTML/links).
- * @fires close - Fired when dismissed (the alert hides itself unless prevented).
+ * @fires loomi-close - Fired when dismissed (the alert hides itself unless prevented).
  */
 @customElement("loomi-alert")
 export class LoomiAlert extends LoomiElement {
@@ -75,7 +75,7 @@ export class LoomiAlert extends LoomiElement {
   @state() private dismissed = false;
 
   private onClose = (): void => {
-    const ev = new CustomEvent("close", { bubbles: true, composed: true, cancelable: true });
+    const ev = new CustomEvent("loomi-close", { bubbles: true, composed: true, cancelable: true });
     if (this.dispatchEvent(ev)) this.dismissed = true;
   };
 

@@ -1336,9 +1336,9 @@ export class LoomiTextEditor extends LoomiElement {
       cancel-button-label="Cancel"
       close-after-action="false"
       show-close-icon
-      @ok=${this.confirmEmbedDialog}
-      @cancel=${this.closeEmbedDialog}
-      @close=${this.resetEmbedDialog}
+      @loomi-ok=${this.confirmEmbedDialog}
+      @loomi-cancel=${this.closeEmbedDialog}
+      @loomi-close=${this.resetEmbedDialog}
     >
       ${this.renderEmbedDialogBody()}
     </loomi-modal>`;

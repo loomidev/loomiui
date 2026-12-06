@@ -94,7 +94,7 @@ if (typeof window !== "undefined") {
  * methods.
  *
  * @slot - The drawer body.
- * @fires open - Shown. @fires close - Dismissed (fires as the close animation starts).
+ * @fires loomi-open - Shown. @fires loomi-close - Dismissed (fires as the close animation starts).
  */
 @customElement("loomi-drawer")
 export class LoomiDrawer extends LoomiElement {
@@ -165,7 +165,7 @@ export class LoomiDrawer extends LoomiElement {
     this.previouslyFocused = deepActiveElement() as HTMLElement | null;
     this.moveToDocumentBody();
     this.open = true;
-    this.dispatchEvent(new Event("open", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-open", { bubbles: true, composed: true }));
     this.updateComplete.then(() => {
       const focusable = this.getFocusable();
       (focusable[0] ?? this.shadowRoot?.querySelector<HTMLElement>(".loomi-panel"))?.focus();
@@ -177,7 +177,7 @@ export class LoomiDrawer extends LoomiElement {
     if (!this.open || this.closing) return Promise.resolve();
     const token = (this.closeToken += 1);
     this.closing = true;
-    this.dispatchEvent(new Event("close", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-close", { bubbles: true, composed: true }));
     this.previouslyFocused?.focus();
     this.previouslyFocused = null;
     return this.finalizeClose(token);
@@ -329,8 +329,8 @@ export class LoomiDrawer extends LoomiElement {
 
 /** Event map for `<loomi-drawer>`. Both are plain `Event`s with no detail. */
 export interface LoomiDrawerEventMap {
-  open: Event;
-  close: Event;
+  "loomi-open": Event;
+  "loomi-close": Event;
 }
 
 declare global {

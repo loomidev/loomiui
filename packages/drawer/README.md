@@ -193,10 +193,10 @@ close animation finishes and the drawer unmounts).
 
 ## Events
 
-| Event   | Description                      |
-| ------- | -------------------------------- |
-| `close` | Fired when the component closes. |
-| `open`  | Fired when the component opens.  |
+| Event         | Description                      |
+| ------------- | -------------------------------- |
+| `loomi-close` | Fired when the component closes. |
+| `loomi-open`  | Fired when the component opens.  |
 
 ## Focus Handling
 

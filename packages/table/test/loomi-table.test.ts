@@ -6,7 +6,7 @@ import type { LoomiTable } from "../dist/index.js";
 describe("loomi-table", () => {
   it("honors Bladewind-style underscore aliases and false string booleans", async () => {
     const el = await fixture<LoomiTable>(
-      html`<loomi-table has_shadow="false" has_border="true" include_columns="name,team"></loomi-table>`,
+      html`<loomi-table has-shadow="false" has-border="true" include-columns="name,team"></loomi-table>`,
     );
     el.data = [
       { id: 1, name: "Ama", team: "Design", email: "ama@example.com" },
@@ -25,7 +25,7 @@ describe("loomi-table", () => {
 
   it("groups dynamic rows and toggles selectable row state", async () => {
     const el = await fixture<LoomiTable>(
-      html`<loomi-table selectable groupby="department"></loomi-table>`,
+      html`<loomi-table selectable group-by="department"></loomi-table>`,
     );
     el.data = [
       { id: 1, name: "Ama", department: "Design" },
@@ -79,11 +79,11 @@ describe("loomi-table", () => {
   it("renders an empty state with CTA support", async () => {
     const el = await fixture<LoomiTable>(
       html`<loomi-table
-        message_as_empty_state="true"
-        show_image="false"
+        message-as-empty-state="true"
+        show-image="false"
         heading="No staff"
-        button_label="Add staff"
-        no_data_message="The staff directory is empty"
+        button-label="Add staff"
+        no-data-message="The staff directory is empty"
       ></loomi-table>`,
     );
     el.columnAliases = { id: "ref #", name: "name" };
@@ -100,7 +100,7 @@ describe("loomi-table", () => {
 
   it("renders custom row templates through paginated dynamic data", async () => {
     const el = await fixture<LoomiTable>(html`
-      <loomi-table layout="custom" paginated page_size="1" show_total_pages="true">
+      <loomi-table layout="custom" paginated page-size="1" show-total-pages="true">
         <template slot="header"><th>User</th></template>
         <template slot="row"><tr><td>{name} &lt;{email}&gt;</td></tr></template>
       </loomi-table>
