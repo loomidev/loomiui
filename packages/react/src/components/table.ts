@@ -26,6 +26,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];
     rowTemplate?: JSX.IntrinsicElements["loomi-table"]["row-template"];
+    dividerStyle?: JSX.IntrinsicElements["loomi-table"]["divider-style"];
     hasHover?: JSX.IntrinsicElements["loomi-table"]["has-hover"];
     hasShadow?: JSX.IntrinsicElements["loomi-table"]["has-shadow"];
     hasBorder?: JSX.IntrinsicElements["loomi-table"]["has-border"];
@@ -48,6 +49,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState?: JSX.IntrinsicElements["loomi-table"]["message-as-empty-state"];
     buttonLabel?: JSX.IntrinsicElements["loomi-table"]["button-label"];
     showImage?: JSX.IntrinsicElements["loomi-table"]["show-image"];
+    emptyAction?: JSX.IntrinsicElements["loomi-table"]["empty-action"];
     groupBy?: JSX.IntrinsicElements["loomi-table"]["group-by"];
     ariaLabel?: JSX.IntrinsicElements["loomi-table"]["aria-label"];
   }
@@ -66,6 +68,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns: "include-columns",
     columnAliases: "column-aliases",
     rowTemplate: "row-template",
+    dividerStyle: "divider-style",
     hasHover: "has-hover",
     hasShadow: "has-shadow",
     hasBorder: "has-border",
@@ -88,6 +91,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState: "message-as-empty-state",
     buttonLabel: "button-label",
     showImage: "show-image",
+    emptyAction: "empty-action",
     groupBy: "group-by",
     ariaLabel: "aria-label",
   },
@@ -111,6 +115,7 @@ export const Table: ForwardRefExoticComponent<
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];
     rowTemplate?: JSX.IntrinsicElements["loomi-table"]["row-template"];
+    dividerStyle?: JSX.IntrinsicElements["loomi-table"]["divider-style"];
     hasHover?: JSX.IntrinsicElements["loomi-table"]["has-hover"];
     hasShadow?: JSX.IntrinsicElements["loomi-table"]["has-shadow"];
     hasBorder?: JSX.IntrinsicElements["loomi-table"]["has-border"];
@@ -133,6 +138,7 @@ export const Table: ForwardRefExoticComponent<
     messageAsEmptyState?: JSX.IntrinsicElements["loomi-table"]["message-as-empty-state"];
     buttonLabel?: JSX.IntrinsicElements["loomi-table"]["button-label"];
     showImage?: JSX.IntrinsicElements["loomi-table"]["show-image"];
+    emptyAction?: JSX.IntrinsicElements["loomi-table"]["empty-action"];
     groupBy?: JSX.IntrinsicElements["loomi-table"]["group-by"];
     ariaLabel?: JSX.IntrinsicElements["loomi-table"]["aria-label"];
   }

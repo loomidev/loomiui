@@ -73,21 +73,21 @@ export class LoomiDropmenuItem extends LoomiElement {
 
   @property() icon = "";
   @property() shortcut = "";
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
-  @property({ type: Boolean }) header = false;
-  @property({ type: Boolean }) divider = false;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute }) header = false;
+  @property({ converter: booleanAttribute }) divider = false;
   /**
    * Tint the row on hover/focus. Set `hover="false"` for a row whose content is its own
    * control (a full-width `<loomi-button>`, say), so the row doesn't highlight as well.
    */
   @property({ converter: booleanAttribute }) hover = true;
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   @property() variant: LoomiDropmenuItemVariant = "default";
-  @property({ type: Boolean }) checkbox = false;
-  @property({ type: Boolean }) radio = false;
+  @property({ converter: booleanAttribute }) checkbox = false;
+  @property({ converter: booleanAttribute }) radio = false;
   @property() group = "";
   @property() value = "";
-  @property({ type: Boolean, reflect: true }) checked = false;
+  @property({ converter: booleanAttribute, reflect: true }) checked = false;
   /**
    * Make the whole row a link. The row renders as a real `<a>`, so icon and padding
    * navigate too, and open-in-new-tab / middle-click work. Ignored on header, divider,
@@ -462,6 +462,19 @@ export class LoomiDropmenuItem extends LoomiElement {
  * @slot - `<loomi-dropmenu-item>` children.
  * @slot trigger - Custom trigger markup.
  * @csspart menu - The floating menu panel.
+ * @cssprop --loomi-dropmenu-arrow-inset - Closest the arrow gets to the panel's corner.
+ * @cssprop --loomi-dropmenu-arrow-size - Size of the arrow that points at the trigger.
+ * @cssprop --loomi-dropmenu-item-min-height - Minimum height of a menu item.
+ * @cssprop --loomi-dropmenu-item-pad-x - Horizontal padding inside a menu item.
+ * @cssprop --loomi-dropmenu-item-pad-y - Vertical padding inside a menu item.
+ * @cssprop --loomi-dropmenu-item-radius - Corner radius of a menu item's hover background.
+ * @cssprop --loomi-dropmenu-padding - Padding inside the menu panel.
+ * @cssprop --loomi-dropmenu-radius - Corner radius of the menu panel.
+ * @cssprop --loomi-dropmenu-trigger-bg - Background of the trigger button.
+ * @cssprop --loomi-dropmenu-trigger-hover-bg - Background of the trigger button on hover.
+ * @cssprop --loomi-dropmenu-trigger-padding - Padding inside the trigger button.
+ * @cssprop --loomi-dropmenu-trigger-radius - Corner radius of the trigger button.
+ * @cssprop --loomi-dropmenu-z-index - Stacking order of the menu panel.
  */
 @customElement("loomi-dropmenu")
 export class LoomiDropmenu extends LoomiElement {
@@ -478,12 +491,12 @@ export class LoomiDropmenu extends LoomiElement {
    */
   @property() label = "";
   @property({ attribute: "trigger-on" }) triggerOn: "click" | "mouseover" = "click";
-  @property({ type: Boolean, reflect: true }) divided = false;
+  @property({ converter: booleanAttribute, reflect: true }) divided = false;
   @property() placement: LoomiDropmenuPlacement = "auto";
-  @property({ type: Boolean }) scrollable = false;
+  @property({ converter: booleanAttribute }) scrollable = false;
   @property({ type: Number }) height = 200;
-  @property({ type: Boolean, attribute: "hide-after-click" }) hideAfterClick = true;
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, attribute: "hide-after-click" }) hideAfterClick = true;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
   /**
    * The element the panel's arrow points at, when that isn't the whole trigger — a
    * chevron at the end of a wide trigger card, say. Only the arrow follows it: the panel

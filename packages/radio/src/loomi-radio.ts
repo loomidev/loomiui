@@ -8,6 +8,7 @@ import {
   isLoomiColor,
   type LoomiColor,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -39,8 +40,8 @@ export class LoomiRadio extends LoomiElement {
   @property({ reflect: true }) name = "";
   @property() value = "";
   @property() label = "";
-  @property({ type: Boolean, reflect: true }) checked = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) checked = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   @property() color: LoomiColor = "primary" as LoomiColor;
 
   /**

@@ -148,6 +148,20 @@ export const dataGridStyles = css`
     table-layout: fixed;
   }
 
+  td a {
+    color: var(--loomi-data-grid-link-color, var(--loomi-primary-600, var(--_loomi-primary-600-default)));
+  }
+  td a.row-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  td a.row-link:hover {
+    text-decoration: underline;
+  }
+  tbody tr:has(a.row-link) {
+    cursor: pointer;
+  }
+
   th,
   td {
     border-bottom: 1px solid var(--loomi-data-grid-divider);

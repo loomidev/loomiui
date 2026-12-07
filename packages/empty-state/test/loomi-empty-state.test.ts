@@ -35,7 +35,7 @@ describe("loomi-empty-state", () => {
     );
     const button = el.shadowRoot!.querySelector(".loomi-btn") as HTMLElement;
     setTimeout(() => button.click());
-    const event = await oneEvent(el, "action");
+    const event = await oneEvent(el, "loomi-action");
     expect(event).to.exist;
   });
 });

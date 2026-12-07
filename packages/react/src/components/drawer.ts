@@ -7,25 +7,25 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/drawer";
 
 export const Drawer: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-drawer"], "onOpen" | "onClose"> & {
-    onOpen?: (e: LoomiDrawerEventMap["open"]) => void;
-    onClose?: (e: LoomiDrawerEventMap["close"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-drawer"], "onLoomiOpen" | "onLoomiClose"> & {
+    onLoomiOpen?: (e: LoomiDrawerEventMap["loomi-open"]) => void;
+    onLoomiClose?: (e: LoomiDrawerEventMap["loomi-close"]) => void;
     showCloseIcon?: JSX.IntrinsicElements["loomi-drawer"]["show-close-icon"];
     closeOnOutsideClick?: JSX.IntrinsicElements["loomi-drawer"]["close-on-outside-click"];
     preventScroll?: JSX.IntrinsicElements["loomi-drawer"]["prevent-scroll"];
   }
 > = createComponent(
   "loomi-drawer",
-  { open: "onOpen", close: "onClose" },
+  { "loomi-open": "onLoomiOpen", "loomi-close": "onLoomiClose" },
   {
     showCloseIcon: "show-close-icon",
     closeOnOutsideClick: "close-on-outside-click",
     preventScroll: "prevent-scroll",
   },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-drawer"], "onOpen" | "onClose"> & {
-    onOpen?: (e: LoomiDrawerEventMap["open"]) => void;
-    onClose?: (e: LoomiDrawerEventMap["close"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-drawer"], "onLoomiOpen" | "onLoomiClose"> & {
+    onLoomiOpen?: (e: LoomiDrawerEventMap["loomi-open"]) => void;
+    onLoomiClose?: (e: LoomiDrawerEventMap["loomi-close"]) => void;
     showCloseIcon?: JSX.IntrinsicElements["loomi-drawer"]["show-close-icon"];
     closeOnOutsideClick?: JSX.IntrinsicElements["loomi-drawer"]["close-on-outside-click"];
     preventScroll?: JSX.IntrinsicElements["loomi-drawer"]["prevent-scroll"];

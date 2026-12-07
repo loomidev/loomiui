@@ -8,6 +8,7 @@ import {
   multiValueFormValue,
   LoomiFieldErrorController,
   loomiT,
+  booleanAttribute,
 } from "@loomidev/core";
 import { hasLoomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import checkIcon from "@loomidev/icons/heroicons/outline/check.js";
@@ -29,8 +30,8 @@ export class LoomiCheckcard extends LoomiElement {
   @property() title = "";
   @property() icon = "";
   @property() avatar = "";
-  @property({ type: Boolean, reflect: true }) selected = false;
-  @property({ type: Boolean }) compact = false;
+  @property({ converter: booleanAttribute, reflect: true }) selected = false;
+  @property({ converter: booleanAttribute }) compact = false;
   @property() radius: "none" | "small" | "medium" | "full" = "medium";
   @property({ attribute: "align-items" }) alignItems: "top" | "center" = "top";
 
@@ -90,16 +91,16 @@ export class LoomiCheckcards extends LoomiElement {
   @property({ attribute: "border-color" }) borderColor: LoomiColor | "" = "";
   @property({ type: Number, attribute: "border-width" }) borderWidth = 2;
   @property() radius: "none" | "small" | "medium" | "full" = "medium";
-  @property({ type: Boolean }) compact = false;
+  @property({ converter: booleanAttribute }) compact = false;
   @property({ attribute: "selected-value" }) selectedValue = "";
-  @property({ type: Boolean, attribute: "auto-select-new" }) autoSelectNew = true;
+  @property({ converter: booleanAttribute, attribute: "auto-select-new" }) autoSelectNew = true;
   @property({ attribute: "align-items" }) alignItems: "top" | "center" = "top";
   /**
    * A choice must be made: the form won't submit while nothing is selected, and the last
    * selected card can't be clicked off. With `max="1"` this behaves like a required
    * native radio group.
    */
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Locale for the built-in "required" message. */
   @property() locale = "";
 

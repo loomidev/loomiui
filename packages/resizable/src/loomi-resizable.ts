@@ -1,6 +1,6 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 export type ResizableOrientation = "horizontal" | "vertical";
@@ -85,11 +85,11 @@ export class LoomiResizablePanel extends LoomiElement {
   /** Maximum size percentage. */
   @property({ type: Number, attribute: "max-size" }) maxSize = 100;
   /** Allow collapsing via double-click on the adjacent handle. */
-  @property({ type: Boolean }) collapsible = false;
+  @property({ converter: booleanAttribute }) collapsible = false;
   /** Size percentage when collapsed. */
   @property({ type: Number, attribute: "collapsed-size" }) collapsedSize = 0;
   /** Whether the panel is collapsed. */
-  @property({ type: Boolean, reflect: true }) collapsed = false;
+  @property({ converter: booleanAttribute, reflect: true }) collapsed = false;
 
   /** Current size percentage managed by the parent group. */
   @state() size = 0;
@@ -151,9 +151,9 @@ export class LoomiResizableHandle extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
   /** Render a visible grip icon in the handle. */
-  @property({ type: Boolean, attribute: "with-handle" }) withHandle = false;
+  @property({ converter: booleanAttribute, attribute: "with-handle" }) withHandle = false;
   /** Disable resizing for this handle. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   override connectedCallback(): void {
     this.setAttribute(RESIZABLE_ROLE, "handle");

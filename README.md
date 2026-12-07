@@ -98,6 +98,33 @@ can still import only one component with `import "@loomidev/components/button"`.
 > Install `lit` alongside your LoomiUI packages. This allows the application and all
 > LoomiUI components to share one installed version of Lit.
 
+## API conventions
+
+These hold across every component:
+
+- **Attributes are kebab-case.** In JavaScript, use the camelCase property instead
+  (`page-size` → `pageSize`).
+- **Boolean attributes.** A bare attribute switches a feature on. Some features are on by
+  default (a card's shadow, an input's focus ring). Turn those off with `="false"`:
+
+  ```html
+  <loomi-card has-shadow="false"></loomi-card>
+  ```
+
+  Every boolean attribute treats a missing attribute, `"false"` and `"0"` as off.
+
+- **Events.** An event that mirrors a native element keeps its native name (`input`, `change`,
+  `click`, and media events such as `play`). Every other event is prefixed `loomi-`
+  (`loomi-open`, `loomi-close`, `loomi-page-change`). Events bubble and cross shadow DOM, so you can
+  listen on any ancestor.
+- **Validation.** Form controls take `error` (a message string set from outside, such as a
+  server-side rejection) and expose `invalid` (a boolean state).
+
+The public API covered by semver is each element's attributes, properties, events, slots, CSS
+parts and documented `--loomi-*` custom properties, plus the React wrappers. Internal DOM,
+class names inside shadow roots, and undocumented `@loomidev/core` internals can change in any
+release.
+
 ## Theming
 
 Set LoomiUI color variables in your application CSS. You do not need Tailwind or another

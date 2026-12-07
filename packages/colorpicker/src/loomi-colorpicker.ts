@@ -11,6 +11,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -53,7 +54,7 @@ export class LoomiColorpicker extends LoomiElement {
   override formStateRestoreCallback(state: unknown): void {
     if (typeof state === "string" && state !== "") this.selectedValue = state;
   }
-  @property({ type: Boolean, attribute: "show-value" }) showValue = false;
+  @property({ converter: booleanAttribute, attribute: "show-value" }) showValue = false;
   @property() colors = "";
   @property() locale = "";
   /** Swatch size: `small` | `regular` | `medium` | `big`. */

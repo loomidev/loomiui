@@ -4,6 +4,13 @@
 :host([hidden]) {
   display: none;
 }
+.loomi-slider-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--loomi-text-secondary, var(--_loomi-text-secondary-default));
+}
 .loomi-slider {
   display: block;
 }

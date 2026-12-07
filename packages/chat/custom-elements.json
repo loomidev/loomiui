@@ -334,6 +334,12 @@
           "kind": "class",
           "description": "`<loomi-chat-message>` — a chat bubble with optional avatar, sender label, and tail.",
           "name": "LoomiChatMessage",
+          "slots": [
+            {
+              "description": "Message body. Falls back to the `text` attribute.",
+              "name": ""
+            }
+          ],
           "members": [
             {
               "kind": "field",

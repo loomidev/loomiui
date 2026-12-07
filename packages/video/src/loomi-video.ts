@@ -8,6 +8,7 @@ import {
   onClickOutside,
   type LoomiColor,
   loomiT,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/button/loomi-button.js";
 import "@loomidev/icon/loomi-icon.js";
@@ -29,15 +30,6 @@ const ERROR_MESSAGES: Record<number, string> = {
   2: "A network error occurred while loading this video.",
   3: "This video could not be decoded.",
   4: "This video format isn't supported.",
-};
-
-/** Same "default true, but a string attribute can still turn it off" converter used by
- * `@loomidev/slider`'s `show-tooltip`/`show-values` — lets `autohide-controls="false"` win
- * over the property default without needing a whole boolean-attribute-removal dance. */
-const booleanAttribute = {
-  fromAttribute(value: string | null): boolean {
-    return value !== null && value.toLowerCase() !== "false" && value !== "0";
-  },
 };
 
 function formatTime(totalSeconds: number): string {
@@ -77,6 +69,7 @@ function formatTime(totalSeconds: number): string {
  * @fires loomi-video-error - `detail: { code, message }`. Not named "error" — that event
  *   type bubbling to `window` is conventionally read as an uncaught page error by test
  *   harnesses and error-tracking tools.
+ * @cssprop --loomi-video-radius - Corner radius of the player.
  */
 @customElement("loomi-video")
 export class LoomiVideo extends LoomiElement {
@@ -88,17 +81,17 @@ export class LoomiVideo extends LoomiElement {
   /** Shows the themed control bar, loading spinner, error state, and click-to-play
    * overlay. Left unset, this is a bare, unstyled passthrough to `<video>` — matching
    * native `<video>` (no `controls` attribute = no interactive UI at all). */
-  @property({ type: Boolean, reflect: true }) controls = false;
-  @property({ type: Boolean }) autoplay = false;
-  @property({ type: Boolean }) loop = false;
-  @property({ type: Boolean }) muted = false;
+  @property({ converter: booleanAttribute, reflect: true }) controls = false;
+  @property({ converter: booleanAttribute }) autoplay = false;
+  @property({ converter: booleanAttribute }) loop = false;
+  @property({ converter: booleanAttribute }) muted = false;
   @property({ type: Number }) volume = 1;
   @property() preload: LoomiVideoPreload = "metadata";
   /** Defaults to `true` (unlike native `<video>`) because without it, iOS Safari hijacks
    * `play()` into its own native fullscreen player — which would hide our control bar
    * entirely. Set `playsinline="false"` to opt back into that native behavior. */
   @property({ type: Boolean, converter: booleanAttribute }) playsinline = true;
-  @property() crossOrigin: LoomiVideoCrossOrigin = "";
+  @property({ attribute: "crossorigin" }) crossOrigin: LoomiVideoCrossOrigin = "";
   /** Accent color for the control bar (play button, seek/volume sliders, focus ring). */
   @property() color: LoomiColor = "primary" as LoomiColor;
   @property({ attribute: "aspect-ratio" }) aspectRatio = "16 / 9";
@@ -106,8 +99,9 @@ export class LoomiVideo extends LoomiElement {
   /** Hide the control bar after a few seconds of inactivity while playing. */
   @property({ type: Boolean, attribute: "autohide-controls", converter: booleanAttribute })
   autohideControls = true;
-  @property({ type: Boolean, attribute: "disable-pip" }) disablePip = false;
-  @property({ type: Boolean, attribute: "disable-fullscreen" }) disableFullscreen = false;
+  @property({ converter: booleanAttribute, attribute: "disable-pip" }) disablePip = false;
+  @property({ converter: booleanAttribute, attribute: "disable-fullscreen" }) disableFullscreen =
+    false;
 
   @state() private playing = false;
   @state() private buffering = false;

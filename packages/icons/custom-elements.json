@@ -749,6 +749,21 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/server.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/index.js"
+          }
+        }
+      ]
     }
   ]
 }

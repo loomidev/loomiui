@@ -41,7 +41,7 @@ staff list is reused across every variant below.
 ```html
 <loomi-table id="s1" striped></loomi-table>
 <loomi-table id="s2" divided="false"></loomi-table>
-<loomi-table id="s3" divider="thin"></loomi-table>
+<loomi-table id="s3" divider-style="thin"></loomi-table>
 <loomi-table id="s4" has-hover></loomi-table>
 <loomi-table id="s5" compact></loomi-table>
 <loomi-table id="s6" celled></loomi-table>
@@ -118,7 +118,7 @@ filled circle instead of the outline.
     { icon: "paper-airplane", name: "message", tip: "Message", color: "success" },
     { icon: "trash", name: "delete", tip: "Delete", color: "error" },
   ];
-  t.addEventListener("action", (e) => {
+  t.addEventListener("loomi-action", (e) => {
     console.log(e.detail.name, e.detail.row); // "delete", { first_name: "Ada", ... }
   });
 </script>
@@ -235,11 +235,11 @@ field counts as the row's id with `id-key` (defaults to `id`).
 
 ## Grouping Rows
 
-Group dynamic rows by any key in your data with `groupby`. Rows that share a value are
+Group dynamic rows by any key in your data with `group-by`. Rows that share a value are
 collected under a heading row for that value, in the order the groups first appear.
 
 ```html
-<loomi-table id="staff-by-team" groupby="department"></loomi-table>
+<loomi-table id="staff-by-team" group-by="department"></loomi-table>
 
 <script type="module">
   document.getElementById("staff-by-team").data = [
@@ -324,7 +324,7 @@ Render the message as an empty-state panel with optional image, heading, and but
 ></loomi-table>
 ```
 
-Listen for `loomi-empty-action` to handle the empty-state button. The `onclick`
+Listen for `loomi-empty-action` to handle the empty-state button. The `empty-action`
 attribute is accepted and included in the event detail.
 
 ## Manual and Custom Layouts
@@ -454,7 +454,7 @@ same table:
   ];
   t.excludeColumns = "id";
   t.actionIcons = [{ icon: "trash", name: "delete", color: "error", tip: "Delete" }];
-  t.addEventListener("action", (e) => console.log(e.detail));
+  t.addEventListener("loomi-action", (e) => console.log(e.detail));
   t.addEventListener("loomi-selection-change", (e) => console.log(e.detail.ids));
 </script>
 ```
@@ -517,7 +517,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `action-icons`           | `[]`                             | Array of `{ icon, name?, tip?, color?, click?, iconType?, buttonOutline? }`.          |
 | `actions-title`          | `actions`                        | Heading for the action-icons column.                                                  |
 | `show-row-numbers`       | `false`                          | Show a leading `#` column. _(boolean)_                                                |
-| `groupby`                | _(blank)_                        | Key used to render group heading rows.                                                |
+| `group-by`               | _(blank)_                        | Key used to render group heading rows.                                                |
 | `striped`                | `false`                          | Alternating row backgrounds. _(boolean)_                                              |
 | `divided`                | `true`                           | Row divider lines. _(boolean)_                                                        |
 | `celled`                 | `false`                          | Borders on every cell, like a spreadsheet. _(boolean)_                                |
@@ -526,14 +526,14 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `has-hover`              | `false`                          | Highlights rows on hover. _(boolean)_                                                 |
 | `has-shadow`             | `true`                           | Outer drop shadow. _(boolean)_                                                        |
 | `has-border`             | `false`                          | Outer border. _(boolean)_                                                             |
-| `divider`                | `regular`                        | `regular` \| `thin`                                                                   |
+| `divider-style`          | `regular`                        | `regular` \| `thin`                                                                   |
 | `no-data-message`        | `No records to display`          | Shown when there are no rows.                                                         |
 | `message-as-empty-state` | `false`                          | Render no-data content as an empty state. _(boolean)_                                 |
 | `image`                  | `empty-state.svg`                | Empty-state image URL.                                                                |
 | `heading`                | _(blank)_                        | Empty-state heading.                                                                  |
 | `button-label`           | _(blank)_                        | Empty-state CTA label.                                                                |
 | `show-image`             | `true`                           | Show empty-state image. _(boolean)_                                                   |
-| `onclick`                | _(blank)_                        | empty-state action string, also emitted in `loomi-empty-action`.                      |
+| `empty-action`           | _(blank)_                        | empty-state action string, also emitted in `loomi-empty-action`.                      |
 | `aria-label`             | _(blank)_                        | Names the horizontal scroll region while the table overflows (then `title`).          |
 | `nonce`                  | _(blank)_                        | Accepted as a no-op compatibility attribute.                                          |
 
@@ -567,7 +567,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
   id="staff-table"
   striped
   divided
-  divider="thin"
+  divider-style="thin"
   has-shadow
   has-border
   compact

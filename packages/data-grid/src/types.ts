@@ -116,6 +116,10 @@ export interface DataGridSelectionChangeDetail<TRecord extends DataGridRecord = 
 export interface DataGridRowActionDetail<TRecord extends DataGridRecord = DataGridRecord> {
   row: TRecord;
   rowKey: string;
+  /** What triggered it: a click on the row, or Enter on a focused cell. */
+  source: "pointer" | "keyboard";
+  /** The row's link when `rowHref` is set. Call `preventDefault()` on the event to stop the grid following it (e.g. to route client-side). */
+  href?: string;
 }
 
 export interface DataGridColumnResizeDetail {

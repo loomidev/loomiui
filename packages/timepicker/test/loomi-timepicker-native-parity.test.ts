@@ -28,7 +28,7 @@ describe("loomi-timepicker native parity", () => {
     twelve.value = "15:30";
     expect(twelve.value).to.equal("3:30PM");
     const day = await fixture<LoomiTimepicker>(
-      html`<loomi-timepicker format="24"></loomi-timepicker>`,
+      html`<loomi-timepicker hour-format="24"></loomi-timepicker>`,
     );
     day.value = "12:15AM";
     expect(day.value).to.equal("00:15");
@@ -47,7 +47,7 @@ describe("loomi-timepicker native parity", () => {
 
   it("a user pick fires input then change once, and a partial pick fires nothing", async () => {
     const el = await fixture<LoomiTimepicker>(
-      html`<loomi-timepicker tp-style="inline" format="24"></loomi-timepicker>`,
+      html`<loomi-timepicker tp-style="inline" hour-format="24"></loomi-timepicker>`,
     );
     const log = recordFormEvents(el);
     const [hour, minute] = selects(el);

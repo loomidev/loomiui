@@ -1,7 +1,9 @@
 /* Component-scoped plain CSS for <loomi-radio>. Active color injected as --_loomi-accent. */
 :host {
   display: flex;
-  align-items: center;
+  /* Column, so the error message (part="error") sits under the control, not beside a long label. */
+  flex-direction: column;
+  align-items: flex-start;
   margin-bottom: 0.75rem;
 }
 :host([no-clearing]) {

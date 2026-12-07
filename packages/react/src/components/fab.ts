@@ -6,21 +6,21 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/fab";
 
 export const Fab: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-fab"], "onOpen" | "onClose"> & {
-    onOpen?: (e: Event) => void;
-    onClose?: (e: Event) => void;
+  Omit<JSX.IntrinsicElements["loomi-fab"], "onLoomiOpen" | "onLoomiClose"> & {
+    onLoomiOpen?: (e: Event) => void;
+    onLoomiClose?: (e: Event) => void;
     iconSource?: JSX.IntrinsicElements["loomi-fab"]["icon-source"];
     iconsOnly?: JSX.IntrinsicElements["loomi-fab"]["icons-only"];
     closeOnSelect?: JSX.IntrinsicElements["loomi-fab"]["close-on-select"];
   }
 > = createComponent(
   "loomi-fab",
-  { open: "onOpen", close: "onClose" },
+  { "loomi-open": "onLoomiOpen", "loomi-close": "onLoomiClose" },
   { iconSource: "icon-source", iconsOnly: "icons-only", closeOnSelect: "close-on-select" },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-fab"], "onOpen" | "onClose"> & {
-    onOpen?: (e: Event) => void;
-    onClose?: (e: Event) => void;
+  Omit<JSX.IntrinsicElements["loomi-fab"], "onLoomiOpen" | "onLoomiClose"> & {
+    onLoomiOpen?: (e: Event) => void;
+    onLoomiClose?: (e: Event) => void;
     iconSource?: JSX.IntrinsicElements["loomi-fab"]["icon-source"];
     iconsOnly?: JSX.IntrinsicElements["loomi-fab"]["icons-only"];
     closeOnSelect?: JSX.IntrinsicElements["loomi-fab"]["close-on-select"];

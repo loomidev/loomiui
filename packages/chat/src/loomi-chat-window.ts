@@ -78,8 +78,8 @@ export class LoomiChatWindow extends LoomiElement {
   @property({ type: Array }) messages: LoomiChatWindowMessage[] = [];
   @property({ type: Number, attribute: "input-rows" }) inputRows = 1;
   @property({ type: Number, attribute: "input-max-rows" }) inputMaxRows = 5;
-  @property({ type: Boolean, reflect: true }) busy = false;
-  @property({ type: Boolean, reflect: true }) typing = false;
+  @property({ converter: booleanAttribute, reflect: true }) busy = false;
+  @property({ converter: booleanAttribute, reflect: true }) typing = false;
   @property({ attribute: "loading-text" }) loadingText = "";
   @property({ attribute: "loading-icon" }) loadingIcon = "";
   @property({ type: Boolean, attribute: "auto-scroll", converter: booleanAttribute })

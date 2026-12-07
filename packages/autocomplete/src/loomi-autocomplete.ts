@@ -56,6 +56,7 @@ const booleanAttribute = {
  * @fires change - Fired when a suggestion is picked, the field is cleared, or typed text is
  *   committed by leaving the field (composed).
  * @fires loomi-select - `detail: { item, value, label }` when a suggestion is picked.
+ * @cssprop --loomi-autocomplete-panel-z-index - Stacking order of the suggestions panel.
  */
 @customElement("loomi-autocomplete")
 export class LoomiAutocomplete extends LoomiElement {
@@ -236,7 +237,7 @@ export class LoomiAutocomplete extends LoomiElement {
   @property({ reflect: true }) label = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiTextFieldLabelPosition = "default";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   private _value = "";
   /** Current value. Like a native input's, anything assigned is coerced to a string (`null`/`undefined` become `""`). */
   @property()
@@ -256,12 +257,13 @@ export class LoomiAutocomplete extends LoomiElement {
   @property({ attribute: "value-key" }) valueKey = "value";
   @property({ attribute: "description-key" }) descriptionKey = "description";
   @property({ attribute: "image-key" }) imageKey = "image";
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   @property({ type: Boolean, attribute: "show-focus-ring", converter: booleanAttribute })
   showFocusRing = true;
 

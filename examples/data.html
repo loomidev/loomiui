@@ -47,7 +47,7 @@
           { icon: "paper-airplane", name: "message", tip: "Message", color: "success" },
           { icon: "trash", name: "delete", tip: "Delete", color: "error" },
         ];
-        tbl.addEventListener("action", (e) => showLoomiNotification("Action", `${e.detail.name} → ${e.detail.row.first_name}`, "info", 4));
+        tbl.addEventListener("loomi-action", (e) => showLoomiNotification("Action", `${e.detail.name} → ${e.detail.row.first_name}`, "info", 4));
         tbl.addEventListener("selection-change", (e) => { document.getElementById("sel").textContent = e.detail.ids.join(", ") || "(none)"; });
       });
 
@@ -55,7 +55,7 @@
       document.getElementById("notify").addEventListener("click", () => showLoomiNotification("Saved", "Your changes were saved.", "success", 5));
       document.getElementById("notify-err").addEventListener("click", () => showLoomiNotification("Upload failed", "Try again in a moment.", "error", 5));
       document.getElementById("notify-long").addEventListener("click", () => showLoomiNotification("Export ready", "Your report finished processing and is ready to download from the Exports page for the next 7 days.", "info", 8));
-      document.querySelector("loomi-modal").addEventListener("ok", () => showLoomiNotification("Confirmed", "You clicked Okay.", "success", 4));
+      document.querySelector("loomi-modal").addEventListener("loomi-ok", () => showLoomiNotification("Confirmed", "You clicked Okay.", "success", 4));
     </script>
     <style>
       body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 0; padding: 2.5rem clamp(1rem,5vw,4rem); color: #0f172a; background: #f8fafc; max-width: 900px; }
@@ -83,7 +83,14 @@
       <button class="plain" id="notify-long">Title + two-line message</button>
     </div>
 
-    <loomi-modal name="demo" type="warning" title="Confirm deletion" ok-button-label="Yes, delete" cancel-button-label="Keep it" show-close-icon>
+    <loomi-modal
+      name="demo"
+      type="warning"
+      title="Confirm deletion"
+      ok-button-label="Yes, delete"
+      cancel-button-label="Keep it"
+      show-close-icon
+    >
       Are you sure you want to delete this user? This action cannot be undone.
     </loomi-modal>
     <loomi-notification placement="top-right"></loomi-notification>
@@ -93,6 +100,15 @@
 
     <h2>Table (search · sort · paginate · check · actions)</h2>
     <p style="font-size:.85rem;color:#64748b">Selected ids: <span id="sel">(none)</span></p>
-    <loomi-table id="tbl" searchable sortable paginated page-size="5" checkable has-hover show-row-numbers></loomi-table>
+    <loomi-table
+      id="tbl"
+      searchable
+      sortable
+      paginated
+      page-size="5"
+      checkable
+      has-hover
+      show-row-numbers
+    ></loomi-table>
   </body>
 </html>

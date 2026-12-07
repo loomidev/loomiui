@@ -8,6 +8,7 @@ import {
   isLoomiColor,
   type LoomiColor,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -43,9 +44,9 @@ export class LoomiToggle extends LoomiElement {
   @property() value = "on";
   @property() label = "";
   @property({ attribute: "label-position" }) labelPosition: LoomiLabelPosition = "left";
-  @property({ type: Boolean, reflect: true }) checked = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) justified = false;
+  @property({ converter: booleanAttribute, reflect: true }) checked = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) justified = false;
   @property() bar: LoomiToggleBar = "thick";
   @property() color: LoomiColor = "primary" as LoomiColor;
 

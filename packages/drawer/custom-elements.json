@@ -93,6 +93,28 @@
           "kind": "class",
           "description": "`<loomi-drawer>` — a panel that slides in from an edge of the screen. Open/close via\n`name` with `showLoomiDrawer()` / `hideLoomiDrawer()`, or the instance `show()` / `hide()`\nmethods.",
           "name": "LoomiDrawer",
+          "cssProperties": [
+            {
+              "description": "Default: `0.3s`.",
+              "name": "--loomi-drawer-duration"
+            },
+            {
+              "description": "Default: `cubic-bezier(0.32, 0.72, 0, 1)`.",
+              "name": "--loomi-drawer-easing"
+            },
+            {
+              "description": "Default: `loomi-drawer-in-<placement>`.",
+              "name": "--loomi-drawer-enter-animation"
+            },
+            {
+              "description": "Default: `loomi-drawer-out-<placement>`.",
+              "name": "--loomi-drawer-exit-animation"
+            },
+            {
+              "description": "Stacking order of the drawer and its backdrop.",
+              "name": "--loomi-drawer-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The drawer body.",
@@ -383,14 +405,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "Shown. @fires close - Dismissed (fires as the close animation starts)."
+              "description": "Shown. @fires loomi-close - Dismissed (fires as the close animation starts)."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }

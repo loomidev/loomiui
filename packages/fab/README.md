@@ -309,9 +309,9 @@ listener on the parent `<loomi-fab>`).
 
 | Event          | Description                        |
 | -------------- | ---------------------------------- |
-| `close`        | Fired when the component closes.   |
+| `loomi-close`  | Fired when the component closes.   |
 | `loomi-select` | Fired when a FAB item is selected. |
-| `open`         | Fired when the component opens.    |
+| `loomi-open`   | Fired when the component opens.    |
 
 ## Full Example
 

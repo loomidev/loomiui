@@ -10,6 +10,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import type { LoomiPopover } from "@loomidev/popover";
 import "@loomidev/popover";
@@ -189,27 +190,26 @@ export class LoomiEmojiPicker extends LoomiElement {
   @property({ reflect: true }) name = "";
   @property({ attribute: "selected-value" }) selectedValue = "";
   @property() label = "";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
-  @property({ attribute: "empty-text" }) emptyText = DEFAULT_EMPTY_TEXT;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
+  @property({ attribute: "empty-text" }) emptyText: string = DEFAULT_EMPTY_TEXT;
   @property() locale = "";
   /** Trigger and panel size: `small` | `regular` | `medium` | `big`. */
   @property() size: LoomiSize = "regular";
   @property({ type: Array }) data: Array<Record<string, unknown>> = [];
   @property() emojis = "";
-  @property({ type: Boolean, reflect: true }) inline = false;
+  @property({ converter: booleanAttribute, reflect: true }) inline = false;
   @property({ type: Boolean, converter: literalFalseBooleanConverter }) searchable = true;
   @property({
-    type: Boolean,
     attribute: "show-categories",
     converter: literalFalseBooleanConverter,
   })
   showCategories = true;
   @property({ type: Boolean, attribute: "show-text", converter: literalFalseBooleanConverter })
   showText = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) required = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
 
   @state() private open = false;
   @state() private search = "";

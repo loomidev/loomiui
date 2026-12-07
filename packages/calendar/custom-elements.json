@@ -1587,6 +1587,92 @@
           "kind": "class",
           "description": "`<loomi-calendar>` — month, week, day, and agenda views with events and reminders.\n\nMost of its events are picked up from the source automatically; `loomi-reminder-create`\nis dispatched from a callback the analyzer cannot follow, so it is documented here.",
           "name": "LoomiCalendar",
+          "cssProperties": [
+            {
+              "description": "Accent colour for the selected day, today marker and primary buttons.",
+              "name": "--loomi-calendar-accent"
+            },
+            {
+              "description": "Light accent tint for today in the mini calendar and for button hovers.",
+              "name": "--loomi-calendar-accent-soft"
+            },
+            {
+              "description": "Lightest accent tint, used for button hovers.",
+              "name": "--loomi-calendar-accent-softer"
+            },
+            {
+              "description": "Dark accent shade for text on accent tints.",
+              "name": "--loomi-calendar-accent-strong"
+            },
+            {
+              "description": "Colour of the main grid and panel borders.",
+              "name": "--loomi-calendar-border"
+            },
+            {
+              "description": "Colour of the lighter inner grid lines.",
+              "name": "--loomi-calendar-border-subtle"
+            },
+            {
+              "description": "Height of one hour row in the day and week views.",
+              "name": "--loomi-calendar-hour-height"
+            },
+            {
+              "description": "Colour of the current-time line.",
+              "name": "--loomi-calendar-now"
+            },
+            {
+              "description": "Corner radius of the calendar, panels and dialogs.",
+              "name": "--loomi-calendar-radius"
+            },
+            {
+              "description": "Corner radius of event chips, buttons and other small elements.",
+              "name": "--loomi-calendar-radius-sm"
+            },
+            {
+              "description": "Width of the resource-name column in the resource view.",
+              "name": "--loomi-calendar-resource-label-width"
+            },
+            {
+              "description": "Box shadow of the calendar container.",
+              "name": "--loomi-calendar-shadow"
+            },
+            {
+              "description": "Main background colour.",
+              "name": "--loomi-calendar-surface"
+            },
+            {
+              "description": "Background of hovered cells and buttons.",
+              "name": "--loomi-calendar-surface-hover"
+            },
+            {
+              "description": "Muted background for empty states and icon-button hovers.",
+              "name": "--loomi-calendar-surface-muted"
+            },
+            {
+              "description": "Primary text colour.",
+              "name": "--loomi-calendar-text"
+            },
+            {
+              "description": "Text colour for the faintest labels, such as mini-calendar weekdays and days outside the month.",
+              "name": "--loomi-calendar-text-faint"
+            },
+            {
+              "description": "Text colour for secondary labels such as sidebar event times and empty states.",
+              "name": "--loomi-calendar-text-muted"
+            },
+            {
+              "description": "Text colour for supporting text such as event descriptions.",
+              "name": "--loomi-calendar-text-secondary"
+            },
+            {
+              "description": "Width of the hour-label column in the day and week views.",
+              "name": "--loomi-calendar-time-axis-width"
+            },
+            {
+              "description": "Duration and easing of hover and selection transitions.",
+              "name": "--loomi-calendar-transition"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -1873,15 +1959,6 @@
               "kind": "field",
               "name": "localeChangeHandler",
               "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "show_weekends",
-              "privacy": "public",
-              "type": {
-                "text": "boolean"
-              },
-              "attribute": "show_weekends"
             },
             {
               "kind": "field",
@@ -3650,13 +3727,6 @@
               "fieldName": "showWeekends"
             },
             {
-              "name": "show_weekends",
-              "type": {
-                "text": "boolean"
-              },
-              "fieldName": "show_weekends"
-            },
-            {
               "name": "editable",
               "type": {
                 "text": "boolean"
@@ -3711,71 +3781,6 @@
               },
               "default": "false",
               "fieldName": "sidebarOpen"
-            },
-            {
-              "name": "_dragState",
-              "type": {
-                "text": "DragState | undefined"
-              },
-              "fieldName": "_dragState"
-            },
-            {
-              "name": "_slotDragState",
-              "type": {
-                "text": "SlotDragState | undefined"
-              },
-              "fieldName": "_slotDragState"
-            },
-            {
-              "name": "_miniCalendarDate",
-              "type": {
-                "text": "Date | undefined"
-              },
-              "fieldName": "_miniCalendarDate"
-            },
-            {
-              "name": "_eventDraft",
-              "type": {
-                "text": "EventDraft | undefined"
-              },
-              "fieldName": "_eventDraft"
-            },
-            {
-              "name": "_reminderDraft",
-              "type": {
-                "text": "ReminderDraft | undefined"
-              },
-              "fieldName": "_reminderDraft"
-            },
-            {
-              "name": "_deleteTarget",
-              "type": {
-                "text": "CalendarSelection | undefined"
-              },
-              "fieldName": "_deleteTarget"
-            },
-            {
-              "name": "_contextTarget",
-              "type": {
-                "text": "CalendarSelection | undefined"
-              },
-              "fieldName": "_contextTarget"
-            },
-            {
-              "name": "selectedEventId",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedEventId"
-            },
-            {
-              "name": "selectedReminderId",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedReminderId"
             }
           ],
           "superclass": {

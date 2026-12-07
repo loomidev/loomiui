@@ -150,6 +150,12 @@
           "kind": "class",
           "description": "`<loomi-modal>` — an overlay dialog. Open/close via `name` with `showLoomiModal()` /\n`hideLoomiModal()`, or the instance `show()` / `hide()` methods.",
           "name": "LoomiModal",
+          "cssProperties": [
+            {
+              "description": "Stacking order of the modal and its backdrop.",
+              "name": "--loomi-modal-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The modal body.",
@@ -242,20 +248,20 @@
             {
               "kind": "field",
               "name": "okButtonLabel",
-              "default": "\"Okay\"",
-              "attribute": "ok-button-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Okay\"",
+              "attribute": "ok-button-label"
             },
             {
               "kind": "field",
               "name": "cancelButtonLabel",
-              "default": "\"Cancel\"",
-              "attribute": "cancel-button-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Cancel\"",
+              "attribute": "cancel-button-label"
             },
             {
               "kind": "field",
@@ -485,20 +491,20 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               }
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }
             },
             {
-              "description": "Primary button clicked. @fires cancel - Secondary button clicked. @fires close - Dismissed.",
-              "name": "ok"
+              "description": "Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.",
+              "name": "loomi-ok"
             }
           ],
           "attributes": [
@@ -569,11 +575,17 @@
             },
             {
               "name": "ok-button-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_OK_LABEL",
               "fieldName": "okButtonLabel"
             },
             {
               "name": "cancel-button-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_CANCEL_LABEL",
               "fieldName": "cancelButtonLabel"
             },

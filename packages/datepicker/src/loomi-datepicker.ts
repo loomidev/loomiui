@@ -22,6 +22,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -70,12 +71,17 @@ const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
  * panel) or `inline` (calendar always visible, no triggering input). Locale-aware
  * month and weekday names. Form-associated: submits ISO `yyyy-mm-dd` date(s) under `name`,
  * like a native `<input type="date">`, whatever `format` displays.
- * `selected-value`/`min-date`/`max-date` are parsed as ISO `yyyy-mm-dd`.
+ * `value`/`min-date`/`max-date` are parsed as ISO `yyyy-mm-dd`.
  *
+ * @attr value - Initial date as ISO `yyyy-mm-dd`, or `"start - end"` with `range`. Same as
+ *   `<input value>`: sets the date the field starts with (and resets to). The `value`
+ *   property reads and writes the current date.
+ * @attr selected-value - Deprecated alias for the `value` attribute.
  * @csspart input - The text showing the picked date (or the placeholder) inside the field.
  *
  * @fires input - Fired when the user picks a date, after `value` has updated (composed).
  * @fires change - `detail: { value, dates }` when the user picks a date (composed).
+ * @cssprop --loomi-datepicker-z-index - Stacking order of the calendar popover.
  */
 @customElement("loomi-datepicker")
 export class LoomiDatepicker extends LoomiElement {
@@ -85,6 +91,21 @@ export class LoomiDatepicker extends LoomiElement {
     fieldLabelStyles,
     componentStyles,
   );
+
+  // `value` is a getter/setter (the live date), so its attribute can't be a Lit
+  // property too. Observe it by hand and route it into `selectedValue`, the same state
+  // the deprecated `selected-value` attribute sets.
+  static override get observedAttributes(): string[] {
+    return [...super.observedAttributes, "value"];
+  }
+
+  override attributeChangedCallback(name: string, old: string | null, next: string | null): void {
+    if (name === "value") {
+      this.selectedValue = next ?? "";
+      return;
+    }
+    super.attributeChangedCallback(name, old, next);
+  }
 
   /** Size names this component supports, from the canonical `LoomiSize` scale — shared by every form control. */
   static readonly supportedSizes = { size: LOOMI_CONTROL_SIZES } satisfies LoomiSizeSupport;
@@ -102,17 +123,18 @@ export class LoomiDatepicker extends LoomiElement {
   @property({ reflect: true }) name = "";
   /** `popup` (input + panel) or `inline`. Attribute is `dp-style` (`style` is reserved). */
   @property({ attribute: "dp-style" }) dpStyle: LoomiDatepickerStyle = "popup";
-  @property({ type: Boolean }) range = false;
+  @property({ converter: booleanAttribute }) range = false;
+  /** @deprecated Use the `value` attribute or property. */
   @property({ attribute: "selected-value" }) selectedValue = "";
   @property({ attribute: "min-date" }) minDate = "";
   @property({ attribute: "max-date" }) maxDate = "";
   @property() format: LoomiDateFormat = "yyyy-mm-dd";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property({ reflect: true }) label = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiTextFieldLabelPosition = "default";
   @property() locale = "";
-  @property({ type: Boolean }) required = false;
+  @property({ converter: booleanAttribute }) required = false;
   @property({ attribute: "week-starts" }) weekStarts: "sunday" | "monday" = "sunday";
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";

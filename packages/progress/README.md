@@ -241,7 +241,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `value`       | `0`        | Optional value included in `loomi-progress-step-select` events.   |
 | `active`      | `false`    | Marks this step current, same as `state="current"`. _(boolean)_   |
 | `completed`   | `false`    | Marks this step complete, same as `state="complete"`. _(boolean)_ |
-| `error`       | `false`    | Marks this step errored, same as `state="error"`. _(boolean)_     |
+| `invalid`     | `false`    | Marks this step errored, same as `state="error"`. _(boolean)_     |
 | `disabled`    | `false`    | Prevents selection. _(boolean)_                                   |
 | `clickable`   | `false`    | Renders a selectable button when not using `href`. _(boolean)_    |
 | `hide-index`  | `false`    | Hides the step number in incomplete markers. _(boolean)_          |

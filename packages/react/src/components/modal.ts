@@ -7,10 +7,10 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/modal";
 
 export const Modal: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-modal"], "onOpen" | "onClose" | "onOk"> & {
-    onOpen?: (e: LoomiModalEventMap["open"]) => void;
-    onClose?: (e: LoomiModalEventMap["close"]) => void;
-    onOk?: (e: LoomiModalEventMap["ok"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-modal"], "onLoomiOpen" | "onLoomiClose" | "onLoomiOk"> & {
+    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
+    onLoomiClose?: (e: LoomiModalEventMap["loomi-close"]) => void;
+    onLoomiOk?: (e: LoomiModalEventMap["loomi-ok"]) => void;
     iconSource?: JSX.IntrinsicElements["loomi-modal"]["icon-source"];
     okButtonLabel?: JSX.IntrinsicElements["loomi-modal"]["ok-button-label"];
     cancelButtonLabel?: JSX.IntrinsicElements["loomi-modal"]["cancel-button-label"];
@@ -25,7 +25,7 @@ export const Modal: ForwardRefExoticComponent<
   }
 > = createComponent(
   "loomi-modal",
-  { open: "onOpen", close: "onClose", ok: "onOk" },
+  { "loomi-open": "onLoomiOpen", "loomi-close": "onLoomiClose", "loomi-ok": "onLoomiOk" },
   {
     iconSource: "icon-source",
     okButtonLabel: "ok-button-label",
@@ -40,10 +40,10 @@ export const Modal: ForwardRefExoticComponent<
     blurSize: "blur-size",
   },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-modal"], "onOpen" | "onClose" | "onOk"> & {
-    onOpen?: (e: LoomiModalEventMap["open"]) => void;
-    onClose?: (e: LoomiModalEventMap["close"]) => void;
-    onOk?: (e: LoomiModalEventMap["ok"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-modal"], "onLoomiOpen" | "onLoomiClose" | "onLoomiOk"> & {
+    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
+    onLoomiClose?: (e: LoomiModalEventMap["loomi-close"]) => void;
+    onLoomiOk?: (e: LoomiModalEventMap["loomi-ok"]) => void;
     iconSource?: JSX.IntrinsicElements["loomi-modal"]["icon-source"];
     okButtonLabel?: JSX.IntrinsicElements["loomi-modal"]["ok-button-label"];
     cancelButtonLabel?: JSX.IntrinsicElements["loomi-modal"]["cancel-button-label"];

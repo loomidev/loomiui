@@ -29,6 +29,10 @@
             {
               "description": "Minimum trigger width when not compact. Defaults to `min(14rem, 100vw)`; set `0` to let the name truncate in a tight container.",
               "name": "--loomi-profile-menu-min-width"
+            },
+            {
+              "description": "Corner radius of the trigger and its menu.",
+              "name": "--loomi-profile-menu-radius"
             }
           ],
           "cssParts": [

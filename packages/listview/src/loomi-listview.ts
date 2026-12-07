@@ -1,6 +1,6 @@
 import { html, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 /**
@@ -11,8 +11,8 @@ import { componentStyles } from "./generated/styles.css.js";
 export class LoomiListviewItem extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean, reflect: true }) compact = false;
-  @property({ type: Boolean, attribute: "as-flex", reflect: true }) asFlex = false;
+  @property({ converter: booleanAttribute, reflect: true }) compact = false;
+  @property({ converter: booleanAttribute, attribute: "as-flex", reflect: true }) asFlex = false;
 
   override render(): TemplateResult {
     return html`<div class="loomi-li" role="listitem"><slot></slot></div>`;
@@ -27,8 +27,8 @@ export class LoomiListviewItem extends LoomiElement {
 export class LoomiListview extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean, reflect: true }) transparent = false;
-  @property({ type: Boolean, reflect: true }) compact = false;
+  @property({ converter: booleanAttribute, reflect: true }) transparent = false;
+  @property({ converter: booleanAttribute, reflect: true }) compact = false;
 
   private sync = (): void => {
     this.querySelectorAll("loomi-listview-item").forEach((item) => {

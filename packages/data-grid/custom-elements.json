@@ -9,7 +9,7 @@
         {
           "kind": "variable",
           "name": "dataGridStyles",
-          "default": "css` :host { --loomi-data-grid-border: var(--loomi-surface-border, var(--_loomi-surface-border-default, #d9dee3)); --loomi-data-grid-border-subtle: var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, #edf0f2)); --loomi-data-grid-muted: var(--loomi-text-muted, var(--_loomi-text-muted-default, #62717d)); --loomi-data-grid-faint: var(--loomi-text-faint, var(--_loomi-text-faint-default, #8a97a3)); --loomi-data-grid-surface: var(--loomi-surface, var(--_loomi-surface-default)); --loomi-data-grid-surface-muted: var(--loomi-surface-muted, var(--_loomi-surface-muted-default, #f6f8fa)); --loomi-data-grid-surface-hover: var(--loomi-surface-hover, var(--_loomi-surface-hover-default, #f9fbfc)); --loomi-data-grid-text: var(--loomi-text, var(--_loomi-text-default, #172026)); --loomi-data-grid-text-secondary: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, #33424f)); --loomi-data-grid-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb)); --loomi-data-grid-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)); --loomi-data-grid-accent-soft: var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe)); --loomi-data-grid-accent-softer: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)); --loomi-data-grid-heading-bg: var(--loomi-surface-muted, var(--_loomi-surface-muted-default, #f8f7f4)); --loomi-data-grid-divider: var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, #f3f0ec)); display: block; color: var(--loomi-data-grid-text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } /* :host-context(.dark) has no Firefox support (see AGENTS.md) — the component watches .dark on <html> in JS instead and reflects it as this class on itself. */ :host(.is-dark) { --loomi-data-grid-heading-bg: var(--loomi-data-grid-surface-muted); --loomi-data-grid-divider: var(--loomi-data-grid-border-subtle); } .shell { overflow: hidden; border: 1px solid var(--loomi-data-grid-border); border-radius: 8px; background: var(--loomi-data-grid-surface); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.09); } .toolbar, .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-bottom: 1px solid var(--loomi-data-grid-border); background: var(--loomi-data-grid-surface); } .toolbar:empty { display: none; } .footer { border-top: 1px solid var(--loomi-data-grid-border); border-bottom: 0; } .toolbar-group, .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } input, select, button { min-height: 34px; border: 1px solid var(--loomi-data-grid-border); border-radius: 6px; background: var(--loomi-data-grid-surface); color: inherit; font: inherit; } input, select { padding: 0 10px; } /* iOS Safari zooms on focus below 16px; floor the type on touch devices. */ @media (pointer: coarse) { input:not([type=\"checkbox\"]), select { font-size: max(var(--loomi-control-touch-font-size, 1rem), 1em); } } button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; cursor: pointer; } button:hover { border-color: var(--loomi-data-grid-accent); } button[disabled] { cursor: not-allowed; opacity: 0.5; } .selection-count { min-height: 28px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--loomi-data-grid-accent-soft); color: var(--loomi-data-grid-accent-strong); padding: 0 10px; font-size: 12px; font-weight: 600; } .saved-view-picker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; } .saved-view-label { color: var(--loomi-data-grid-muted); font-weight: 600; } .grid-wrap { overflow: auto; position: relative; } table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 14px; table-layout: fixed; } th, td { border-bottom: 1px solid var(--loomi-data-grid-divider); padding: 8px 10px; text-align: left; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :host([density=\"compact\"]) th, :host([density=\"compact\"]) td { padding: 6px 8px; } :host([density=\"spacious\"]) th, :host([density=\"spacious\"]) td { padding: 16px; } th { position: relative; background: var(--loomi-data-grid-heading-bg); color: var(--loomi-data-grid-text-secondary); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; user-select: none; } :host([sticky-header]) th { position: sticky; top: 0; z-index: 5; } .pin-select-column, .pinned-start, .pinned-end { position: sticky; z-index: 4; background: var(--loomi-data-grid-surface); } tbody tr:hover .pin-select-column, tbody tr:hover .pinned-start, tbody tr:hover .pinned-end { background: var(--loomi-data-grid-surface-hover); } tbody tr[data-selected=\"true\"] .pin-select-column, tbody tr[data-selected=\"true\"] .pinned-start, tbody tr[data-selected=\"true\"] .pinned-end { background: var(--loomi-data-grid-accent-softer); } tbody tr.loomi-grid-row-group .pin-select-column, tbody tr.loomi-grid-row-group .pinned-start, tbody tr.loomi-grid-row-group .pinned-end { background: var(--loomi-data-grid-surface-muted); } th.pin-select-column, th.pinned-start, th.pinned-end { z-index: 7; background: var(--loomi-data-grid-heading-bg); } .pin-select-column { left: 0; width: 42px; min-width: 42px; max-width: 42px; text-align: center; overflow: visible; text-overflow: clip; } .pin-edge-start { box-shadow: 1px 0 0 var(--loomi-data-grid-border); } .pin-edge-end { box-shadow: -1px 0 0 var(--loomi-data-grid-border); } .th-content { display: flex; align-items: center; gap: 6px; width: 100%; overflow: hidden; } .sort-button { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; min-height: 0; overflow: hidden; text-overflow: ellipsis; } .sort-button:focus-visible { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: 2px; } .sort-indicator { font-size: 10px; opacity: 0.8; } .column-filter { display: block; margin-top: 6px; width: 100%; min-height: 26px; font-size: 12px; font-weight: 400; text-transform: none; } .resize-handle { position: absolute; top: 0; right: -4px; width: 8px; height: 100%; cursor: col-resize; z-index: 6; touch-action: none; } .resize-handle::after { content: \"\"; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; } .resize-handle:hover::after, .resize-handle.resizing::after { background: var(--loomi-data-grid-accent); } tbody tr { cursor: default; } tbody tr:hover { background: var(--loomi-data-grid-surface-hover); } tbody tr[data-selected=\"true\"] { background: var(--loomi-data-grid-accent-softer); } tbody tr.loomi-grid-row-group { background: var(--loomi-data-grid-surface-muted); font-weight: 600; } tbody tr.loomi-grid-row-group:hover { background: var(--loomi-data-grid-surface-muted); } .group-toggle { all: unset; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; cursor: pointer; border-radius: 4px; } .group-toggle:hover { background: var(--loomi-data-grid-accent-soft); } .tree-indent { display: inline-block; } td.align-center, th .align-center { text-align: center; } td.align-end, th .align-end { text-align: right; } td[data-active-cell=\"true\"] { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: -2px; } td.loomi-grid-cell-selected { background: var(--loomi-data-grid-accent-softer); outline: 1px solid var(--loomi-data-grid-accent); outline-offset: -1px; } td.loomi-grid-cell-editing { padding: 4px; } td.loomi-grid-cell-editing input { width: 100%; min-height: 28px; } td.loomi-grid-cell-always { padding: 0; } td.loomi-grid-cell-always input { display: block; box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; outline: none; } td.loomi-grid-cell-always input::placeholder { color: var(--loomi-data-grid-faint); } td.loomi-grid-cell-always input.is-invalid { background: var(--loomi-data-grid-invalid-bg, rgba(220, 38, 38, 0.08)); box-shadow: inset 0 -2px 0 var(--loomi-data-grid-invalid-color, #dc2626); } td.loomi-grid-cell-always:focus-within { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: -2px; background: var(--loomi-data-grid-accent-softer); } .empty, .loading { padding: 48px 24px; text-align: center; color: var(--loomi-data-grid-muted); } .empty strong, .loading strong { display: block; margin-bottom: 4px; color: var(--loomi-data-grid-text); font-size: 16px; } .row-count { color: var(--loomi-data-grid-muted); font-size: 13px; } .below-table { border-top: 1px solid var(--loomi-data-grid-border); padding: 12px; } .virtual-spacer { padding: 0 !important; border: 0 !important; height: var(--loomi-data-grid-spacer-height, 0px); } @media (max-width: 768px) { .toolbar, .footer { flex-direction: column; align-items: stretch; } .toolbar-group, .pagination { width: 100%; } .grid-wrap { -webkit-overflow-scrolling: touch; } } `"
+          "default": "css` :host { --loomi-data-grid-border: var(--loomi-surface-border, var(--_loomi-surface-border-default, #d9dee3)); --loomi-data-grid-border-subtle: var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, #edf0f2)); --loomi-data-grid-muted: var(--loomi-text-muted, var(--_loomi-text-muted-default, #62717d)); --loomi-data-grid-faint: var(--loomi-text-faint, var(--_loomi-text-faint-default, #8a97a3)); --loomi-data-grid-surface: var(--loomi-surface, var(--_loomi-surface-default)); --loomi-data-grid-surface-muted: var(--loomi-surface-muted, var(--_loomi-surface-muted-default, #f6f8fa)); --loomi-data-grid-surface-hover: var(--loomi-surface-hover, var(--_loomi-surface-hover-default, #f9fbfc)); --loomi-data-grid-text: var(--loomi-text, var(--_loomi-text-default, #172026)); --loomi-data-grid-text-secondary: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, #33424f)); --loomi-data-grid-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb)); --loomi-data-grid-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)); --loomi-data-grid-accent-soft: var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe)); --loomi-data-grid-accent-softer: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)); --loomi-data-grid-heading-bg: var(--loomi-surface-muted, var(--_loomi-surface-muted-default, #f8f7f4)); --loomi-data-grid-divider: var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, #f3f0ec)); display: block; color: var(--loomi-data-grid-text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } /* :host-context(.dark) has no Firefox support (see AGENTS.md) — the component watches .dark on <html> in JS instead and reflects it as this class on itself. */ :host(.is-dark) { --loomi-data-grid-heading-bg: var(--loomi-data-grid-surface-muted); --loomi-data-grid-divider: var(--loomi-data-grid-border-subtle); } .shell { overflow: hidden; border: 1px solid var(--loomi-data-grid-border); border-radius: 8px; background: var(--loomi-data-grid-surface); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.09); } .toolbar, .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-bottom: 1px solid var(--loomi-data-grid-border); background: var(--loomi-data-grid-surface); } .toolbar:empty { display: none; } .footer { border-top: 1px solid var(--loomi-data-grid-border); border-bottom: 0; } .toolbar-group, .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } input, select, button { min-height: 34px; border: 1px solid var(--loomi-data-grid-border); border-radius: 6px; background: var(--loomi-data-grid-surface); color: inherit; font: inherit; } input, select { padding: 0 10px; } /* iOS Safari zooms on focus below 16px; floor the type on touch devices. */ @media (pointer: coarse) { input:not([type=\"checkbox\"]), select { font-size: max(var(--loomi-control-touch-font-size, 1rem), 1em); } } button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; cursor: pointer; } button:hover { border-color: var(--loomi-data-grid-accent); } button[disabled] { cursor: not-allowed; opacity: 0.5; } .selection-count { min-height: 28px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--loomi-data-grid-accent-soft); color: var(--loomi-data-grid-accent-strong); padding: 0 10px; font-size: 12px; font-weight: 600; } .saved-view-picker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; } .saved-view-label { color: var(--loomi-data-grid-muted); font-weight: 600; } .grid-wrap { overflow: auto; position: relative; } table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 14px; table-layout: fixed; } td a { color: var(--loomi-data-grid-link-color, var(--loomi-primary-600, var(--_loomi-primary-600-default))); } td a.row-link { color: inherit; text-decoration: none; } td a.row-link:hover { text-decoration: underline; } tbody tr:has(a.row-link) { cursor: pointer; } th, td { border-bottom: 1px solid var(--loomi-data-grid-divider); padding: 8px 10px; text-align: left; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } :host([density=\"compact\"]) th, :host([density=\"compact\"]) td { padding: 6px 8px; } :host([density=\"spacious\"]) th, :host([density=\"spacious\"]) td { padding: 16px; } th { position: relative; background: var(--loomi-data-grid-heading-bg); color: var(--loomi-data-grid-text-secondary); font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; user-select: none; } :host([sticky-header]) th { position: sticky; top: 0; z-index: 5; } .pin-select-column, .pinned-start, .pinned-end { position: sticky; z-index: 4; background: var(--loomi-data-grid-surface); } tbody tr:hover .pin-select-column, tbody tr:hover .pinned-start, tbody tr:hover .pinned-end { background: var(--loomi-data-grid-surface-hover); } tbody tr[data-selected=\"true\"] .pin-select-column, tbody tr[data-selected=\"true\"] .pinned-start, tbody tr[data-selected=\"true\"] .pinned-end { background: var(--loomi-data-grid-accent-softer); } tbody tr.loomi-grid-row-group .pin-select-column, tbody tr.loomi-grid-row-group .pinned-start, tbody tr.loomi-grid-row-group .pinned-end { background: var(--loomi-data-grid-surface-muted); } th.pin-select-column, th.pinned-start, th.pinned-end { z-index: 7; background: var(--loomi-data-grid-heading-bg); } .pin-select-column { left: 0; width: 42px; min-width: 42px; max-width: 42px; text-align: center; overflow: visible; text-overflow: clip; } .pin-edge-start { box-shadow: 1px 0 0 var(--loomi-data-grid-border); } .pin-edge-end { box-shadow: -1px 0 0 var(--loomi-data-grid-border); } .th-content { display: flex; align-items: center; gap: 6px; width: 100%; overflow: hidden; } .sort-button { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; min-height: 0; overflow: hidden; text-overflow: ellipsis; } .sort-button:focus-visible { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: 2px; } .sort-indicator { font-size: 10px; opacity: 0.8; } .column-filter { display: block; margin-top: 6px; width: 100%; min-height: 26px; font-size: 12px; font-weight: 400; text-transform: none; } .resize-handle { position: absolute; top: 0; right: -4px; width: 8px; height: 100%; cursor: col-resize; z-index: 6; touch-action: none; } .resize-handle::after { content: \"\"; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; } .resize-handle:hover::after, .resize-handle.resizing::after { background: var(--loomi-data-grid-accent); } tbody tr { cursor: default; } tbody tr:hover { background: var(--loomi-data-grid-surface-hover); } tbody tr[data-selected=\"true\"] { background: var(--loomi-data-grid-accent-softer); } tbody tr.loomi-grid-row-group { background: var(--loomi-data-grid-surface-muted); font-weight: 600; } tbody tr.loomi-grid-row-group:hover { background: var(--loomi-data-grid-surface-muted); } .group-toggle { all: unset; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; cursor: pointer; border-radius: 4px; } .group-toggle:hover { background: var(--loomi-data-grid-accent-soft); } .tree-indent { display: inline-block; } td.align-center, th .align-center { text-align: center; } td.align-end, th .align-end { text-align: right; } td[data-active-cell=\"true\"] { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: -2px; } td.loomi-grid-cell-selected { background: var(--loomi-data-grid-accent-softer); outline: 1px solid var(--loomi-data-grid-accent); outline-offset: -1px; } td.loomi-grid-cell-editing { padding: 4px; } td.loomi-grid-cell-editing input { width: 100%; min-height: 28px; } td.loomi-grid-cell-always { padding: 0; } td.loomi-grid-cell-always input { display: block; box-sizing: border-box; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; text-align: inherit; outline: none; } td.loomi-grid-cell-always input::placeholder { color: var(--loomi-data-grid-faint); } td.loomi-grid-cell-always input.is-invalid { background: var(--loomi-data-grid-invalid-bg, rgba(220, 38, 38, 0.08)); box-shadow: inset 0 -2px 0 var(--loomi-data-grid-invalid-color, #dc2626); } td.loomi-grid-cell-always:focus-within { outline: 2px solid var(--loomi-data-grid-accent); outline-offset: -2px; background: var(--loomi-data-grid-accent-softer); } .empty, .loading { padding: 48px 24px; text-align: center; color: var(--loomi-data-grid-muted); } .empty strong, .loading strong { display: block; margin-bottom: 4px; color: var(--loomi-data-grid-text); font-size: 16px; } .row-count { color: var(--loomi-data-grid-muted); font-size: 13px; } .below-table { border-top: 1px solid var(--loomi-data-grid-border); padding: 12px; } .virtual-spacer { padding: 0 !important; border: 0 !important; height: var(--loomi-data-grid-spacer-height, 0px); } @media (max-width: 768px) { .toolbar, .footer { flex-direction: column; align-items: stretch; } .toolbar-group, .pagination { width: 100%; } .grid-wrap { -webkit-overflow-scrolling: touch; } } `"
         }
       ],
       "exports": [
@@ -840,6 +840,10 @@
           "name": "LoomiDataGrid",
           "cssProperties": [
             {
+              "description": "Colour of links inside cells (defaults to primary-600).",
+              "name": "--loomi-data-grid-link-color"
+            },
+            {
               "description": "Underline colour of an invalid always-open input.",
               "name": "--loomi-data-grid-invalid-color",
               "default": "#dc2626"
@@ -848,9 +852,81 @@
               "description": "Background of an invalid always-open input.",
               "name": "--loomi-data-grid-invalid-bg",
               "default": "rgba(220, 38, 38, 0.08)"
+            },
+            {
+              "description": "Accent colour for selected rows, the active cell and checkboxes.",
+              "name": "--loomi-data-grid-accent"
+            },
+            {
+              "description": "Light accent tint for the selection count badge.",
+              "name": "--loomi-data-grid-accent-soft"
+            },
+            {
+              "description": "Lightest accent tint, used as the background of selected rows.",
+              "name": "--loomi-data-grid-accent-softer"
+            },
+            {
+              "description": "Dark accent shade for text on accent tints.",
+              "name": "--loomi-data-grid-accent-strong"
+            },
+            {
+              "description": "Colour of the grid's outer border.",
+              "name": "--loomi-data-grid-border"
+            },
+            {
+              "description": "Colour of the lighter inner borders.",
+              "name": "--loomi-data-grid-border-subtle"
+            },
+            {
+              "description": "Colour of the line between rows.",
+              "name": "--loomi-data-grid-divider"
+            },
+            {
+              "description": "Placeholder colour in always-editable cells.",
+              "name": "--loomi-data-grid-faint"
+            },
+            {
+              "description": "Background of the header row.",
+              "name": "--loomi-data-grid-heading-bg"
+            },
+            {
+              "description": "Text colour for secondary labels such as saved-view names and the loading message.",
+              "name": "--loomi-data-grid-muted"
+            },
+            {
+              "description": "Main background colour.",
+              "name": "--loomi-data-grid-surface"
+            },
+            {
+              "description": "Background of a hovered row.",
+              "name": "--loomi-data-grid-surface-hover"
+            },
+            {
+              "description": "Muted background for group rows; also the header background in dark mode.",
+              "name": "--loomi-data-grid-surface-muted"
+            },
+            {
+              "description": "Primary text colour.",
+              "name": "--loomi-data-grid-text"
+            },
+            {
+              "description": "Text colour of the header labels.",
+              "name": "--loomi-data-grid-text-secondary"
             }
           ],
           "cssParts": [
+            {
+              "description": "Each body row (`<tr>`).",
+              "name": "row"
+            },
+            {
+              "description": "Each body cell (`<td>`).",
+              "name": "cell"
+            },
+            {
+              "description": "The link `rowHref` puts in each row's first cell.",
+              "name": "row-link"
+            },
             {
               "description": "The always-open input of an editable cell (`inlineEditingModule({ mode: \"always\" })`).",
               "name": "cell-input"
@@ -910,6 +986,25 @@
             },
             {
               "kind": "field",
+              "name": "rowHref",
+              "privacy": "public",
+              "type": {
+                "text": "(row: TRecord) => string | undefined | undefined"
+              },
+              "description": "Make each row a link: return its URL (or nothing for a row that isn't one). The first\ncell renders a real `<a href>`, so middle-click, Cmd/Ctrl-click and \"open in new tab\"\nwork; a click anywhere else on the row follows it too."
+            },
+            {
+              "kind": "field",
+              "name": "followingRowLink",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Set while the grid clicks a row link itself, so that click isn't reported twice."
+            },
+            {
+              "kind": "field",
               "name": "density",
               "privacy": "public",
               "type": {
@@ -923,21 +1018,21 @@
               "kind": "field",
               "name": "emptyTitle",
               "privacy": "public",
-              "default": "\"No rows found\"",
-              "attribute": "empty-title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No rows found\"",
+              "attribute": "empty-title"
             },
             {
               "kind": "field",
               "name": "emptyDescription",
               "privacy": "public",
-              "default": "\"Try changing the filters or search term.\"",
-              "attribute": "empty-description",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Try changing the filters or search term.\"",
+              "attribute": "empty-description"
             },
             {
               "kind": "field",
@@ -979,6 +1074,17 @@
               },
               "default": "10",
               "attribute": "page-size"
+            },
+            {
+              "kind": "field",
+              "name": "pageSizeOptions",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[10, 25, 50, 100]",
+              "description": "Choices in the rows-per-page select. Attribute form: comma-separated, e.g. `page-size-options=\"20,40,80\"`. The current `page-size` is always included.",
+              "attribute": "page-size-options"
             },
             {
               "kind": "field",
@@ -1722,6 +1828,92 @@
                   "type": {
                     "text": "string"
                   }
+                },
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "\"pointer\" | \"keyboard\""
+                  }
+                },
+                {
+                  "name": "modifiers",
+                  "default": "{}",
+                  "type": {
+                    "text": "{ newTab?: boolean }"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isInteractiveTarget",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ],
+              "description": "True when the click landed on something that handles clicks itself (a link, a button, a field)."
+            },
+            {
+              "kind": "method",
+              "name": "handleRowClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "TRecord"
+                  }
+                },
+                {
+                  "name": "rowKeyValue",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "handleRowAuxClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "TRecord"
+                  }
                 }
               ]
             },
@@ -2027,7 +2219,7 @@
               "name": "loomi-selection-change"
             },
             {
-              "description": "`detail: { row, rowKey }` when a row action is triggered.",
+              "description": "`detail: { row, rowKey, source, href? }` when a row is clicked or Enter is pressed on a cell. Cancelable: `preventDefault()` stops the grid following `href`.",
               "name": "loomi-row-action"
             },
             {
@@ -2070,11 +2262,17 @@
             },
             {
               "name": "empty-title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_TITLE",
               "fieldName": "emptyTitle"
             },
             {
               "name": "empty-description",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_DESCRIPTION",
               "fieldName": "emptyDescription"
             },
@@ -2110,6 +2308,15 @@
               },
               "default": "DEFAULT_PAGE_SIZE",
               "fieldName": "pageSize"
+            },
+            {
+              "name": "page-size-options",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[10, 25, 50, 100]",
+              "description": "Choices in the rows-per-page select. Attribute form: comma-separated, e.g. `page-size-options=\"20,40,80\"`. The current `page-size` is always included.",
+              "fieldName": "pageSizeOptions"
             },
             {
               "name": "total-rows",
@@ -2158,22 +2365,6 @@
               },
               "default": "true",
               "fieldName": "stickyHeader"
-            },
-            {
-              "name": "_activeCell",
-              "type": {
-                "text": "DataGridActiveCell | null"
-              },
-              "default": "null",
-              "fieldName": "_activeCell"
-            },
-            {
-              "name": "_resizingKey",
-              "type": {
-                "text": "string | null"
-              },
-              "default": "null",
-              "fieldName": "_resizingKey"
             }
           ],
           "superclass": {
@@ -2182,6 +2373,10 @@
           },
           "tagName": "loomi-data-grid",
           "customElement": true
+        },
+        {
+          "kind": "variable",
+          "name": "href"
         },
         {
           "kind": "variable",

@@ -21,11 +21,13 @@
   ],
   "sideEffects": [
     "./dist/all.js",
-    "./dist/generated/sources/*.js"
+    "./dist/generated/sources/*.js",
+    "./dist/server.js"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "node": "./dist/server.js",
       "import": "./dist/index.js"
     },
     "./all": {

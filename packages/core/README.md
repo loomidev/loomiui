@@ -137,7 +137,7 @@ framework-specific code in the library.
 | `<loomi-select>`                     | `value`   | Selected value; comma-joined when `multiple` (also `values: string[]`)                                        | On each pick                                |
 | `<loomi-checkcards>`                 | `value`   | Selected card values, comma-joined (also `values: string[]`)                                                  | On each card click                          |
 | `<loomi-datepicker>`                 | `value`   | ISO `yyyy-mm-dd` whatever `format` shows (`displayValue` has the shown text); range as `start - end`          | On each day picked                          |
-| `<loomi-timepicker>`                 | `value`   | `h:mmAM`/`h:mmPM`, or `hh:mm` with `format="24"`; setting accepts either                                      | When a pick completes a new time            |
+| `<loomi-timepicker>`                 | `value`   | `h:mmAM`/`h:mmPM`, or `hh:mm` with `hour-format="24"`; setting accepts either                                 | When a pick completes a new time            |
 | `<loomi-slider>`                     | `value`   | Number as a string, range as `start - end`                                                                    | On releasing a handle, or a keyboard step   |
 | `<loomi-filepicker>`                 | `value`   | `C:\fakepath\<name>` of the first file, plus `files` (`FileList`) and `type` (`"file"`); only `""` can be set | When files are added or removed             |
 | `<loomi-checkbox>`, `<loomi-toggle>` | `checked` | Submits `value` (default `"on"`) when checked                                                                 | On each toggle                              |
@@ -189,6 +189,25 @@ Every form control also behaves like a native field in these ways, through `Loom
   It renders the message as `part="error"`, sets `aria-invalid`/`aria-describedby` on the
   control's focusable element, sets a `customError` validity, adds the `error` custom state
   (`:host(:state(error))`), and clears when the control fires `input` or `change`.
+
+## Links and client-side routing
+
+Every component that renders or follows a link (`<loomi-card url>`, `<loomi-side-nav-item href>`,
+`<loomi-tab url>`, `<loomi-button href>`, breadcrumb, pagination, statistic, data-grid
+`rowHref`, the command palette, …) fires `loomi-navigate` before following a same-origin link.
+The event bubbles, is composed and is cancelable, with `detail: { href, originalEvent }`.
+A router takes over with one listener, in any framework:
+
+```js
+document.addEventListener("loomi-navigate", (event) => {
+  event.preventDefault();
+  router.push(event.detail.href);
+});
+```
+
+Cmd/Ctrl/Shift/Alt and middle clicks, `target="_blank"`, `download` links and links to other
+origins or schemes (`mailto:`, `tel:`) are left to the browser and fire nothing. Components that
+navigate from script use `loomiNavigate(host, href)` from `@loomidev/core`, which does the same.
 
 ## Exports
 

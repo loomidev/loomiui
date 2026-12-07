@@ -9,6 +9,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -47,16 +48,17 @@ export class LoomiProgressBar extends LoomiElement {
   @property() locale = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
   @property() shade: "faint" | "dark" = "faint";
-  @property({ type: Boolean, attribute: "show-percentage-label" }) showLabel = false;
-  @property({ type: Boolean, attribute: "show-percentage-tooltip" }) showTooltip = false;
+  @property({ converter: booleanAttribute, attribute: "show-percentage-label" }) showLabel = false;
+  @property({ converter: booleanAttribute, attribute: "show-percentage-tooltip" }) showTooltip =
+    false;
   @property({ attribute: "show-percentage-label-inline", converter: booleanAttributeConverter })
   inline = true;
   @property({ attribute: "percentage-label-position" }) labelPosition: LoomiProgressLabelPosition =
     "top-left";
   @property({ attribute: "percentage-prefix" }) prefix = "";
   @property({ attribute: "percentage-suffix" }) suffix = "";
-  @property({ type: Boolean }) striped = false;
-  @property({ type: Boolean }) animated = false;
+  @property({ converter: booleanAttribute }) striped = false;
+  @property({ converter: booleanAttribute }) animated = false;
 
   private get pct(): number {
     return Math.min(100, Math.max(0, this.percentage));
@@ -119,8 +121,8 @@ export class LoomiProgressCircle extends LoomiElement {
   @property() shade: "faint" | "dark" = "faint";
   /** Diameter: `tiny` | `small` | `regular` | `big` | `huge`, or a number of pixels. */
   @property() size: LoomiSize | number = "regular";
-  @property({ type: Boolean, attribute: "show-label" }) showLabel = false;
-  @property({ type: Boolean, attribute: "show-percent" }) showPercent = false;
+  @property({ converter: booleanAttribute, attribute: "show-label" }) showLabel = false;
+  @property({ converter: booleanAttribute, attribute: "show-percent" }) showPercent = false;
   @property({ type: Number, attribute: "circle-width" }) circleWidth = 10;
   /** Accessible name for the progress circle. Falls back to a translated "Progress". */
   @property() label = "";
@@ -268,13 +270,13 @@ export class LoomiProgressStep extends LoomiElement {
   @property() href = "";
   @property() state: LoomiProgressStepState = "upcoming";
   @property({ type: Number }) value = 0;
-  @property({ type: Boolean, reflect: true }) active = false;
-  @property({ type: Boolean, reflect: true }) completed = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) error = false;
-  @property({ type: Boolean, reflect: true }) clickable = false;
-  @property({ type: Boolean, reflect: true }) last = false;
-  @property({ type: Boolean, attribute: "hide-index" }) hideIndex = false;
+  @property({ converter: booleanAttribute, reflect: true }) active = false;
+  @property({ converter: booleanAttribute, reflect: true }) completed = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) clickable = false;
+  @property({ converter: booleanAttribute, reflect: true }) last = false;
+  @property({ converter: booleanAttribute, attribute: "hide-index" }) hideIndex = false;
   @property({ type: Number, attribute: "step-index" }) stepIndex = 0;
   @property({ reflect: true }) orientation: LoomiProgressStepsOrientation = "horizontal";
   @property() color: LoomiColor = "primary" as LoomiColor;
@@ -284,11 +286,12 @@ export class LoomiProgressStep extends LoomiElement {
   @property() locale = "";
 
   /** Whether this step body is hidden by an interactive group. */
-  @property({ type: Boolean }) contentHidden = false;
-  @property({ type: Boolean, reflect: true, attribute: "panel-layout" }) panelLayout = false;
+  @property({ attribute: false }) contentHidden = false;
+  @property({ converter: booleanAttribute, reflect: true, attribute: "panel-layout" }) panelLayout =
+    false;
 
   private get computedState(): LoomiProgressStepState {
-    if (this.error || this.state === "error") return "error";
+    if (this.invalid || this.state === "error") return "error";
     if (this.completed || this.state === "complete") return "complete";
     if (this.active || this.state === "current") return "current";
     return "upcoming";
@@ -303,7 +306,7 @@ export class LoomiProgressStep extends LoomiElement {
       event.preventDefault();
       return;
     }
-    if (this.parentElement instanceof LoomiProgressSteps && this.parentElement.interactive)
+    if (this.parentElement instanceof LoomiProgressSteps && this.parentElement.isInteractive)
       event.preventDefault();
     this.dispatchEvent(
       new CustomEvent("loomi-progress-step-select", {
@@ -412,12 +415,17 @@ export class LoomiProgressSteps extends LoomiElement {
   /** Marker size: `small` | `regular`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiProgressStepsVariant = "circle";
-  @property({ type: Boolean }) clickable = false;
+  @property({ converter: booleanAttribute }) clickable = false;
 
-  /** Selectable steps and current-step-only content. Default `true`; set `interactive="false"` to keep all step content visible and headers non-clickable. */
+  /**
+   * Selectable steps and current-step-only content. Default `true`, but it only takes
+   * effect when at least one step has slotted content: a bare status stepper ("step 2
+   * of 4") stays non-clickable with no empty panel. Set `interactive="false"` to keep all
+   * step content visible and headers non-clickable.
+   */
   @property({ converter: booleanAttributeConverter }) interactive = true;
   /** Check native and custom form controls before moving forward. */
-  @property({ type: Boolean }) validate = false;
+  @property({ converter: booleanAttribute }) validate = false;
   /** Optional synchronous or asynchronous forward-navigation validator. */
   @property({ attribute: false }) validateStep?: (
     step: LoomiProgressStep,
@@ -437,7 +445,7 @@ export class LoomiProgressSteps extends LoomiElement {
     this.navigating = true;
     try {
       if (next > current && source) {
-        if ((source.error && !this.validationErrors.has(source)) || source.state === "error")
+        if ((source.invalid && !this.validationErrors.has(source)) || source.state === "error")
           return false;
         let valid = true;
         if (this.validate) {
@@ -460,14 +468,14 @@ export class LoomiProgressSteps extends LoomiElement {
           return false;
         if (!valid) {
           this.validationErrors.add(source);
-          source.error = true;
+          source.invalid = true;
           return false;
         }
         if (this.validationErrors.has(source)) {
-          source.error = false;
+          source.invalid = false;
           this.validationErrors.delete(source);
         }
-        if (source.error || String(source.state) === "error") return false;
+        if (source.invalid || String(source.state) === "error") return false;
       }
       this.current = next;
       this.syncSteps();
@@ -482,7 +490,7 @@ export class LoomiProgressSteps extends LoomiElement {
     } catch {
       if (source && this.current === current) {
         this.validationErrors.add(source);
-        source.error = true;
+        source.invalid = true;
       }
       return false;
     } finally {
@@ -526,8 +534,23 @@ export class LoomiProgressSteps extends LoomiElement {
     );
   }
 
+  /** Whether a step has body content (non-whitespace text or an unslotted element). */
+  private static hasContent(step: LoomiProgressStep): boolean {
+    return Array.from(step.childNodes).some((node) =>
+      node.nodeType === Node.ELEMENT_NODE
+        ? !(node as Element).hasAttribute("slot")
+        : node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim(),
+    );
+  }
+
+  /** @internal `interactive`, unless no step has content to switch between. */
+  get isInteractive(): boolean {
+    return this.interactive && this.steps.some((step) => LoomiProgressSteps.hasContent(step));
+  }
+
   private syncSteps = (): void => {
     const steps = this.steps;
+    const interactive = this.isInteractive;
     steps.forEach((step, index) => {
       if (!this.seenSteps.has(step)) {
         this.seenSteps.add(step);
@@ -540,9 +563,9 @@ export class LoomiProgressSteps extends LoomiElement {
       step.orientation = this.orientation;
       step.size = this.size;
       step.variant = this.variant;
-      if (!step.hasAttribute("clickable")) step.clickable = this.clickable || this.interactive;
-      step.contentHidden = this.interactive && stepNumber !== this.current;
-      step.panelLayout = this.interactive && this.orientation === "horizontal";
+      if (!step.hasAttribute("clickable")) step.clickable = this.clickable || interactive;
+      step.contentHidden = interactive && stepNumber !== this.current;
+      step.panelLayout = interactive && this.orientation === "horizontal";
 
       if (!this.authoredState.has(step)) {
         step.completed = stepNumber < this.current;
@@ -553,7 +576,7 @@ export class LoomiProgressSteps extends LoomiElement {
   };
 
   private onStepSelect(event: Event): void {
-    if (!this.clickable && !this.interactive) return;
+    if (!this.clickable && !this.isInteractive) return;
     const step = event.target as LoomiProgressStep;
     if (!this.steps.includes(step)) return;
     event.stopPropagation();
@@ -570,7 +593,7 @@ export class LoomiProgressSteps extends LoomiElement {
 
   override render(): TemplateResult {
     return html`<div
-      class="loomi-steps ${this.orientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.interactive ? "panels" : ""}"
+      class="loomi-steps ${this.orientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.isInteractive ? "panels" : ""}"
       role="list"
       style=${accentVars(this.color) + `--step-count:${this.steps.length || 1};`}
       @loomi-progress-step-select=${this.onStepSelect}

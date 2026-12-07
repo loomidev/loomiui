@@ -1,6 +1,12 @@
 import { css, html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
-import { LoomiElement, loomiDefaultText, loomiStyles, loomiT } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiDefaultText,
+  loomiStyles,
+  loomiT,
+  booleanAttribute,
+} from "@loomidev/core";
 import type {
   FilterBuilderApplyDetail,
   FilterBuilderChangeDetail,
@@ -64,7 +70,7 @@ export class LoomiFilterBuilder extends LoomiElement {
     addLabel: { attribute: "add-label" },
     applyLabel: { attribute: "apply-label" },
     emptyLabel: { attribute: "empty-label" },
-    showApply: { attribute: "show-apply", type: Boolean, reflect: true },
+    showApply: { attribute: "show-apply", converter: booleanAttribute, reflect: true },
     locale: {},
   };
 
@@ -221,10 +227,10 @@ export class LoomiFilterBuilder extends LoomiElement {
   fields: FilterBuilderField[] = [];
   rules: FilterBuilderRule[] = [];
   logic: FilterBuilderLogic = "and";
-  title = DEFAULT_TITLE;
-  addLabel = DEFAULT_ADD_LABEL;
-  applyLabel = DEFAULT_APPLY_LABEL;
-  emptyLabel = DEFAULT_EMPTY_LABEL;
+  title: string = DEFAULT_TITLE;
+  addLabel: string = DEFAULT_ADD_LABEL;
+  applyLabel: string = DEFAULT_APPLY_LABEL;
+  emptyLabel: string = DEFAULT_EMPTY_LABEL;
   locale = "";
   showApply = true;
 

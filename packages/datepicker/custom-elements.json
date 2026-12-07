@@ -55,8 +55,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-datepicker>` — a calendar date picker (single or range). `popup` (input +\npanel) or `inline` (calendar always visible, no triggering input). Locale-aware\nmonth and weekday names. Form-associated: submits ISO `yyyy-mm-dd` date(s) under `name`,\nlike a native `<input type=\"date\">`, whatever `format` displays.\n`selected-value`/`min-date`/`max-date` are parsed as ISO `yyyy-mm-dd`.",
+          "description": "`<loomi-datepicker>` — a calendar date picker (single or range). `popup` (input +\npanel) or `inline` (calendar always visible, no triggering input). Locale-aware\nmonth and weekday names. Form-associated: submits ISO `yyyy-mm-dd` date(s) under `name`,\nlike a native `<input type=\"date\">`, whatever `format` displays.\n`value`/`min-date`/`max-date` are parsed as ISO `yyyy-mm-dd`.",
           "name": "LoomiDatepicker",
+          "cssProperties": [
+            {
+              "description": "Stacking order of the calendar popover.",
+              "name": "--loomi-datepicker-z-index"
+            }
+          ],
           "cssParts": [
             {
               "description": "The text showing the picked date (or the placeholder) inside the field.",
@@ -148,6 +154,7 @@
                 "text": "string"
               },
               "default": "\"\"",
+              "deprecated": "Use the `value` attribute or property.",
               "attribute": "selected-value"
             },
             {
@@ -180,11 +187,11 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"Select a date\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Select a date\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -718,6 +725,20 @@
           ],
           "attributes": [
             {
+              "name": "value",
+              "description": "Initial date as ISO `yyyy-mm-dd`, or `\"start - end\"` with `range`. Same as `<input value>`: sets the date the field starts with (and resets to). The `value` property reads and writes the current date."
+            },
+            {
+              "description": "Deprecated alias for the `value` attribute.",
+              "name": "selected-value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "deprecated": "Use the `value` attribute or property.",
+              "fieldName": "selectedValue"
+            },
+            {
               "name": "error",
               "type": {
                 "text": "string"
@@ -752,14 +773,6 @@
               "fieldName": "range"
             },
             {
-              "name": "selected-value",
-              "type": {
-                "text": "string"
-              },
-              "default": "\"\"",
-              "fieldName": "selectedValue"
-            },
-            {
               "name": "min-date",
               "type": {
                 "text": "string"
@@ -785,6 +798,9 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },

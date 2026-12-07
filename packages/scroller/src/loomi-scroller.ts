@@ -49,20 +49,20 @@ const scrollCountAttribute = {
  * @slot - Content items to scroll.
  * @fires loomi-scroller-item-click - A direct item or its seamless clone was clicked.
  * @fires loomi-scroll-complete - A finite `scroll-count` finished.
+ * @cssprop --loomi-scroller-gap - Space between consecutive items. Default: `2rem`.
  */
 @customElement("loomi-scroller")
 export class LoomiScroller extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
   /** Travel speed in pixels per second. */
-  @property({ type: Number }) speed = DEFAULT_SPEED;
+  @property({ type: Number }) speed: number = DEFAULT_SPEED;
 
   /** Physical direction in which the content moves. */
   @property({ reflect: true }) direction: LoomiScrollerDirection = "left";
 
   /** Pause the animation while the pointer is over the scroller. */
   @property({
-    type: Boolean,
     attribute: "pause-on-hover",
     reflect: true,
     converter: booleanAttribute,
@@ -75,7 +75,6 @@ export class LoomiScroller extends LoomiElement {
 
   /** Fade content into the leading and trailing viewport edges. */
   @property({
-    type: Boolean,
     attribute: "blurred-edges",
     reflect: true,
     converter: booleanAttribute,

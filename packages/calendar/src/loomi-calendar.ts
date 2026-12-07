@@ -187,6 +187,27 @@ interface SlotDragState {
  * is dispatched from a callback the analyzer cannot follow, so it is documented here.
  *
  * @fires loomi-reminder-create - `detail: { reminder }` when a reminder is created.
+ * @cssprop --loomi-calendar-accent - Accent colour for the selected day, today marker and primary buttons.
+ * @cssprop --loomi-calendar-accent-soft - Light accent tint for today in the mini calendar and for button hovers.
+ * @cssprop --loomi-calendar-accent-softer - Lightest accent tint, used for button hovers.
+ * @cssprop --loomi-calendar-accent-strong - Dark accent shade for text on accent tints.
+ * @cssprop --loomi-calendar-border - Colour of the main grid and panel borders.
+ * @cssprop --loomi-calendar-border-subtle - Colour of the lighter inner grid lines.
+ * @cssprop --loomi-calendar-hour-height - Height of one hour row in the day and week views.
+ * @cssprop --loomi-calendar-now - Colour of the current-time line.
+ * @cssprop --loomi-calendar-radius - Corner radius of the calendar, panels and dialogs.
+ * @cssprop --loomi-calendar-radius-sm - Corner radius of event chips, buttons and other small elements.
+ * @cssprop --loomi-calendar-resource-label-width - Width of the resource-name column in the resource view.
+ * @cssprop --loomi-calendar-shadow - Box shadow of the calendar container.
+ * @cssprop --loomi-calendar-surface - Main background colour.
+ * @cssprop --loomi-calendar-surface-hover - Background of hovered cells and buttons.
+ * @cssprop --loomi-calendar-surface-muted - Muted background for empty states and icon-button hovers.
+ * @cssprop --loomi-calendar-text - Primary text colour.
+ * @cssprop --loomi-calendar-text-faint - Text colour for the faintest labels, such as mini-calendar weekdays and days outside the month.
+ * @cssprop --loomi-calendar-text-muted - Text colour for secondary labels such as sidebar event times and empty states.
+ * @cssprop --loomi-calendar-text-secondary - Text colour for supporting text such as event descriptions.
+ * @cssprop --loomi-calendar-time-axis-width - Width of the hour-label column in the day and week views.
+ * @cssprop --loomi-calendar-transition - Duration and easing of hover and selection transitions.
  */
 @customElement("loomi-calendar")
 export class LoomiCalendar extends LoomiElement {
@@ -202,14 +223,13 @@ export class LoomiCalendar extends LoomiElement {
     timezone: { type: String },
     showTimezone: { attribute: "show-timezone", type: Boolean, converter: booleanAttribute },
     showWeekends: { attribute: "show-weekends", type: Boolean, converter: booleanAttribute },
-    show_weekends: { attribute: "show_weekends", type: Boolean, converter: booleanAttribute },
     editable: { type: Boolean, reflect: true, converter: booleanAttribute },
-    loading: { type: Boolean, reflect: true },
+    loading: { converter: booleanAttribute, reflect: true },
     startHour: { attribute: "start-hour", type: Number },
     endHour: { attribute: "end-hour", type: Number },
     slotMinutes: { attribute: "slot-minutes", type: Number },
-    showSidebar: { attribute: "show-sidebar", type: Boolean },
-    sidebarOpen: { attribute: "sidebar-open", type: Boolean, reflect: true },
+    showSidebar: { attribute: "show-sidebar", converter: booleanAttribute },
+    sidebarOpen: { attribute: "sidebar-open", converter: booleanAttribute, reflect: true },
     _dragState: { state: true },
     _slotDragState: { state: true },
     _miniCalendarDate: { state: true },
@@ -270,14 +290,6 @@ export class LoomiCalendar extends LoomiElement {
       this.requestUpdate();
     }
   };
-
-  get show_weekends() {
-    return this.showWeekends;
-  }
-
-  set show_weekends(value: boolean) {
-    this.showWeekends = value;
-  }
 
   private cleanupDarkWatch?: () => void;
 
@@ -545,9 +557,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleEventDraftSave}
-        @cancel=${this.handleCreateEventCancel}
-        @close=${this.handleCreateEventCancel}
+        @loomi-ok=${this.handleEventDraftSave}
+        @loomi-cancel=${this.handleCreateEventCancel}
+        @loomi-close=${this.handleCreateEventCancel}
       >
         <div class="event-form">
           <loomi-input
@@ -703,9 +715,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleReminderDraftSave}
-        @cancel=${this.handleReminderDraftCancel}
-        @close=${this.handleReminderDraftCancel}
+        @loomi-ok=${this.handleReminderDraftSave}
+        @loomi-cancel=${this.handleReminderDraftCancel}
+        @loomi-close=${this.handleReminderDraftCancel}
       >
         <div class="event-form">
           <loomi-input
@@ -789,9 +801,9 @@ export class LoomiCalendar extends LoomiElement {
         ?open=${true}
         .closeAfterAction=${false}
         style="--loomi-modal-z-index:2147480000"
-        @ok=${this.handleConfirmDeleteEvent}
-        @cancel=${this.handleDeleteEventCancel}
-        @close=${this.handleDeleteEventCancel}
+        @loomi-ok=${this.handleConfirmDeleteEvent}
+        @loomi-cancel=${this.handleDeleteEventCancel}
+        @loomi-close=${this.handleDeleteEventCancel}
       >
         <p class="delete-copy">Delete <strong>${name}</strong>?</p>
       </loomi-modal>

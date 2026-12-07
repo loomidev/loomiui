@@ -10,6 +10,7 @@ import {
   resolveLoomiSize,
   type LoomiSize,
   type LoomiSizeSupport,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
 import type { LoomiFilepicker } from "@loomidev/filepicker";
@@ -37,14 +38,14 @@ export class LoomiAvatar extends LoomiElement {
   @property() label = "";
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big` | `huge` | `omg`. */
   @property({ reflect: true }) size: LoomiSize = "regular";
-  @property({ type: Boolean }) dotted = false;
-  @property({ type: Boolean, attribute: "pulse-dot" }) pulseDot = false;
+  @property({ converter: booleanAttribute }) dotted = false;
+  @property({ converter: booleanAttribute, attribute: "pulse-dot" }) pulseDot = false;
   @property({ attribute: "dot-color" }) dotColor: LoomiColor = "success" as LoomiColor;
   @property({ attribute: "dot-position" }) dotPosition: "top" | "bottom" = "bottom";
   @property({ attribute: "bg-color" }) bgColor: LoomiColor = "gray" as LoomiColor;
-  @property({ type: Boolean, attribute: "show-ring" }) showRing = true;
-  @property({ type: Boolean, reflect: true }) verified = false;
-  @property({ type: Boolean, reflect: true }) editable = false;
+  @property({ converter: booleanAttribute, attribute: "show-ring" }) showRing = true;
+  @property({ converter: booleanAttribute, reflect: true }) verified = false;
+  @property({ converter: booleanAttribute, reflect: true }) editable = false;
   @property({ attribute: "edit-label" }) editLabel = "Edit avatar";
 
   // `<loomi-filepicker>` is a much heavier dependency (it pulls in @loomidev/modal and
@@ -172,9 +173,9 @@ export class LoomiAvatars extends LoomiElement {
   /** Size names this component supports: the whole canonical `LoomiSize` scale. */
   static readonly supportedSizes = { size: LOOMI_SIZES } satisfies LoomiSizeSupport;
 
-  @property({ type: Boolean, reflect: true }) stacked = false;
-  @property({ type: Boolean }) dotted = false;
-  @property({ type: Boolean, attribute: "pulse-dot" }) pulseDot = false;
+  @property({ converter: booleanAttribute, reflect: true }) stacked = false;
+  @property({ converter: booleanAttribute }) dotted = false;
+  @property({ converter: booleanAttribute, attribute: "pulse-dot" }) pulseDot = false;
   @property({ attribute: "dot-color" }) dotColor: LoomiColor = "success" as LoomiColor;
   @property({ attribute: "dot-position" }) dotPosition: "top" | "bottom" = "bottom";
   @property({ type: Number }) plus = 0;

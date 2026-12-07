@@ -93,33 +93,39 @@
           "kind": "class",
           "description": "`<loomi-theme-switcher>` — a light/dark/system theme toggle. Persists the choice to\nlocalStorage and toggles the `dark` class on `<html>`.",
           "name": "LoomiThemeSwitcher",
+          "cssProperties": [
+            {
+              "description": "Stacking order of the theme menu.",
+              "name": "--loomi-theme-switcher-menu-z-index"
+            }
+          ],
           "members": [
             {
               "kind": "field",
               "name": "lightText",
-              "default": "\"Light\"",
-              "attribute": "light-text",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Light\"",
+              "attribute": "light-text"
             },
             {
               "kind": "field",
               "name": "darkText",
-              "default": "\"Dark\"",
-              "attribute": "dark-text",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Dark\"",
+              "attribute": "dark-text"
             },
             {
               "kind": "field",
               "name": "systemText",
-              "default": "\"System\"",
-              "attribute": "system-text",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"System\"",
+              "attribute": "system-text"
             },
             {
               "kind": "field",
@@ -314,16 +320,25 @@
           "attributes": [
             {
               "name": "light-text",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_LIGHT_TEXT",
               "fieldName": "lightText"
             },
             {
               "name": "dark-text",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_DARK_TEXT",
               "fieldName": "darkText"
             },
             {
               "name": "system-text",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_SYSTEM_TEXT",
               "fieldName": "systemText"
             },

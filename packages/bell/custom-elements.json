@@ -25,6 +25,12 @@
           "kind": "class",
           "description": "`<loomi-bell>` — a notification bell with an optional (optionally animated) status dot.",
           "name": "LoomiBell",
+          "cssProperties": [
+            {
+              "description": "Width and height of the bell icon.",
+              "name": "--loomi-bell-size"
+            }
+          ],
           "members": [
             {
               "kind": "field",

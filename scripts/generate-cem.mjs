@@ -40,6 +40,7 @@ for (const entry of readdirSync(packagesDir, { withFileTypes: true })) {
   );
 
   pruneUnnamedEvents(pkgDir);
+  pruneStateAttributes(pkgDir);
 
   // Point package consumers at the manifest and make sure it ships with the tarball.
   const pkgJsonPath = path.join(pkgDir, "package.json");
@@ -96,6 +97,32 @@ function pruneUnnamedEvents(pkgDir) {
     }
   }
   if (removed > 0) writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
+}
+
+// Components that declare reactive state in `static properties` (`_foo: { state: true }`)
+// get those fields recorded as public attributes by the analyzer. They are internal:
+// drop the attributes and mark the fields private so React wrappers and docs skip them.
+function pruneStateAttributes(pkgDir) {
+  const manifestPath = path.join(pkgDir, "custom-elements.json");
+  if (!existsSync(manifestPath)) return;
+  const stateNames = new Set();
+  for (const file of collectSources(path.join(pkgDir, "src")))
+    for (const m of readFileSync(file, "utf8").matchAll(
+      /^\s*([A-Za-z_$][\w$]*):\s*\{\s*state:\s*true/gm,
+    ))
+      stateNames.add(m[1]);
+  if (!stateNames.size) return;
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  for (const mod of manifest.modules ?? [])
+    for (const decl of mod.declarations ?? []) {
+      if (decl.attributes)
+        decl.attributes = decl.attributes.filter(
+          (a) => !stateNames.has(a.name) && !stateNames.has(a.fieldName),
+        );
+      for (const member of decl.members ?? [])
+        if (stateNames.has(member.name)) member.privacy ??= "private";
+    }
+  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 }
 
 function collectSources(dir) {

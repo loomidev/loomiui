@@ -51,6 +51,15 @@ its border and text, exactly like `outline color="…"` - it stays an outline.
 <loomi-button type="secondary" color="error">Error Secondary</loomi-button>
 ```
 
+## On dark surfaces
+
+```html
+<section style="background:#0b3d33;padding:2rem">
+  <loomi-button inverse>Get started</loomi-button>
+  <loomi-button type="secondary" inverse>Talk to sales</loomi-button>
+</section>
+```
+
 ## Outline
 
 `outline` applies to primary (and colored) buttons only. A secondary button is already an outline, so `type="secondary"` needs no `outline` attribute - adding one changes nothing, and `type="secondary" color="error"` renders the same as `outline color="error"`.
@@ -285,28 +294,29 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute         | Default                 | Description                                                                                                                                      |
-| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `type`            | `primary`               | Structural variant. `primary` (fill) \| `secondary` (outline; `color` tints border and text)                                                     |
-| `color`           | _(derived from `type`)_ | Palette override. See available colors above.                                                                                                    |
-| `size`            | `regular`               | `tiny` \| `small` \| `regular` \| `medium` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
-| `radius`          | `medium`                | `none` \| `small` \| `medium` \| `full`                                                                                                          |
-| `outline`         | `false`                 | Surface fill with colored border and text. Primary only; no effect on `secondary`. _(boolean)_                                                   |
-| `circle`          | `false`                 | Square, full-radius icon button; overrides `radius`. _(boolean)_                                                                                 |
-| `border-width`    | `1`                     | Secondary/outline border width. `1` \| `2`                                                                                                       |
-| `icon`            | _(blank)_               | Built-in or registered icon name.                                                                                                                |
-| `icon-right`      | `false`                 | Position the icon after the label. Ignored while spinning. _(boolean)_                                                                           |
-| `has-spinner`     | `false`                 | Include a spinner (hidden until shown). _(boolean)_                                                                                              |
-| `show-spinner`    | `false`                 | Show the spinner. Only when `has-spinner`. _(boolean)_                                                                                           |
-| `disabled`        | `false`                 | Disable the button. _(boolean)_                                                                                                                  |
-| `tag`             | `button`                | Element to render. `button` \| `a`                                                                                                               |
-| `href`            | _(blank)_               | Link target when `tag="a"`.                                                                                                                      |
-| `can-submit`      | `false`                 | Render as `type="submit"`. _(boolean)_                                                                                                           |
-| `value`           | _(blank)_               | With `can-submit` and `name`, sent as `name=value` when this button submits the form.                                                            |
-| `show-focus-ring` | `true`                  | Show the keyboard focus ring. _(boolean)_                                                                                                        |
-| `full-width`      | `false`                 | Stretch to fill the container's width, label centered. _(boolean)_                                                                               |
-| `uppercase`       | `false`                 | Uppercase the label. _(boolean)_                                                                                                                 |
-| `name`            | _(blank)_               | With `can-submit`, the field name sent with `value`. Also reflected for targeting.                                                               |
+| Attribute         | Default                 | Description                                                                                                                                                                                               |
+| ----------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`            | `primary`               | Structural variant. `primary` (fill) \| `secondary` (outline; `color` tints border and text)                                                                                                              |
+| `color`           | _(derived from `type`)_ | Palette override. See available colors above.                                                                                                                                                             |
+| `size`            | `regular`               | `tiny` \| `small` \| `regular` \| `medium` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing).                                                          |
+| `radius`          | `medium`                | `none` \| `small` \| `medium` \| `full`                                                                                                                                                                   |
+| `outline`         | `false`                 | Surface fill with colored border and text. Primary only; no effect on `secondary`. _(boolean)_                                                                                                            |
+| `inverse`         | `false`                 | For dark surfaces: outline/secondary becomes a white outline, solid becomes white with brand text. Tune with `--loomi-button-inverse-fg`, `--loomi-button-inverse-on-fg`, `--loomi-button-inverse-hover`. |
+| `circle`          | `false`                 | Square, full-radius icon button; overrides `radius`. _(boolean)_                                                                                                                                          |
+| `border-width`    | `1`                     | Secondary/outline border width. `1` \| `2`                                                                                                                                                                |
+| `icon`            | _(blank)_               | Built-in or registered icon name.                                                                                                                                                                         |
+| `icon-right`      | `false`                 | Position the icon after the label. Ignored while spinning. _(boolean)_                                                                                                                                    |
+| `has-spinner`     | `false`                 | Include a spinner (hidden until shown). _(boolean)_                                                                                                                                                       |
+| `show-spinner`    | `false`                 | Show the spinner. Only when `has-spinner`. _(boolean)_                                                                                                                                                    |
+| `disabled`        | `false`                 | Disable the button. _(boolean)_                                                                                                                                                                           |
+| `tag`             | `button`                | Element to render. `button` \| `a`                                                                                                                                                                        |
+| `href`            | _(blank)_               | Link target when `tag="a"`.                                                                                                                                                                               |
+| `can-submit`      | `false`                 | Render as `type="submit"`. _(boolean)_                                                                                                                                                                    |
+| `value`           | _(blank)_               | With `can-submit` and `name`, sent as `name=value` when this button submits the form.                                                                                                                     |
+| `show-focus-ring` | `true`                  | Show the keyboard focus ring. _(boolean)_                                                                                                                                                                 |
+| `full-width`      | `false`                 | Stretch to fill the container's width, label centered. _(boolean)_                                                                                                                                        |
+| `uppercase`       | `false`                 | Uppercase the label. _(boolean)_                                                                                                                                                                          |
+| `name`            | _(blank)_               | With `can-submit`, the field name sent with `value`. Also reflected for targeting.                                                                                                                        |
 
 ### Properties & methods (JS)
 

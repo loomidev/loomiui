@@ -1,7 +1,13 @@
 import { html, nothing, type PropertyValues, type TemplateResult, isServer } from "lit";
 import { customElement, property, query } from "lit/decorators.js";
 import { ifDefined } from "lit/directives/if-defined.js";
-import { LoomiElement, loomiStyles, accentVars, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  accentVars,
+  type LoomiColor,
+  booleanAttribute,
+} from "@loomidev/core";
 import type { LoomiIconSource } from "@loomidev/icons";
 import "@loomidev/icon/loomi-icon.js";
 import { componentStyles } from "./generated/styles.css.js";
@@ -46,9 +52,9 @@ export class LoomiBottomNavItem extends LoomiElement {
   @property() badge = "";
 
   /** Disable this item: no navigation, no click/keyboard activation. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
-  /** Identifier matched against the parent's `active` attribute. Falls back to `name`, then slot text. */
+  /** Identifier matched against the parent's `value` attribute. Falls back to `name`, then slot text. */
   @property() value = "";
 
   /** Renders an `<a>` instead of a `<button>` and enables native/SPA-router navigation. */
@@ -62,11 +68,12 @@ export class LoomiBottomNavItem extends LoomiElement {
 
   /** Always call `event.preventDefault()` on click, even for a real `href` — for apps that
    * want every navigation to go through the `loomi-change` event instead of a real link. */
-  @property({ type: Boolean, attribute: "prevent-default" }) preventDefaultNav = false;
+  @property({ converter: booleanAttribute, attribute: "prevent-default" }) preventDefaultNav =
+    false;
 
   /** Whether this is the active item. Normally set by the parent — set directly only when
    * using this element outside a `<loomi-bottom-nav>`. */
-  @property({ type: Boolean, reflect: true }) active = false;
+  @property({ converter: booleanAttribute, reflect: true }) active = false;
 
   /** Active visual treatment. Normally pushed down by the parent's `active-style`. */
   @property({ attribute: "active-style", reflect: true }) activeStyle: LoomiBottomNavActiveStyle =
@@ -193,13 +200,20 @@ export class LoomiBottomNavItem extends LoomiElement {
  * @csspart nav - The internal `<nav>` element.
  * @fires loomi-change - Re-fired (bubbled through) from the clicked item — see
  *   `<loomi-bottom-nav-item>`. `detail: { item, value, name, href }`.
+ * @cssprop --loomi-bottom-nav-active-bg - Default: the `color` accent's soft tint.
+ * @cssprop --loomi-bottom-nav-active-border - Default: the `color` accent.
+ * @cssprop --loomi-bottom-nav-active-color - Default: the `color` accent's foreground shade.
+ * @cssprop --loomi-bottom-nav-active-dot-size - Default: `6px`.
+ * @cssprop --loomi-bottom-nav-active-radius - Default: `999px`.
+ * @cssprop --loomi-bottom-nav-badge-bg - Default: `var(--loomi-error-600)`.
+ * @cssprop --loomi-bottom-nav-badge-color - Default: `var(--loomi-white)`.
  */
 @customElement("loomi-bottom-nav")
 export class LoomiBottomNav extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
   /** The active item's `value`/`name`. Set this from your router to control which item is highlighted. */
-  @property({ reflect: true }) active = "";
+  @property({ reflect: true }) value = "";
 
   /** Visual treatment for the active item. */
   @property({ attribute: "active-style", reflect: true }) activeStyle: LoomiBottomNavActiveStyle =
@@ -218,7 +232,8 @@ export class LoomiBottomNav extends LoomiElement {
   @property() label = "Primary";
 
   /** Hide this bar at tablet width (768px) and up — bottom navs are typically mobile-only. */
-  @property({ type: Boolean, attribute: "mobile-only", reflect: true }) mobileOnly = false;
+  @property({ converter: booleanAttribute, attribute: "mobile-only", reflect: true }) mobileOnly =
+    false;
 
   private get items(): LoomiBottomNavItem[] {
     // Light DOM is not readable during server rendering; hydration fills this in on the client.
@@ -228,7 +243,7 @@ export class LoomiBottomNav extends LoomiElement {
 
   private syncItems(): void {
     for (const item of this.items) {
-      item.active = !!this.active && item.itemValue === this.active;
+      item.active = !!this.value && item.itemValue === this.value;
       item.activeStyle = this.activeStyle;
       item.hostIconSource = this.iconSource;
     }
@@ -236,9 +251,9 @@ export class LoomiBottomNav extends LoomiElement {
 
   // Runs before every render (including the first — light DOM children are already parsed
   // by the time Lit's first render fires, unlike connectedCallback) so items always reflect
-  // the current `active`/`active-style`/`icon-source` before paint.
+  // the current `value`/`active-style`/`icon-source` before paint.
   override willUpdate(changed: PropertyValues<this>): void {
-    if (changed.has("active") || changed.has("activeStyle") || changed.has("iconSource")) {
+    if (changed.has("value") || changed.has("activeStyle") || changed.has("iconSource")) {
       this.syncItems();
     }
   }
@@ -251,7 +266,7 @@ export class LoomiBottomNav extends LoomiElement {
   private onItemChange = (event: Event): void => {
     const detail = (event as CustomEvent<{ item?: LoomiBottomNavItem; value?: string }>).detail;
     if (!detail?.item || detail.item.disabled) return;
-    this.active = detail.value ?? this.active;
+    this.value = detail.value ?? this.value;
   };
 
   /** Arrow/Home/End roving focus across items (manual activation — Enter/Space/click still

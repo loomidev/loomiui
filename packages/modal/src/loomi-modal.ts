@@ -88,7 +88,8 @@ if (typeof window !== "undefined") {
  * `hideLoomiModal()`, or the instance `show()` / `hide()` methods.
  *
  * @slot - The modal body.
- * @fires ok - Primary button clicked. @fires cancel - Secondary button clicked. @fires close - Dismissed.
+ * @fires loomi-ok - Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.
+ * @cssprop --loomi-modal-z-index - Stacking order of the modal and its backdrop.
  */
 @customElement("loomi-modal")
 export class LoomiModal extends LoomiElement {
@@ -108,9 +109,9 @@ export class LoomiModal extends LoomiElement {
   /** Dialog width: `tiny` | `small` | `regular` | `big` | `huge` | `omg` (full width). */
   @property() size: LoomiSize = "regular";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) open = false;
-  @property({ attribute: "ok-button-label" }) okButtonLabel = DEFAULT_OK_LABEL;
-  @property({ attribute: "cancel-button-label" }) cancelButtonLabel = DEFAULT_CANCEL_LABEL;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
+  @property({ attribute: "ok-button-label" }) okButtonLabel: string = DEFAULT_OK_LABEL;
+  @property({ attribute: "cancel-button-label" }) cancelButtonLabel: string = DEFAULT_CANCEL_LABEL;
   @property({ type: Boolean, attribute: "show-action-buttons", converter: booleanAttribute })
   showActionButtons = true;
   @property({ type: Boolean, attribute: "show-close-icon", converter: booleanAttribute })
@@ -178,7 +179,7 @@ export class LoomiModal extends LoomiElement {
     this.reparent.moveToBody();
     this.open = true;
     this.syncScrollLock();
-    this.dispatchEvent(new Event("open", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-open", { bubbles: true, composed: true }));
     // Move focus into the dialog once it has rendered — first focusable element if
     // there is one (e.g. a footer button), else the dialog container itself.
     this.updateComplete
@@ -194,7 +195,7 @@ export class LoomiModal extends LoomiElement {
     // The scroll lock, the `close` event and focus all release now — only the dialog's own
     // visibility waits, so nothing observable is delayed by the animation.
     this.releaseScrollLock();
-    this.dispatchEvent(new Event("close", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-close", { bubbles: true, composed: true }));
     this.previouslyFocused?.focus();
     this.previouslyFocused = null;
     this.startExit();
@@ -280,11 +281,11 @@ export class LoomiModal extends LoomiElement {
   };
 
   private onOk = (): void => {
-    this.dispatchEvent(new Event("ok", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-ok", { bubbles: true, composed: true }));
     if (this.closeAfterAction) this.hide();
   };
   private onCancel = (): void => {
-    this.dispatchEvent(new Event("cancel", { bubbles: true, composed: true }));
+    this.dispatchEvent(new Event("loomi-cancel", { bubbles: true, composed: true }));
     if (this.closeAfterAction) this.hide();
   };
 
@@ -383,10 +384,10 @@ export class LoomiModal extends LoomiElement {
 
 /** Event map for `<loomi-modal>`. All four are plain `Event`s with no detail. */
 export interface LoomiModalEventMap {
-  open: Event;
-  close: Event;
-  ok: Event;
-  cancel: Event;
+  "loomi-open": Event;
+  "loomi-close": Event;
+  "loomi-ok": Event;
+  "loomi-cancel": Event;
 }
 
 declare global {

@@ -16,6 +16,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -240,17 +241,18 @@ export class LoomiTimezonepicker extends LoomiElement {
   @property({ attribute: "aria-label" }) accessibilityLabel = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiFieldLabelPosition = "default";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property() locale = "";
   @property() selection = "";
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiTimezonepickerVariant = "default";
-  @property({ attribute: "empty-placeholder" }) emptyPlaceholder = DEFAULT_EMPTY_PLACEHOLDER;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ attribute: "empty-placeholder" }) emptyPlaceholder: string =
+    DEFAULT_EMPTY_PLACEHOLDER;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
 
   @state() private open = false;
   @query(".loomi-timezonepicker") private floatAnchorEl?: HTMLElement;

@@ -1,6 +1,6 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { generateQrCode, type LoomiQrErrorCorrection } from "./qrcode-generator.js";
 
@@ -40,15 +40,15 @@ export class LoomiQrCode extends LoomiElement {
   @property() foreground = "var(--loomi-text, var(--_loomi-text-default))";
   @property() background = "var(--loomi-surface, var(--_loomi-surface-default))";
   @property() radius: LoomiQrRadius = "medium";
-  @property({ type: Boolean }) gradient = false;
+  @property({ converter: booleanAttribute }) gradient = false;
   @property({ attribute: "gradient-from" }) gradientFrom = "var(--loomi-primary-600)";
   @property({ attribute: "gradient-to" }) gradientTo = "var(--loomi-cyan-500)";
   @property({ type: Number, attribute: "module-radius" }) moduleRadius = 0;
-  @property({ type: Boolean, attribute: "corner-borders" }) cornerBorders = false;
+  @property({ converter: booleanAttribute, attribute: "corner-borders" }) cornerBorders = false;
   @property({ attribute: "corner-border-color" }) cornerBorderColor = "var(--loomi-primary-600)";
   @property({ attribute: "corner-border-width" }) cornerBorderWidth = "4px";
   @property({ attribute: "corner-border-length" }) cornerBorderLength = "34px";
-  @property({ type: Boolean, attribute: "gradient-scan" }) gradientScan = false;
+  @property({ converter: booleanAttribute, attribute: "gradient-scan" }) gradientScan = false;
   @property({ attribute: "scan-color" }) scanColor = "rgba(14, 165, 233, 0.72)";
   @property({ attribute: "scan-duration" }) scanDuration = "2.4s";
   /**

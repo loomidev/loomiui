@@ -189,8 +189,8 @@ Boolean attributes can be omitted, present, or set to `"false"` in HTML, for exa
 
 ```js
 const panel = document.querySelector('loomi-floating-panel[name="help"]');
-panel.addEventListener("open", () => console.log("opened"));
-panel.addEventListener("close", () => console.log("closed"));
+panel.addEventListener("loomi-open", () => console.log("opened"));
+panel.addEventListener("loomi-close", () => console.log("closed"));
 panel.addEventListener("loomi-drag", (e) => console.log("moved to", e.detail)); // { top, left }
 panel.addEventListener("loomi-resize", (e) => console.log("resized to", e.detail)); // { top, left, width, height }
 panel.addEventListener("loomi-minimize", (e) => console.log("minimized:", e.detail.minimized));

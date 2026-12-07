@@ -10,6 +10,7 @@ import {
   type LoomiFieldLabelPosition,
   toControlValue,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/filepicker/loomi-filepicker.js";
 import "@loomidev/icon/loomi-icon.js";
@@ -472,14 +473,16 @@ export class LoomiTextEditor extends LoomiElement {
    */
   @property({ attribute: false }) customTools: readonly LoomiTextEditorCustomTool[] = [];
   @property({ type: Number }) rows = 3;
-  @property({ type: Boolean, reflect: true }) required = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   @property() variant: LoomiTextEditorVariant = "default";
-  @property({ type: Boolean, attribute: "no-file-upload", reflect: true }) noFileUpload = false;
+  @property({ converter: booleanAttribute, attribute: "no-file-upload", reflect: true })
+  noFileUpload = false;
 
   /**
    * Property only — a function can't be expressed as an attribute, so set it in JS
@@ -1336,9 +1339,9 @@ export class LoomiTextEditor extends LoomiElement {
       cancel-button-label="Cancel"
       close-after-action="false"
       show-close-icon
-      @ok=${this.confirmEmbedDialog}
-      @cancel=${this.closeEmbedDialog}
-      @close=${this.resetEmbedDialog}
+      @loomi-ok=${this.confirmEmbedDialog}
+      @loomi-cancel=${this.closeEmbedDialog}
+      @loomi-close=${this.resetEmbedDialog}
     >
       ${this.renderEmbedDialogBody()}
     </loomi-modal>`;

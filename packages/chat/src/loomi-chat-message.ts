@@ -23,6 +23,8 @@ const booleanAttribute = {
 
 /**
  * `<loomi-chat-message>` — a chat bubble with optional avatar, sender label, and tail.
+ *
+ * @slot - Message body. Falls back to the `text` attribute.
  */
 @customElement("loomi-chat-message")
 export class LoomiChatMessage extends LoomiElement {
@@ -35,7 +37,7 @@ export class LoomiChatMessage extends LoomiElement {
   @property() image = "";
   @property({ attribute: "avatar-label" }) avatarLabel = "";
   @property({ attribute: "bubble-color" }) bubbleColor: LoomiChatParticipantColor | string = "";
-  @property({ type: Boolean, reflect: true }) outgoing = false;
+  @property({ converter: booleanAttribute, reflect: true }) outgoing = false;
   @property({ type: Boolean, attribute: "show-avatar", converter: booleanAttribute })
   showAvatar = false;
   @property({ type: Boolean, attribute: "show-sender", converter: booleanAttribute })

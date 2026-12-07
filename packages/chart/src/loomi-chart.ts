@@ -55,6 +55,7 @@ import type {
  * `<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,
  * `area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via
  * `data` (`{ label, value, color? }`).
+ * @cssprop --loomi-chart-max-height - Maximum height of the chart.
  */
 @customElement("loomi-chart")
 export class LoomiChart extends LoomiElement {
@@ -71,7 +72,7 @@ export class LoomiChart extends LoomiElement {
   @property({ attribute: "series2-label" }) series2Label = "Series 2";
   @property({ attribute: "series3-label" }) series3Label = "Series 3";
   @property({ attribute: "series2-type" }) series2Type: LoomiChartSeriesType = "bar";
-  @property({ type: Boolean, attribute: "show-legend" }) showLegend = false;
+  @property({ converter: booleanAttribute, attribute: "show-legend" }) showLegend = false;
   @property({ attribute: "legend-position" }) legendPosition: LoomiChartLegendPosition = "bottom";
   @property({ type: Number, attribute: "donut-radius" }) donutRadius = 44;
   @property() shade: LoomiChartShade = "dark";
@@ -79,13 +80,13 @@ export class LoomiChart extends LoomiElement {
     true;
   @property({ type: Boolean, attribute: "show-y-axis", converter: booleanAttribute }) showYAxis =
     true;
-  @property({ type: Boolean, attribute: "show-grid" }) showGrid = true;
+  @property({ converter: booleanAttribute, attribute: "show-grid" }) showGrid = true;
   /** Show a tooltip while hovering chart points. Cartesian charts track the nearest point as you move across the plot. */
   @property({ type: Boolean, attribute: "show-tooltip", converter: booleanAttribute }) showTooltip =
     true;
   @property({ type: Boolean, attribute: "with-gap", converter: booleanAttribute }) withGap = false;
-  @property({ type: Boolean }) vertical = false;
-  @property({ type: Boolean }) exportable = false;
+  @property({ converter: booleanAttribute }) vertical = false;
+  @property({ converter: booleanAttribute }) exportable = false;
 
   @state() private hoverIndex = -1;
   @state() private heatmapRowIndex = -1;

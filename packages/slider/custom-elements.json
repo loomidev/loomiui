@@ -31,8 +31,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-slider>` — select a numeric value or numeric range with a slider.\nForm-associated: submits the value under `name`.",
+          "description": "`<loomi-slider>` — select a numeric value or numeric range with a slider.\nForm-associated: submits the value under `name`.\n\nLabel it with `label` (visible) or `accessible-label` (screen readers only). Format the\nshown values with `value-prefix` / `value-suffix` (\"25 yrs\", \"$40\"), and `max-label`\nfor the top of the scale (\"75+\"). The formatted text is also the handles' `aria-valuetext`.",
           "name": "LoomiSlider",
+          "cssParts": [
+            {
+              "description": "The visible label.",
+              "name": "label"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -232,6 +238,56 @@
             },
             {
               "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Visible label above the slider; also names the handles for screen readers.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Name for screen readers when there is no visible `label`.",
+              "attribute": "accessible-label"
+            },
+            {
+              "kind": "field",
+              "name": "valuePrefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text before each shown value, e.g. `$`.",
+              "attribute": "value-prefix"
+            },
+            {
+              "kind": "field",
+              "name": "valueSuffix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text after each shown value, e.g. ` yrs` (include the space you want).",
+              "attribute": "value-suffix"
+            },
+            {
+              "kind": "field",
+              "name": "maxLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text shown instead of the value when a handle sits at `max`, e.g. `75+`.",
+              "attribute": "max-label"
+            },
+            {
+              "kind": "field",
               "name": "revealed",
               "type": {
                 "text": "boolean"
@@ -390,6 +446,43 @@
                   "name": "value",
                   "type": {
                     "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formatValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "A value as shown in tooltips and `aria-valuetext`."
+            },
+            {
+              "kind": "method",
+              "name": "handleLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "which",
+                  "type": {
+                    "text": "\"start\" | \"end\""
                   }
                 }
               ]
@@ -658,6 +751,51 @@
               },
               "default": "true",
               "fieldName": "showValues"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Visible label above the slider; also names the handles for screen readers.",
+              "fieldName": "label"
+            },
+            {
+              "name": "accessible-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Name for screen readers when there is no visible `label`.",
+              "fieldName": "accessibleLabel"
+            },
+            {
+              "name": "value-prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text before each shown value, e.g. `$`.",
+              "fieldName": "valuePrefix"
+            },
+            {
+              "name": "value-suffix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text after each shown value, e.g. ` yrs` (include the space you want).",
+              "fieldName": "valueSuffix"
+            },
+            {
+              "name": "max-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Text shown instead of the value when a handle sits at `max`, e.g. `75+`.",
+              "fieldName": "maxLabel"
             }
           ],
           "superclass": {

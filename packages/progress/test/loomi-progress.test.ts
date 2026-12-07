@@ -240,7 +240,7 @@ describe("loomi-progress-steps", () => {
 
     const steps = el.querySelectorAll<LoomiProgressStep>("loomi-progress-step");
     expect(steps[1].state).to.equal("error");
-    expect(steps[1].error).to.be.false;
+    expect(steps[1].invalid).to.be.false;
     expect(steps[1].orientation).to.equal("vertical");
     expect(steps[1].size).to.equal("small");
     expect(steps[2].active).to.be.true;
@@ -356,17 +356,17 @@ describe("loomi-progress-steps", () => {
     const el = await fixture(html`
       <loomi-progress-steps current="1">
         <loomi-progress-step label="Details"></loomi-progress-step>
-        <loomi-progress-step label="Payment" error></loomi-progress-step>
+        <loomi-progress-step label="Payment" invalid></loomi-progress-step>
       </loomi-progress-steps>
     `);
     await nextFrame();
     const [, second] = Array.from(el.querySelectorAll("loomi-progress-step"));
-    expect(second.error, "an authored state survives the group's sync").to.be.true;
+    expect(second.invalid, "an authored state survives the group's sync").to.be.true;
 
     (el as HTMLElement & { current: number }).current = 2;
     await (el as HTMLElement & { updateComplete: Promise<unknown> }).updateComplete;
     await nextFrame();
-    expect(second.error, "and survives current moving onto it").to.be.true;
+    expect(second.invalid, "and survives current moving onto it").to.be.true;
   });
 });
 
@@ -385,11 +385,11 @@ describe("interactive progress steps", () => {
     const input = el.querySelector("input")!;
     expect(await el.next()).to.equal(false);
     expect(el.current).to.equal(1);
-    expect(steps[0].error).to.equal(true);
+    expect(steps[0].invalid).to.equal(true);
     input.value = "Alex";
     expect(await el.next()).to.equal(true);
     await nextFrame();
-    expect(steps[0].error).to.equal(false);
+    expect(steps[0].invalid).to.equal(false);
     expect(steps[0].shadowRoot!.querySelector<HTMLElement>(".loomi-step-body")!.hidden).to.equal(
       true,
     );
@@ -403,13 +403,13 @@ describe("interactive progress steps", () => {
     const el = await setup();
     el.validate = false;
     const steps = Array.from(el.querySelectorAll<LoomiProgressStep>("loomi-progress-step"));
-    steps[0].error = true;
+    steps[0].invalid = true;
     expect(await el.goTo(3)).to.equal(false);
-    steps[0].error = false;
+    steps[0].invalid = false;
     steps[1].disabled = true;
     expect(await el.next()).to.equal(false);
     expect(await el.goTo(3)).to.equal(true);
-    steps[2].error = true;
+    steps[2].invalid = true;
     expect(await el.goTo(1)).to.equal(true);
     expect(await el.goTo(0)).to.equal(false);
   });
@@ -459,7 +459,7 @@ describe("interactive progress steps", () => {
     await nextFrame();
     expect(el.current).to.equal(2);
     expect(changes).to.equal(1);
-    steps[1].error = true;
+    steps[1].invalid = true;
     steps[2].shadowRoot!.querySelector<HTMLButtonElement>("button")!.click();
     await nextFrame();
     expect(el.current).to.equal(2);

@@ -25,6 +25,12 @@
           "kind": "class",
           "description": "`<loomi-arc-meter>` — a semi-circle meter with evenly spaced marker stops.",
           "name": "LoomiArcMeter",
+          "cssProperties": [
+            {
+              "description": "Width of the meter; the height follows the arc's aspect ratio.",
+              "name": "--loomi-arc-meter-width"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -47,11 +53,11 @@
             {
               "kind": "field",
               "name": "markerColor",
-              "default": "\"error\"",
-              "attribute": "marker-color",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"error\"",
+              "attribute": "marker-color"
             },
             {
               "kind": "field",
@@ -167,6 +173,9 @@
             },
             {
               "name": "marker-color",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_MARKER_COLOR",
               "fieldName": "markerColor"
             },

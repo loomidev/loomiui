@@ -33,6 +33,24 @@
           "kind": "class",
           "description": "`<loomi-spinner>` — a themeable loading spinner.",
           "name": "LoomiSpinner",
+          "cssProperties": [
+            {
+              "description": "Colour of the label next to the spinner.",
+              "name": "--loomi-spinner-label-color"
+            },
+            {
+              "description": "Space between the spinner and its label.",
+              "name": "--loomi-spinner-label-gap"
+            },
+            {
+              "description": "Width and height of the spinner.",
+              "name": "--loomi-spinner-size"
+            },
+            {
+              "description": "Duration of one full rotation.",
+              "name": "--loomi-spinner-speed"
+            }
+          ],
           "members": [
             {
               "kind": "field",

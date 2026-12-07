@@ -1221,6 +1221,12 @@
           "kind": "class",
           "description": "`<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,\n`area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via\n`data` (`{ label, value, color? }`).",
           "name": "LoomiChart",
+          "cssProperties": [
+            {
+              "description": "Maximum height of the chart.",
+              "name": "--loomi-chart-max-height"
+            }
+          ],
           "members": [
             {
               "kind": "field",

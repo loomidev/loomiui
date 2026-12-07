@@ -1,6 +1,13 @@
 import { css, html, nothing } from "lit";
 import { customElement } from "lit/decorators.js";
-import { LoomiElement, loomiDefaultText, loomiStyles, loomiT } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiDefaultText,
+  loomiStyles,
+  loomiT,
+  booleanAttribute,
+  loomiNavigate,
+} from "@loomidev/core";
 import type {
   CommandPaletteItem,
   CommandPaletteOpenChangeDetail,
@@ -27,7 +34,7 @@ export class LoomiCommandPalette extends LoomiElement {
   static properties = {
     ...LoomiElement.properties,
     items: { attribute: false },
-    open: { type: Boolean, reflect: true },
+    open: { converter: booleanAttribute, reflect: true },
     query: { reflect: true },
     placeholder: {},
     emptyTitle: { attribute: "empty-title" },
@@ -219,9 +226,9 @@ export class LoomiCommandPalette extends LoomiElement {
   items: CommandPaletteItem[] = [];
   open = false;
   query = "";
-  placeholder = DEFAULT_PLACEHOLDER;
-  emptyTitle = DEFAULT_EMPTY_TITLE;
-  emptyDescription = DEFAULT_EMPTY_DESCRIPTION;
+  placeholder: string = DEFAULT_PLACEHOLDER;
+  emptyTitle: string = DEFAULT_EMPTY_TITLE;
+  emptyDescription: string = DEFAULT_EMPTY_DESCRIPTION;
   locale = "";
   shortcut = "Cmd K";
   private _activeIndex = 0;
@@ -454,7 +461,7 @@ export class LoomiCommandPalette extends LoomiElement {
     );
 
     if (item.href) {
-      window.location.assign(item.href);
+      loomiNavigate(this, item.href);
     }
 
     this.closePalette();

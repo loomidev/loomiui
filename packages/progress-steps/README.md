@@ -46,10 +46,11 @@ connector line.
 
 ## Interactive Steps
 
-Steps are interactive by default: headers are selectable and only the current step's
+Steps with content are interactive by default: headers are selectable and only the current step's
 content is shown. Horizontal interactive steps place the active content in a full-width
 panel beneath the header row. Hidden content stays mounted, preserving form values. This works with
-both variants and orientations. Set `interactive="false"` to keep all step content
+both variants and orientations. A stepper whose steps have no content (a plain
+"step 2 of 4" status) stays non-interactive automatically. Set `interactive="false"` to keep all step content
 visible with non-clickable headers; `clickable` alone (without `interactive`) enables
 header navigation without hiding content.
 
@@ -153,14 +154,14 @@ forward navigation without running validation. Clear that error when its cause i
 resolved. Disabled steps cannot be selected. Forward jumps validate only the current
 step, not skipped intermediate steps.
 
-| API                             | Behavior                                                             |
-| ------------------------------- | -------------------------------------------------------------------- |
-| `interactive`                   | Selectable headers and current-step-only content. Default: `true`.   |
-| `validate`                      | Check current-step controls before moving forward. Default: `false`. |
-| `validateStep(step, nextIndex)` | Optional synchronous or asynchronous validation callback.            |
-| `next()`                        | Move forward one step. Returns `Promise<boolean>`.                   |
-| `previous()`                    | Move backward one step. Returns `Promise<boolean>`.                  |
-| `goTo(index)`                   | Select a one-based step. Returns `Promise<boolean>`.                 |
+| API                             | Behavior                                                                                                 |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `interactive`                   | Selectable headers and current-step-only content. Default: `true`; only applies when a step has content. |
+| `validate`                      | Check current-step controls before moving forward. Default: `false`.                                     |
+| `validateStep(step, nextIndex)` | Optional synchronous or asynchronous validation callback.                                                |
+| `next()`                        | Move forward one step. Returns `Promise<boolean>`.                                                       |
+| `previous()`                    | Move backward one step. Returns `Promise<boolean>`.                                                      |
+| `goTo(index)`                   | Select a one-based step. Returns `Promise<boolean>`.                                                     |
 
 Methods return `false` when blocked, out of range, or already pending. Successful
 changes emit `loomi-progress-steps-change` with `{ current, step }`. Setting `current`
