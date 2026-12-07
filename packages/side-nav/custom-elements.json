@@ -169,19 +169,15 @@
           "name": "LoomiSideNav",
           "cssProperties": [
             {
-              "description": "Overrides the current width.",
-              "name": "--loomi-side-nav-current-width"
-            },
-            {
-              "description": "Overrides the icon width.",
+              "description": "Width of the collapsed (icon-only) sidebar.",
               "name": "--loomi-side-nav-icon-width"
             },
             {
-              "description": "Overrides the item icon size.",
+              "description": "Width and height of each item's icon.",
               "name": "--loomi-side-nav-item-icon-size"
             },
             {
-              "description": "Overrides the width.",
+              "description": "Width of the expanded sidebar.",
               "name": "--loomi-side-nav-width"
             }
           ],

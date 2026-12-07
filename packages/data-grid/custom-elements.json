@@ -850,67 +850,63 @@
               "default": "rgba(220, 38, 38, 0.08)"
             },
             {
-              "description": "Overrides the accent.",
+              "description": "Accent colour for selected rows, the active cell and checkboxes.",
               "name": "--loomi-data-grid-accent"
             },
             {
-              "description": "Overrides the accent soft.",
+              "description": "Light accent tint for the selection count badge.",
               "name": "--loomi-data-grid-accent-soft"
             },
             {
-              "description": "Overrides the accent softer.",
+              "description": "Lightest accent tint, used as the background of selected rows.",
               "name": "--loomi-data-grid-accent-softer"
             },
             {
-              "description": "Overrides the accent strong.",
+              "description": "Dark accent shade for text on accent tints.",
               "name": "--loomi-data-grid-accent-strong"
             },
             {
-              "description": "Overrides the border.",
+              "description": "Colour of the grid's outer border.",
               "name": "--loomi-data-grid-border"
             },
             {
-              "description": "Overrides the border subtle.",
+              "description": "Colour of the lighter inner borders.",
               "name": "--loomi-data-grid-border-subtle"
             },
             {
-              "description": "Overrides the divider.",
+              "description": "Colour of the line between rows.",
               "name": "--loomi-data-grid-divider"
             },
             {
-              "description": "Overrides the faint.",
+              "description": "Placeholder colour in always-editable cells.",
               "name": "--loomi-data-grid-faint"
             },
             {
-              "description": "Overrides the heading bg.",
+              "description": "Background of the header row.",
               "name": "--loomi-data-grid-heading-bg"
             },
             {
-              "description": "Overrides the muted.",
+              "description": "Text colour for secondary labels such as saved-view names and the loading message.",
               "name": "--loomi-data-grid-muted"
             },
             {
-              "description": "Overrides the spacer height.",
-              "name": "--loomi-data-grid-spacer-height"
-            },
-            {
-              "description": "Overrides the surface.",
+              "description": "Main background colour.",
               "name": "--loomi-data-grid-surface"
             },
             {
-              "description": "Overrides the surface hover.",
+              "description": "Background of a hovered row.",
               "name": "--loomi-data-grid-surface-hover"
             },
             {
-              "description": "Overrides the surface muted.",
+              "description": "Muted background for group rows; also the header background in dark mode.",
               "name": "--loomi-data-grid-surface-muted"
             },
             {
-              "description": "Overrides the text.",
+              "description": "Primary text colour.",
               "name": "--loomi-data-grid-text"
             },
             {
-              "description": "Overrides the text secondary.",
+              "description": "Text colour of the header labels.",
               "name": "--loomi-data-grid-text-secondary"
             }
           ],

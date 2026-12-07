@@ -75,15 +75,7 @@
           "name": "LoomiDateRangePicker",
           "cssProperties": [
             {
-              "description": "Overrides the x.",
-              "name": "--loomi-date-range-picker-x"
-            },
-            {
-              "description": "Overrides the y.",
-              "name": "--loomi-date-range-picker-y"
-            },
-            {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the calendar popover.",
               "name": "--loomi-date-range-picker-z-index"
             }
           ],

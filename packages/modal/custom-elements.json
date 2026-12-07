@@ -152,7 +152,7 @@
           "name": "LoomiModal",
           "cssProperties": [
             {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the modal and its backdrop.",
               "name": "--loomi-modal-z-index"
             }
           ],

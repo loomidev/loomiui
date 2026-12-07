@@ -98,7 +98,7 @@
           "name": "LoomiAutocomplete",
           "cssProperties": [
             {
-              "description": "Overrides the panel z index.",
+              "description": "Stacking order of the suggestions panel.",
               "name": "--loomi-autocomplete-panel-z-index"
             }
           ],

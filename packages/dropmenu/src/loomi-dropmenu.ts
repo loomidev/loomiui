@@ -462,20 +462,19 @@ export class LoomiDropmenuItem extends LoomiElement {
  * @slot - `<loomi-dropmenu-item>` children.
  * @slot trigger - Custom trigger markup.
  * @csspart menu - The floating menu panel.
- * @cssprop --loomi-dropmenu-arrow-inset - Overrides the arrow inset.
- * @cssprop --loomi-dropmenu-arrow-size - Overrides the arrow size.
- * @cssprop --loomi-dropmenu-arrow-x - Overrides the arrow x.
- * @cssprop --loomi-dropmenu-item-min-height - Overrides the item min height.
- * @cssprop --loomi-dropmenu-item-pad-x - Overrides the item pad x.
- * @cssprop --loomi-dropmenu-item-pad-y - Overrides the item pad y.
- * @cssprop --loomi-dropmenu-item-radius - Overrides the item radius.
- * @cssprop --loomi-dropmenu-padding - Overrides the padding.
- * @cssprop --loomi-dropmenu-radius - Overrides the radius.
- * @cssprop --loomi-dropmenu-trigger-bg - Overrides the trigger bg.
- * @cssprop --loomi-dropmenu-trigger-hover-bg - Overrides the trigger hover bg.
- * @cssprop --loomi-dropmenu-trigger-padding - Overrides the trigger padding.
- * @cssprop --loomi-dropmenu-trigger-radius - Overrides the trigger radius.
- * @cssprop --loomi-dropmenu-z-index - Overrides the z index.
+ * @cssprop --loomi-dropmenu-arrow-inset - Closest the arrow gets to the panel's corner.
+ * @cssprop --loomi-dropmenu-arrow-size - Size of the arrow that points at the trigger.
+ * @cssprop --loomi-dropmenu-item-min-height - Minimum height of a menu item.
+ * @cssprop --loomi-dropmenu-item-pad-x - Horizontal padding inside a menu item.
+ * @cssprop --loomi-dropmenu-item-pad-y - Vertical padding inside a menu item.
+ * @cssprop --loomi-dropmenu-item-radius - Corner radius of a menu item's hover background.
+ * @cssprop --loomi-dropmenu-padding - Padding inside the menu panel.
+ * @cssprop --loomi-dropmenu-radius - Corner radius of the menu panel.
+ * @cssprop --loomi-dropmenu-trigger-bg - Background of the trigger button.
+ * @cssprop --loomi-dropmenu-trigger-hover-bg - Background of the trigger button on hover.
+ * @cssprop --loomi-dropmenu-trigger-padding - Padding inside the trigger button.
+ * @cssprop --loomi-dropmenu-trigger-radius - Corner radius of the trigger button.
+ * @cssprop --loomi-dropmenu-z-index - Stacking order of the menu panel.
  */
 @customElement("loomi-dropmenu")
 export class LoomiDropmenu extends LoomiElement {

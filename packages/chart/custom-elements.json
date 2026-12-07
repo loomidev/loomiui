@@ -1223,7 +1223,7 @@
           "name": "LoomiChart",
           "cssProperties": [
             {
-              "description": "Overrides the max height.",
+              "description": "Maximum height of the chart.",
               "name": "--loomi-chart-max-height"
             }
           ],

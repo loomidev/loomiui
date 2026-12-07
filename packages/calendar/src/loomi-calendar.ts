@@ -187,28 +187,27 @@ interface SlotDragState {
  * is dispatched from a callback the analyzer cannot follow, so it is documented here.
  *
  * @fires loomi-reminder-create - `detail: { reminder }` when a reminder is created.
- * @cssprop --loomi-calendar-accent - Overrides the accent.
- * @cssprop --loomi-calendar-accent-soft - Overrides the accent soft.
- * @cssprop --loomi-calendar-accent-softer - Overrides the accent softer.
- * @cssprop --loomi-calendar-accent-strong - Overrides the accent strong.
- * @cssprop --loomi-calendar-border - Overrides the border.
- * @cssprop --loomi-calendar-border-subtle - Overrides the border subtle.
- * @cssprop --loomi-calendar-hour-count - Overrides the hour count.
- * @cssprop --loomi-calendar-hour-height - Overrides the hour height.
- * @cssprop --loomi-calendar-now - Overrides the now.
- * @cssprop --loomi-calendar-radius - Overrides the radius.
- * @cssprop --loomi-calendar-radius-sm - Overrides the radius sm.
- * @cssprop --loomi-calendar-resource-label-width - Overrides the resource label width.
- * @cssprop --loomi-calendar-shadow - Overrides the shadow.
- * @cssprop --loomi-calendar-surface - Overrides the surface.
- * @cssprop --loomi-calendar-surface-hover - Overrides the surface hover.
- * @cssprop --loomi-calendar-surface-muted - Overrides the surface muted.
- * @cssprop --loomi-calendar-text - Overrides the text.
- * @cssprop --loomi-calendar-text-faint - Overrides the text faint.
- * @cssprop --loomi-calendar-text-muted - Overrides the text muted.
- * @cssprop --loomi-calendar-text-secondary - Overrides the text secondary.
- * @cssprop --loomi-calendar-time-axis-width - Overrides the time axis width.
- * @cssprop --loomi-calendar-transition - Overrides the transition.
+ * @cssprop --loomi-calendar-accent - Accent colour for the selected day, today marker and primary buttons.
+ * @cssprop --loomi-calendar-accent-soft - Light accent tint for today in the mini calendar and for button hovers.
+ * @cssprop --loomi-calendar-accent-softer - Lightest accent tint, used for button hovers.
+ * @cssprop --loomi-calendar-accent-strong - Dark accent shade for text on accent tints.
+ * @cssprop --loomi-calendar-border - Colour of the main grid and panel borders.
+ * @cssprop --loomi-calendar-border-subtle - Colour of the lighter inner grid lines.
+ * @cssprop --loomi-calendar-hour-height - Height of one hour row in the day and week views.
+ * @cssprop --loomi-calendar-now - Colour of the current-time line.
+ * @cssprop --loomi-calendar-radius - Corner radius of the calendar, panels and dialogs.
+ * @cssprop --loomi-calendar-radius-sm - Corner radius of event chips, buttons and other small elements.
+ * @cssprop --loomi-calendar-resource-label-width - Width of the resource-name column in the resource view.
+ * @cssprop --loomi-calendar-shadow - Box shadow of the calendar container.
+ * @cssprop --loomi-calendar-surface - Main background colour.
+ * @cssprop --loomi-calendar-surface-hover - Background of hovered cells and buttons.
+ * @cssprop --loomi-calendar-surface-muted - Muted background for empty states and icon-button hovers.
+ * @cssprop --loomi-calendar-text - Primary text colour.
+ * @cssprop --loomi-calendar-text-faint - Text colour for the faintest labels, such as mini-calendar weekdays and days outside the month.
+ * @cssprop --loomi-calendar-text-muted - Text colour for secondary labels such as sidebar event times and empty states.
+ * @cssprop --loomi-calendar-text-secondary - Text colour for supporting text such as event descriptions.
+ * @cssprop --loomi-calendar-time-axis-width - Width of the hour-label column in the day and week views.
+ * @cssprop --loomi-calendar-transition - Duration and easing of hover and selection transitions.
  */
 @customElement("loomi-calendar")
 export class LoomiCalendar extends LoomiElement {

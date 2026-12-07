@@ -29,12 +29,6 @@ export type LoomiTabStyle = "simple" | "system" | "pills";
  * which load on first use — and `icon-variant` picks outline / solid / twotone.
  *
  * @slot - The tab's content.
- * @cssprop --loomi-tab-indicator-height - Overrides the indicator height.
- * @cssprop --loomi-tab-indicator-line-y - Overrides the indicator line y.
- * @cssprop --loomi-tab-indicator-opacity - Overrides the indicator opacity.
- * @cssprop --loomi-tab-indicator-width - Overrides the indicator width.
- * @cssprop --loomi-tab-indicator-x - Overrides the indicator x.
- * @cssprop --loomi-tab-indicator-y - Overrides the indicator y.
  */
 @customElement("loomi-tab")
 export class LoomiTab extends LoomiElement {

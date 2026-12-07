@@ -56,7 +56,7 @@ const booleanAttribute = {
  * @fires change - Fired when a suggestion is picked, the field is cleared, or typed text is
  *   committed by leaving the field (composed).
  * @fires loomi-select - `detail: { item, value, label }` when a suggestion is picked.
- * @cssprop --loomi-autocomplete-panel-z-index - Overrides the panel z index.
+ * @cssprop --loomi-autocomplete-panel-z-index - Stacking order of the suggestions panel.
  */
 @customElement("loomi-autocomplete")
 export class LoomiAutocomplete extends LoomiElement {

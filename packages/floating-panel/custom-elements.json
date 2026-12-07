@@ -111,11 +111,11 @@
           "name": "LoomiFloatingPanel",
           "cssProperties": [
             {
-              "description": "Overrides the duration.",
+              "description": "Duration of the open and close animation.",
               "name": "--loomi-floating-panel-duration"
             },
             {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the panel.",
               "name": "--loomi-floating-panel-z-index"
             }
           ],

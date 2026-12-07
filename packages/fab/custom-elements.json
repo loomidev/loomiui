@@ -309,10 +309,6 @@
               "name": "--loomi-fab-icon-size"
             },
             {
-              "description": "Overrides the item delay.",
-              "name": "--loomi-fab-item-delay"
-            },
-            {
               "description": "Default: `2rem` / `2.5rem` / `2.75rem` per `size`.",
               "name": "--loomi-fab-item-diameter"
             },
@@ -323,10 +319,6 @@
             {
               "description": "Default: `1.5rem` - distance from the viewport edge (`variant=\"floating\"`).",
               "name": "--loomi-fab-offset"
-            },
-            {
-              "description": "Overrides the open.",
-              "name": "--loomi-fab-open"
             },
             {
               "description": "Default: a soft drop shadow.",

@@ -27,7 +27,7 @@
           "name": "LoomiBell",
           "cssProperties": [
             {
-              "description": "Overrides the size.",
+              "description": "Width and height of the bell icon.",
               "name": "--loomi-bell-size"
             }
           ],

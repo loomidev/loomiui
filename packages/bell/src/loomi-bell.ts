@@ -18,7 +18,7 @@ const BELL = svg`<path stroke-linecap="round" stroke-linejoin="round" d="M14.857
 
 /**
  * `<loomi-bell>` — a notification bell with an optional (optionally animated) status dot.
- * @cssprop --loomi-bell-size - Overrides the size.
+ * @cssprop --loomi-bell-size - Width and height of the bell icon.
  */
 @customElement("loomi-bell")
 export class LoomiBell extends LoomiElement {

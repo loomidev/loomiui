@@ -89,7 +89,7 @@ if (typeof window !== "undefined") {
  *
  * @slot - The modal body.
  * @fires loomi-ok - Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.
- * @cssprop --loomi-modal-z-index - Overrides the z index.
+ * @cssprop --loomi-modal-z-index - Stacking order of the modal and its backdrop.
  */
 @customElement("loomi-modal")
 export class LoomiModal extends LoomiElement {

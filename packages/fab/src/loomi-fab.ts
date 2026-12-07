@@ -155,11 +155,9 @@ export class LoomiFabItem extends LoomiElement {
  * @cssprop --loomi-fab-fg - Default: `var(--loomi-text-on-primary)`.
  * @cssprop --loomi-fab-gap - Default: `0.875rem` - space between items.
  * @cssprop --loomi-fab-icon-size - Default: `1.125rem` / `1.25rem` / `1.5rem` per `size`.
- * @cssprop --loomi-fab-item-delay - Overrides the item delay.
  * @cssprop --loomi-fab-item-diameter - Default: `2rem` / `2.5rem` / `2.75rem` per `size`.
  * @cssprop --loomi-fab-item-icon-size - Default: `0.9rem` / `1rem` / `1.125rem` per `size`.
  * @cssprop --loomi-fab-offset - Default: `1.5rem` - distance from the viewport edge (`variant="floating"`).
- * @cssprop --loomi-fab-open - Overrides the open.
  * @cssprop --loomi-fab-shadow - Default: a soft drop shadow.
  * @cssprop --loomi-fab-trigger-gap - Default: `calc(var(--loomi-fab-gap) + 0.375rem)` - space between the trigger and the menu (a bit more than `--loomi-fab-gap`, since the trigger's bigger and more heavily shadowed).
  * @cssprop --loomi-fab-z-index - Default: `1000`.

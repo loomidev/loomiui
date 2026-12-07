@@ -443,20 +443,12 @@
           "name": "LoomiContextMenu",
           "cssProperties": [
             {
-              "description": "Overrides the focus ring.",
+              "description": "Colour of the focus ring around a focused menu item.",
               "name": "--loomi-context-menu-focus-ring"
             },
             {
-              "description": "Overrides the target radius.",
+              "description": "Corner radius of the focus outline around the target area.",
               "name": "--loomi-context-menu-target-radius"
-            },
-            {
-              "description": "Overrides the x.",
-              "name": "--loomi-context-menu-x"
-            },
-            {
-              "description": "Overrides the y.",
-              "name": "--loomi-context-menu-y"
             },
             {
               "description": "Default: `var(--loomi-dropmenu-z-index, 1000)`.",

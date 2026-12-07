@@ -26,9 +26,9 @@ const booleanAttribute = {
  * `<loomi-card>` — shadcn/ui-style card root. Compose with the `loomi-card-*` parts.
  *
  * @slot - Card sections (`loomi-card-header`, `loomi-card-content`, `loomi-card-footer`, …).
- * @cssprop --loomi-card-radius - Overrides the radius.
- * @cssprop --loomi-card-shadow - Overrides the shadow.
- * @cssprop --loomi-card-spacing - Overrides the spacing.
+ * @cssprop --loomi-card-radius - Corner radius of the card.
+ * @cssprop --loomi-card-shadow - Box shadow used when `has-shadow` is on.
+ * @cssprop --loomi-card-spacing - Inner padding and the gap between the card's header, body and footer.
  */
 @customElement("loomi-card")
 export class LoomiCard extends LoomiElement {

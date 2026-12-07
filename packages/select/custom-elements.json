@@ -51,7 +51,7 @@
           "name": "LoomiSelect",
           "cssProperties": [
             {
-              "description": "Overrides the panel z index.",
+              "description": "Stacking order of the options panel.",
               "name": "--loomi-select-panel-z-index"
             }
           ],

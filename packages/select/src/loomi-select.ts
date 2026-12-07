@@ -55,7 +55,7 @@ const booleanAttribute = {
  * @fires loomi-select - `detail: { value, label, values }` when an item is chosen.
  * @fires input - Fired when the user changes the selection, after `value` has updated (composed).
  * @fires change - Fired when the user changes the selection (composed).
- * @cssprop --loomi-select-panel-z-index - Overrides the panel z index.
+ * @cssprop --loomi-select-panel-z-index - Stacking order of the options panel.
  */
 @customElement("loomi-select")
 export class LoomiSelect extends LoomiElement {

@@ -129,10 +129,9 @@ export class LoomiSideNavItem extends LoomiElement {
  * `<loomi-side-nav>` — vertical navigation for app sidebars.
  *
  * @slot - `<loomi-side-nav-item>` elements.
- * @cssprop --loomi-side-nav-current-width - Overrides the current width.
- * @cssprop --loomi-side-nav-icon-width - Overrides the icon width.
- * @cssprop --loomi-side-nav-item-icon-size - Overrides the item icon size.
- * @cssprop --loomi-side-nav-width - Overrides the width.
+ * @cssprop --loomi-side-nav-icon-width - Width of the collapsed (icon-only) sidebar.
+ * @cssprop --loomi-side-nav-item-icon-size - Width and height of each item's icon.
+ * @cssprop --loomi-side-nav-width - Width of the expanded sidebar.
  */
 @customElement("loomi-side-nav")
 export class LoomiSideNav extends LoomiElement {

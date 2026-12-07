@@ -60,7 +60,7 @@ export function getLoomiTheme(): LoomiTheme {
  * localStorage and toggles the `dark` class on `<html>`.
  *
  * @fires loomi-theme-change - `detail: { theme }` when the theme is changed.
- * @cssprop --loomi-theme-switcher-menu-z-index - Overrides the menu z index.
+ * @cssprop --loomi-theme-switcher-menu-z-index - Stacking order of the theme menu.
  */
 @customElement("loomi-theme-switcher")
 export class LoomiThemeSwitcher extends LoomiElement {

@@ -77,8 +77,8 @@ if (typeof window !== "undefined") {
  * @fires loomi-resize - `detail: { top, left, width, height }` after the panel is resized.
  * @fires loomi-minimize - `detail: { minimized }` when the minimize button is toggled.
  * @fires loomi-maximize - `detail: { maximized }` when the maximize button (or header double-click) is toggled.
- * @cssprop --loomi-floating-panel-duration - Overrides the duration.
- * @cssprop --loomi-floating-panel-z-index - Overrides the z index.
+ * @cssprop --loomi-floating-panel-duration - Duration of the open and close animation.
+ * @cssprop --loomi-floating-panel-z-index - Stacking order of the panel.
  */
 @customElement("loomi-floating-panel")
 export class LoomiFloatingPanel extends LoomiElement {

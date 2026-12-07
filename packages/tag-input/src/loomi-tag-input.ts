@@ -54,7 +54,7 @@ const booleanAttribute = {
  * @csspart tag - An individual tag chip.
  * @fires input - Fired when draft text changes or tags are added/removed.
  * @fires change - Fired when tags are added/removed.
- * @cssprop --loomi-tag-input-autocomplete-z-index - Overrides the autocomplete z index.
+ * @cssprop --loomi-tag-input-autocomplete-z-index - Stacking order of the suggestions panel.
  */
 @customElement("loomi-tag-input")
 export class LoomiTagInput extends LoomiElement {

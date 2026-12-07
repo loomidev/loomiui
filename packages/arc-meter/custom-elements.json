@@ -27,7 +27,7 @@
           "name": "LoomiArcMeter",
           "cssProperties": [
             {
-              "description": "Overrides the width.",
+              "description": "Width of the meter; the height follows the arc's aspect ratio.",
               "name": "--loomi-arc-meter-width"
             }
           ],

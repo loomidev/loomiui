@@ -282,10 +282,8 @@ export class LoomiContextMenuItem extends LoomiElement {
  *
  * @slot target - The region that opens the menu on contextmenu, ContextMenu, or Shift+F10.
  * @slot - `<loomi-context-menu-item>` children.
- * @cssprop --loomi-context-menu-focus-ring - Overrides the focus ring.
- * @cssprop --loomi-context-menu-target-radius - Overrides the target radius.
- * @cssprop --loomi-context-menu-x - Overrides the x.
- * @cssprop --loomi-context-menu-y - Overrides the y.
+ * @cssprop --loomi-context-menu-focus-ring - Colour of the focus ring around a focused menu item.
+ * @cssprop --loomi-context-menu-target-radius - Corner radius of the focus outline around the target area.
  * @cssprop --loomi-context-menu-z-index - Default: `var(--loomi-dropmenu-z-index, 1000)`.
  */
 @customElement("loomi-context-menu")

@@ -99,7 +99,7 @@ if (typeof window !== "undefined") {
  * @cssprop --loomi-drawer-easing - Default: `cubic-bezier(0.32, 0.72, 0, 1)`.
  * @cssprop --loomi-drawer-enter-animation - Default: `loomi-drawer-in-<placement>`.
  * @cssprop --loomi-drawer-exit-animation - Default: `loomi-drawer-out-<placement>`.
- * @cssprop --loomi-drawer-z-index - Overrides the z index.
+ * @cssprop --loomi-drawer-z-index - Stacking order of the drawer and its backdrop.
  */
 @customElement("loomi-drawer")
 export class LoomiDrawer extends LoomiElement {

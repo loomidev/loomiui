@@ -47,7 +47,7 @@ const OTP_STRIP: Record<LoomiOtpType, RegExp> = {
  * @fires change - Fired when focus leaves the boxes after the code changed (composed).
  * @fires loomi-verify - `detail: { code, pin }` when the last box is filled (`pin` is a
  *   deprecated alias of `code`).
- * @cssprop --loomi-otp-size - Overrides the size.
+ * @cssprop --loomi-otp-size - Largest width and height of each digit box. With `fluid`, boxes can shrink below it.
  */
 @customElement("loomi-otp")
 export class LoomiOtp extends LoomiElement {

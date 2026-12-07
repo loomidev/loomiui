@@ -51,7 +51,7 @@
           "name": "LoomiOtp",
           "cssProperties": [
             {
-              "description": "Overrides the size.",
+              "description": "Largest width and height of each digit box. With `fluid`, boxes can shrink below it.",
               "name": "--loomi-otp-size"
             }
           ],

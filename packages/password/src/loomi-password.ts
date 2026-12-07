@@ -70,7 +70,6 @@ const STRENGTH_ORDER: LoomiPasswordStrengthToken[] = ["A", "a", "1", "#"];
  * @csspart input - The native `<input>`.
  * @fires input - Native input event (composed).
  * @fires change - Native change event (composed).
- * @cssprop --loomi-password-strength-color - Overrides the strength color.
  */
 @customElement("loomi-password")
 export class LoomiPassword extends LoomiElement {

@@ -73,12 +73,6 @@
           "kind": "class",
           "description": "`<loomi-password>` — a form-associated password input with reveal, prefixes,\ninline validation and neutral strength requirements.",
           "name": "LoomiPassword",
-          "cssProperties": [
-            {
-              "description": "Overrides the strength color.",
-              "name": "--loomi-password-strength-color"
-            }
-          ],
           "cssParts": [
             {
               "description": "The bordered field container.",

@@ -669,59 +669,55 @@
           "name": "LoomiDropmenu",
           "cssProperties": [
             {
-              "description": "Overrides the arrow inset.",
+              "description": "Closest the arrow gets to the panel's corner.",
               "name": "--loomi-dropmenu-arrow-inset"
             },
             {
-              "description": "Overrides the arrow size.",
+              "description": "Size of the arrow that points at the trigger.",
               "name": "--loomi-dropmenu-arrow-size"
             },
             {
-              "description": "Overrides the arrow x.",
-              "name": "--loomi-dropmenu-arrow-x"
-            },
-            {
-              "description": "Overrides the item min height.",
+              "description": "Minimum height of a menu item.",
               "name": "--loomi-dropmenu-item-min-height"
             },
             {
-              "description": "Overrides the item pad x.",
+              "description": "Horizontal padding inside a menu item.",
               "name": "--loomi-dropmenu-item-pad-x"
             },
             {
-              "description": "Overrides the item pad y.",
+              "description": "Vertical padding inside a menu item.",
               "name": "--loomi-dropmenu-item-pad-y"
             },
             {
-              "description": "Overrides the item radius.",
+              "description": "Corner radius of a menu item's hover background.",
               "name": "--loomi-dropmenu-item-radius"
             },
             {
-              "description": "Overrides the padding.",
+              "description": "Padding inside the menu panel.",
               "name": "--loomi-dropmenu-padding"
             },
             {
-              "description": "Overrides the radius.",
+              "description": "Corner radius of the menu panel.",
               "name": "--loomi-dropmenu-radius"
             },
             {
-              "description": "Overrides the trigger bg.",
+              "description": "Background of the trigger button.",
               "name": "--loomi-dropmenu-trigger-bg"
             },
             {
-              "description": "Overrides the trigger hover bg.",
+              "description": "Background of the trigger button on hover.",
               "name": "--loomi-dropmenu-trigger-hover-bg"
             },
             {
-              "description": "Overrides the trigger padding.",
+              "description": "Padding inside the trigger button.",
               "name": "--loomi-dropmenu-trigger-padding"
             },
             {
-              "description": "Overrides the trigger radius.",
+              "description": "Corner radius of the trigger button.",
               "name": "--loomi-dropmenu-trigger-radius"
             },
             {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the menu panel.",
               "name": "--loomi-dropmenu-z-index"
             }
           ],

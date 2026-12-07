@@ -59,7 +59,7 @@
           "name": "LoomiDatepicker",
           "cssProperties": [
             {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the calendar popover.",
               "name": "--loomi-datepicker-z-index"
             }
           ],

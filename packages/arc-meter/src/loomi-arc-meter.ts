@@ -43,7 +43,7 @@ function arcPath(startRatio: number, endRatio: number): string {
 
 /**
  * `<loomi-arc-meter>` — a semi-circle meter with evenly spaced marker stops.
- * @cssprop --loomi-arc-meter-width - Overrides the width.
+ * @cssprop --loomi-arc-meter-width - Width of the meter; the height follows the arc's aspect ratio.
  */
 @customElement("loomi-arc-meter")
 export class LoomiArcMeter extends LoomiElement {

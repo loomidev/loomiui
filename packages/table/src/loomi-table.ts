@@ -98,9 +98,9 @@ function fillTemplate(template: string, row: Row): string {
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
  * @fires loomi-empty-action - `detail: { action }` when the empty-state button is clicked.
  * @fires loomi-page-change - `detail: { page }` when the page changes.
- * @cssprop --loomi-table-divider - Overrides the divider.
- * @cssprop --loomi-table-heading-bg - Overrides the heading bg.
- * @cssprop --loomi-table-row-tint - Overrides the row tint.
+ * @cssprop --loomi-table-divider - Colour of the line between rows.
+ * @cssprop --loomi-table-heading-bg - Background of the header row.
+ * @cssprop --loomi-table-row-tint - Background of striped rows.
  */
 @customElement("loomi-table")
 export class LoomiTable extends LoomiElement {

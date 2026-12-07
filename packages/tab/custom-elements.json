@@ -49,32 +49,6 @@
           "kind": "class",
           "description": "`<loomi-tab>` — a single tab panel. Set `label` (and optionally `icon`) for its\nheading, and `active` on the one that should show first. Place inside `<loomi-tabs>`.\n\nThe heading icon renders through `<loomi-icon>`, so `icon-source` can pick any of its\nsets — the inline heroicons (default) or the disk-based iconsax / untitledui sets,\nwhich load on first use — and `icon-variant` picks outline / solid / twotone.",
           "name": "LoomiTab",
-          "cssProperties": [
-            {
-              "description": "Overrides the indicator height.",
-              "name": "--loomi-tab-indicator-height"
-            },
-            {
-              "description": "Overrides the indicator line y.",
-              "name": "--loomi-tab-indicator-line-y"
-            },
-            {
-              "description": "Overrides the indicator opacity.",
-              "name": "--loomi-tab-indicator-opacity"
-            },
-            {
-              "description": "Overrides the indicator width.",
-              "name": "--loomi-tab-indicator-width"
-            },
-            {
-              "description": "Overrides the indicator x.",
-              "name": "--loomi-tab-indicator-x"
-            },
-            {
-              "description": "Overrides the indicator y.",
-              "name": "--loomi-tab-indicator-y"
-            }
-          ],
           "slots": [
             {
               "description": "The tab's content.",

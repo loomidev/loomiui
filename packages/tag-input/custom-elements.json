@@ -43,7 +43,7 @@
           "name": "LoomiTagInput",
           "cssProperties": [
             {
-              "description": "Overrides the autocomplete z index.",
+              "description": "Stacking order of the suggestions panel.",
               "name": "--loomi-tag-input-autocomplete-z-index"
             }
           ],

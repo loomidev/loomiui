@@ -69,7 +69,7 @@ function formatTime(totalSeconds: number): string {
  * @fires loomi-video-error - `detail: { code, message }`. Not named "error" — that event
  *   type bubbling to `window` is conventionally read as an uncaught page error by test
  *   harnesses and error-tracking tools.
- * @cssprop --loomi-video-radius - Overrides the radius.
+ * @cssprop --loomi-video-radius - Corner radius of the player.
  */
 @customElement("loomi-video")
 export class LoomiVideo extends LoomiElement {

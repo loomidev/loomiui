@@ -18,4 +18,4 @@
   - `loomi-tag`: `icon-position` takes `left`/`right` (was `prefix`/`suffix`), and `can-close` is now `show-close-icon`.
   - `loomi-timepicker`: `format` is now `hour-format`.
 - Every boolean attribute now accepts `="false"` (and `"0"`) to switch it off. Before, about 30 attributes such as `show-dot`, `has-shadow` on `loomi-contact-card` and `hide-after-click` treated `="false"` as on. The converter is exported from `@loomidev/core` as `booleanAttribute`.
-- `custom-elements.json` now documents 132 `--loomi-*` CSS custom properties and the missing slots on `loomi-side-nav`, `loomi-side-nav-item` and `loomi-chat-message`. Attributes that had no declared type now have one, so the React types are no longer `any`.
+- `custom-elements.json` now documents 115 `--loomi-*` CSS custom properties and the missing slots on `loomi-side-nav`, `loomi-side-nav-item` and `loomi-chat-message`. Attributes that had no declared type now have one, so the React types are no longer `any`.

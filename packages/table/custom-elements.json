@@ -83,15 +83,15 @@
           "name": "LoomiTable",
           "cssProperties": [
             {
-              "description": "Overrides the divider.",
+              "description": "Colour of the line between rows.",
               "name": "--loomi-table-divider"
             },
             {
-              "description": "Overrides the heading bg.",
+              "description": "Background of the header row.",
               "name": "--loomi-table-heading-bg"
             },
             {
-              "description": "Overrides the row tint.",
+              "description": "Background of striped rows.",
               "name": "--loomi-table-row-tint"
             }
           ],

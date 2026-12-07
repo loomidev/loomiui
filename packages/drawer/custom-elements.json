@@ -111,7 +111,7 @@
               "name": "--loomi-drawer-exit-animation"
             },
             {
-              "description": "Overrides the z index.",
+              "description": "Stacking order of the drawer and its backdrop.",
               "name": "--loomi-drawer-z-index"
             }
           ],

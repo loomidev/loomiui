@@ -71,22 +71,21 @@ const DEFAULT_EMPTY_DESCRIPTION = "Try changing the filters or search term.";
  *
  * @cssprop [--loomi-data-grid-invalid-color=#dc2626] - Underline colour of an invalid always-open input.
  * @cssprop [--loomi-data-grid-invalid-bg=rgba(220, 38, 38, 0.08)] - Background of an invalid always-open input.
- * @cssprop --loomi-data-grid-accent - Overrides the accent.
- * @cssprop --loomi-data-grid-accent-soft - Overrides the accent soft.
- * @cssprop --loomi-data-grid-accent-softer - Overrides the accent softer.
- * @cssprop --loomi-data-grid-accent-strong - Overrides the accent strong.
- * @cssprop --loomi-data-grid-border - Overrides the border.
- * @cssprop --loomi-data-grid-border-subtle - Overrides the border subtle.
- * @cssprop --loomi-data-grid-divider - Overrides the divider.
- * @cssprop --loomi-data-grid-faint - Overrides the faint.
- * @cssprop --loomi-data-grid-heading-bg - Overrides the heading bg.
- * @cssprop --loomi-data-grid-muted - Overrides the muted.
- * @cssprop --loomi-data-grid-spacer-height - Overrides the spacer height.
- * @cssprop --loomi-data-grid-surface - Overrides the surface.
- * @cssprop --loomi-data-grid-surface-hover - Overrides the surface hover.
- * @cssprop --loomi-data-grid-surface-muted - Overrides the surface muted.
- * @cssprop --loomi-data-grid-text - Overrides the text.
- * @cssprop --loomi-data-grid-text-secondary - Overrides the text secondary.
+ * @cssprop --loomi-data-grid-accent - Accent colour for selected rows, the active cell and checkboxes.
+ * @cssprop --loomi-data-grid-accent-soft - Light accent tint for the selection count badge.
+ * @cssprop --loomi-data-grid-accent-softer - Lightest accent tint, used as the background of selected rows.
+ * @cssprop --loomi-data-grid-accent-strong - Dark accent shade for text on accent tints.
+ * @cssprop --loomi-data-grid-border - Colour of the grid's outer border.
+ * @cssprop --loomi-data-grid-border-subtle - Colour of the lighter inner borders.
+ * @cssprop --loomi-data-grid-divider - Colour of the line between rows.
+ * @cssprop --loomi-data-grid-faint - Placeholder colour in always-editable cells.
+ * @cssprop --loomi-data-grid-heading-bg - Background of the header row.
+ * @cssprop --loomi-data-grid-muted - Text colour for secondary labels such as saved-view names and the loading message.
+ * @cssprop --loomi-data-grid-surface - Main background colour.
+ * @cssprop --loomi-data-grid-surface-hover - Background of a hovered row.
+ * @cssprop --loomi-data-grid-surface-muted - Muted background for group rows; also the header background in dark mode.
+ * @cssprop --loomi-data-grid-text - Primary text colour.
+ * @cssprop --loomi-data-grid-text-secondary - Text colour of the header labels.
  */
 @customElement("loomi-data-grid")
 export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>

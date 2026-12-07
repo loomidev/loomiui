@@ -75,15 +75,15 @@
           "name": "LoomiCard",
           "cssProperties": [
             {
-              "description": "Overrides the radius.",
+              "description": "Corner radius of the card.",
               "name": "--loomi-card-radius"
             },
             {
-              "description": "Overrides the shadow.",
+              "description": "Box shadow used when `has-shadow` is on.",
               "name": "--loomi-card-shadow"
             },
             {
-              "description": "Overrides the spacing.",
+              "description": "Inner padding and the gap between the card's header, body and footer.",
               "name": "--loomi-card-spacing"
             }
           ],

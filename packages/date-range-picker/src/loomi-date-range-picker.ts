@@ -106,9 +106,7 @@ function createDefaultPresets(referenceDate = new Date()): DateRangePreset[] {
  * @fires loomi-date-range-change - `detail: { value, presetId }` whenever the range changes.
  * @fires loomi-date-range-apply - `detail: { value, presetId }` when the range is applied.
  * @fires loomi-date-range-open-change - `detail: { open }` when the panel opens or closes.
- * @cssprop --loomi-date-range-picker-x - Overrides the x.
- * @cssprop --loomi-date-range-picker-y - Overrides the y.
- * @cssprop --loomi-date-range-picker-z-index - Overrides the z index.
+ * @cssprop --loomi-date-range-picker-z-index - Stacking order of the calendar popover.
  */
 @customElement("loomi-date-range-picker")
 export class LoomiDateRangePicker extends LoomiElement {

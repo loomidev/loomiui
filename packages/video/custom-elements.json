@@ -59,7 +59,7 @@
           "name": "LoomiVideo",
           "cssProperties": [
             {
-              "description": "Overrides the radius.",
+              "description": "Corner radius of the player.",
               "name": "--loomi-video-radius"
             }
           ],

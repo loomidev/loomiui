@@ -77,7 +77,7 @@ const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
  *
  * @fires input - Fired when the user picks a date, after `value` has updated (composed).
  * @fires change - `detail: { value, dates }` when the user picks a date (composed).
- * @cssprop --loomi-datepicker-z-index - Overrides the z index.
+ * @cssprop --loomi-datepicker-z-index - Stacking order of the calendar popover.
  */
 @customElement("loomi-datepicker")
 export class LoomiDatepicker extends LoomiElement {

@@ -55,7 +55,7 @@ import type {
  * `<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,
  * `area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via
  * `data` (`{ label, value, color? }`).
- * @cssprop --loomi-chart-max-height - Overrides the max height.
+ * @cssprop --loomi-chart-max-height - Maximum height of the chart.
  */
 @customElement("loomi-chart")
 export class LoomiChart extends LoomiElement {

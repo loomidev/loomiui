@@ -1589,91 +1589,87 @@
           "name": "LoomiCalendar",
           "cssProperties": [
             {
-              "description": "Overrides the accent.",
+              "description": "Accent colour for the selected day, today marker and primary buttons.",
               "name": "--loomi-calendar-accent"
             },
             {
-              "description": "Overrides the accent soft.",
+              "description": "Light accent tint for today in the mini calendar and for button hovers.",
               "name": "--loomi-calendar-accent-soft"
             },
             {
-              "description": "Overrides the accent softer.",
+              "description": "Lightest accent tint, used for button hovers.",
               "name": "--loomi-calendar-accent-softer"
             },
             {
-              "description": "Overrides the accent strong.",
+              "description": "Dark accent shade for text on accent tints.",
               "name": "--loomi-calendar-accent-strong"
             },
             {
-              "description": "Overrides the border.",
+              "description": "Colour of the main grid and panel borders.",
               "name": "--loomi-calendar-border"
             },
             {
-              "description": "Overrides the border subtle.",
+              "description": "Colour of the lighter inner grid lines.",
               "name": "--loomi-calendar-border-subtle"
             },
             {
-              "description": "Overrides the hour count.",
-              "name": "--loomi-calendar-hour-count"
-            },
-            {
-              "description": "Overrides the hour height.",
+              "description": "Height of one hour row in the day and week views.",
               "name": "--loomi-calendar-hour-height"
             },
             {
-              "description": "Overrides the now.",
+              "description": "Colour of the current-time line.",
               "name": "--loomi-calendar-now"
             },
             {
-              "description": "Overrides the radius.",
+              "description": "Corner radius of the calendar, panels and dialogs.",
               "name": "--loomi-calendar-radius"
             },
             {
-              "description": "Overrides the radius sm.",
+              "description": "Corner radius of event chips, buttons and other small elements.",
               "name": "--loomi-calendar-radius-sm"
             },
             {
-              "description": "Overrides the resource label width.",
+              "description": "Width of the resource-name column in the resource view.",
               "name": "--loomi-calendar-resource-label-width"
             },
             {
-              "description": "Overrides the shadow.",
+              "description": "Box shadow of the calendar container.",
               "name": "--loomi-calendar-shadow"
             },
             {
-              "description": "Overrides the surface.",
+              "description": "Main background colour.",
               "name": "--loomi-calendar-surface"
             },
             {
-              "description": "Overrides the surface hover.",
+              "description": "Background of hovered cells and buttons.",
               "name": "--loomi-calendar-surface-hover"
             },
             {
-              "description": "Overrides the surface muted.",
+              "description": "Muted background for empty states and icon-button hovers.",
               "name": "--loomi-calendar-surface-muted"
             },
             {
-              "description": "Overrides the text.",
+              "description": "Primary text colour.",
               "name": "--loomi-calendar-text"
             },
             {
-              "description": "Overrides the text faint.",
+              "description": "Text colour for the faintest labels, such as mini-calendar weekdays and days outside the month.",
               "name": "--loomi-calendar-text-faint"
             },
             {
-              "description": "Overrides the text muted.",
+              "description": "Text colour for secondary labels such as sidebar event times and empty states.",
               "name": "--loomi-calendar-text-muted"
             },
             {
-              "description": "Overrides the text secondary.",
+              "description": "Text colour for supporting text such as event descriptions.",
               "name": "--loomi-calendar-text-secondary"
             },
             {
-              "description": "Overrides the time axis width.",
+              "description": "Width of the hour-label column in the day and week views.",
               "name": "--loomi-calendar-time-axis-width"
             },
             {
-              "description": "Overrides the transition.",
+              "description": "Duration and easing of hover and selection transitions.",
               "name": "--loomi-calendar-transition"
             }
           ],

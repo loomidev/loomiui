@@ -95,7 +95,7 @@
           "name": "LoomiThemeSwitcher",
           "cssProperties": [
             {
-              "description": "Overrides the menu z index.",
+              "description": "Stacking order of the theme menu.",
               "name": "--loomi-theme-switcher-menu-z-index"
             }
           ],

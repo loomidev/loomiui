@@ -35,19 +35,19 @@
           "name": "LoomiSpinner",
           "cssProperties": [
             {
-              "description": "Overrides the label color.",
+              "description": "Colour of the label next to the spinner.",
               "name": "--loomi-spinner-label-color"
             },
             {
-              "description": "Overrides the label gap.",
+              "description": "Space between the spinner and its label.",
               "name": "--loomi-spinner-label-gap"
             },
             {
-              "description": "Overrides the size.",
+              "description": "Width and height of the spinner.",
               "name": "--loomi-spinner-size"
             },
             {
-              "description": "Overrides the speed.",
+              "description": "Duration of one full rotation.",
               "name": "--loomi-spinner-speed"
             }
           ],

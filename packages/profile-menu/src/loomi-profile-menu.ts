@@ -71,7 +71,7 @@ function initials(name: string): string {
  * @csspart chevron - The trailing chevron icon.
  * @cssprop --loomi-profile-menu-min-width - Minimum trigger width when not compact.
  *   Defaults to `min(14rem, 100vw)`; set `0` to let the name truncate in a tight container.
- * @cssprop --loomi-profile-menu-radius - Overrides the radius.
+ * @cssprop --loomi-profile-menu-radius - Corner radius of the trigger and its menu.
  */
 @customElement("loomi-profile-menu")
 export class LoomiProfileMenu extends LoomiElement {
