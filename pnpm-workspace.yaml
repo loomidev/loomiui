@@ -29,3 +29,6 @@ overrides:
   # array-limit bypass and a DoS via attacker-controlled isBuffer (GHSA-x5fp-wj9c-mxmx,
   # GHSA-4mjr-xmp4-gh2g). Drop once express/body-parser bump their qs range past 6.16.0.
   qs: ^6.16.1
+  # 11.0.6–11.0.9 let a __proto__ pattern bypass the shared matcher cache's weighting
+  # (Dependabot #54). Transitive dev-only; drop once dependents resolve 11.0.10+ on their own.
+  minimatch@11: ^11.0.10
