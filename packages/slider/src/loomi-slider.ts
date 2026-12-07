@@ -33,6 +33,11 @@ if (typeof CSS !== "undefined" && typeof CSS.registerProperty === "function") {
  * `<loomi-slider>` — select a numeric value or numeric range with a slider.
  * Form-associated: submits the value under `name`.
  *
+ * Label it with `label` (visible) or `accessible-label` (screen readers only). Format the
+ * shown values with `value-prefix` / `value-suffix` ("25 yrs", "$40"), and `max-label`
+ * for the top of the scale ("75+"). The formatted text is also the handles' `aria-valuetext`.
+ *
+ * @csspart label - The visible label.
  * @fires input - As the value changes (composed).
  * @fires change - On commit (composed).
  */
@@ -70,6 +75,16 @@ export class LoomiSlider extends LoomiElement {
   showTooltip = true;
   @property({ type: Boolean, attribute: "show-values", converter: booleanAttribute })
   showValues = true;
+  /** Visible label above the slider; also names the handles for screen readers. */
+  @property() label = "";
+  /** Name for screen readers when there is no visible `label`. */
+  @property({ attribute: "accessible-label" }) accessibleLabel = "";
+  /** Text before each shown value, e.g. `$`. */
+  @property({ attribute: "value-prefix" }) valuePrefix = "";
+  /** Text after each shown value, e.g. ` yrs` (include the space you want). */
+  @property({ attribute: "value-suffix" }) valueSuffix = "";
+  /** Text shown instead of the value when a handle sits at `max`, e.g. `75+`. */
+  @property({ attribute: "max-label" }) maxLabel = "";
 
   /** False until just after first paint, so the track can render empty for one frame
    * and then fill in to the starting value as an entrance animation. */
@@ -181,6 +196,19 @@ export class LoomiSlider extends LoomiElement {
     return span ? ((value - this.lowerBound) / span) * 100 : 0;
   }
 
+  /** A value as shown in tooltips and `aria-valuetext`. */
+  private formatValue(value: number): string {
+    if (this.maxLabel && value >= this.upperBound) return this.maxLabel;
+    return `${this.valuePrefix}${value}${this.valueSuffix}`;
+  }
+
+  private handleLabel(which: "start" | "end"): string {
+    const name = this.label || this.accessibleLabel;
+    if (!this.range) return name || "Value";
+    const bound = which === "start" ? "minimum" : "maximum";
+    return name ? `${name}, ${bound}` : which === "start" ? "Minimum value" : "Maximum value";
+  }
+
   private tooltipStyle(value: number): string {
     const percent = this.valuePercent(value);
     const translate = percent <= 0 ? "0%" : percent >= 100 ? "-100%" : "-50%";
@@ -275,7 +303,7 @@ export class LoomiSlider extends LoomiElement {
   }
 
   override render(): TemplateResult {
-    return html`<div class="loomi-slider ${this.vertical ? "vertical" : "horizontal"}" style=${this.progressStyle}>
+    return html`${this.label ? html`<span class="loomi-slider-label" part="label" aria-hidden="true">${this.label}</span>` : nothing}<div class="loomi-slider ${this.vertical ? "vertical" : "horizontal"}" style=${this.progressStyle}>
       <div class="loomi-control ${this.range ? "loomi-control-range" : ""} handle-${this.handleVariant}">
         <span class="loomi-track ${this.animatingEntrance || this.animatingClick ? "animated-fill" : ""}" aria-hidden="true"></span>
         ${this.renderMarks()}
@@ -286,7 +314,8 @@ export class LoomiSlider extends LoomiElement {
           min=${this.lowerBound}
           max=${this.upperBound}
           step=${this.step}
-          aria-label=${this.range ? "Minimum value" : "Value"}
+          aria-label=${this.handleLabel("start")}
+          aria-valuetext=${this.formatValue(this.startValue)}
           .value=${live(String(this.startValue))}
           @pointerdown=${this.onPointerDown}
           @pointermove=${this.onPointerMove}
@@ -301,7 +330,8 @@ export class LoomiSlider extends LoomiElement {
               min=${this.lowerBound}
               max=${this.upperBound}
               step=${this.step}
-              aria-label="Maximum value"
+              aria-label=${this.handleLabel("end")}
+              aria-valuetext=${this.formatValue(this.endValue)}
               .value=${live(String(this.endValue))}
               @pointerdown=${this.onPointerDown}
               @pointermove=${this.onPointerMove}
@@ -316,7 +346,7 @@ export class LoomiSlider extends LoomiElement {
                 class="loomi-value-tooltip loomi-value-tooltip-start"
                 style=${this.tooltipStyle(this.startValue)}
                 aria-hidden="true"
-                >${this.startValue}</span
+                >${this.formatValue(this.startValue)}</span
               >
               ${
                 this.range
@@ -324,7 +354,7 @@ export class LoomiSlider extends LoomiElement {
                     class="loomi-value-tooltip loomi-value-tooltip-end"
                     style=${this.tooltipStyle(this.endValue)}
                     aria-hidden="true"
-                    >${this.endValue}</span
+                    >${this.formatValue(this.endValue)}</span
                   >`
                   : nothing
               }`

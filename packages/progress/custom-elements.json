@@ -1323,7 +1323,7 @@
                 "text": "boolean"
               },
               "default": "true",
-              "description": "Selectable steps and current-step-only content. Default `true`; set `interactive=\"false\"` to keep all step content visible and headers non-clickable.",
+              "description": "Selectable steps and current-step-only content. Default `true`, but it only takes\neffect when at least one step has slotted content: a bare status stepper (\"step 2\nof 4\") stays non-clickable with no empty panel. Set `interactive=\"false\"` to keep all\nstep content visible and headers non-clickable.",
               "attribute": "interactive"
             },
             {
@@ -1438,6 +1438,26 @@
               ]
             },
             {
+              "kind": "method",
+              "name": "hasContent",
+              "privacy": "private",
+              "static": true,
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "LoomiProgressStep"
+                  }
+                }
+              ],
+              "description": "Whether a step has body content (non-whitespace text or an unslotted element)."
+            },
+            {
               "kind": "field",
               "name": "syncSteps",
               "privacy": "private"
@@ -1526,7 +1546,7 @@
                 "text": "boolean"
               },
               "default": "true",
-              "description": "Selectable steps and current-step-only content. Default `true`; set `interactive=\"false\"` to keep all step content visible and headers non-clickable.",
+              "description": "Selectable steps and current-step-only content. Default `true`, but it only takes\neffect when at least one step has slotted content: a bare status stepper (\"step 2\nof 4\") stays non-clickable with no empty panel. Set `interactive=\"false\"` to keep all\nstep content visible and headers non-clickable.",
               "fieldName": "interactive"
             },
             {

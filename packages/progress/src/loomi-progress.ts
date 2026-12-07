@@ -306,7 +306,7 @@ export class LoomiProgressStep extends LoomiElement {
       event.preventDefault();
       return;
     }
-    if (this.parentElement instanceof LoomiProgressSteps && this.parentElement.interactive)
+    if (this.parentElement instanceof LoomiProgressSteps && this.parentElement.isInteractive)
       event.preventDefault();
     this.dispatchEvent(
       new CustomEvent("loomi-progress-step-select", {
@@ -417,7 +417,12 @@ export class LoomiProgressSteps extends LoomiElement {
   @property() variant: LoomiProgressStepsVariant = "circle";
   @property({ converter: booleanAttribute }) clickable = false;
 
-  /** Selectable steps and current-step-only content. Default `true`; set `interactive="false"` to keep all step content visible and headers non-clickable. */
+  /**
+   * Selectable steps and current-step-only content. Default `true`, but it only takes
+   * effect when at least one step has slotted content: a bare status stepper ("step 2
+   * of 4") stays non-clickable with no empty panel. Set `interactive="false"` to keep all
+   * step content visible and headers non-clickable.
+   */
   @property({ converter: booleanAttributeConverter }) interactive = true;
   /** Check native and custom form controls before moving forward. */
   @property({ converter: booleanAttribute }) validate = false;
@@ -529,8 +534,23 @@ export class LoomiProgressSteps extends LoomiElement {
     );
   }
 
+  /** Whether a step has body content (non-whitespace text or an unslotted element). */
+  private static hasContent(step: LoomiProgressStep): boolean {
+    return Array.from(step.childNodes).some((node) =>
+      node.nodeType === Node.ELEMENT_NODE
+        ? !(node as Element).hasAttribute("slot")
+        : node.nodeType === Node.TEXT_NODE && !!node.textContent?.trim(),
+    );
+  }
+
+  /** @internal `interactive`, unless no step has content to switch between. */
+  get isInteractive(): boolean {
+    return this.interactive && this.steps.some((step) => LoomiProgressSteps.hasContent(step));
+  }
+
   private syncSteps = (): void => {
     const steps = this.steps;
+    const interactive = this.isInteractive;
     steps.forEach((step, index) => {
       if (!this.seenSteps.has(step)) {
         this.seenSteps.add(step);
@@ -543,9 +563,9 @@ export class LoomiProgressSteps extends LoomiElement {
       step.orientation = this.orientation;
       step.size = this.size;
       step.variant = this.variant;
-      if (!step.hasAttribute("clickable")) step.clickable = this.clickable || this.interactive;
-      step.contentHidden = this.interactive && stepNumber !== this.current;
-      step.panelLayout = this.interactive && this.orientation === "horizontal";
+      if (!step.hasAttribute("clickable")) step.clickable = this.clickable || interactive;
+      step.contentHidden = interactive && stepNumber !== this.current;
+      step.panelLayout = interactive && this.orientation === "horizontal";
 
       if (!this.authoredState.has(step)) {
         step.completed = stepNumber < this.current;
@@ -556,7 +576,7 @@ export class LoomiProgressSteps extends LoomiElement {
   };
 
   private onStepSelect(event: Event): void {
-    if (!this.clickable && !this.interactive) return;
+    if (!this.clickable && !this.isInteractive) return;
     const step = event.target as LoomiProgressStep;
     if (!this.steps.includes(step)) return;
     event.stopPropagation();
@@ -573,7 +593,7 @@ export class LoomiProgressSteps extends LoomiElement {
 
   override render(): TemplateResult {
     return html`<div
-      class="loomi-steps ${this.orientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.interactive ? "panels" : ""}"
+      class="loomi-steps ${this.orientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.isInteractive ? "panels" : ""}"
       role="list"
       style=${accentVars(this.color) + `--step-count:${this.steps.length || 1};`}
       @loomi-progress-step-select=${this.onStepSelect}

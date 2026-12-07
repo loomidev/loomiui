@@ -9,7 +9,7 @@ an opt-in **module** you attach only when you need it.
 
 ## Accessibility
 
-- Roving cell focus: Arrow keys, Home/End, Page Up/Down; Space toggles row selection; Enter fires `loomi-row-action`.
+- Roving cell focus: Arrow keys, Home/End, Page Up/Down; Space toggles row selection; Enter (or a click on the row) fires `loomi-row-action`.
 - Module toolbars expose labelled controls (`aria-label` on filters and actions).
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
@@ -70,6 +70,11 @@ grid.data = [
   (string) or `cellRenderer` (full lit template) for custom cell content.
 - **Sorting** - set `column.sortable`; click a header to cycle
   asc → desc → none. Listen for `loomi-sort-change`.
+- **Row links** - set `rowHref = (row) => \`/farmers/${row.id}\``and the first cell becomes a
+real`<a href>`(middle-click and new tab work); a click anywhere on the row follows it.
+Call`preventDefault()`on`loomi-row-action` to route it client-side instead.
+- **Styling cells** - `::part(row)`, `::part(cell)`, `::part(row-link)`; links inside cells use
+  `--loomi-data-grid-link-color` (primary-600 by default).
 - **Pagination** - `pagination`, `page`, `page-size`, `page-size-options` (comma-separated), `total-rows` (for
   `server-side` mode). Listen for `loomi-page-change`.
 - **Selection** - `selectable` renders checkboxes; `selectedKeys` is a
@@ -350,7 +355,7 @@ package root registers every LoomiUI component.
 | `loomi-page-change`       | `{ page, pageSize }`                                      |
 | `loomi-sort-change`       | `{ sort }`                                                |
 | `loomi-selection-change`  | `{ selectedKeys, selectedRows }`                          |
-| `loomi-row-action`        | `{ row, rowKey }`                                         |
+| `loomi-row-action`        | `{ row, rowKey, source, href? }` (cancelable)             |
 | `loomi-column-resize`     | `{ key, width }`                                          |
 | `loomi-cell-edit`         | `{ row, rowKey, columnKey, previousValue, value }`        |
 | `loomi-grid-toggle-row`   | `{ rowKey, row, expanded }` (row grouping / tree data)    |

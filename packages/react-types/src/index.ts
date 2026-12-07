@@ -591,12 +591,16 @@ interface LoomiSideNavItemAttributes {}
 interface LoomiSkeletonAttributes {}
 
 interface LoomiSliderAttributes {
+  "accessible-label"?: string;
   "handle-variant"?: "default" | "square" | "line";
   "handle-width"?: string;
+  "max-label"?: string;
   "selected-end"?: number;
   "show-tooltip"?: boolean;
   "show-values"?: boolean;
   "track-radius"?: string;
+  "value-prefix"?: string;
+  "value-suffix"?: string;
   "value-target"?: string;
 }
 

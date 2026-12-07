@@ -68,7 +68,11 @@ const DEFAULT_EMPTY_DESCRIPTION = "Try changing the filters or search term.";
  * @fires loomi-page-change - `detail: { page, pageSize }` when the page or page size changes.
  * @fires loomi-sort-change - `detail: { sort }` when the sort column or direction changes.
  * @fires loomi-selection-change - `detail: { selectedKeys, selectedRows }` when the selection changes.
- * @fires loomi-row-action - `detail: { row, rowKey }` when a row action is triggered.
+ * @fires loomi-row-action - `detail: { row, rowKey, source, href? }` when a row is clicked or Enter is pressed on a cell. Cancelable: `preventDefault()` stops the grid following `href`.
+ * @csspart row - Each body row (`<tr>`).
+ * @csspart cell - Each body cell (`<td>`).
+ * @csspart row-link - The link `rowHref` puts in each row's first cell.
+ * @cssprop --loomi-data-grid-link-color - Colour of links inside cells (defaults to primary-600).
  * @fires loomi-cell-edit - `detail: { row, rowKey, columnKey, previousValue, value }` after an inline edit commits.
  * @fires loomi-column-resize - `detail: { key, width }` when a column is resized.
  * @fires loomi-saved-view-change - `detail: { viewId, view }` when the active saved view changes.
@@ -108,6 +112,7 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
     modules: { attribute: false },
     selectedKeys: { attribute: false },
     rowKey: { attribute: "row-key" },
+    rowHref: { attribute: false },
     density: { reflect: true },
     emptyTitle: { attribute: "empty-title" },
     emptyDescription: { attribute: "empty-description" },
@@ -136,6 +141,14 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
   modules: GridModule<TRecord>[] = [];
   selectedKeys: string[] = [];
   rowKey = "id";
+  /**
+   * Make each row a link: return its URL (or nothing for a row that isn't one). The first
+   * cell renders a real `<a href>`, so middle-click, Cmd/Ctrl-click and "open in new tab"
+   * work; a click anywhere else on the row follows it too.
+   */
+  rowHref?: (row: TRecord) => string | undefined;
+  /** Set while the grid clicks a row link itself, so that click isn't reported twice. */
+  private followingRowLink = false;
   density: DataGridDensity = "comfortable";
   emptyTitle: string = DEFAULT_EMPTY_TITLE;
   emptyDescription: string = DEFAULT_EMPTY_DESCRIPTION;
@@ -428,7 +441,9 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
         class=${extraRowClass || nothing}
         data-selected=${selected ? "true" : "false"}
         aria-selected=${this.selectable ? (selected ? "true" : "false") : nothing}
-        @click=${() => this.emitRowAction(row, rowKeyValue)}
+        part="row"
+        @click=${(event: MouseEvent) => this.handleRowClick(event, row, rowKeyValue)}
+        @auxclick=${(event: MouseEvent) => this.handleRowAuxClick(event, row)}
       >
         ${
           this.selectable
@@ -507,6 +522,7 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
 
     return html`
       <td
+        part="cell"
         class=${className || nothing}
         style=${pinStyle || nothing}
         tabindex=${isActive ? 0 : -1}
@@ -529,7 +545,11 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
 
   private renderFirstCellContent(column: DataGridColumn<TRecord>, row: TRecord, rowIndex: number) {
     const meta = getRowMeta(row);
-    const content = this.renderCellContent(column, { row, rowIndex, columnIndex: 0, column });
+    const cellContent = this.renderCellContent(column, { row, rowIndex, columnIndex: 0, column });
+    const href = meta ? undefined : this.rowHref?.(row);
+    const content = href
+      ? html`<a class="row-link" part="row-link" href=${href} tabindex="-1" data-row-key=${this.getRowKey(row)}>${cellContent}</a>`
+      : cellContent;
 
     if (!meta || meta.depth == null) {
       return content;
@@ -720,7 +740,7 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
         break;
       case "Enter":
         event.preventDefault();
-        this.emitRowAction(row, this.getRowKey(row));
+        this.emitRowAction(row, this.getRowKey(row), "keyboard");
         break;
       default:
         break;
@@ -873,14 +893,96 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
     });
   }
 
-  private emitRowAction(row: TRecord, rowKeyValue: string): void {
+  private emitRowAction(
+    row: TRecord,
+    rowKeyValue: string,
+    source: "pointer" | "keyboard",
+    modifiers: { newTab?: boolean } = {},
+  ): void {
     if (getRowMeta(row)) {
       return;
     }
-    this.dispatchGridEvent<DataGridRowActionDetail<TRecord>>("loomi-row-action", {
-      row,
-      rowKey: rowKeyValue,
+    const href = this.rowHref?.(row) || undefined;
+    const detail: DataGridRowActionDetail<TRecord> = { row, rowKey: rowKeyValue, source, href };
+    const event = new CustomEvent("loomi-row-action", {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+      detail,
     });
+    this.dispatchEvent(event);
+    for (const module of this.attachedModules) {
+      module.onGridEvent?.("loomi-row-action", detail, this.moduleContext);
+    }
+    if (!href || event.defaultPrevented) return;
+    if (modifiers.newTab) {
+      window.open(href, "_blank", "noopener");
+      return;
+    }
+    // Click the row's own anchor rather than assigning location, so a client-side router
+    // listening for anchor clicks (via composedPath) can take the navigation over.
+    const link = this.shadowRoot?.querySelector<HTMLAnchorElement>(
+      `a.row-link[data-row-key="${CSS.escape(rowKeyValue)}"]`,
+    );
+    if (link) {
+      this.followingRowLink = true;
+      try {
+        link.click();
+      } finally {
+        this.followingRowLink = false;
+      }
+    } else window.location.assign(href);
+  }
+
+  /** True when the click landed on something that handles clicks itself (a link, a button, a field). */
+  private isInteractiveTarget(event: Event): boolean {
+    for (const node of event.composedPath()) {
+      if (node === event.currentTarget) return false;
+      if (
+        node instanceof HTMLElement &&
+        node.matches(
+          "a[href], button, input, select, textarea, label, [contenteditable], [role=button]",
+        )
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private handleRowClick(event: MouseEvent, row: TRecord, rowKeyValue: string): void {
+    if (this.followingRowLink) return;
+    if (this.isInteractiveTarget(event)) {
+      // The row link itself still reports the action (and lets a listener cancel it).
+      const link = event.composedPath()[0];
+      if (link instanceof Element && link.closest("a.row-link")) {
+        const detail: DataGridRowActionDetail<TRecord> = {
+          row,
+          rowKey: rowKeyValue,
+          source: "pointer",
+          href: this.rowHref?.(row) || undefined,
+        };
+        const action = new CustomEvent("loomi-row-action", {
+          bubbles: true,
+          composed: true,
+          cancelable: true,
+          detail,
+        });
+        this.dispatchEvent(action);
+        if (action.defaultPrevented) event.preventDefault();
+      }
+      return;
+    }
+    if (window.getSelection()?.toString()) return; // the user was selecting text
+    this.emitRowAction(row, rowKeyValue, "pointer", {
+      newTab: event.metaKey || event.ctrlKey || event.shiftKey,
+    });
+  }
+
+  private handleRowAuxClick(event: MouseEvent, row: TRecord): void {
+    if (event.button !== 1 || this.isInteractiveTarget(event)) return;
+    const href = this.rowHref?.(row);
+    if (href) window.open(href, "_blank", "noopener");
   }
 
   // ---- Row processing pipeline --------------------------------------------
