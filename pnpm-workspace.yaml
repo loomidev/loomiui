@@ -29,3 +29,11 @@ overrides:
   # array-limit bypass and a DoS via attacker-controlled isBuffer (GHSA-x5fp-wj9c-mxmx,
   # GHSA-4mjr-xmp4-gh2g). Drop once express/body-parser bump their qs range past 6.16.0.
   qs: ^6.16.1
+  # 11.0.6–11.0.9 let a __proto__ pattern bypass the shared matcher cache's weighting
+  # (Dependabot #54). Transitive dev-only; drop once dependents resolve 11.0.10+ on their own.
+  minimatch@11: ^11.0.10
+  # @modelcontextprotocol/sdk pulls cross-spawn 7.0.x: Windows argument/command injection
+  # advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f).
+  cross-spawn@7: ^7.1.2
+  # @web/dev-server-core pins ws 7: unbounded automatic pong memory-exhaustion DoS.
+  ws@7: ^7.5.14
