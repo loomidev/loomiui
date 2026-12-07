@@ -190,6 +190,25 @@ Every form control also behaves like a native field in these ways, through `Loom
   control's focusable element, sets a `customError` validity, adds the `error` custom state
   (`:host(:state(error))`), and clears when the control fires `input` or `change`.
 
+## Links and client-side routing
+
+Every component that renders or follows a link (`<loomi-card url>`, `<loomi-side-nav-item href>`,
+`<loomi-tab url>`, `<loomi-button href>`, breadcrumb, pagination, statistic, data-grid
+`rowHref`, the command palette, …) fires `loomi-navigate` before following a same-origin link.
+The event bubbles, is composed and is cancelable, with `detail: { href, originalEvent }`.
+A router takes over with one listener, in any framework:
+
+```js
+document.addEventListener("loomi-navigate", (event) => {
+  event.preventDefault();
+  router.push(event.detail.href);
+});
+```
+
+Cmd/Ctrl/Shift/Alt and middle clicks, `target="_blank"`, `download` links and links to other
+origins or schemes (`mailto:`, `tel:`) are left to the browser and fire nothing. Components that
+navigate from script use `loomiNavigate(host, href)` from `@loomidev/core`, which does the same.
+
 ## Exports
 
 | Export                                                                     | Description                                                                                                                                                                                                                                                                                                                                                                                               |

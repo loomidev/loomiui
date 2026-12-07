@@ -10,6 +10,7 @@ import {
   type LoomiSizeSupport,
   LOOMI_CONTROL_SIZES,
   booleanAttribute,
+  loomiNavigate,
 } from "@loomidev/core";
 import { loomiIcon } from "@loomidev/icons";
 import { buttonStyles } from "./generated/styles.css.js";
@@ -64,6 +65,9 @@ const BORDER_WIDTH: Record<number, string> = {
  * @slot prefix - Content rendered before the icon/label.
  * @slot suffix - Content rendered after the label.
  * @csspart button - The underlying `<button>`/`<a>` element.
+ * @cssprop --loomi-button-inverse-fg - With `inverse`: outline text/border colour, and a solid button's fill. Default white.
+ * @cssprop --loomi-button-inverse-on-fg - With `inverse`: a solid button's text colour. Default primary-700.
+ * @cssprop --loomi-button-inverse-hover - With `inverse`: outline hover fill. Default 12% white.
  * @fires click - Native click event (composed; crosses the shadow boundary).
  */
 @customElement("loomi-button")
@@ -139,6 +143,11 @@ export class LoomiButton extends LoomiElement {
    * `secondary` button is already an outline, so this has no effect on it.
    */
   @property({ converter: booleanAttribute }) outline = false;
+  /**
+   * For dark surfaces (a hero, a footer, a coloured band): an outline/secondary button
+   * becomes a white outline, a solid button becomes white with brand-coloured text.
+   */
+  @property({ converter: booleanAttribute, reflect: true }) inverse = false;
 
   /**
    * Render as a circle: square dimensions (width = height), full radius, and no
@@ -408,7 +417,7 @@ export class LoomiButton extends LoomiElement {
     // Navigate directly rather than clicking the inner <a>, which would fire a second
     // click on the host.
     const anchor = this.controlElement;
-    if (anchor instanceof HTMLAnchorElement && anchor.href) window.location.assign(anchor.href);
+    if (anchor instanceof HTMLAnchorElement && anchor.href) loomiNavigate(this, anchor.href);
   }
 
   private onClick = (event: Event): void => {

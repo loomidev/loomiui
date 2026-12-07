@@ -7,6 +7,7 @@ import {
   watchDarkMode,
   type LoomiColor,
   booleanAttribute,
+  loomiNavigate,
 } from "@loomidev/core";
 import {
   hasLoomiIcon,
@@ -135,7 +136,7 @@ export class LoomiTabs extends LoomiElement {
   private activate(tab: LoomiTab): void {
     if (tab.disabled) return;
     if (tab.url) {
-      location.href = tab.url;
+      loomiNavigate(this, tab.url);
       return;
     }
     for (const t of this.tabs) t.active = t === tab;

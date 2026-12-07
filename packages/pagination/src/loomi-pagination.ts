@@ -7,6 +7,7 @@ import {
   loomiT,
   accentVars,
   type LoomiColor,
+  loomiNavigate,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -159,7 +160,7 @@ export class LoomiPagination extends LoomiElement {
       select.value = String(this.page);
       return;
     }
-    if (this.hrefTemplate) window.location.assign(this.hrefFor(page));
+    if (this.hrefTemplate) loomiNavigate(this, this.hrefFor(page), e);
   };
 
   private renderControls(): TemplateResult {

@@ -6,6 +6,7 @@ import {
   loomiStyles,
   loomiT,
   booleanAttribute,
+  loomiNavigate,
 } from "@loomidev/core";
 import type {
   CommandPaletteItem,
@@ -460,7 +461,7 @@ export class LoomiCommandPalette extends LoomiElement {
     );
 
     if (item.href) {
-      window.location.assign(item.href);
+      loomiNavigate(this, item.href);
     }
 
     this.closePalette();
