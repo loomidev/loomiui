@@ -1,6 +1,9 @@
 /* Component-scoped plain CSS for <loomi-toggle>. Active color injected as --_loomi-accent. */
 :host {
   display: inline-flex;
+  /* Column, so the error message (part="error") sits under the control, not beside a long label. */
+  flex-direction: column;
+  align-items: flex-start;
   margin-bottom: 0.5rem;
 }
 :host([justified]) {

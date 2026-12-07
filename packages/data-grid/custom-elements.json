@@ -1042,6 +1042,17 @@
             },
             {
               "kind": "field",
+              "name": "pageSizeOptions",
+              "privacy": "public",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[10, 25, 50, 100]",
+              "description": "Choices in the rows-per-page select. Attribute form: comma-separated, e.g. `page-size-options=\"20,40,80\"`. The current `page-size` is always included.",
+              "attribute": "page-size-options"
+            },
+            {
+              "kind": "field",
               "name": "totalRows",
               "privacy": "public",
               "type": {
@@ -2176,6 +2187,15 @@
               },
               "default": "DEFAULT_PAGE_SIZE",
               "fieldName": "pageSize"
+            },
+            {
+              "name": "page-size-options",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[10, 25, 50, 100]",
+              "description": "Choices in the rows-per-page select. Attribute form: comma-separated, e.g. `page-size-options=\"20,40,80\"`. The current `page-size` is always included.",
+              "fieldName": "pageSizeOptions"
             },
             {
               "name": "total-rows",

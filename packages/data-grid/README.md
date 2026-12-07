@@ -70,7 +70,7 @@ grid.data = [
   (string) or `cellRenderer` (full lit template) for custom cell content.
 - **Sorting** - set `column.sortable`; click a header to cycle
   asc → desc → none. Listen for `loomi-sort-change`.
-- **Pagination** - `pagination`, `page`, `page-size`, `total-rows` (for
+- **Pagination** - `pagination`, `page`, `page-size`, `page-size-options` (comma-separated), `total-rows` (for
   `server-side` mode). Listen for `loomi-page-change`.
 - **Selection** - `selectable` renders checkboxes; `selectedKeys` is a
   JavaScript property. Space bar toggles the focused row. Listen for

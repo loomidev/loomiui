@@ -44,6 +44,15 @@ import type { DataGridExportRequestDetail } from "./modules/export.js";
 const DEFAULT_PAGE_SIZE = 10;
 const DEFAULT_MIN_COLUMN_WIDTH = 60;
 
+const pageSizeOptionsConverter = {
+  fromAttribute: (value: string | null): number[] =>
+    (value ?? "")
+      .split(",")
+      .map((part) => Number(part.trim()))
+      .filter((size) => Number.isInteger(size) && size > 0),
+  toAttribute: (value: number[]) => value.join(","),
+};
+
 // Defaults are translated when left untouched, and used verbatim once a consumer sets
 // their own — see loomiDefaultText.
 const DEFAULT_EMPTY_TITLE = "No rows found";
@@ -106,6 +115,7 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
     maxHeight: { attribute: "max-height" },
     page: { type: Number },
     pageSize: { attribute: "page-size", type: Number },
+    pageSizeOptions: { attribute: "page-size-options", converter: pageSizeOptionsConverter },
     totalRows: { attribute: "total-rows", type: Number },
     selectable: { converter: booleanAttribute, reflect: true },
     loading: { converter: booleanAttribute, reflect: true },
@@ -134,6 +144,8 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
   maxHeight = "";
   page = 1;
   pageSize = DEFAULT_PAGE_SIZE;
+  /** Choices in the rows-per-page select. Attribute form: comma-separated, e.g. `page-size-options="20,40,80"`. The current `page-size` is always included. */
+  pageSizeOptions: number[] = [10, 25, 50, 100];
   totalRows = 0;
   selectable = false;
   loading = false;
@@ -571,19 +583,25 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
   }
 
   private renderFooter(totalRows: number, totalPages: number) {
+    const t = (key: string, params: Record<string, string> = {}) =>
+      loomiT(`dataGrid.${key}`, params, this.locale);
+    const sizes = [...new Set([...this.pageSizeOptions, this.pageSize])].sort((a, b) => a - b);
     return html`
       <div class="footer">
-        <span class="row-count">${totalRows} rows</span>
+        <span class="row-count">${t("rowCount", { count: String(totalRows) })}</span>
         <div class="pagination">
           <button type="button" ?disabled=${this.page <= 1} @click=${() => this.setPage(this.page - 1)}>
-            Previous
+            ${t("previous")}
           </button>
-          <span>Page ${this.page} of ${totalPages}</span>
+          <span>${t("pageOf", { page: String(this.page), total: String(totalPages) })}</span>
           <button type="button" ?disabled=${this.page >= totalPages} @click=${() => this.setPage(this.page + 1)}>
-            Next
+            ${t("next")}
           </button>
-          <select aria-label=${loomiT("dataGrid.rowsPerPage", {}, this.locale)} .value=${String(this.pageSize)} @change=${this.handlePageSizeChange}>
-            ${[10, 25, 50, 100].map((size) => html`<option value=${size}>${size} rows</option>`)}
+          <select aria-label=${t("rowsPerPage")} @change=${this.handlePageSizeChange}>
+            ${sizes.map(
+              (size) =>
+                html`<option value=${size} ?selected=${size === this.pageSize}>${t("pageSizeOption", { size: String(size) })}</option>`,
+            )}
           </select>
         </div>
       </div>

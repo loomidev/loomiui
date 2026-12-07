@@ -1,4 +1,4 @@
-import { html, nothing, type TemplateResult } from "lit";
+import { html, isServer, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { LoomiElement, loomiStyles, loomiT, watchDarkMode } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
@@ -81,8 +81,14 @@ export class LoomiStatistic extends LoomiElement {
     this.cleanupDarkWatch?.();
   }
 
-  override firstUpdated(): void {
+  // Measure slotted content before the first render, not in firstUpdated(): setting
+  // state there scheduled a second render of every tile. The slotchange handlers then
+  // find the same values and don't re-render.
+  override willUpdate(changed: PropertyValues<this>): void {
+    super.willUpdate(changed);
+    if (this.hasUpdated || isServer) return;
     this.hasIcon = !!this.querySelector(':scope > [slot="icon"]');
+    this.hasSlottedDescription = !!this.querySelector(':scope > [slot="description"]');
   }
 
   private onIconSlotChange(e: Event): void {

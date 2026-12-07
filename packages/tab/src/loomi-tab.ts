@@ -45,6 +45,30 @@ export class LoomiTab extends LoomiElement {
   /** Make this heading a real link to this URL (open-in-new-tab, crawlable, no script needed). */
   @property() url = "";
 
+  // The tab's own attributes are the source of truth, as `<option selected>` is for
+  // `<select>`: a framework that patches `active`, `label`, `icon` or `disabled` in place
+  // after first render must see the heading bar follow. A tab turned active after its
+  // first update deactivates its siblings, then the parent re-renders.
+  override updated(changed: PropertyValues<this>): void {
+    const parent = this.closest("loomi-tabs") as LoomiTabs | null;
+    if (!parent) return;
+    if (this.active && changed.get("active") === false) {
+      for (const sibling of parent.querySelectorAll("loomi-tab")) {
+        if (sibling !== this && sibling.active) sibling.active = false;
+      }
+    }
+    const watched = [
+      "active",
+      "label",
+      "icon",
+      "iconSource",
+      "iconVariant",
+      "disabled",
+      "url",
+    ] as const;
+    if (watched.some((key) => changed.has(key))) parent.requestUpdate();
+  }
+
   override render(): TemplateResult {
     return html`<div class="loomi-panel" role="tabpanel" ?hidden=${!this.active}>
       <slot></slot>

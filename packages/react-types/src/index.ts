@@ -252,6 +252,7 @@ interface LoomiDataGridAttributes {
   "empty-title"?: string;
   "max-height"?: string;
   "page-size"?: number;
+  "page-size-options"?: LoomiAttributeValue;
   "row-key"?: string;
   "server-side"?: boolean;
   "sticky-header"?: boolean;
