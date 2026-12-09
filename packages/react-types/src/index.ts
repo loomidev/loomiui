@@ -112,6 +112,7 @@ interface LoomiButtonGroupItemAttributes {
 }
 
 interface LoomiCalendarAttributes {
+  "compact-view"?: LoomiAttributeValue;
   "end-hour"?: number;
   "show-sidebar"?: boolean;
   "show-timezone"?: boolean;

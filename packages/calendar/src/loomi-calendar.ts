@@ -131,7 +131,19 @@ interface DragState {
   visibleDays: Date[];
   columnWidth: number;
   spanning?: boolean;
+  /** True once the pointer has travelled past DRAG_THRESHOLD_PX. */
+  moved?: boolean;
+  /** Month view: the day cell under the pointer when the drag started. */
+  grabDay?: Date;
+  /** Month view: the day cell currently under the pointer. */
+  hoverDay?: Date;
 }
+
+/** Width (px) under which the toolbar wraps and `compact-view` applies. */
+const COMPACT_BREAKPOINT_PX = 560;
+
+/** Pointer travel (px) below which a press is a click, not a drag. */
+const DRAG_THRESHOLD_PX = 4;
 
 interface EventDraft {
   eventId?: string;
@@ -217,6 +229,7 @@ export class LoomiCalendar extends LoomiElement {
     reminders: { attribute: false },
     resources: { attribute: false },
     view: { type: String, reflect: true },
+    compactView: { type: String, attribute: "compact-view" },
     date: { attribute: false },
     locale: { type: String },
     weekStarts: { attribute: "week-starts" },
@@ -257,6 +270,11 @@ export class LoomiCalendar extends LoomiElement {
   reminders: CalendarReminder[] = [];
   resources: CalendarResource[] = [];
   view: CalendarView = "month";
+  /**
+   * View to open in when the calendar first lays out narrower than 560px
+   * (e.g. "agenda" on phones). Ignored when `view` was set explicitly.
+   */
+  compactView?: CalendarView;
   date: Date = new Date();
   locale = "";
   weekStarts: CalendarWeekStarts = "sunday";
@@ -293,7 +311,31 @@ export class LoomiCalendar extends LoomiElement {
 
   private cleanupDarkWatch?: () => void;
 
+  override firstUpdated(changed: Map<PropertyKey, unknown>) {
+    super.firstUpdated?.(changed);
+    // Decide once, on the first real layout: the width is only known once the
+    // host has a box.
+    if (!this.compactView || this._viewExplicit || typeof ResizeObserver === "undefined") {
+      return;
+    }
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 0;
+      if (width <= 0) {
+        return;
+      }
+      observer.disconnect();
+      if (width < COMPACT_BREAKPOINT_PX && this.compactView && this.view === "month") {
+        this.view = this.compactView;
+      }
+    });
+    observer.observe(this);
+  }
+
+  /** Captured before the first render reflects the default `view` attribute. */
+  private _viewExplicit?: boolean;
+
   override connectedCallback() {
+    this._viewExplicit ??= this.hasAttribute("view") || this.view !== "month";
     super.connectedCallback();
     if (!this.hasAttribute("tabindex")) {
       this.tabIndex = 0;
@@ -827,8 +869,8 @@ export class LoomiCalendar extends LoomiElement {
     const viewOptions = this.getViewSelectOptions();
 
     return html`
-      <div class="toolbar">
-        <div class="toolbar-start">
+      <div class="toolbar" part="toolbar">
+        <div class="toolbar-start" part="toolbar-start">
           ${
             this.showSidebar
               ? html`
@@ -844,14 +886,14 @@ export class LoomiCalendar extends LoomiElement {
           `
               : nothing
           }
-          <div class="title">${this.getFormattedTitle()}</div>
+          <div class="title" part="title">${this.getFormattedTitle()}</div>
           ${
             this.showTimezone && this.displayTimezone
               ? html`<span class="timezone-badge">${formatTimezoneLabel(this.displayTimezone, this.resolvedLocale)}</span>`
               : nothing
           }
         </div>
-        <div class="toolbar-end">
+        <div class="toolbar-end" part="toolbar-end">
           <button class="toolbar-btn icon-only" type="button" aria-label=${this.t("calendar.previous")} title=${this.t("calendar.previous")} @click=${this.goPrev}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${PREV}</svg>
           </button>
@@ -1334,7 +1376,7 @@ export class LoomiCalendar extends LoomiElement {
         @dblclick=${(clickEvent: Event) => this.handleEventDoubleClick(clickEvent, event)}
         @contextmenu=${(contextEvent: MouseEvent) => this.handleEventContextMenu(contextEvent, event)}
       >
-        ${event.isAllDay ? "" : `${formatTime(event.start, this.resolvedLocale, event.timezone || this.displayTimezone)} `}
+        ${event.isAllDay ? "" : html`<span class="event-pill-time">${formatTime(event.start, this.resolvedLocale, event.timezone || this.displayTimezone)} </span>`}
         ${event.title}
         ${event.reminder?.label ? ` · ${event.reminder.label}` : ""}
         ${event.recurrence?.label ? ` · ${event.recurrence.label}` : ""}
@@ -1445,7 +1487,7 @@ export class LoomiCalendar extends LoomiElement {
       return null;
     }
 
-    const dayOffset = Math.round(this._dragState.currentDeltaX / this._dragState.columnWidth);
+    const dayOffset = this.getSpanningDayOffset();
     const originalStartDay = startOfDay(this._dragState.originalStart);
     const originalEndDay = startOfDay(this._dragState.originalEnd);
     const durationDays = Math.max(
@@ -1456,17 +1498,15 @@ export class LoomiCalendar extends LoomiElement {
     if (this._dragState.mode === "move") {
       const nextStart = addDays(originalStartDay, dayOffset);
       const nextEnd = addDays(nextStart, durationDays);
-      const startIndex = Math.max(
-        0,
-        this._dragState.visibleDays.findIndex((day) => isSameDay(day, nextStart)),
-      );
+      const startIndex = this._dragState.visibleDays.findIndex((day) => isSameDay(day, nextStart));
+      // Dropping into another week row: this row has nothing to preview.
+      if (startIndex === -1) {
+        return null;
+      }
       const endIndex = Math.max(
         startIndex,
         this._dragState.visibleDays.findIndex((day) => isSameDay(day, nextEnd)),
       );
-      if (startIndex === -1) {
-        return null;
-      }
       const resolvedEnd = endIndex === -1 ? dayCount - 1 : endIndex;
       return {
         left: (startIndex / dayCount) * 100,
@@ -1627,6 +1667,7 @@ export class LoomiCalendar extends LoomiElement {
       visibleDays,
       columnWidth,
       spanning: true,
+      grabDay: this.monthDayAtPoint(pointerEvent.clientX, pointerEvent.clientY) ?? undefined,
     };
 
     this.attachPointerListeners();
@@ -1669,6 +1710,7 @@ export class LoomiCalendar extends LoomiElement {
       visibleDays,
       columnWidth,
       spanning: true,
+      grabDay: this.monthDayAtPoint(pointerEvent.clientX, pointerEvent.clientY) ?? undefined,
     };
 
     this.attachPointerListeners();
@@ -1733,12 +1775,72 @@ export class LoomiCalendar extends LoomiElement {
       return;
     }
 
+    const deltaX = pointerEvent.clientX - this._dragState.startPointerX;
+    const deltaY = pointerEvent.clientY - this._dragState.startPointerY;
+    const moved = this._dragState.moved || Math.hypot(deltaX, deltaY) >= DRAG_THRESHOLD_PX;
+    if (!moved) {
+      return;
+    }
+
     this._dragState = {
       ...this._dragState,
-      currentDeltaX: pointerEvent.clientX - this._dragState.startPointerX,
-      currentDeltaY: pointerEvent.clientY - this._dragState.startPointerY,
+      moved: true,
+      currentDeltaX: deltaX,
+      currentDeltaY: deltaY,
+      hoverDay: this._dragState.grabDay
+        ? (this.monthDayAtPoint(pointerEvent.clientX, pointerEvent.clientY) ??
+          this._dragState.hoverDay)
+        : undefined,
     };
     this.requestUpdate();
+  }
+
+  /** The month-grid day under a viewport point, or null outside the grid. */
+  private monthDayAtPoint(clientX: number, clientY: number): Date | null {
+    if (this.view !== "month" || !this.shadowRoot) {
+      return null;
+    }
+    const rows = Array.from(this.shadowRoot.querySelectorAll<HTMLElement>(".month-week"));
+    const weeks = this.getVisibleMonthWeeks(this.date);
+    for (let index = 0; index < rows.length; index += 1) {
+      const rect = rows[index].getBoundingClientRect();
+      if (
+        clientY < rect.top ||
+        clientY >= rect.bottom ||
+        clientX < rect.left ||
+        clientX >= rect.right
+      ) {
+        continue;
+      }
+      const days = weeks[index];
+      if (!days?.length) {
+        return null;
+      }
+      const column = Math.min(
+        days.length - 1,
+        Math.max(0, Math.floor((clientX - rect.left) / (rect.width / days.length))),
+      );
+      return days[column];
+    }
+    return null;
+  }
+
+  /**
+   * Whole days a spanning drag has moved. Month view reads the cell under the
+   * pointer, so a drop in another week row lands on that row's day; elsewhere
+   * horizontal travel is enough.
+   */
+  private getSpanningDayOffset(): number {
+    const state = this._dragState;
+    if (!state) {
+      return 0;
+    }
+    if (state.grabDay && state.hoverDay) {
+      return Math.round(
+        (startOfDay(state.hoverDay).getTime() - startOfDay(state.grabDay).getTime()) / 86400000,
+      );
+    }
+    return Math.round(state.currentDeltaX / state.columnWidth);
   }
 
   private handlePointerUp(pointerEvent: PointerEvent) {
@@ -1768,8 +1870,10 @@ export class LoomiCalendar extends LoomiElement {
       let nextStart = cloneDate(this._dragState.originalStart);
       let nextEnd = cloneDate(this._dragState.originalEnd);
 
-      if (this._dragState.spanning) {
-        const dayOffset = Math.round(this._dragState.currentDeltaX / this._dragState.columnWidth);
+      if (!this._dragState.moved) {
+        // A press without real travel is a click: leave the event untouched.
+      } else if (this._dragState.spanning) {
+        const dayOffset = this.getSpanningDayOffset();
         const originalStartDay = startOfDay(this._dragState.originalStart);
         const originalEndDay = startOfDay(this._dragState.originalEnd);
         const durationDays = Math.max(
@@ -1866,10 +1970,17 @@ export class LoomiCalendar extends LoomiElement {
       }
     }
 
+    if (this._dragState.moved) {
+      // The browser follows a drag's pointerup with a click on the event;
+      // that click is the end of the drag, not a request to open it.
+      this._suppressEventClickUntil = performance.now() + 500;
+    }
     this._dragState = undefined;
     this.detachPointerListeners();
     this.requestUpdate();
   }
+
+  private _suppressEventClickUntil = 0;
 
   private attachPointerListeners() {
     window.addEventListener("pointermove", this.boundPointerMove);
@@ -1983,6 +2094,10 @@ export class LoomiCalendar extends LoomiElement {
 
   private handleEventClick(event: Event, calendarEvent: CalendarEvent) {
     event.stopPropagation();
+    if (performance.now() < this._suppressEventClickUntil) {
+      this._suppressEventClickUntil = 0;
+      return;
+    }
     this.selectedEventId = calendarEvent.id;
     this.selectedReminderId = "";
     this.dispatchEvent(
