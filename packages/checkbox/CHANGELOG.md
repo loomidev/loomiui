@@ -1,5 +1,24 @@
 # @loomidev/checkbox
 
+## 1.0.0
+
+### Patch Changes
+
+- c2403f9: Fixes for gaps found building Famakat:
+  
+  - `loomi-data-grid`: the rows-per-page select now shows the actual `page-size`; new `page-size-options` attribute (comma-separated); footer text is translatable (`dataGrid.previous`, `next`, `pageOf`, `rowCount`, `pageSizeOption`).
+  - `loomi-tabs`: changing a tab's `active`, `label`, `icon`, `disabled` or `url` after first render now updates the heading bar, so frameworks can patch tabs in place.
+  - `loomi-statistic`: no longer renders twice on first update.
+  - `loomi-checkbox`, `loomi-radio`, `loomi-toggle`: the error message sits under the control instead of beside a long label.
+  - Theme: `--loomi-font-sans` set on `:root` now reaches every component.
+  - `@loomidev/icons`: under the `node` export condition (SSR), every Heroicon is registered up front, so named icons appear in server-rendered HTML.
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/core@1.0.0
+  - @loomidev/theme@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes
