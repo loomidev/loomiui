@@ -500,11 +500,16 @@
               "name": "loomi-close",
               "type": {
                 "text": "Event"
-              }
+              },
+              "description": "Dismissed."
             },
             {
-              "description": "Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.",
+              "description": "Primary button clicked.",
               "name": "loomi-ok"
+            },
+            {
+              "description": "Secondary button clicked.",
+              "name": "loomi-cancel"
             }
           ],
           "attributes": [

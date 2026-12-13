@@ -88,7 +88,9 @@ if (typeof window !== "undefined") {
  * `hideLoomiModal()`, or the instance `show()` / `hide()` methods.
  *
  * @slot - The modal body.
- * @fires loomi-ok - Primary button clicked. @fires loomi-cancel - Secondary button clicked. @fires loomi-close - Dismissed.
+ * @fires loomi-ok - Primary button clicked.
+ * @fires loomi-cancel - Secondary button clicked.
+ * @fires loomi-close - Dismissed.
  * @cssprop --loomi-modal-z-index - Stacking order of the modal and its backdrop.
  */
 @customElement("loomi-modal")

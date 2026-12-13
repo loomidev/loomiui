@@ -33,8 +33,9 @@ and API details for every component.**
   [`@loomidev/mcp-server`](packages/mcp-server) lets compatible tools read the real usage
   guides and attribute tables. See [MCP documentation server](#mcp-documentation-server).
 
-> **Project status:** LoomiUI has not reached version 1.0. Each package has its own `0.x`
-> version. A minor update may contain breaking changes until that package reaches 1.0.
+> **Versions:** All `@loomidev/*` packages share one version number and follow semantic
+> versioning: from 1.0, breaking changes only come in a new major version. Moving up from
+> `0.x`? See the [1.0 upgrade steps](release-notes/v1.0.0.md#before-you-upgrade).
 
 ## Quick start
 

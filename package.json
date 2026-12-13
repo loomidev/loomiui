@@ -45,7 +45,7 @@
     "cem": "node scripts/generate-cem.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "node scripts/new-npm-packages.mjs && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

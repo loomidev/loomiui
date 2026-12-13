@@ -59,3 +59,4 @@ Fixes:
 - The `./loomi-*.js` entry points of calendar, command-palette, date-range-picker and filter-builder resolve.
 - `loomi-side-nav` names its `<nav>` and no longer adds an extra `<aside>` landmark.
 - `loomi-filter-builder`, `loomi-chat-window` and `loomi-calendar` no longer add a page-level banner landmark.
+- React's `Modal` has an `onLoomiCancel` prop.
