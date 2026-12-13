@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/theme-switcher",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-theme-switcher> — light/dark/system theme toggle.",
   "repository": {
     "type": "git",

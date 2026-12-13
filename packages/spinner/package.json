@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/spinner",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-spinner> — a themeable loading spinner in the full palette.",
   "repository": {
     "type": "git",
