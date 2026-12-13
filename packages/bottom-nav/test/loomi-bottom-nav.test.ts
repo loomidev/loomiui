@@ -5,7 +5,7 @@ import type { LoomiBottomNav, LoomiBottomNavItem } from "../dist/index.js";
 describe("loomi-bottom-nav", () => {
   it("marks the item matching `active` and updates it on click, emitting loomi-change", async () => {
     const el = await fixture<LoomiBottomNav>(html`
-      <loomi-bottom-nav active="home">
+      <loomi-bottom-nav value="home">
         <loomi-bottom-nav-item name="home" icon="home">Home</loomi-bottom-nav-item>
         <loomi-bottom-nav-item name="orders" icon="package">Orders</loomi-bottom-nav-item>
       </loomi-bottom-nav>
@@ -20,14 +20,14 @@ describe("loomi-bottom-nav", () => {
 
     expect(detail.value).to.equal("orders");
     expect(detail.item).to.equal(items[1]);
-    expect(el.active).to.equal("orders");
+    expect(el.value).to.equal("orders");
     expect(items[0].active).to.be.false;
     expect(items[1].active).to.be.true;
   });
 
   it("renders a real <a> when href is set, with the given href", async () => {
     const el = await fixture<LoomiBottomNav>(html`
-      <loomi-bottom-nav active="home">
+      <loomi-bottom-nav value="home">
         <loomi-bottom-nav-item name="home" icon="home" href="/home">Home</loomi-bottom-nav-item>
       </loomi-bottom-nav>
     `);
@@ -38,7 +38,7 @@ describe("loomi-bottom-nav", () => {
 
   it("prevent-default suppresses navigation but still fires loomi-change", async () => {
     const el = await fixture<LoomiBottomNav>(html`
-      <loomi-bottom-nav active="home">
+      <loomi-bottom-nav value="home">
         <loomi-bottom-nav-item name="settings" icon="cog" href="/settings" prevent-default
           >Settings</loomi-bottom-nav-item
         >
@@ -50,7 +50,7 @@ describe("loomi-bottom-nav", () => {
     setTimeout(() => anchor.click());
     const { detail } = await oneEvent(el, "loomi-change");
     expect(detail.href).to.equal("/settings");
-    expect(el.active).to.equal("settings");
+    expect(el.value).to.equal("settings");
   });
 
   it("renders a badge part with the given content", async () => {
@@ -63,7 +63,7 @@ describe("loomi-bottom-nav", () => {
 
   it("End moves roving focus to the last enabled item, skipping a disabled one", async () => {
     const el = await fixture<LoomiBottomNav>(html`
-      <loomi-bottom-nav active="home">
+      <loomi-bottom-nav value="home">
         <loomi-bottom-nav-item name="home" icon="home">Home</loomi-bottom-nav-item>
         <loomi-bottom-nav-item name="orders" icon="package" disabled>Orders</loomi-bottom-nav-item>
         <loomi-bottom-nav-item name="profile" icon="user">Profile</loomi-bottom-nav-item>

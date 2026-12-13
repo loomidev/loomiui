@@ -71,16 +71,16 @@ async function next(): Promise<void> {
   const onOk = (): void => {
     accepted = true;
   };
-  // `ok` fires before the `close` that follows it; every other dismissal (Cancel, Escape,
-  // backdrop, close icon) only fires `close`, so "close without ok" is `false`.
+  // `loomi-ok` fires before the `loomi-close` that follows it; every other dismissal (Cancel, Escape,
+  // backdrop, close icon) only fires `loomi-close`, so "close without ok" is `false`.
   const onClose = (): void => {
-    el.removeEventListener("ok", onOk);
-    el.removeEventListener("close", onClose);
+    el.removeEventListener("loomi-ok", onOk);
+    el.removeEventListener("loomi-close", onClose);
     item.resolve(accepted);
     void next();
   };
-  el.addEventListener("ok", onOk);
-  el.addEventListener("close", onClose);
+  el.addEventListener("loomi-ok", onOk);
+  el.addEventListener("loomi-close", onClose);
   el.show();
 }
 

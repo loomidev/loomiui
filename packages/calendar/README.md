@@ -302,7 +302,7 @@ The add/edit forms are `<loomi-modal>` dialogs. Empty calendar space creates an 
 
 With an event or reminder selected, Backspace/Delete opens a delete confirmation modal (`type="error"`) that names the selected item. Right-clicking an editable event or reminder opens a `<loomi-context-menu>` with **Edit** and **Delete** actions; Delete uses the same confirmation flow.
 
-Reminder checkboxes emit `loomi-reminder-change` with the updated `done` value. Drag/resize also emits `loomi-event-change`. Sidebar duplicate emits `loomi-event-duplicate`, and confirmed deletes emit `loomi-event-delete` or `loomi-reminder-delete`.
+Reminder checkboxes emit `loomi-reminder-change` with the updated `done` value. Drag/resize also emits `loomi-event-change`, but only once the pointer has moved more than 4px and the start or end actually changed; a plain click emits `loomi-event-click` only, and the click that ends a drag emits nothing. In month view the drop day is the cell under the pointer, so an event can move to another week or to a neighbouring month's day shown in the grid, keeping its time of day and length. Sidebar duplicate emits `loomi-event-duplicate`, and confirmed deletes emit `loomi-event-delete` or `loomi-reminder-delete`.
 
 Use `confirmDeleteEvent(eventOrId)` to open the built-in delete modal from your own UI,
 or `deleteEvent(eventOrId)` to dispatch `loomi-event-delete` directly. Use
@@ -317,6 +317,10 @@ For the library-wide baseline, see [Foundations - Accessibility](https://loomiui
 
 ## Responsive behavior
 
+Below 560px of the calendar's own width (a container query, not the viewport), the toolbar wraps: the title gets its own row and the navigation and view select sit underneath. Month-view pills drop the start time at that width so the title has room. Set `compact-view="agenda"` to open a narrow calendar in another view; an explicit `view` attribute wins.
+
+Style the toolbar from outside with `::part(toolbar)`, `::part(toolbar-start)`, `::part(toolbar-end)` and `::part(title)`.
+
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
 ## Dark mode
@@ -327,25 +331,26 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute                         | Type                                                   | Default          | Notes                                                                                                                                            |
-| --------------------------------- | ------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `events`                          | `CalendarEvent[]`                                      | `[]`             | JavaScript property.                                                                                                                             |
-| `reminders`                       | `CalendarReminder[]`                                   | `[]`             | JavaScript property.                                                                                                                             |
-| `resources`                       | `CalendarResource[]`                                   | `[]`             | Used by the resource view.                                                                                                                       |
-| `view`                            | `"month" \| "week" \| "day" \| "agenda" \| "resource"` | `"month"`        | Reflected attribute.                                                                                                                             |
-| `date`                            | `Date`                                                 | `new Date()`     | Focus date for the active view.                                                                                                                  |
-| `locale`                          | `string`                                               | `"en"`           | Passed to Loomi i18n helpers.                                                                                                                    |
-| `week-starts`                     | `"sunday" \| "monday"`                                 | `"sunday"`       | First day of the week.                                                                                                                           |
-| `timezone`                        | `string`                                               | browser timezone | IANA timezone used for labels.                                                                                                                   |
-| `show-timezone`                   | `boolean`                                              | `false`          | Shows a timezone badge in the toolbar.                                                                                                           |
-| `show-weekends` / `show_weekends` | `boolean`                                              | `false`          | Shows Saturday/Sunday in week and month views when true.                                                                                         |
-| `show-sidebar`                    | `boolean`                                              | `true`           | Shows the left pane with mini calendar and upcoming detail.                                                                                      |
-| `sidebar-open`                    | `boolean`                                              | `false`          | Toggles the left pane visibility. Reflected attribute. When unset, restores the last choice from `localStorage` (`loomi-calendar-sidebar-open`). |
-| `editable`                        | `boolean`                                              | `false`          | Enables create modal, drag, and resize.                                                                                                          |
-| `loading`                         | `boolean`                                              | `false`          | Shows a loading overlay.                                                                                                                         |
-| `start-hour`                      | `number`                                               | `6`              | First visible hour in timed views.                                                                                                               |
-| `end-hour`                        | `number`                                               | `18`             | Last visible hour in timed views.                                                                                                                |
-| `slot-minutes`                    | `number`                                               | `30`             | Snap interval for create/drag actions.                                                                                                           |
+| Attribute       | Type                                                   | Default          | Notes                                                                                                                                            |
+| --------------- | ------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `events`        | `CalendarEvent[]`                                      | `[]`             | JavaScript property.                                                                                                                             |
+| `reminders`     | `CalendarReminder[]`                                   | `[]`             | JavaScript property.                                                                                                                             |
+| `resources`     | `CalendarResource[]`                                   | `[]`             | Used by the resource view.                                                                                                                       |
+| `view`          | `"month" \| "week" \| "day" \| "agenda" \| "resource"` | `"month"`        | Reflected attribute.                                                                                                                             |
+| `compact-view`  | `"month" \| "week" \| "day" \| "agenda" \| "resource"` | none             | View to open in when the calendar first lays out narrower than 560px. Ignored when `view` is set.                                                |
+| `date`          | `Date`                                                 | `new Date()`     | Focus date for the active view.                                                                                                                  |
+| `locale`        | `string`                                               | `"en"`           | Passed to Loomi i18n helpers.                                                                                                                    |
+| `week-starts`   | `"sunday" \| "monday"`                                 | `"sunday"`       | First day of the week.                                                                                                                           |
+| `timezone`      | `string`                                               | browser timezone | IANA timezone used for labels.                                                                                                                   |
+| `show-timezone` | `boolean`                                              | `false`          | Shows a timezone badge in the toolbar.                                                                                                           |
+| `show-weekends` | `boolean`                                              | `false`          | Shows Saturday/Sunday in week and month views when true.                                                                                         |
+| `show-sidebar`  | `boolean`                                              | `true`           | Shows the left pane with mini calendar and upcoming detail.                                                                                      |
+| `sidebar-open`  | `boolean`                                              | `false`          | Toggles the left pane visibility. Reflected attribute. When unset, restores the last choice from `localStorage` (`loomi-calendar-sidebar-open`). |
+| `editable`      | `boolean`                                              | `false`          | Enables create modal, drag, and resize.                                                                                                          |
+| `loading`       | `boolean`                                              | `false`          | Shows a loading overlay.                                                                                                                         |
+| `start-hour`    | `number`                                               | `6`              | First visible hour in timed views.                                                                                                               |
+| `end-hour`      | `number`                                               | `18`             | Last visible hour in timed views.                                                                                                                |
+| `slot-minutes`  | `number`                                               | `30`             | Snap interval for create/drag actions.                                                                                                           |
 
 ## Events
 

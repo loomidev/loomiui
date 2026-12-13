@@ -29,6 +29,32 @@ The built-in palette colors are `primary`, `secondary`, `info`, `success`, `erro
 `warning`, and `gray`. `info` uses Tailwind's blue ramp by default and can be
 customized through `--loomi-info-50` to `--loomi-info-950`.
 
+## Your brand color
+
+Most brands have one color, not eleven shades. The optional `ramps.css` works the shades out
+in the browser:
+
+```css
+@import "@loomidev/theme/ramps.css";
+
+:root {
+  --loomi-primary: #0e7c66;
+  --loomi-secondary: #c2410c;
+}
+```
+
+Your color becomes shade 600, the one solid buttons use. Lighter shades are mixed with white and
+darker ones with black. Any palette color works the same way; the ones you don't set keep their
+built-in shades, and a shade you set yourself, such as `--loomi-primary-50`, wins.
+
+For fixed values instead, print them once:
+
+```bash
+npx -p @loomidev/theme loomi theme --primary "#0E7C66" --secondary "#C2410C" > theme.css
+```
+
+It also warns when white text on your color would be hard to read.
+
 ## Before components are defined
 
 Until a component's script loads, its tag is an unknown inline element: button labels

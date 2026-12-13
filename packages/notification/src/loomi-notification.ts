@@ -135,19 +135,31 @@ export class LoomiNotification extends LoomiElement {
  * Show a notification from anywhere. Uses the first `<loomi-notification>` on the page,
  * creating one (top-right) if none exists.
  */
+export function showLoomiNotification(options: LoomiNotifyOptions): void;
 export function showLoomiNotification(
   title: string,
   message: string,
+  type?: LoomiNotificationType,
+  dismissIn?: number,
+  name?: string,
+): void;
+export function showLoomiNotification(
+  titleOrOptions: string | LoomiNotifyOptions,
+  message = "",
   type: LoomiNotificationType = "success",
   dismissIn = 15,
   name?: string,
 ): void {
+  const options: LoomiNotifyOptions =
+    typeof titleOrOptions === "object" && titleOrOptions !== null
+      ? { type: "success", dismissIn: 15, ...titleOrOptions }
+      : { title: titleOrOptions, message, type, dismissIn, name };
   let host = document.querySelector("loomi-notification") as LoomiNotification | null;
   if (!host) {
     host = document.createElement("loomi-notification") as LoomiNotification;
     document.body.appendChild(host);
   }
-  host.notify({ title, message, type, dismissIn, name });
+  host.notify(options);
 }
 
 // Exposed on `window` so plain `onclick="showLoomiNotification(...)"` markup works with

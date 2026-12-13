@@ -49,6 +49,12 @@
           "kind": "class",
           "description": "`<loomi-scroller>` — continuously scrolls every item in its default slot as one\nseamless ticker. Direct child elements are treated as clickable items.",
           "name": "LoomiScroller",
+          "cssProperties": [
+            {
+              "description": "Space between consecutive items. Default: `2rem`.",
+              "name": "--loomi-scroller-gap"
+            }
+          ],
           "slots": [
             {
               "description": "Content items to scroll.",
@@ -59,12 +65,12 @@
             {
               "kind": "field",
               "name": "speed",
-              "default": "50",
-              "description": "Travel speed in pixels per second.",
-              "attribute": "speed",
               "type": {
                 "text": "number"
-              }
+              },
+              "default": "50",
+              "description": "Travel speed in pixels per second.",
+              "attribute": "speed"
             },
             {
               "kind": "field",
@@ -401,6 +407,9 @@
           "attributes": [
             {
               "name": "speed",
+              "type": {
+                "text": "number"
+              },
               "default": "DEFAULT_SPEED",
               "description": "Travel speed in pixels per second.",
               "fieldName": "speed"

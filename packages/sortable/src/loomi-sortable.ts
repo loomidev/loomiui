@@ -1,6 +1,6 @@
 import { html, nothing, svg, type TemplateResult, isServer } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, loomiT } from "@loomidev/core";
+import { LoomiElement, loomiStyles, loomiT, booleanAttribute } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import bars3Icon from "@loomidev/icons/heroicons/outline/bars-3.js";
 import lockClosedIcon from "@loomidev/icons/heroicons/outline/lock-closed.js";
@@ -87,32 +87,32 @@ export class LoomiSortable extends LoomiElement {
   /** SortableJS-style group name or object (`{ name, pull, put }`) for shared lists. */
   @property() group: LoomiSortableGroupOption = "";
   /** Leave dragged item(s) in place when dropped into another shared list. Alias for `group.pull = "clone"`. */
-  @property({ type: Boolean }) clone = false;
+  @property({ converter: booleanAttribute }) clone = false;
   /** Enable or disable drag-starting from this list. The list still accepts incoming transfers when `false`. */
-  @property({ type: Boolean }) sortable = true;
+  @property({ converter: booleanAttribute }) sortable = true;
   @property() locale = "";
   /** Enable or disable sorting within this list. Items may still be dragged out when `false`. */
-  @property({ type: Boolean }) sort = true;
+  @property({ converter: booleanAttribute }) sort = true;
   /** SortableJS-style selector for rows/elements that cannot be dragged, e.g. `.filtered`. */
   @property() filter = "";
   /** SortableJS-style handle selector. Any non-empty value enables the built-in row handle. */
   @property() handle = "";
   /** Drag by a dedicated handle instead of the whole row surface. */
-  @property({ type: Boolean, attribute: "has-handle" }) hasHandle = false;
+  @property({ converter: booleanAttribute, attribute: "has-handle" }) hasHandle = false;
   /** Icon name (from `@loomidev/icons`) used for the drag handle when handle mode is enabled. */
   @property({ attribute: "handle-icon" }) handleIcon = "bars-3";
   /** Backwards-compatible multi-drag flag. */
-  @property({ type: Boolean }) multidrag = false;
+  @property({ converter: booleanAttribute }) multidrag = false;
   /** SortableJS-style camelCase multi-drag flag, exposed as the `multi-drag` attribute. */
-  @property({ type: Boolean, attribute: "multi-drag" }) multiDrag = false;
+  @property({ converter: booleanAttribute, attribute: "multi-drag" }) multiDrag = false;
   /** Extra class applied to selected rows in multi-drag mode. */
   @property({ attribute: "selected-class" }) selectedClass = "selected";
   /** Swap the dropped row with the row it lands on instead of shifting rows in between. */
-  @property({ type: Boolean }) swap = false;
+  @property({ converter: booleanAttribute }) swap = false;
   /** Extra class applied to the hovered row in swap mode. */
   @property({ attribute: "swap-class" }) swapClass = "highlight";
   /** Reorder animation duration in ms. `0` disables the animation. */
-  @property({ type: Number }) animation = 150;
+  @property({ type: Number, attribute: "animation-duration" }) animationDuration = 150;
 
   @state() private dragIndex: number | null = null;
   @state() private overIndex: number | null = null;
@@ -201,7 +201,7 @@ export class LoomiSortable extends LoomiElement {
   }
 
   private playFlip(): void {
-    if (this.animation <= 0) return;
+    if (this.animationDuration <= 0) return;
     this.renderRoot.querySelectorAll<HTMLElement>(".loomi-row").forEach((el) => {
       const id = el.dataset.id;
       const prev = id ? this.rowRects.get(id) : undefined;
@@ -213,7 +213,7 @@ export class LoomiSortable extends LoomiElement {
       el.style.transition = "none";
       el.style.transform = `translate(${dx}px, ${dy}px)`;
       requestAnimationFrame(() => {
-        el.style.transition = `transform ${this.animation}ms ease`;
+        el.style.transition = `transform ${this.animationDuration}ms ease`;
         el.style.transform = "";
       });
     });
@@ -603,9 +603,9 @@ export class LoomiSortable extends LoomiElement {
       el.style.transition = "none";
       el.style.transform = `translate(${dx}px, ${dy}px)`;
       requestAnimationFrame(() => {
-        el.style.transition = `transform ${this.animation}ms ease`;
+        el.style.transition = `transform ${this.animationDuration}ms ease`;
         el.style.transform = "";
-        setTimeout(() => el.style.removeProperty("transition"), this.animation + 50);
+        setTimeout(() => el.style.removeProperty("transition"), this.animationDuration + 50);
       });
     }
   }
@@ -613,7 +613,7 @@ export class LoomiSortable extends LoomiElement {
   private applyLightOrder(ids: string[]): void {
     const rows = this.domRows();
     const before =
-      this.animation > 0 ? new Map(rows.map((r) => [r, r.getBoundingClientRect()])) : null;
+      this.animationDuration > 0 ? new Map(rows.map((r) => [r, r.getBoundingClientRect()])) : null;
     this.rowOrder = ids;
     rows.forEach((r) => r.style.setProperty("order", String(ids.indexOf(r.dataset.id!))));
     this.reflowFrom(before);

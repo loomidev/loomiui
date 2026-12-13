@@ -55,6 +55,7 @@ const booleanAttribute = {
  * @fires loomi-select - `detail: { value, label, values }` when an item is chosen.
  * @fires input - Fired when the user changes the selection, after `value` has updated (composed).
  * @fires change - Fired when the user changes the selection (composed).
+ * @cssprop --loomi-select-panel-z-index - Stacking order of the options panel.
  */
 @customElement("loomi-select")
 export class LoomiSelect extends LoomiElement {
@@ -69,7 +70,7 @@ export class LoomiSelect extends LoomiElement {
   private initialSelectedValue = "";
 
   @property({ reflect: true }) name = "";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property({ reflect: true }) label = "";
   /**
    * Accessible name for a select with no visible `label`, forwarded to the trigger
@@ -84,19 +85,20 @@ export class LoomiSelect extends LoomiElement {
   @property({ attribute: "value-key" }) valueKey = "value";
   @property({ attribute: "image-key" }) imageKey = "";
   @property({ attribute: "selected-value" }) selectedValue = "";
-  @property({ type: Boolean }) searchable = false;
-  @property({ type: Boolean, reflect: true }) multiple = false;
+  @property({ converter: booleanAttribute }) searchable = false;
+  @property({ converter: booleanAttribute, reflect: true }) multiple = false;
   @property({ type: Number, attribute: "max-selectable" }) maxSelectable = -1;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiSelectVariant = "default";
-  @property({ attribute: "empty-placeholder" }) emptyPlaceholder = DEFAULT_EMPTY_PLACEHOLDER;
+  @property({ attribute: "empty-placeholder" }) emptyPlaceholder: string =
+    DEFAULT_EMPTY_PLACEHOLDER;
   @property({ attribute: "empty-action-label" }) emptyActionLabel = "";
   @property({ attribute: "empty-action-url" }) emptyActionUrl = "";
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection, a failed async
    * check). Shows the field invalid with this message below it straight away, sets a

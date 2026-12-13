@@ -29,3 +29,6 @@ overrides:
   # array-limit bypass and a DoS via attacker-controlled isBuffer (GHSA-x5fp-wj9c-mxmx,
   # GHSA-4mjr-xmp4-gh2g). Drop once express/body-parser bump their qs range past 6.16.0.
   qs: ^6.16.1
+  # The MCP SDK pulls cross-spawn 7.0.x, which has Windows command/argument injection
+  # (GHSA-ghv9-86vm-4v8m). 7.1.0 is the patched release in the same major.
+  cross-spawn@7: ^7.1.0

@@ -315,3 +315,28 @@
   display: inline-flex;
   align-items: center;
 }
+
+/*
+ * `inverse`: for buttons on dark surfaces. Overrides the palette treatments above, so it
+ * sits last; tune it with the --loomi-button-inverse-* properties.
+ */
+:host([inverse]) .loomi-btn.loomi-btn--secondary,
+:host([inverse]) .loomi-btn.loomi-btn--outline {
+  background: transparent;
+  border-color: var(--loomi-button-inverse-fg, #fff);
+  color: var(--loomi-button-inverse-fg, #fff);
+}
+:host([inverse]) .loomi-btn.loomi-btn--secondary:hover,
+:host([inverse]) .loomi-btn.loomi-btn--outline:hover {
+  background: var(--loomi-button-inverse-hover, rgb(255 255 255 / 0.12));
+}
+:host([inverse]) .loomi-btn:not(.loomi-btn--secondary):not(.loomi-btn--outline) {
+  background: var(--loomi-button-inverse-fg, #fff);
+  color: var(
+    --loomi-button-inverse-on-fg,
+    var(--loomi-primary-700, var(--_loomi-primary-700-default))
+  );
+}
+:host([inverse]) .loomi-btn:not(.loomi-btn--secondary):not(.loomi-btn--outline):hover {
+  opacity: 0.9;
+}

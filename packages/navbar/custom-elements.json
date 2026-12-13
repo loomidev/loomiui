@@ -1,0 +1,332 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiNavbar",
+          "declaration": {
+            "name": "LoomiNavbar",
+            "module": "./loomi-navbar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiNavbarEventMap",
+          "declaration": {
+            "name": "LoomiNavbarEventMap",
+            "module": "./loomi-navbar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/loomi-navbar.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`<loomi-navbar>` — a site header: brand, links, and actions. Below `collapse-below` the\nlinks and actions move into a drawer behind a menu button.\n\nSlotted elements stay in the page's own DOM throughout, open drawer included, so page CSS\nand delegated listeners keep applying to them.",
+          "name": "LoomiNavbar",
+          "cssProperties": [
+            {
+              "description": "Height of the bar. Default: `4rem`.",
+              "name": "--loomi-navbar-height"
+            },
+            {
+              "description": "Widest the bar's content gets. Default: `none`.",
+              "name": "--loomi-navbar-max-width"
+            },
+            {
+              "description": "Space at each side of the bar. Default: `1rem`.",
+              "name": "--loomi-navbar-padding"
+            },
+            {
+              "description": "Background of the bar.",
+              "name": "--loomi-navbar-background"
+            },
+            {
+              "description": "Stacking order when `sticky`. Default: `30`.",
+              "name": "--loomi-navbar-z-index"
+            },
+            {
+              "description": "Width of the drawer. Default: `20rem`.",
+              "name": "--loomi-nav-drawer-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The row holding the brand, links and actions.",
+              "name": "bar"
+            },
+            {
+              "description": "The links' container.",
+              "name": "links"
+            },
+            {
+              "description": "The actions' container.",
+              "name": "actions"
+            },
+            {
+              "description": "The button that opens the drawer.",
+              "name": "menu-button"
+            },
+            {
+              "description": "The drawer surface.",
+              "name": "drawer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Links. Plain `<a>` elements; mark the current one with `aria-current=\"page\"`.",
+              "name": ""
+            },
+            {
+              "description": "Logo or site name, always visible.",
+              "name": "brand"
+            },
+            {
+              "description": "Buttons at the end of the bar; moves into the drawer when collapsed.",
+              "name": "actions"
+            },
+            {
+              "description": "Actions that stay in the bar when it collapses, beside the menu button.",
+              "name": "pinned"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Main\"",
+              "description": "Names the links' `<nav>` for assistive technology.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "collapseBelow",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"768px\"",
+              "description": "Screen width below which the links and actions move into the drawer, e.g. `768px` or\n`48rem`. `0` never collapses.",
+              "attribute": "collapse-below"
+            },
+            {
+              "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\""
+              },
+              "default": "\"start\"",
+              "description": "Where the links sit in the space between brand and actions.",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the bar at the top of the screen while the page scrolls.",
+              "attribute": "sticky",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "borderless",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Removes the line under the bar.",
+              "attribute": "borderless",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "drawer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LoomiNavDrawer(this, () => belowBreakpoint(this.collapseBelow))"
+            },
+            {
+              "kind": "method",
+              "name": "openMenu",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the drawer. Does nothing while the bar isn't collapsed."
+            },
+            {
+              "kind": "method",
+              "name": "closeMenu",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the drawer."
+            },
+            {
+              "kind": "method",
+              "name": "renderLinks",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderActions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderIcon",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "The drawer opened.",
+              "name": "loomi-open"
+            },
+            {
+              "description": "The drawer is closing.",
+              "name": "loomi-close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Main\"",
+              "description": "Names the links' `<nav>` for assistive technology.",
+              "fieldName": "label"
+            },
+            {
+              "name": "collapse-below",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"768px\"",
+              "description": "Screen width below which the links and actions move into the drawer, e.g. `768px` or\n`48rem`. `0` never collapses.",
+              "fieldName": "collapseBelow"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\""
+              },
+              "default": "\"start\"",
+              "description": "Where the links sit in the space between brand and actions.",
+              "fieldName": "align"
+            },
+            {
+              "name": "sticky",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the bar at the top of the screen while the page scrolls.",
+              "fieldName": "sticky"
+            },
+            {
+              "name": "borderless",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Removes the line under the bar.",
+              "fieldName": "borderless"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LoomiElement",
+            "package": "@loomidev/core"
+          },
+          "tagName": "loomi-navbar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiNavbar",
+          "declaration": {
+            "name": "LoomiNavbar",
+            "module": "src/loomi-navbar.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "loomi-navbar",
+          "declaration": {
+            "name": "LoomiNavbar",
+            "module": "src/loomi-navbar.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -119,19 +119,21 @@ export class LoomiFilepicker extends LoomiElement {
    * `accepted-file-types`.
    */
   @property() capture: "" | "user" | "environment" = "";
-  @property({ attribute: "placeholder-line1" }) placeholderLine1 = DEFAULT_PLACEHOLDER_LINE1;
-  @property({ attribute: "placeholder-line2" }) placeholderLine2 = DEFAULT_PLACEHOLDER_LINE2;
+  @property({ attribute: "placeholder-line1" }) placeholderLine1: string =
+    DEFAULT_PLACEHOLDER_LINE1;
+  @property({ attribute: "placeholder-line2" }) placeholderLine2: string =
+    DEFAULT_PLACEHOLDER_LINE2;
   @property() locale = "";
   @property({ type: Number, attribute: "max-files" }) maxFiles = 1;
   @property({ attribute: "max-file-size" }) maxFileSize = "5mb";
   @property({ type: Boolean, attribute: "can-browse", converter: booleanAttribute }) canBrowse =
     true;
   @property({ type: Boolean, attribute: "can-drop", converter: booleanAttribute }) canDrop = true;
-  @property({ type: Boolean }) disabled = false;
+  @property({ converter: booleanAttribute }) disabled = false;
   @property({ type: Boolean, attribute: "show-image-preview", converter: booleanAttribute })
   showImagePreview = true;
-  @property({ type: Boolean, reflect: true }) required = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection, a failed async
    * check). Shows the field invalid with this message below it straight away, sets a
@@ -592,9 +594,9 @@ export class LoomiFilepicker extends LoomiElement {
       ok-button-label=${loomiT("filepicker.cropApply", {}, this.locale)}
       cancel-button-label=${loomiT("filepicker.cropCancel", {}, this.locale)}
       close-after-action="false"
-      @ok=${() => this.applyCrop()}
-      @cancel=${() => this.cancelCrop()}
-      @close=${this.onCropModalDismiss}
+      @loomi-ok=${() => this.applyCrop()}
+      @loomi-cancel=${() => this.cancelCrop()}
+      @loomi-close=${this.onCropModalDismiss}
     >
       ${
         session

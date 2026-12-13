@@ -52,6 +52,44 @@ import "@loomidev/icons/all";
 Every named icon then renders synchronously. Icons you registered still win. This adds
 the size shown under [Bundle size](#bundle-size).
 
+### Only the icons you register
+
+The lazy loader is a table with an entry for each of the 648 Heroicons. If your app registers
+every icon it uses, import `@loomidev/icons/manual` in its place to leave that table out:
+
+```ts
+import { provideLoomiIcons } from "@loomidev/icons/manual";
+import bell from "@loomidev/icons/heroicons/outline/bell.js";
+
+provideLoomiIcons({ bell });
+```
+
+LoomiUI components import `@loomidev/icons` themselves, so also tell your bundler to resolve
+it to the manual version, with the `loomi-manual-icons` condition:
+
+```js
+// vite.config.js
+import { defaultClientConditions } from "vite";
+
+export default { resolve: { conditions: ["loomi-manual-icons", ...defaultClientConditions] } };
+```
+
+An icon you haven't registered then renders nothing.
+
+### Icons as plain SVG
+
+For a static page, a server template or a framework component that only needs the markup:
+
+```js
+import { loomiIconSvg } from "@loomidev/icons/svg";
+
+loomiIconSvg("map-pin"); // '<svg xmlns="…" viewBox="0 0 24 24" …>…</svg>'
+loomiIconSvg("map-pin", "solid", { class: "icon", width: 20, height: 20 });
+```
+
+It holds both full sets, so use it in Node or a build step rather than in the browser. Every
+icon is also a file, such as `@loomidev/icons/svg/heroicons/outline/map-pin.svg`.
+
 ### Importing one icon directly
 
 Each Heroicon is also a subpath module you can import statically. It ships inside your

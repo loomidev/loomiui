@@ -186,11 +186,11 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"Select a country\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Select a country\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
@@ -273,11 +273,11 @@
             {
               "kind": "field",
               "name": "emptyPlaceholder",
-              "default": "\"No countries found\"",
-              "attribute": "empty-placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No countries found\"",
+              "attribute": "empty-placeholder"
             },
             {
               "kind": "field",
@@ -717,6 +717,9 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },
@@ -789,6 +792,9 @@
             },
             {
               "name": "empty-placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_PLACEHOLDER",
               "fieldName": "emptyPlaceholder"
             },

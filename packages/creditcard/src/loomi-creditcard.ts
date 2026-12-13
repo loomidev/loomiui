@@ -8,6 +8,7 @@ import {
   loomiStyles,
   loomiT,
   type LoomiColor,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import {
@@ -152,13 +153,14 @@ export class LoomiCreditcard extends LoomiElement {
    * silhouette — soft gray border, no background fill. */
   @property({ reflect: true }) variant: LoomiCreditcardVariant = "gradient";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) flipped = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) flipped = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
 
   @state() private validationVisible = false;
 
@@ -356,7 +358,7 @@ export class LoomiCreditcard extends LoomiElement {
               type="text"
               inputmode="numeric"
               autocomplete="cc-exp"
-              placeholder="MM / YY"
+              placeholder=${loomiT("creditcard.expiryPlaceholder", {}, this.locale)}
               maxlength="5"
               .value=${formatExpiryDisplay(this.expiryMonth, this.expiryYear)}
               ?disabled=${this.disabled}
@@ -433,7 +435,7 @@ export class LoomiCreditcard extends LoomiElement {
               type="text"
               inputmode="numeric"
               autocomplete="cc-exp"
-              placeholder="MM/YY"
+              placeholder=${loomiT("creditcard.expiryPlaceholder", {}, this.locale)}
               maxlength="5"
               .value=${formatExpiryDisplay(this.expiryMonth, this.expiryYear)}
               ?disabled=${this.disabled}

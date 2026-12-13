@@ -8,10 +8,15 @@ import "@loomidev/components/floating-panel";
 export const FloatingPanel: ForwardRefExoticComponent<
   Omit<
     JSX.IntrinsicElements["loomi-floating-panel"],
-    "onOpen" | "onClose" | "onLoomiDrag" | "onLoomiResize" | "onLoomiMinimize" | "onLoomiMaximize"
+    | "onLoomiOpen"
+    | "onLoomiClose"
+    | "onLoomiDrag"
+    | "onLoomiResize"
+    | "onLoomiMinimize"
+    | "onLoomiMaximize"
   > & {
-    onOpen?: (e: Event) => void;
-    onClose?: (e: Event) => void;
+    onLoomiOpen?: (e: Event) => void;
+    onLoomiClose?: (e: Event) => void;
     onLoomiDrag?: (e: CustomEvent) => void;
     onLoomiResize?: (e: CustomEvent) => void;
     onLoomiMinimize?: (e: CustomEvent) => void;
@@ -28,8 +33,8 @@ export const FloatingPanel: ForwardRefExoticComponent<
 > = createComponent(
   "loomi-floating-panel",
   {
-    open: "onOpen",
-    close: "onClose",
+    "loomi-open": "onLoomiOpen",
+    "loomi-close": "onLoomiClose",
     "loomi-drag": "onLoomiDrag",
     "loomi-resize": "onLoomiResize",
     "loomi-minimize": "onLoomiMinimize",
@@ -48,10 +53,15 @@ export const FloatingPanel: ForwardRefExoticComponent<
 ) as unknown as ForwardRefExoticComponent<
   Omit<
     JSX.IntrinsicElements["loomi-floating-panel"],
-    "onOpen" | "onClose" | "onLoomiDrag" | "onLoomiResize" | "onLoomiMinimize" | "onLoomiMaximize"
+    | "onLoomiOpen"
+    | "onLoomiClose"
+    | "onLoomiDrag"
+    | "onLoomiResize"
+    | "onLoomiMinimize"
+    | "onLoomiMaximize"
   > & {
-    onOpen?: (e: Event) => void;
-    onClose?: (e: Event) => void;
+    onLoomiOpen?: (e: Event) => void;
+    onLoomiClose?: (e: Event) => void;
     onLoomiDrag?: (e: CustomEvent) => void;
     onLoomiResize?: (e: CustomEvent) => void;
     onLoomiMinimize?: (e: CustomEvent) => void;

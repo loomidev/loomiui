@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-date-range-picker.ts": {
+    "./loomi-date-range-picker.js": {
       "types": "./dist/loomi-date-range-picker.d.ts",
       "import": "./dist/loomi-date-range-picker.js"
     }

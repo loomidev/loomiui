@@ -48,7 +48,7 @@ describe("loomi-timepicker", () => {
 
   it("commits a value after picking an hour then a minute from the clock", async () => {
     const el = await fixture<LoomiTimepicker>(
-      html`<loomi-timepicker tp-style="clock" format="24"></loomi-timepicker>`,
+      html`<loomi-timepicker tp-style="clock" hour-format="24"></loomi-timepicker>`,
     );
     await openField(el);
 
@@ -70,7 +70,7 @@ describe("loomi-timepicker", () => {
 
   it("selects the nearest minute from a click on the minute ring background", async () => {
     const el = await fixture<LoomiTimepicker>(
-      html`<loomi-timepicker tp-style="clock" format="24"></loomi-timepicker>`,
+      html`<loomi-timepicker tp-style="clock" hour-format="24"></loomi-timepicker>`,
     );
     await openField(el);
 

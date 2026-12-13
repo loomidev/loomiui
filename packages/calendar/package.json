@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-calendar.ts": {
+    "./loomi-calendar.js": {
       "types": "./dist/loomi-calendar.d.ts",
       "import": "./dist/loomi-calendar.js"
     }

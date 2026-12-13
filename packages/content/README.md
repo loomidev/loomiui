@@ -34,6 +34,7 @@ import "@loomidev/content"; // registers all content elements
 | [`@loomidev/processing`](../processing)                       |
 | [`@loomidev/horizontal-line-graph`](../horizontal-line-graph) |
 | [`@loomidev/chart`](../chart)                                 |
+| [`@loomidev/map`](../map)                                     |
 
 <!-- BEGIN loomi-framework-guide -->
 
@@ -206,6 +207,7 @@ In Next.js, Nuxt, SvelteKit, and other SSR frameworks, put the bundle import in 
 - `@loomidev/card`
 - `@loomidev/centered-content`
 - `@loomidev/chart`
+- `@loomidev/map`
 - `@loomidev/chat`
 - `@loomidev/contact-card`
 - `@loomidev/data-grid`

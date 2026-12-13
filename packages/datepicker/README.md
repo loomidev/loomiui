@@ -78,17 +78,17 @@ picker.displayValue; // "22/06/2026"
 ## With Default Values
 
 Useful in edit mode, or to show the user what they previously filtered by.
-`selected-value` and the range bounds are always parsed as ISO `yyyy-mm-dd`, regardless
+`value` and the range bounds are always parsed as ISO `yyyy-mm-dd`, regardless
 of the display `format`.
 
 ```html
-<loomi-datepicker selected-value="2026-06-22"></loomi-datepicker>
+<loomi-datepicker value="2026-06-22"></loomi-datepicker>
 ```
 
 A range datepicker accepts a default range as `"start - end"`:
 
 ```html
-<loomi-datepicker range selected-value="2026-06-10 - 2026-06-30"></loomi-datepicker>
+<loomi-datepicker range value="2026-06-10 - 2026-06-30"></loomi-datepicker>
 ```
 
 ## Min and Max Dates
@@ -213,7 +213,8 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `error`          | _(blank)_       | An error supplied from outside (a server-side rejection). Shown below the control with `aria-invalid`, blocks submission with a `customError` validity, and clears when the user changes the value.    |
 | `dp-style`       | `popup`         | `popup` (input + panel) \| `inline` (calendar always visible, no triggering input).                                                                                                                    |
 | `range`          | `false`         | Select a start/end range. _(boolean)_                                                                                                                                                                  |
-| `selected-value` | _(blank)_       | Default ISO date, or `"start - end"` for range.                                                                                                                                                        |
+| `value`          | _(blank)_       | Default ISO date, or `"start - end"` for range.                                                                                                                                                        |
+| `selected-value` | _(blank)_       | Deprecated alias for `value`.                                                                                                                                                                          |
 | `min-date`       | _(blank)_       | ISO lower bound; earlier days are disabled.                                                                                                                                                            |
 | `max-date`       | _(blank)_       | ISO upper bound; later days are disabled.                                                                                                                                                              |
 | `format`         | `yyyy-mm-dd`    | `yyyy-mm-dd` \| `dd-mm-yyyy` \| `mm-dd-yyyy` \| `yyyy/mm/dd` \| `dd/mm/yyyy` \| `mm/dd/yyyy` \| `D d M, Y`                                                                                             |

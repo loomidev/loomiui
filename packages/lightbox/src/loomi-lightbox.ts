@@ -10,6 +10,7 @@ import {
   trapTabFocus,
   FOCUSABLE_SELECTOR,
   OverlayReparent,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
 import { componentStyles } from "./generated/styles.css.js";
@@ -39,7 +40,7 @@ export class LoomiLightboxImage extends LoomiElement {
   @property() caption = "";
   @property() group = "";
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) open = false;
+  @property({ converter: booleanAttribute, reflect: true }) open = false;
 
   @state() private slottedAlt = "";
 

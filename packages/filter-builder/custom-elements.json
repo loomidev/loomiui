@@ -81,6 +81,14 @@
         },
         {
           "kind": "js",
+          "name": "FilterBuilderRuleValue",
+          "declaration": {
+            "name": "FilterBuilderRuleValue",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "FilterBuilderValue",
           "declaration": {
             "name": "FilterBuilderValue",
@@ -131,41 +139,41 @@
               "kind": "field",
               "name": "title",
               "privacy": "public",
-              "default": "\"Filters\"",
-              "attribute": "title",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Filters\"",
+              "attribute": "title"
             },
             {
               "kind": "field",
               "name": "addLabel",
               "privacy": "public",
-              "default": "\"Add filter\"",
-              "attribute": "add-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Add filter\"",
+              "attribute": "add-label"
             },
             {
               "kind": "field",
               "name": "applyLabel",
               "privacy": "public",
-              "default": "\"Apply filters\"",
-              "attribute": "apply-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Apply filters\"",
+              "attribute": "apply-label"
             },
             {
               "kind": "field",
               "name": "emptyLabel",
               "privacy": "public",
-              "default": "\"No filters added\"",
-              "attribute": "empty-label",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No filters added\"",
+              "attribute": "empty-label"
             },
             {
               "kind": "field",
@@ -206,6 +214,60 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "t",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isFieldAvailable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "FilterBuilderField"
+                  }
+                },
+                {
+                  "name": "ruleId",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Whether a rule may use `field`: `single` fields take one rule, this one included."
+            },
+            {
+              "kind": "method",
+              "name": "availableFields",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FilterBuilderField[]"
+                }
+              }
             },
             {
               "kind": "method",
@@ -328,6 +390,84 @@
               ]
             },
             {
+              "kind": "method",
+              "name": "setRuleValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "FilterBuilderRuleValue"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateRuleRange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "0 | 1"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateRuleSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "applyFilters",
               "privacy": "private"
@@ -377,6 +517,11 @@
               "kind": "method",
               "name": "defaultValueForField",
               "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FilterBuilderRuleValue"
+                }
+              },
               "parameters": [
                 {
                   "name": "field",
@@ -424,21 +569,33 @@
             },
             {
               "name": "title",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_TITLE",
               "fieldName": "title"
             },
             {
               "name": "add-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_ADD_LABEL",
               "fieldName": "addLabel"
             },
             {
               "name": "apply-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_APPLY_LABEL",
               "fieldName": "applyLabel"
             },
             {
               "name": "empty-label",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_LABEL",
               "fieldName": "emptyLabel"
             },

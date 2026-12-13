@@ -39,6 +39,10 @@ export const dataGridStyles = css`
       0 1px 3px rgba(15, 23, 42, 0.09);
   }
 
+  .cell-template {
+    display: contents;
+  }
+
   .toolbar,
   .footer {
     display: flex;
@@ -146,6 +150,20 @@ export const dataGridStyles = css`
     border-spacing: 0;
     font-size: 14px;
     table-layout: fixed;
+  }
+
+  td a {
+    color: var(--loomi-data-grid-link-color, var(--loomi-primary-600, var(--_loomi-primary-600-default)));
+  }
+  td a.row-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  td a.row-link:hover {
+    text-decoration: underline;
+  }
+  tbody tr:has(a.row-link) {
+    cursor: pointer;
   }
 
   th,

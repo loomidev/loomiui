@@ -17,6 +17,10 @@ export const Slider: ForwardRefExoticComponent<
     valueTarget?: JSX.IntrinsicElements["loomi-slider"]["value-target"];
     showTooltip?: JSX.IntrinsicElements["loomi-slider"]["show-tooltip"];
     showValues?: JSX.IntrinsicElements["loomi-slider"]["show-values"];
+    accessibleLabel?: JSX.IntrinsicElements["loomi-slider"]["accessible-label"];
+    valuePrefix?: JSX.IntrinsicElements["loomi-slider"]["value-prefix"];
+    valueSuffix?: JSX.IntrinsicElements["loomi-slider"]["value-suffix"];
+    maxLabel?: JSX.IntrinsicElements["loomi-slider"]["max-label"];
   }
 > = createComponent(
   "loomi-slider",
@@ -29,6 +33,10 @@ export const Slider: ForwardRefExoticComponent<
     valueTarget: "value-target",
     showTooltip: "show-tooltip",
     showValues: "show-values",
+    accessibleLabel: "accessible-label",
+    valuePrefix: "value-prefix",
+    valueSuffix: "value-suffix",
+    maxLabel: "max-label",
   },
 ) as unknown as ForwardRefExoticComponent<
   Omit<JSX.IntrinsicElements["loomi-slider"], "onInput" | "onChange"> & {
@@ -41,5 +49,9 @@ export const Slider: ForwardRefExoticComponent<
     valueTarget?: JSX.IntrinsicElements["loomi-slider"]["value-target"];
     showTooltip?: JSX.IntrinsicElements["loomi-slider"]["show-tooltip"];
     showValues?: JSX.IntrinsicElements["loomi-slider"]["show-values"];
+    accessibleLabel?: JSX.IntrinsicElements["loomi-slider"]["accessible-label"];
+    valuePrefix?: JSX.IntrinsicElements["loomi-slider"]["value-prefix"];
+    valueSuffix?: JSX.IntrinsicElements["loomi-slider"]["value-suffix"];
+    maxLabel?: JSX.IntrinsicElements["loomi-slider"]["max-label"];
   }
 >;

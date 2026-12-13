@@ -73,6 +73,12 @@
           "kind": "class",
           "description": "`<loomi-date-range-picker>` — a two-month range picker with presets and an optional\ncomparison range.",
           "name": "LoomiDateRangePicker",
+          "cssProperties": [
+            {
+              "description": "Stacking order of the calendar popover.",
+              "name": "--loomi-date-range-picker-z-index"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -164,6 +170,17 @@
               },
               "default": "\"Select date range\"",
               "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for the built-in text and the displayed dates. Defaults to the shared locale.",
+              "attribute": "locale"
             },
             {
               "kind": "field",
@@ -284,6 +301,43 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "t",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "presetLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "preset",
+                  "type": {
+                    "text": "DateRangePreset"
+                  }
+                }
+              ],
+              "description": "The built-in presets are translated; a preset with its own label keeps it."
             },
             {
               "kind": "field",
@@ -514,7 +568,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Date range\"",
+              "default": "DEFAULT_LABEL",
               "fieldName": "label"
             },
             {
@@ -522,7 +576,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"Select date range\"",
+              "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },
             {
@@ -548,6 +602,15 @@
               },
               "default": "false",
               "fieldName": "comparison"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for the built-in text and the displayed dates. Defaults to the shared locale.",
+              "fieldName": "locale"
             },
             {
               "name": "show-presets",

@@ -6,8 +6,8 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/alert";
 
 export const Alert: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-alert"], "onClose"> & {
-    onClose?: (e: CustomEvent) => void;
+  Omit<JSX.IntrinsicElements["loomi-alert"], "onLoomiClose"> & {
+    onLoomiClose?: (e: CustomEvent) => void;
     showIcon?: JSX.IntrinsicElements["loomi-alert"]["show-icon"];
     showCloseIcon?: JSX.IntrinsicElements["loomi-alert"]["show-close-icon"];
     iconPlacement?: JSX.IntrinsicElements["loomi-alert"]["icon-placement"];
@@ -15,7 +15,7 @@ export const Alert: ForwardRefExoticComponent<
   }
 > = createComponent(
   "loomi-alert",
-  { close: "onClose" },
+  { "loomi-close": "onLoomiClose" },
   {
     showIcon: "show-icon",
     showCloseIcon: "show-close-icon",
@@ -23,8 +23,8 @@ export const Alert: ForwardRefExoticComponent<
     showRing: "show-ring",
   },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-alert"], "onClose"> & {
-    onClose?: (e: CustomEvent) => void;
+  Omit<JSX.IntrinsicElements["loomi-alert"], "onLoomiClose"> & {
+    onLoomiClose?: (e: CustomEvent) => void;
     showIcon?: JSX.IntrinsicElements["loomi-alert"]["show-icon"];
     showCloseIcon?: JSX.IntrinsicElements["loomi-alert"]["show-close-icon"];
     iconPlacement?: JSX.IntrinsicElements["loomi-alert"]["icon-placement"];

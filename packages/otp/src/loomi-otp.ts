@@ -16,6 +16,7 @@ import {
   type LoomiSizeSupport,
   implicitlySubmit,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 const DEFAULT_ERROR_MESSAGE = "Verification code is invalid";
@@ -46,6 +47,7 @@ const OTP_STRIP: Record<LoomiOtpType, RegExp> = {
  * @fires change - Fired when focus leaves the boxes after the code changed (composed).
  * @fires loomi-verify - `detail: { code, pin }` when the last box is filled (`pin` is a
  *   deprecated alias of `code`).
+ * @cssprop --loomi-otp-size - Largest width and height of each digit box. With `fluid`, boxes can shrink below it.
  */
 @customElement("loomi-otp")
 export class LoomiOtp extends LoomiElement {
@@ -82,24 +84,27 @@ export class LoomiOtp extends LoomiElement {
   @property() variant: LoomiOtpVariant = "default";
   /** Accepted characters: `numeric` (default) | `alphanumeric` | `text`. */
   @property() type: LoomiOtpType = "numeric";
-  @property({ type: Boolean, reflect: true }) separator = false;
+  /** Show a divider between the two halves of the code. */
+  @property({ converter: booleanAttribute, reflect: true, attribute: "show-separator" })
+  showSeparator = false;
   /**
    * Shrink the boxes evenly so the whole row fits the host's width, never growing past
    * the \`size\` (or \`--loomi-otp-size\`) maximum. The gap stays fixed.
    */
-  @property({ type: Boolean, reflect: true }) fluid = false;
-  @property({ type: Boolean, attribute: "hide-digits" }) hideDigits = false;
-  @property({ type: Boolean }) mask = false;
+  @property({ converter: booleanAttribute, reflect: true }) fluid = false;
+  @property({ converter: booleanAttribute, attribute: "hide-digits" }) hideDigits = false;
   /** Stops Enter from submitting the owning form once every box is filled. */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ attribute: "error-message" }) errorMessage = DEFAULT_ERROR_MESSAGE;
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ attribute: "error-message" }) errorMessage: string = DEFAULT_ERROR_MESSAGE;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
   @property() locale = "";
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /** Show a spinner in place of the (empty) status slot while an async check is in flight. */
-  @property({ type: Boolean, reflect: true }) validating = false;
+  @property({ converter: booleanAttribute, reflect: true }) validating = false;
   /** Show a green checkmark once an async check has passed. */
-  @property({ type: Boolean, reflect: true }) valid = false;
+  @property({ converter: booleanAttribute, reflect: true }) valid = false;
 
   @state() private digits: string[] = [];
   @queryAll("input") private boxes!: NodeListOf<HTMLInputElement>;
@@ -227,7 +232,7 @@ export class LoomiOtp extends LoomiElement {
   }
 
   private get masked(): boolean {
-    return this.mask || this.hideDigits;
+    return this.hideDigits;
   }
 
   private get separatorIndex(): number {
@@ -380,7 +385,7 @@ export class LoomiOtp extends LoomiElement {
         { length: this.totalDigits },
         (_, i) => html`
         ${this.renderBox(i)}
-        ${this.separator && this.totalDigits > 1 && i === this.separatorIndex - 1 ? html`<span class="loomi-separator" aria-hidden="true">-</span>` : nothing}
+        ${this.showSeparator && this.totalDigits > 1 && i === this.separatorIndex - 1 ? html`<span class="loomi-separator" aria-hidden="true">-</span>` : nothing}
       `,
       )}
       ${this.renderStatus()}

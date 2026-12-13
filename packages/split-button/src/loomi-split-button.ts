@@ -13,6 +13,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LOOMI_CONTROL_SIZES,
+  booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/button/loomi-button.js";
 import type { LoomiButton } from "@loomidev/button";
@@ -79,28 +80,28 @@ export class LoomiSplitButton extends LoomiElement {
   @property() color: LoomiSplitButtonColor | "" = "";
   @property({ reflect: true }) size: LoomiSize = "regular";
   @property({ reflect: true }) radius: LoomiSplitButtonRadius = "medium";
-  @property({ type: Boolean, reflect: true }) outline = false;
+  @property({ converter: booleanAttribute, reflect: true }) outline = false;
   @property({ type: Number, attribute: "border-width" }) borderWidth = 2;
   @property() icon = "";
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   @property({ reflect: true }) tag: "button" | "a" = "button";
   @property() href = "";
-  @property({ type: Boolean, attribute: "can-submit" }) canSubmit = false;
-  @property({ type: Boolean, attribute: "has-spinner" }) hasSpinner = false;
-  @property({ type: Boolean, attribute: "show-spinner" }) showSpinner = false;
-  @property({ type: Boolean }) uppercase = false;
+  @property({ converter: booleanAttribute, attribute: "can-submit" }) canSubmit = false;
+  @property({ converter: booleanAttribute, attribute: "has-spinner" }) hasSpinner = false;
+  @property({ converter: booleanAttribute, attribute: "show-spinner" }) showSpinner = false;
+  @property({ converter: booleanAttribute }) uppercase = false;
 
   // --- The menu's own. ---
   @property() placement: LoomiSplitButtonPlacement = "auto";
-  @property({ type: Boolean, reflect: true }) divided = false;
-  @property({ type: Boolean, attribute: "hide-after-click" }) hideAfterClick = true;
+  @property({ converter: booleanAttribute, reflect: true }) divided = false;
+  @property({ converter: booleanAttribute, attribute: "hide-after-click" }) hideAfterClick = true;
 
   /** Accessible name for the caret, which has no visible text of its own. */
   @property({ attribute: "menu-label" }) menuLabel = "More actions";
 
   /** Disable only the caret, leaving the primary action usable. */
-  @property({ type: Boolean, attribute: "menu-disabled" }) menuDisabled = false;
+  @property({ converter: booleanAttribute, attribute: "menu-disabled" }) menuDisabled = false;
 
   @state() private open = false;
   @state() private closing = false;

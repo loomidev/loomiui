@@ -7,21 +7,21 @@ import { createComponent } from "../create-component.js";
 import "@loomidev/components/tag";
 
 export const Tag: ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-tag"], "onClose" | "onLoomiTagClick"> & {
-    onClose?: (e: LoomiTagEventMap["close"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-tag"], "onLoomiClose" | "onLoomiTagClick"> & {
+    onLoomiClose?: (e: LoomiTagEventMap["loomi-close"]) => void;
     onLoomiTagClick?: (e: LoomiTagEventMap["loomi-tag-click"]) => void;
-    canClose?: JSX.IntrinsicElements["loomi-tag"]["can-close"];
+    showCloseIcon?: JSX.IntrinsicElements["loomi-tag"]["show-close-icon"];
     iconPosition?: JSX.IntrinsicElements["loomi-tag"]["icon-position"];
   }
 > = createComponent(
   "loomi-tag",
-  { close: "onClose", "loomi-tag-click": "onLoomiTagClick" },
-  { canClose: "can-close", iconPosition: "icon-position" },
+  { "loomi-close": "onLoomiClose", "loomi-tag-click": "onLoomiTagClick" },
+  { showCloseIcon: "show-close-icon", iconPosition: "icon-position" },
 ) as unknown as ForwardRefExoticComponent<
-  Omit<JSX.IntrinsicElements["loomi-tag"], "onClose" | "onLoomiTagClick"> & {
-    onClose?: (e: LoomiTagEventMap["close"]) => void;
+  Omit<JSX.IntrinsicElements["loomi-tag"], "onLoomiClose" | "onLoomiTagClick"> & {
+    onLoomiClose?: (e: LoomiTagEventMap["loomi-close"]) => void;
     onLoomiTagClick?: (e: LoomiTagEventMap["loomi-tag-click"]) => void;
-    canClose?: JSX.IntrinsicElements["loomi-tag"]["can-close"];
+    showCloseIcon?: JSX.IntrinsicElements["loomi-tag"]["show-close-icon"];
     iconPosition?: JSX.IntrinsicElements["loomi-tag"]["icon-position"];
   }
 >;

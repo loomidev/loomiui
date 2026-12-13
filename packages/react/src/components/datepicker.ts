@@ -10,8 +10,8 @@ export const Datepicker: ForwardRefExoticComponent<
   Omit<JSX.IntrinsicElements["loomi-datepicker"], "onInput" | "onChange"> & {
     onInput?: (e: Event) => void;
     onChange?: (e: LoomiDatepickerEventMap["change"]) => void;
-    dpStyle?: JSX.IntrinsicElements["loomi-datepicker"]["dp-style"];
     selectedValue?: JSX.IntrinsicElements["loomi-datepicker"]["selected-value"];
+    dpStyle?: JSX.IntrinsicElements["loomi-datepicker"]["dp-style"];
     minDate?: JSX.IntrinsicElements["loomi-datepicker"]["min-date"];
     maxDate?: JSX.IntrinsicElements["loomi-datepicker"]["max-date"];
     labelPosition?: JSX.IntrinsicElements["loomi-datepicker"]["label-position"];
@@ -21,8 +21,8 @@ export const Datepicker: ForwardRefExoticComponent<
   "loomi-datepicker",
   { input: "onInput", change: "onChange" },
   {
-    dpStyle: "dp-style",
     selectedValue: "selected-value",
+    dpStyle: "dp-style",
     minDate: "min-date",
     maxDate: "max-date",
     labelPosition: "label-position",
@@ -32,8 +32,8 @@ export const Datepicker: ForwardRefExoticComponent<
   Omit<JSX.IntrinsicElements["loomi-datepicker"], "onInput" | "onChange"> & {
     onInput?: (e: Event) => void;
     onChange?: (e: LoomiDatepickerEventMap["change"]) => void;
-    dpStyle?: JSX.IntrinsicElements["loomi-datepicker"]["dp-style"];
     selectedValue?: JSX.IntrinsicElements["loomi-datepicker"]["selected-value"];
+    dpStyle?: JSX.IntrinsicElements["loomi-datepicker"]["dp-style"];
     minDate?: JSX.IntrinsicElements["loomi-datepicker"]["min-date"];
     maxDate?: JSX.IntrinsicElements["loomi-datepicker"]["max-date"];
     labelPosition?: JSX.IntrinsicElements["loomi-datepicker"]["label-position"];

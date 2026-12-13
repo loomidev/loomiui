@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute } from "@loomidev/core";
 import { loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import envelopeIcon from "@loomidev/icons/heroicons/outline/envelope.js";
 import phoneIcon from "@loomidev/icons/heroicons/outline/phone.js";
@@ -31,10 +31,10 @@ export class LoomiContactCard extends LoomiElement {
   @property() email = "";
   @property() mobile = "";
   @property() birthday = "";
-  @property({ type: Boolean, attribute: "has-shadow" }) hasShadow = true;
-  @property({ type: Boolean, attribute: "has-hover" }) hasHover = false;
-  @property({ type: Boolean }) centered = false;
-  @property({ type: Boolean, attribute: "no-padding" }) noPadding = false;
+  @property({ converter: booleanAttribute, attribute: "has-shadow" }) hasShadow = true;
+  @property({ converter: booleanAttribute, attribute: "has-hover" }) hasHover = false;
+  @property({ converter: booleanAttribute }) centered = false;
+  @property({ converter: booleanAttribute, attribute: "no-padding" }) noPadding = false;
   /** Make the whole card a link (see `loomi-card`'s `url`). */
   @property() url = "";
   /** Link target for `url`. */

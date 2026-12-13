@@ -18,6 +18,7 @@
 //   dist/heroicons/loaders.js            -> loadHeroicon(variant, name): one literal import()
 //                                           per icon, in arrays aligned to names.js
 //   dist/heroicons/names.js              -> the name list, for synchronous hasLoomiIcon()
+//   dist/heroicons/markup.js             -> { variant: { name: "<inner markup>" } }, for svg.ts
 //   dist/heroicons/icon-module.d.ts      -> shared type for the per-icon subpath export
 //   src/heroicons/**/*.d.ts              -> type stubs so tsc resolves the files above
 //
@@ -123,6 +124,13 @@ writeFileSync(
 writeFileSync(
   join(stubDir, "names.d.ts"),
   `${BANNER}\n/** Space-separated icon names per variant. */\nexport declare const HEROICON_NAMES: Record<"outline" | "solid", string>;\n`,
+);
+
+// Raw markup for `@loomidev/icons/svg` (strings in, strings out; no Lit).
+writeFileSync(join(distDir, "markup.js"), `${BANNER}\nexport default ${JSON.stringify(data)};\n`);
+writeFileSync(
+  join(stubDir, "markup.d.ts"),
+  `${BANNER}\n/** Inner SVG markup per variant and icon name. */\ndeclare const markup: Record<"outline" | "solid", Record<string, string>>;\nexport default markup;\n`,
 );
 
 const iconModuleType = `${BANNER}\nimport type { SVGTemplateResult } from "lit";\n/** One Heroicon's inner SVG, ready to drop inside an <svg> element. */\ndeclare const icon: SVGTemplateResult;\nexport default icon;\n`;

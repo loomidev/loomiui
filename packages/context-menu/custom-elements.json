@@ -441,6 +441,20 @@
           "kind": "class",
           "description": "`<loomi-context-menu>` — a right-click action menu for target content.",
           "name": "LoomiContextMenu",
+          "cssProperties": [
+            {
+              "description": "Colour of the focus ring around a focused menu item.",
+              "name": "--loomi-context-menu-focus-ring"
+            },
+            {
+              "description": "Corner radius of the focus outline around the target area.",
+              "name": "--loomi-context-menu-target-radius"
+            },
+            {
+              "description": "Default: `var(--loomi-dropmenu-z-index, 1000)`.",
+              "name": "--loomi-context-menu-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The region that opens the menu on contextmenu, ContextMenu, or Shift+F10.",

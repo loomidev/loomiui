@@ -49,8 +49,8 @@ The default is 12-hour format (1-12 with AM/PM). Set `format="24"` for 24-hour f
 (00-23, no AM/PM).
 
 ```html
-<loomi-timepicker format="24"></loomi-timepicker>
-<loomi-timepicker tp-style="inline" format="24"></loomi-timepicker>
+<loomi-timepicker hour-format="24"></loomi-timepicker>
+<loomi-timepicker tp-style="inline" hour-format="24"></loomi-timepicker>
 ```
 
 ## Required Fields
@@ -67,7 +67,7 @@ The default is 12-hour format (1-12 with AM/PM). Set `format="24"` for 24-hour f
 <loomi-timepicker selected-value="3:25PM"></loomi-timepicker>
 
 <!-- 24-hour format -->
-<loomi-timepicker selected-value="14:30" format="24"></loomi-timepicker>
+<loomi-timepicker selected-value="14:30" hour-format="24"></loomi-timepicker>
 
 <!-- inline, pre-selected -->
 <loomi-timepicker tp-style="inline" selected-value="3:25PM"></loomi-timepicker>
@@ -78,7 +78,7 @@ The default is 12-hour format (1-12 with AM/PM). Set `format="24"` for 24-hour f
 Specify a `name` to retrieve the value on form submission.
 
 ```html
-<loomi-timepicker name="event_time" format="24"></loomi-timepicker>
+<loomi-timepicker name="event_time" hour-format="24"></loomi-timepicker>
 ```
 
 ```js
@@ -134,7 +134,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `name`           | _(blank)_ | Submitted with the form.                                                                                                                                                                               |
 | `error`          | _(blank)_ | An error supplied from outside (a server-side rejection). Shown below the control with `aria-invalid`, blocks submission with a `customError` validity, and clears when the user changes the value.    |
 | `tp-style`       | `popup`   | `popup` \| `inline` \| `clock` (analog clock in a modal; the attribute is `tp-style`, `style` is reserved).                                                                                            |
-| `format`         | `12`      | `12` \| `24`                                                                                                                                                                                           |
+| `hour-format`    | `12`      | `12` \| `24`                                                                                                                                                                                           |
 | `variant`        | `default` | `default` \| `minimal` (bottom border only, no box)                                                                                                                                                    |
 | `selected-value` | _(blank)_ | Default time (e.g. `3:25PM` or `03:25`).                                                                                                                                                               |
 | `label`          | _(blank)_ | Optional field label.                                                                                                                                                                                  |
@@ -158,7 +158,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 ```html
 <loomi-timepicker
   name="start_time"
-  format="24"
+  hour-format="24"
   required
   label="Start Time"
   placeholder="HH:MM"
@@ -203,7 +203,7 @@ Use the CDN version for prototypes, documentation pages, or a quick reproduction
 </script>
 <script type="module" src="https://esm.sh/@loomidev/timepicker"></script>
 
-<loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+<loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
 ```
 
 </loomi-tab>
@@ -234,7 +234,7 @@ import "@loomidev/timepicker";
 ```
 
 ```blade
-<loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+<loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
 ```
 
 </loomi-tab>
@@ -247,7 +247,7 @@ import "@loomidev/timepicker";
 
 export function LoomiExample() {
   return (
-    <loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+    <loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
   );
 }
 ```
@@ -265,7 +265,7 @@ import "@loomidev/timepicker";
 </script>
 
 <template>
-  <loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+  <loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
 </template>
 ```
 
@@ -286,7 +286,7 @@ import "@loomidev/timepicker";
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+    <loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
   `,
 })
 export class AppComponent {}
@@ -302,7 +302,7 @@ Svelte can import the package inside a component script. Astro can import it in 
   import "@loomidev/timepicker";
 </script>
 
-<loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+<loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
 ```
 
 ```astro
@@ -310,7 +310,7 @@ Svelte can import the package inside a component script. Astro can import it in 
 import "@loomidev/timepicker";
 ---
 
-<loomi-timepicker name="meeting_time" label="Meeting time" format="24"></loomi-timepicker>
+<loomi-timepicker name="meeting_time" label="Meeting time" hour-format="24"></loomi-timepicker>
 ```
 
 </loomi-tab>

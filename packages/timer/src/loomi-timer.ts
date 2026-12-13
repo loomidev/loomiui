@@ -1,6 +1,13 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, accentVars, loomiStyles, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  accentVars,
+  loomiStyles,
+  type LoomiColor,
+  booleanAttribute,
+  loomiT,
+} from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 export type LoomiTimerDirection = "up" | "down";
@@ -38,11 +45,11 @@ export class LoomiTimer extends LoomiElement {
   @property({ type: Number, attribute: "start-value" }) startValue = 0;
   @property() label = "";
   @property() color: LoomiColor = "primary" as LoomiColor;
-  @property({ type: Boolean, attribute: "auto-start" }) autoStart = false;
-  @property({ type: Boolean, attribute: "show-controls" }) showControls = false;
-  @property({ type: Boolean, attribute: "show-border" }) showBorder = false;
-  @property({ type: Boolean }) animated = true;
-  @property({ type: Boolean, reflect: true }) running = false;
+  @property({ converter: booleanAttribute, attribute: "auto-start" }) autoStart = false;
+  @property({ converter: booleanAttribute, attribute: "show-controls" }) showControls = false;
+  @property({ converter: booleanAttribute, attribute: "show-border" }) showBorder = false;
+  @property({ converter: booleanAttribute }) animated = true;
+  @property({ converter: booleanAttribute, reflect: true }) running = false;
 
   @state() private displayMs = this.initialDisplayMs;
   @state() private complete = false;
@@ -272,34 +279,34 @@ export class LoomiTimer extends LoomiElement {
         <div class="loomi-segments">
           <div class="loomi-segment">
             <div class="loomi-time">${pad(days)}</div>
-            <div class="loomi-unit">Days</div>
+            <div class="loomi-unit">${loomiT("timer.days")}</div>
           </div>
           <div class="loomi-sep" aria-hidden="true">:</div>
           <div class="loomi-segment">
             <div class="loomi-time">${pad(hours)}</div>
-            <div class="loomi-unit">Hours</div>
+            <div class="loomi-unit">${loomiT("timer.hours")}</div>
           </div>
           <div class="loomi-sep" aria-hidden="true">:</div>
           <div class="loomi-segment">
             <div class="loomi-time">${pad(minutes)}</div>
-            <div class="loomi-unit">Mins</div>
+            <div class="loomi-unit">${loomiT("timer.mins")}</div>
           </div>
           <div class="loomi-sep" aria-hidden="true">:</div>
           <div class="loomi-segment">
             <div class="loomi-time">${pad(seconds)}</div>
-            <div class="loomi-unit">Secs</div>
+            <div class="loomi-unit">${loomiT("timer.secs")}</div>
           </div>
         </div>
         <div class="loomi-status" aria-hidden="true">
           <span class="loomi-pulse"></span>
-          <span>${this.running ? "Running" : this.complete ? "Complete" : "Paused"}</span>
+          <span>${loomiT(this.running ? "timer.running" : this.complete ? "timer.complete" : "timer.paused")}</span>
         </div>
       </div>
       ${
         this.showControls
           ? html`<div class="loomi-controls">
-            <button type="button" @click=${this.onToggle}>${this.running ? "Pause" : "Start"}</button>
-            <button type="button" @click=${() => this.reset()}>Reset</button>
+            <button type="button" @click=${this.onToggle}>${loomiT(this.running ? "timer.pause" : "timer.start")}</button>
+            <button type="button" @click=${() => this.reset()}>${loomiT("timer.reset")}</button>
           </div>`
           : nothing
       }

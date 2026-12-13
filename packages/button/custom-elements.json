@@ -112,6 +112,20 @@
           "kind": "class",
           "description": "`<loomi-button>` — a themeable button web component.\n\nStructural variant (`type`) and palette (`color`) are independent, and styling is\ncomposed from orthogonal attributes (`size`, `radius`, `outline`, `border-width`).\nColors resolve through `--loomi-*` custom properties, so the whole theme can be\nre-skinned from the host page with no rebuild.",
           "name": "LoomiButton",
+          "cssProperties": [
+            {
+              "description": "With `inverse`: outline text/border colour, and a solid button's fill. Default white.",
+              "name": "--loomi-button-inverse-fg"
+            },
+            {
+              "description": "With `inverse`: a solid button's text colour. Default primary-700.",
+              "name": "--loomi-button-inverse-on-fg"
+            },
+            {
+              "description": "With `inverse`: outline hover fill. Default 12% white.",
+              "name": "--loomi-button-inverse-hover"
+            }
+          ],
           "cssParts": [
             {
               "description": "The underlying `<button>`/`<a>` element.",
@@ -222,6 +236,17 @@
               "default": "false",
               "description": "Render as an outline (surface fill, colored border + text). Primary-only: a\n`secondary` button is already an outline, so this has no effect on it.",
               "attribute": "outline"
+            },
+            {
+              "kind": "field",
+              "name": "inverse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For dark surfaces (a hero, a footer, a coloured band): an outline/secondary button\nbecomes a white outline, a solid button becomes white with brand-coloured text.",
+              "attribute": "inverse",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -647,6 +672,15 @@
               "default": "false",
               "description": "Render as an outline (surface fill, colored border + text). Primary-only: a\n`secondary` button is already an outline, so this has no effect on it.",
               "fieldName": "outline"
+            },
+            {
+              "name": "inverse",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "For dark surfaces (a hero, a footer, a coloured band): an outline/secondary button\nbecomes a white outline, a solid button becomes white with brand-coloured text.",
+              "fieldName": "inverse"
             },
             {
               "name": "circle",

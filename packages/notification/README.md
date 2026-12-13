@@ -29,7 +29,7 @@ exists on the page yet.
 
 ## Notification Types
 
-The signature is `showLoomiNotification(title, message, type?, dismissIn?, name?)`.
+The signature is `showLoomiNotification(title, message, type?, dismissIn?, name?)`, handy in `onclick` markup. From code, pass an options object instead: `showLoomiNotification({ title, message, type, dismissIn, name })` (only `message` is required).
 `type` defaults to `"success"`.
 
 ```html
@@ -185,7 +185,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 **CSS custom properties:** `--loomi-notification-title-gap` (default `0.25rem`, only
 between a title and a message), `--loomi-notification-z-index` (default `2147480000`).
 
-**Helper:** `showLoomiNotification(title, message, type?, dismissIn?, name?)`.
+**Helper:** `showLoomiNotification(title, message, type?, dismissIn?, name?)` or `showLoomiNotification({ title?, message, type?, dismissIn?, name? })`.
 **Method:** `notify({ title, message, type, dismissIn, name })`.
 
 ## Full Example

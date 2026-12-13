@@ -166,4 +166,78 @@ describe("loomi-chart", () => {
     expect(el.shadowRoot!.textContent).to.include("Morning");
     expect(el.shadowRoot!.textContent).to.include("Tue");
   });
+
+  describe("number formatting and horizontal bars", () => {
+    type Chart = HTMLElement & {
+      data: unknown[];
+      valueFormat: unknown;
+      updateComplete: Promise<boolean>;
+    };
+
+    it("writes the axis and total with separators, in the page's language", async () => {
+      const previous = document.documentElement.lang;
+      document.documentElement.lang = "de";
+      try {
+        const bar = await fixture<Chart>(html`
+          <loomi-chart type="bar" .data=${[{ label: "A", value: 20005 }]}></loomi-chart>
+        `);
+        expect(bar.shadowRoot!.querySelector(".loomi-ylabel")!.textContent).to.equal("20.005");
+        const donut = await fixture<Chart>(html`
+          <loomi-chart
+            type="donut"
+            locale="en-US"
+            value-format='{"style":"currency","currency":"USD","maximumFractionDigits":0}'
+            .data=${[{ label: "A", value: 100000 }]}
+          ></loomi-chart>
+        `);
+        expect(donut.shadowRoot!.querySelector(".loomi-radial-total")!.textContent).to.equal(
+          "$100,000",
+        );
+      } finally {
+        document.documentElement.lang = previous;
+      }
+    });
+
+    it("falls back to plain numbers for a malformed format", async () => {
+      const el = await fixture<Chart>(html`
+        <loomi-chart
+          locale="en"
+          value-format="nope"
+          .data=${[{ label: "A", value: 1500 }]}
+        ></loomi-chart>
+      `);
+      expect(el.shadowRoot!.querySelector(".loomi-ylabel")!.textContent).to.equal("1,500");
+      el.valueFormat = { style: "currency" };
+      await el.updateComplete;
+      expect(el.shadowRoot!.querySelector(".loomi-ylabel")!.textContent).to.contain("1");
+    });
+
+    it("draws horizontal bars as a list with full labels", async () => {
+      const label = "Cocoa, certified farms only, all regions and both seasons";
+      const el = await fixture<Chart>(html`
+        <div style="width:320px">
+          <loomi-chart
+            type="bar"
+            orientation="horizontal"
+            locale="en"
+            .data=${[
+              { label, value: 2000 },
+              { label: "Maize", value: 1000 },
+            ]}
+          ></loomi-chart>
+        </div>
+      `);
+      const root = el.querySelector("loomi-chart")!.shadowRoot!;
+      const rows = [...root.querySelectorAll(".loomi-row")];
+      expect(rows[0].querySelector(".loomi-row-label")!.textContent).to.equal(label);
+      const [full, half] = [...root.querySelectorAll<HTMLElement>(".loomi-row-fill")].map(
+        (bar) => bar.getBoundingClientRect().width,
+      );
+      expect(full).to.be.greaterThan(50);
+      expect(half / full).to.be.closeTo(0.5, 0.05);
+      expect(root.querySelector(".loomi-row-value")!.textContent).to.equal("2,000");
+      expect(root.querySelector("svg")).to.equal(null);
+      await expect(el).to.be.accessible();
+    });
+  });
 });

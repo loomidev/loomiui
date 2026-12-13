@@ -275,6 +275,64 @@
           "kind": "class",
           "description": "`<loomi-fab>` — a floating action button. With no children it's a single action\nbutton; add `<loomi-fab-item>` children and it becomes a speed-dial menu.",
           "name": "LoomiFab",
+          "cssProperties": [
+            {
+              "description": "Default: `rgba(15, 23, 42, 0.45)` - matches `<loomi-modal>`'s backdrop tint.",
+              "name": "--loomi-fab-backdrop"
+            },
+            {
+              "description": "Default: `blur(5px)` - matches `<loomi-modal>`'s default `blur-size=\"regular\"`.",
+              "name": "--loomi-fab-backdrop-blur"
+            },
+            {
+              "description": "Default: derived from `color`.",
+              "name": "--loomi-fab-bg"
+            },
+            {
+              "description": "Default: derived from `color`.",
+              "name": "--loomi-fab-bg-hover"
+            },
+            {
+              "description": "Default: `2.75rem` / `3.75rem` / `4.25rem` per `size`.",
+              "name": "--loomi-fab-diameter"
+            },
+            {
+              "description": "Default: `var(--loomi-text-on-primary)`.",
+              "name": "--loomi-fab-fg"
+            },
+            {
+              "description": "Default: `0.875rem` - space between items.",
+              "name": "--loomi-fab-gap"
+            },
+            {
+              "description": "Default: `1.125rem` / `1.25rem` / `1.5rem` per `size`.",
+              "name": "--loomi-fab-icon-size"
+            },
+            {
+              "description": "Default: `2rem` / `2.5rem` / `2.75rem` per `size`.",
+              "name": "--loomi-fab-item-diameter"
+            },
+            {
+              "description": "Default: `0.9rem` / `1rem` / `1.125rem` per `size`.",
+              "name": "--loomi-fab-item-icon-size"
+            },
+            {
+              "description": "Default: `1.5rem` - distance from the viewport edge (`variant=\"floating\"`).",
+              "name": "--loomi-fab-offset"
+            },
+            {
+              "description": "Default: a soft drop shadow.",
+              "name": "--loomi-fab-shadow"
+            },
+            {
+              "description": "Default: `calc(var(--loomi-fab-gap) + 0.375rem)` - space between the trigger and the menu (a bit more than `--loomi-fab-gap`, since the trigger's bigger and more heavily shadowed).",
+              "name": "--loomi-fab-trigger-gap"
+            },
+            {
+              "description": "Default: `1000`.",
+              "name": "--loomi-fab-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "`<loomi-fab-item>` children.",
@@ -656,14 +714,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "The speed-dial menu opened. @fires close - It closed."
+              "description": "The speed-dial menu opened. @fires loomi-close - It closed."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }

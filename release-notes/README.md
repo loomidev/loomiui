@@ -25,8 +25,8 @@ model:
 - Prefer concrete before/after examples: what a screen reader now says, what used to go
   wrong on a phone.
 - Under **Breaking changes**, give the exact edit to make.
-- Finish with **Upgrading**: the install command, and a reminder that a `^0.x` range won't
-  pick up a new minor on its own.
+- Finish with **Upgrading**: the install command, and, for a new major, a reminder that the
+  old version range won't pick it up on its own.
 - Leave out internals such as ARIA attribute plumbing, axe rule names and new package
   dependencies. The changesets and package CHANGELOGs keep that detail.
 
