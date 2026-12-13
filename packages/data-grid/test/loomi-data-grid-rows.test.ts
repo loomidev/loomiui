@@ -1,4 +1,4 @@
-import { html, fixture, expect, oneEvent } from "@open-wc/testing";
+import { html, fixture, expect, oneEvent, waitUntil } from "@open-wc/testing";
 import "../dist/loomi-data-grid.js";
 import type { LoomiDataGrid } from "../dist/index.js";
 
@@ -97,7 +97,9 @@ describe("loomi-data-grid rows", () => {
       new MouseEvent("click", { bubbles: true, composed: true }),
     );
     expect(count).to.equal(1);
-    expect(location.hash).to.equal("#grid-row-1");
+    // Firefox follows a scripted link click a moment later, not during the click.
+    await waitUntil(() => location.hash === "#grid-row-1", "the row link was followed");
+    expect(count).to.equal(1);
     history.replaceState(null, "", location.pathname + location.search);
   });
 

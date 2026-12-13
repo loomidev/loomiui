@@ -203,6 +203,16 @@ describe("loomi-calendar", () => {
   });
 
   describe("dragging", () => {
+    // Firefox throws when asked to capture a pointer that isn't really pressed, which a
+    // scripted one never is.
+    const { setPointerCapture } = Element.prototype;
+    before(() => {
+      Element.prototype.setPointerCapture = () => {};
+    });
+    after(() => {
+      Element.prototype.setPointerCapture = setPointerCapture;
+    });
+
     const center = (node: Element) => {
       const r = node.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
