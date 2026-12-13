@@ -29,6 +29,15 @@ export interface LoomiChartPoint {
   color3?: string;
 }
 
+export type LoomiChartOrientation = "vertical" | "horizontal";
+
+export interface ChartLayoutOptions {
+  showYAxis: boolean;
+  vertical: boolean;
+  /** Room (in viewBox units) the longest y-axis label needs. */
+  axisLabelWidth?: number;
+}
+
 /** Resolved layout for cartesian charts (bar, line, area, scatter). */
 export interface CartesianLayout {
   width: number;

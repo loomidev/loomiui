@@ -529,7 +529,7 @@
             {
               "name": "opts",
               "type": {
-                "text": "{ showYAxis: boolean; vertical: boolean }"
+                "text": "ChartLayoutOptions"
               }
             }
           ],
@@ -672,7 +672,7 @@
             {
               "name": "opts",
               "type": {
-                "text": "{ showYAxis: boolean; vertical: boolean }"
+                "text": "ChartLayoutOptions"
               }
             }
           ]
@@ -766,7 +766,7 @@
             {
               "name": "opts",
               "type": {
-                "text": "{ showYAxis: boolean; vertical: boolean; donutRadius: number }"
+                "text": "ChartLayoutOptions & { donutRadius: number }"
               }
             }
           ],
@@ -796,7 +796,7 @@
             {
               "name": "opts",
               "type": {
-                "text": "{ showYAxis: boolean; vertical: boolean }"
+                "text": "ChartLayoutOptions"
               }
             },
             {
@@ -807,23 +807,6 @@
             }
           ],
           "description": "Nearest data index from a pointer position (0–1) along the primary axis."
-        },
-        {
-          "kind": "function",
-          "name": "formatValue",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "value",
-              "type": {
-                "text": "number"
-              }
-            }
-          ]
         },
         {
           "kind": "function",
@@ -1126,14 +1109,6 @@
         },
         {
           "kind": "js",
-          "name": "formatValue",
-          "declaration": {
-            "name": "formatValue",
-            "module": "src/chart-utils.ts"
-          }
-        },
-        {
-          "kind": "js",
           "name": "pieTotal",
           "declaration": {
             "name": "pieTotal",
@@ -1189,6 +1164,14 @@
         },
         {
           "kind": "js",
+          "name": "LoomiChartOrientation",
+          "declaration": {
+            "name": "LoomiChartOrientation",
+            "module": "./loomi-chart.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "ChartHoverTarget",
           "declaration": {
             "name": "ChartHoverTarget",
@@ -1221,6 +1204,30 @@
           "kind": "class",
           "description": "`<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,\n`area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via\n`data` (`{ label, value, color? }`).",
           "name": "LoomiChart",
+          "cssProperties": [
+            {
+              "description": "Widest the labels get with `orientation=\"horizontal\"`.",
+              "name": "--loomi-chart-label-width"
+            },
+            {
+              "description": "Maximum height of the chart.",
+              "name": "--loomi-chart-max-height"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The list of rows with `orientation=\"horizontal\"`.",
+              "name": "rows"
+            },
+            {
+              "description": "A row's category label.",
+              "name": "row-label"
+            },
+            {
+              "description": "The value at the end of a horizontal bar.",
+              "name": "row-value"
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -1398,6 +1405,36 @@
             },
             {
               "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "LoomiChartOrientation"
+              },
+              "default": "\"vertical\"",
+              "description": "`horizontal` lays `type=\"bar\"` out as rows, which suits long category labels.",
+              "attribute": "orientation"
+            },
+            {
+              "kind": "field",
+              "name": "valueFormat",
+              "type": {
+                "text": "Intl.NumberFormatOptions | null"
+              },
+              "default": "null",
+              "description": "How values are written in axes, tooltips and totals: an `Intl.NumberFormat` options\nobject, e.g. `{ style: \"currency\", currency: \"GHS\" }`. JSON in the attribute form.",
+              "attribute": "value-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for number formatting. Defaults to the page's `lang`.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
               "name": "exportable",
               "type": {
                 "text": "boolean"
@@ -1533,6 +1570,33 @@
             },
             {
               "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "isHorizontalBar",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
               "name": "isBandTooltipType",
               "privacy": "private",
               "return": {
@@ -1660,6 +1724,28 @@
                   "text": "SVGTemplateResult"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "renderRows",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "Horizontal bars are HTML rather than SVG: labels wrap to as many lines as they need, the\ntext keeps its size at any width, and a screen reader gets each label with its values."
+            },
+            {
+              "kind": "method",
+              "name": "rowsSvg",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "The rows drawn as a standalone SVG for the export menu, in the colors on screen."
             },
             {
               "kind": "method",
@@ -2192,6 +2278,33 @@
               "fieldName": "vertical"
             },
             {
+              "name": "orientation",
+              "type": {
+                "text": "LoomiChartOrientation"
+              },
+              "default": "\"vertical\"",
+              "description": "`horizontal` lays `type=\"bar\"` out as rows, which suits long category labels.",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "value-format",
+              "type": {
+                "text": "Intl.NumberFormatOptions | null"
+              },
+              "default": "null",
+              "description": "How values are written in axes, tooltips and totals: an `Intl.NumberFormat` options\nobject, e.g. `{ style: \"currency\", currency: \"GHS\" }`. JSON in the attribute form.",
+              "fieldName": "valueFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for number formatting. Defaults to the page's `lang`.",
+              "fieldName": "locale"
+            },
+            {
               "name": "exportable",
               "type": {
                 "text": "boolean"
@@ -2262,6 +2375,14 @@
           "name": "LoomiChartLegendPosition",
           "declaration": {
             "name": "LoomiChartLegendPosition",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiChartOrientation",
+          "declaration": {
+            "name": "LoomiChartOrientation",
             "module": "./types.js"
           }
         }

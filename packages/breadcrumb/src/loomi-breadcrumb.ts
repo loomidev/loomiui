@@ -1,6 +1,13 @@
 import { html, nothing, svg, isServer, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, loomiT, accentVars, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  loomiT,
+  accentVars,
+  type LoomiColor,
+  booleanAttribute,
+} from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 export type LoomiBreadcrumbSeparator = "chevron" | "slash" | "full-chevron";
@@ -21,7 +28,7 @@ export class LoomiBreadcrumbItem extends LoomiElement {
 
   @property() label = "";
   @property() href = "";
-  @property({ type: Boolean, reflect: true }) last = false;
+  @property({ converter: booleanAttribute, reflect: true }) last = false;
   @property() separator: LoomiBreadcrumbSeparator = "chevron";
   @property() color: LoomiColor = "primary" as LoomiColor;
 

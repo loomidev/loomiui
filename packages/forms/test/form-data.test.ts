@@ -36,7 +36,7 @@ describe("form-associated control integration", () => {
         <loomi-toggle name="alerts" value="enabled" checked>Alerts</loomi-toggle>
         <loomi-slider name="volume" selected="25"></loomi-slider>
         <loomi-datepicker name="date" selected-value="2026-08-12"></loomi-datepicker>
-        <loomi-timepicker name="time" format="24" selected-value="14:30"></loomi-timepicker>
+        <loomi-timepicker name="time" hour-format="24" selected-value="14:30"></loomi-timepicker>
     `);
     await settle();
 

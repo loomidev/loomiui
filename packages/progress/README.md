@@ -1,6 +1,15 @@
 # @loomidev/progress
 
-`<loomi-progress-bar>`, `<loomi-progress-circle>`, `<loomi-progress-arc>`, and `<loomi-progress-steps>` - horizontal, circular, arc, and stepped progress indicators.
+Horizontal, circular, arc, and stepped progress indicators.
+
+This package has several tags, and none of them is `<loomi-progress>`:
+
+| Tag                                               | Shows                             |
+| ------------------------------------------------- | --------------------------------- |
+| `<loomi-progress-bar>`                            | A horizontal bar.                 |
+| `<loomi-progress-circle>`                         | A ring.                           |
+| `<loomi-progress-arc>`                            | A half-circle gauge.              |
+| `<loomi-progress-steps>`, `<loomi-progress-step>` | Numbered steps through a process. |
 
 ```bash
 npm install @loomidev/progress lit
@@ -241,7 +250,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `value`       | `0`        | Optional value included in `loomi-progress-step-select` events.   |
 | `active`      | `false`    | Marks this step current, same as `state="current"`. _(boolean)_   |
 | `completed`   | `false`    | Marks this step complete, same as `state="complete"`. _(boolean)_ |
-| `error`       | `false`    | Marks this step errored, same as `state="error"`. _(boolean)_     |
+| `invalid`     | `false`    | Marks this step errored, same as `state="error"`. _(boolean)_     |
 | `disabled`    | `false`    | Prevents selection. _(boolean)_                                   |
 | `clickable`   | `false`    | Renders a selectable button when not using `href`. _(boolean)_    |
 | `hide-index`  | `false`    | Hides the step number in incomplete markers. _(boolean)_          |

@@ -10,3 +10,4 @@ export * from "@loomidev/dropmenu";
 export * from "@loomidev/context-menu";
 export * from "@loomidev/command-palette";
 export * from "@loomidev/theme-switcher";
+export * from "@loomidev/navbar";

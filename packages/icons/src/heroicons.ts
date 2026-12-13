@@ -38,12 +38,22 @@ const isVariant = (variant: string): variant is LoomiIconVariant =>
 /** Names whose `solid` request resolved to their outline icon (no solid version exists). */
 const solidFallsBackToOutline = new Set<string>();
 
+type HeroiconLoaders = typeof import("./heroicons/loaders.js");
+
+// index.ts installs the importer; manual.ts doesn't, so an app that resolves
+// `@loomidev/icons` to `@loomidev/icons/manual` emits no lazy icon chunks at all.
+//
 // The loader (one literal import() per icon, plus the name list it indexes into) is
 // itself loaded on first use: ~3.6 KB gzipped, plus ~1 KB of names unless hasLoomiIcon()
 // already pulled them in, which an app that renders no dynamic icon (or only provided
 // ones) should never pay. pnpm check:bundle-size keeps loaders.js under 4 KB.
-let loaders: Promise<typeof import("./heroicons/loaders.js")> | undefined;
-const loadersModule = () => (loaders ??= import("./heroicons/loaders.js"));
+let importLoaders: (() => Promise<HeroiconLoaders>) | undefined;
+let loaders: Promise<HeroiconLoaders> | undefined;
+
+/** Where {@link loadLoomiIcon} gets shipped Heroicons from. Called by the package entry. */
+export function setHeroiconLoaders(load: () => Promise<HeroiconLoaders>): void {
+  importLoaders = load;
+}
 
 /** Register (or override) an icon by name so `icon="<name>"` can render it. */
 export function registerLoomiIcon(
@@ -131,6 +141,10 @@ export function loadLoomiIcon(
   const v = isVariant(variant) ? variant : "outline";
   const ready = getLoomiIcon(name, v);
   if (ready) return Promise.resolve(ready);
+  if (!importLoaders) {
+    return Promise.resolve(v === "solid" ? getLoomiIcon(name, "outline") : undefined);
+  }
+  const loadersModule = () => (loaders ??= importLoaders!());
   name = resolveLoomiIconName(name);
 
   const key = `${v}/${name}`;

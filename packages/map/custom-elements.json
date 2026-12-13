@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/geo.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "topologyFeatures",
+          "return": {
+            "type": {
+              "text": "LoomiMapFeature[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "topology",
+              "type": {
+                "text": "LoomiMapTopology"
+              }
+            },
+            {
+              "name": "objectName",
+              "default": "\"\""
+            }
+          ],
+          "description": "Expands a TopoJSON object into GeoJSON features."
+        },
+        {
+          "kind": "function",
+          "name": "featuresOf",
+          "return": {
+            "type": {
+              "text": "LoomiMapFeature[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "geo",
+              "type": {
+                "text": "LoomiMapGeo | null | undefined"
+              }
+            },
+            {
+              "name": "object",
+              "default": "\"\""
+            }
+          ],
+          "description": "The features in any GeoJSON or TopoJSON value."
+        },
+        {
+          "kind": "function",
+          "name": "shapesOf",
+          "return": {
+            "type": {
+              "text": "Shapes"
+            }
+          },
+          "parameters": [
+            {
+              "name": "geometry",
+              "type": {
+                "text": "LoomiMapGeometry | null"
+              }
+            }
+          ],
+          "description": "Flattens a geometry of any type into rings, open lines and points."
+        },
+        {
+          "kind": "function",
+          "name": "fitProjection",
+          "return": {
+            "type": {
+              "text": "Projection"
+            }
+          },
+          "parameters": [
+            {
+              "name": "shapes",
+              "type": {
+                "text": "Shapes[]"
+              }
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "Fits every shape into a `width`-wide box, keeping proportions. Longitude/latitude goes\nthrough Web Mercator; coordinates outside that range are taken as already projected."
+        },
+        {
+          "kind": "function",
+          "name": "pathOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ rings, lines }",
+              "type": {
+                "text": "Shapes"
+              }
+            },
+            {
+              "name": "projection",
+              "type": {
+                "text": "Projection"
+              }
+            }
+          ],
+          "description": "SVG path data for a feature's rings and lines."
+        },
+        {
+          "kind": "function",
+          "name": "tilesFor",
+          "return": {
+            "type": {
+              "text": "MapTile[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "template",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "world",
+              "type": {
+                "text": "NonNullable<Projection[\"world\"]>"
+              }
+            },
+            {
+              "name": "view",
+              "type": {
+                "text": "{ x: number; y: number; width: number; height: number; scale: number }"
+              }
+            }
+          ],
+          "description": "The raster tiles covering `view`, at the zoom level whose pixels best match the screen."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "topologyFeatures",
+          "declaration": {
+            "name": "topologyFeatures",
+            "module": "src/geo.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "featuresOf",
+          "declaration": {
+            "name": "featuresOf",
+            "module": "src/geo.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shapesOf",
+          "declaration": {
+            "name": "shapesOf",
+            "module": "src/geo.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fitProjection",
+          "declaration": {
+            "name": "fitProjection",
+            "module": "src/geo.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pathOf",
+          "declaration": {
+            "name": "pathOf",
+            "module": "src/geo.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tilesFor",
+          "declaration": {
+            "name": "tilesFor",
+            "module": "src/geo.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiMap",
+          "declaration": {
+            "name": "LoomiMap",
+            "module": "./loomi-map.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapDatum",
+          "declaration": {
+            "name": "LoomiMapDatum",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapFeature",
+          "declaration": {
+            "name": "LoomiMapFeature",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapGeo",
+          "declaration": {
+            "name": "LoomiMapGeo",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapGeometry",
+          "declaration": {
+            "name": "LoomiMapGeometry",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapPosition",
+          "declaration": {
+            "name": "LoomiMapPosition",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapSelectDetail",
+          "declaration": {
+            "name": "LoomiMapSelectDetail",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiMapTopology",
+          "declaration": {
+            "name": "LoomiMapTopology",
+            "module": "./types.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/loomi-map.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`<loomi-map>` — regions shaded by value, and boundaries drawn over them.\n\nTakes GeoJSON or TopoJSON, so it needs no map service or API key. `tile-url` adds a street\nor satellite backdrop from a tile server you choose.",
+          "name": "LoomiMap",
+          "cssProperties": [
+            {
+              "description": "Tallest the drawing gets. Default: `32rem`.",
+              "name": "--loomi-map-max-height"
+            },
+            {
+              "description": "Color of the lines between regions.",
+              "name": "--loomi-map-stroke"
+            },
+            {
+              "description": "Fill of regions with no value.",
+              "name": "--loomi-map-empty"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The map drawing.",
+              "name": "svg"
+            },
+            {
+              "description": "Each region from `geo`.",
+              "name": "region"
+            },
+            {
+              "description": "Each shape from `features`.",
+              "name": "boundary"
+            },
+            {
+              "description": "The list of value ranges.",
+              "name": "legend"
+            },
+            {
+              "description": "The tooltip.",
+              "name": "tooltip"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "geo",
+              "type": {
+                "text": "LoomiMapGeo | null"
+              },
+              "default": "null",
+              "description": "The regions: GeoJSON, or TopoJSON. JSON in the attribute form.",
+              "attribute": "geo"
+            },
+            {
+              "kind": "field",
+              "name": "geoObject",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Which of a TopoJSON file's `objects` to draw. Defaults to the first.",
+              "attribute": "geo-object"
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "type": {
+                "text": "LoomiMapDatum[]"
+              },
+              "default": "[]",
+              "description": "The value for each region.",
+              "attribute": "data"
+            },
+            {
+              "kind": "field",
+              "name": "features",
+              "type": {
+                "text": "LoomiMapGeo | null"
+              },
+              "default": "null",
+              "description": "GeoJSON shapes drawn over the regions, or on their own: field boundaries, routes, sites.",
+              "attribute": "features"
+            },
+            {
+              "kind": "field",
+              "name": "idKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The feature property that `data` ids refer to. Defaults to the feature's own `id`.",
+              "attribute": "id-key"
+            },
+            {
+              "kind": "field",
+              "name": "labelKey",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"name\"",
+              "description": "The feature property holding its name.",
+              "attribute": "label-key"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "type": {
+                "text": "LoomiColor"
+              },
+              "default": "\"primary\"",
+              "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "steps",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "How many shades the values are divided into, 2 to 9.",
+              "attribute": "steps"
+            },
+            {
+              "kind": "field",
+              "name": "valueFormat",
+              "type": {
+                "text": "Intl.NumberFormatOptions | null"
+              },
+              "default": "null",
+              "description": "How values are written, as `Intl.NumberFormat` options. JSON in the attribute form.",
+              "attribute": "value-format"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for number formatting and built-in text. Numbers default to the page's `lang`.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "showLegend",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "show-legend"
+            },
+            {
+              "kind": "field",
+              "name": "showTooltip",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "attribute": "show-tooltip"
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets regions be chosen by click or keyboard, firing `loomi-map-select`.",
+              "attribute": "selectable"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The id of the chosen region.",
+              "attribute": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "zoomable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds zoom buttons, and dragging once zoomed in.",
+              "attribute": "zoomable"
+            },
+            {
+              "kind": "field",
+              "name": "tileUrl",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A `{z}/{x}/{y}` raster tile address for a street or satellite backdrop. Visitors' browsers\nrequest it directly, so follow that service's terms and fill in `attribution`.",
+              "attribute": "tile-url"
+            },
+            {
+              "kind": "field",
+              "name": "attribution",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Credit line for the tiles.",
+              "attribute": "attribution"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Map\"",
+              "description": "Names the map for assistive technology.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "active",
+              "type": {
+                "text": "{ region: Region; left: number; top: number } | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "zoom",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "1"
+            },
+            {
+              "kind": "field",
+              "name": "center",
+              "type": {
+                "text": "[number, number]"
+              },
+              "privacy": "private",
+              "default": "[0, 0]"
+            },
+            {
+              "kind": "field",
+              "name": "svgEl",
+              "type": {
+                "text": "SVGSVGElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "regions",
+              "type": {
+                "text": "Region[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "projection",
+              "type": {
+                "text": "Projection"
+              },
+              "privacy": "private",
+              "default": "{ project: () => [0, 0], width: WIDTH, height: WIDTH * 0.6 }"
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "type": {
+                "text": "[number, number]"
+              },
+              "privacy": "private",
+              "default": "[0, 0]"
+            },
+            {
+              "kind": "field",
+              "name": "drag",
+              "type": {
+                "text": "{ x: number; y: number; center: [number, number]; moved: boolean } | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "layoutRegions",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "refit",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "stepCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "stepColor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "step",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stepOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "fillFor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "{ datum, boundary }",
+                  "type": {
+                    "text": "Region"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "format",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "valueText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "type": {
+                "text": "{ x: number; y: number; width: number; height: number }"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "moveTo",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "[x, y]",
+                  "type": {
+                    "text": "[number, number]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "zoomBy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "factor",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "zoomIn",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "zoomOut",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetView",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the whole map again."
+            },
+            {
+              "kind": "field",
+              "name": "onPointerDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerMove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPointerUp",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showTip",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                },
+                {
+                  "name": "clientX",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "clientY",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onRegionFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "FocusEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "hideTip",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "onRegionKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderRegion",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "region",
+                  "type": {
+                    "text": "Region"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderTiles",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderZoom",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLegend",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "loomi-map-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A region was activated while `selectable`: `{ id, label, value, feature }`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "geo",
+              "type": {
+                "text": "LoomiMapGeo | null"
+              },
+              "default": "null",
+              "description": "The regions: GeoJSON, or TopoJSON. JSON in the attribute form.",
+              "fieldName": "geo"
+            },
+            {
+              "name": "geo-object",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Which of a TopoJSON file's `objects` to draw. Defaults to the first.",
+              "fieldName": "geoObject"
+            },
+            {
+              "name": "data",
+              "type": {
+                "text": "LoomiMapDatum[]"
+              },
+              "default": "[]",
+              "description": "The value for each region.",
+              "fieldName": "data"
+            },
+            {
+              "name": "features",
+              "type": {
+                "text": "LoomiMapGeo | null"
+              },
+              "default": "null",
+              "description": "GeoJSON shapes drawn over the regions, or on their own: field boundaries, routes, sites.",
+              "fieldName": "features"
+            },
+            {
+              "name": "id-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The feature property that `data` ids refer to. Defaults to the feature's own `id`.",
+              "fieldName": "idKey"
+            },
+            {
+              "name": "label-key",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"name\"",
+              "description": "The feature property holding its name.",
+              "fieldName": "labelKey"
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "LoomiColor"
+              },
+              "default": "\"primary\"",
+              "fieldName": "color"
+            },
+            {
+              "name": "steps",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "How many shades the values are divided into, 2 to 9.",
+              "fieldName": "steps"
+            },
+            {
+              "name": "value-format",
+              "type": {
+                "text": "Intl.NumberFormatOptions | null"
+              },
+              "default": "null",
+              "description": "How values are written, as `Intl.NumberFormat` options. JSON in the attribute form.",
+              "fieldName": "valueFormat"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for number formatting and built-in text. Numbers default to the page's `lang`.",
+              "fieldName": "locale"
+            },
+            {
+              "name": "show-legend",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "showLegend"
+            },
+            {
+              "name": "show-tooltip",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "fieldName": "showTooltip"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Lets regions be chosen by click or keyboard, firing `loomi-map-select`.",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The id of the chosen region.",
+              "fieldName": "selected"
+            },
+            {
+              "name": "zoomable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds zoom buttons, and dragging once zoomed in.",
+              "fieldName": "zoomable"
+            },
+            {
+              "name": "tile-url",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "A `{z}/{x}/{y}` raster tile address for a street or satellite backdrop. Visitors' browsers\nrequest it directly, so follow that service's terms and fill in `attribution`.",
+              "fieldName": "tileUrl"
+            },
+            {
+              "name": "attribution",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Credit line for the tiles.",
+              "fieldName": "attribution"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "DEFAULT_LABEL",
+              "description": "Names the map for assistive technology.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LoomiElement",
+            "package": "@loomidev/core"
+          },
+          "tagName": "loomi-map",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiMap",
+          "declaration": {
+            "name": "LoomiMap",
+            "module": "src/loomi-map.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "loomi-map",
+          "declaration": {
+            "name": "LoomiMap",
+            "module": "src/loomi-map.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/types.ts",
+      "declarations": [],
+      "exports": []
+    }
+  ]
+}

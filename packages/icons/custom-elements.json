@@ -391,6 +391,24 @@
       "declarations": [
         {
           "kind": "function",
+          "name": "setHeroiconLoaders",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "load",
+              "type": {
+                "text": "() => Promise<HeroiconLoaders>"
+              }
+            }
+          ],
+          "description": "Where loadLoomiIcon gets shipped Heroicons from. Called by the package entry."
+        },
+        {
+          "kind": "function",
           "name": "registerLoomiIcon",
           "return": {
             "type": {
@@ -579,6 +597,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "setHeroiconLoaders",
+          "declaration": {
+            "name": "setHeroiconLoaders",
+            "module": "src/heroicons.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "registerLoomiIcon",
           "declaration": {
             "name": "registerLoomiIcon",
@@ -684,6 +710,98 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/manual.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "hasLoomiIcon",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "variant",
+              "default": "\"outline\"",
+              "type": {
+                "text": "LoomiIconVariant"
+              }
+            }
+          ],
+          "description": "Whether `name` was registered or provided. Shipped Heroicons aren't known to this entry."
+        },
+        {
+          "kind": "function",
+          "name": "loomiIconNames",
+          "return": {
+            "type": {
+              "text": "string[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "variant",
+              "default": "\"outline\"",
+              "type": {
+                "text": "LoomiIconVariant"
+              }
+            }
+          ],
+          "description": "Names registered or provided for a variant."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/heroicons.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/directive.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/disk-icons.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "hasLoomiIcon",
+          "declaration": {
+            "name": "hasLoomiIcon",
+            "module": "src/manual.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "loomiIconNames",
+          "declaration": {
+            "name": "loomiIconNames",
+            "module": "src/manual.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/names.ts",
       "declarations": [
         {
@@ -746,6 +864,69 @@
           "declaration": {
             "name": "loomiIconNames",
             "module": "src/names.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/server.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "*",
+          "declaration": {
+            "name": "*",
+            "module": "src/index.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/svg.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "loomiIconSvg",
+          "return": {
+            "type": {
+              "text": "string | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "variant",
+              "default": "\"outline\"",
+              "type": {
+                "text": "LoomiIconVariant"
+              }
+            },
+            {
+              "name": "attributes",
+              "default": "{}",
+              "type": {
+                "text": "Record<string, string | number | null>"
+              }
+            }
+          ],
+          "description": "A Heroicon's complete `<svg>` element as a string, or `undefined` for an unknown name.\nA `solid` request for an icon with no solid version returns its outline icon.\n\n`attributes` are added to the `<svg>`, over the defaults; `null` removes one. The icon is\n`aria-hidden` unless you pass an `aria-label`.\n\n```js\nloomiIconSvg(\"map-pin\", \"outline\", { class: \"icon\", width: 20, height: 20 });\n```"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "loomiIconSvg",
+          "declaration": {
+            "name": "loomiIconSvg",
+            "module": "src/svg.ts"
           }
         }
       ]

@@ -259,6 +259,24 @@
           },
           "parameters": [
             {
+              "name": "options",
+              "type": {
+                "text": "LoomiNotifyOptions"
+              }
+            }
+          ],
+          "description": "Show a notification from anywhere. Uses the first `<loomi-notification>` on the page,\ncreating one (top-right) if none exists."
+        },
+        {
+          "kind": "function",
+          "name": "showLoomiNotification",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
               "name": "title",
               "type": {
                 "text": "string"
@@ -269,6 +287,48 @@
               "type": {
                 "text": "string"
               }
+            },
+            {
+              "name": "type",
+              "optional": true,
+              "type": {
+                "text": "LoomiNotificationType"
+              }
+            },
+            {
+              "name": "dismissIn",
+              "optional": true,
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "name",
+              "optional": true,
+              "type": {
+                "text": "string"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "showLoomiNotification",
+          "return": {
+            "type": {
+              "text": "void"
+            }
+          },
+          "parameters": [
+            {
+              "name": "titleOrOptions",
+              "type": {
+                "text": "string | LoomiNotifyOptions"
+              }
+            },
+            {
+              "name": "message",
+              "default": "\"\""
             },
             {
               "name": "type",
@@ -288,8 +348,7 @@
                 "text": "string"
               }
             }
-          ],
-          "description": "Show a notification from anywhere. Uses the first `<loomi-notification>` on the page,\ncreating one (top-right) if none exists."
+          ]
         }
       ],
       "exports": [
@@ -306,6 +365,22 @@
           "name": "loomi-notification",
           "declaration": {
             "name": "LoomiNotification",
+            "module": "src/loomi-notification.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "showLoomiNotification",
+          "declaration": {
+            "name": "showLoomiNotification",
+            "module": "src/loomi-notification.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "showLoomiNotification",
+          "declaration": {
+            "name": "showLoomiNotification",
             "module": "src/loomi-notification.ts"
           }
         },

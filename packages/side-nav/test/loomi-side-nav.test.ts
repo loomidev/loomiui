@@ -1,5 +1,7 @@
-import { html, fixture, expect, nextFrame } from "@open-wc/testing";
+import { html, fixture, expect, nextFrame, oneEvent } from "@open-wc/testing";
+import { setViewport } from "@web/test-runner-commands";
 import "../dist/index.js";
+import type { LoomiSideNav } from "../dist/index.js";
 
 describe("loomi-side-nav", () => {
   it("is not collapsible by default", async () => {
@@ -61,5 +63,76 @@ describe("loomi-side-nav", () => {
     const anchor = item.shadowRoot!.querySelector("a");
     expect(anchor, "an href renders an anchor").to.exist;
     expect(anchor!.getAttribute("href")).to.equal("/reports");
+  });
+
+  it("takes a brand header, a footer, groups and badges", async () => {
+    const el = await fixture<LoomiSideNav>(html`
+      <loomi-side-nav label="Main" label-visible="false" collapsible>
+        <strong slot="header">Acme</strong>
+        <loomi-side-nav-group label="Work">
+          <loomi-side-nav-item label="Orders" icon="home" badge="12"></loomi-side-nav-item>
+        </loomi-side-nav-group>
+        <span slot="footer">Credits</span>
+      </loomi-side-nav>
+    `);
+    await nextFrame();
+    expect(el.shadowRoot!.querySelector(".title")).to.equal(null);
+    expect(el.shadowRoot!.querySelector("nav")!.getAttribute("aria-label")).to.equal("Main");
+    expect(el.querySelector<HTMLElement>('[slot="header"]')!.offsetHeight).to.be.greaterThan(0);
+    expect(el.querySelector<HTMLElement>('[slot="footer"]')!.offsetHeight).to.be.greaterThan(0);
+    const group = el.querySelector("loomi-side-nav-group")!;
+    expect(group.shadowRoot!.querySelector('[role="group"]')!.getAttribute("aria-label")).to.equal(
+      "Work",
+    );
+    await expect(el).to.be.accessible();
+
+    const item = el.querySelector("loomi-side-nav-item")!;
+    expect(item.shadowRoot!.querySelector(".badge")!.textContent).to.equal("12");
+    el.showIcons();
+    await el.updateComplete;
+    await item.updateComplete;
+    expect(group.compact).to.equal(true);
+    expect(item.shadowRoot!.querySelector("button")!.getAttribute("aria-label")).to.equal(
+      "Orders, 12",
+    );
+  });
+
+  it("passes its state to items added to a group later", async () => {
+    const el = await fixture<LoomiSideNav>(html`
+      <loomi-side-nav state="icons"><loomi-side-nav-group label="A"></loomi-side-nav-group></loomi-side-nav>
+    `);
+    const item = document.createElement("loomi-side-nav-item");
+    item.label = "Late";
+    el.querySelector("loomi-side-nav-group")!.append(item);
+    await nextFrame();
+    expect(item.compact).to.equal(true);
+  });
+
+  it('becomes a menu button and drawer on small screens with mobile="drawer"', async () => {
+    await setViewport({ width: 400, height: 700 });
+    try {
+      const el = await fixture<LoomiSideNav>(html`
+        <loomi-side-nav mobile="drawer" state="icons">
+          <loomi-side-nav-item label="Home" href="#home"></loomi-side-nav-item>
+        </loomi-side-nav>
+      `);
+      await new Promise((resolve) => setTimeout(resolve, 60));
+      const item = el.querySelector("loomi-side-nav-item")!;
+      expect(item.getClientRects().length).to.equal(0);
+      const opened = oneEvent(el, "loomi-open");
+      el.shadowRoot!.querySelector<HTMLElement>(".open-button")!.click();
+      await opened;
+      expect(item.offsetWidth).to.be.greaterThan(100);
+      expect(item.compact, "the drawer always shows labels").to.equal(false);
+      expect(item.parentElement === el).to.equal(true);
+      await expect(el).to.be.accessible();
+      const closed = oneEvent(el, "loomi-close");
+      item.shadowRoot!.querySelector("a")!.click();
+      await closed;
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      expect(el.shadowRoot!.querySelector("dialog")).to.equal(null);
+    } finally {
+      await setViewport({ width: 1024, height: 768 });
+    }
   });
 });

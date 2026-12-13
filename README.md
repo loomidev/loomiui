@@ -33,8 +33,9 @@ and API details for every component.**
   [`@loomidev/mcp-server`](packages/mcp-server) lets compatible tools read the real usage
   guides and attribute tables. See [MCP documentation server](#mcp-documentation-server).
 
-> **Project status:** LoomiUI has not reached version 1.0. Each package has its own `0.x`
-> version. A minor update may contain breaking changes until that package reaches 1.0.
+> **Versions:** All `@loomidev/*` packages share one version number and follow semantic
+> versioning: from 1.0, breaking changes only come in a new major version. Moving up from
+> `0.x`? See the [1.0 upgrade steps](release-notes/v1.0.0.md#before-you-upgrade).
 
 ## Quick start
 
@@ -98,6 +99,33 @@ can still import only one component with `import "@loomidev/components/button"`.
 > Install `lit` alongside your LoomiUI packages. This allows the application and all
 > LoomiUI components to share one installed version of Lit.
 
+## API conventions
+
+These hold across every component:
+
+- **Attributes are kebab-case.** In JavaScript, use the camelCase property instead
+  (`page-size` → `pageSize`).
+- **Boolean attributes.** A bare attribute switches a feature on. Some features are on by
+  default (a card's shadow, an input's focus ring). Turn those off with `="false"`:
+
+  ```html
+  <loomi-card has-shadow="false"></loomi-card>
+  ```
+
+  Every boolean attribute treats a missing attribute, `"false"` and `"0"` as off.
+
+- **Events.** An event that mirrors a native element keeps its native name (`input`, `change`,
+  `click`, and media events such as `play`). Every other event is prefixed `loomi-`
+  (`loomi-open`, `loomi-close`, `loomi-page-change`). Events bubble and cross shadow DOM, so you can
+  listen on any ancestor.
+- **Validation.** Form controls take `error` (a message string set from outside, such as a
+  server-side rejection) and expose `invalid` (a boolean state).
+
+The public API covered by semver is each element's attributes, properties, events, slots, CSS
+parts and documented `--loomi-*` custom properties, plus the React wrappers. Internal DOM,
+class names inside shadow roots, and undocumented `@loomidev/core` internals can change in any
+release.
+
 ## Theming
 
 Set LoomiUI color variables in your application CSS. You do not need Tailwind or another
@@ -157,12 +185,12 @@ the translated default.
 
 ## Components
 
-| Category       | Packages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Standalone     | [`button`](packages/button) · [`button-group`](packages/button-group) · [`split-button`](packages/split-button) · [`icon`](packages/icon) · [`spinner`](packages/spinner) · [`skeleton`](packages/skeleton) · [`alert`](packages/alert) · [`bell`](packages/bell) · [`modal`](packages/modal) · [`drawer`](packages/drawer) · [`fab`](packages/fab) · [`floating-panel`](packages/floating-panel) · [`notification`](packages/notification) · [`clipboard`](packages/clipboard) · [`resizable`](packages/resizable) · [`table`](packages/table)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| **Forms**      | [`input`](packages/input) · [`autocomplete`](packages/autocomplete) · [`password`](packages/password) · [`textarea`](packages/textarea) · [`text-editor`](packages/text-editor) · [`select`](packages/select) · [`checkbox`](packages/checkbox) · [`radio`](packages/radio) · [`toggle`](packages/toggle) · [`number`](packages/number) · [`slider`](packages/slider) · [`otp`](packages/otp) · [`checkcards`](packages/checkcards) · [`tag-input`](packages/tag-input) · [`emoji-picker`](packages/emoji-picker) · [`datepicker`](packages/datepicker) · [`timepicker`](packages/timepicker) · [`timezonepicker`](packages/timezonepicker) · [`date-range-picker`](packages/date-range-picker) · [`colorpicker`](packages/colorpicker) · [`filepicker`](packages/filepicker) · [`filter-builder`](packages/filter-builder) · [`countries`](packages/countries) · [`creditcard`](packages/creditcard)                                                                                                                                   |
-| **Content**    | [`card`](packages/card) · [`divider`](packages/divider) · [`scroller`](packages/scroller) · [`qrcode`](packages/qrcode) · [`avatar`](packages/avatar) · [`accordion`](packages/accordion) · [`tag`](packages/tag) · [`tooltip`](packages/tooltip) · [`popover`](packages/popover) · [`empty-state`](packages/empty-state) · [`statistic`](packages/statistic) · [`rating`](packages/rating) · [`arc-meter`](packages/arc-meter) · [`timeline`](packages/timeline) · [`progress`](packages/progress) · [`timer`](packages/timer) · [`listview`](packages/listview) · [`contact-card`](packages/contact-card) · [`centered-content`](packages/centered-content) · [`sortable`](packages/sortable) · [`processing`](packages/processing) · [`horizontal-line-graph`](packages/horizontal-line-graph) · [`chart`](packages/chart) · [`chat`](packages/chat) · [`calendar`](packages/calendar) · [`data-grid`](packages/data-grid) · [`video`](packages/video) · [`photo-gallery`](packages/photo-gallery) · [`lightbox`](packages/lightbox) |
-| **Navigation** | [`breadcrumb`](packages/breadcrumb) · [`bottom-nav`](packages/bottom-nav) · [`side-nav`](packages/side-nav) · [`tab`](packages/tab) · [`pagination`](packages/pagination) · [`dropmenu`](packages/dropmenu) · [`context-menu`](packages/context-menu) · [`command-palette`](packages/command-palette) · [`profile-menu`](packages/profile-menu) · [`progress-steps`](packages/progress-steps) · [`theme-switcher`](packages/theme-switcher)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Category       | Packages                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Standalone     | [`button`](packages/button) · [`button-group`](packages/button-group) · [`split-button`](packages/split-button) · [`icon`](packages/icon) · [`spinner`](packages/spinner) · [`skeleton`](packages/skeleton) · [`alert`](packages/alert) · [`bell`](packages/bell) · [`modal`](packages/modal) · [`drawer`](packages/drawer) · [`fab`](packages/fab) · [`floating-panel`](packages/floating-panel) · [`notification`](packages/notification) · [`clipboard`](packages/clipboard) · [`resizable`](packages/resizable) · [`table`](packages/table)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Forms**      | [`input`](packages/input) · [`autocomplete`](packages/autocomplete) · [`password`](packages/password) · [`textarea`](packages/textarea) · [`text-editor`](packages/text-editor) · [`select`](packages/select) · [`checkbox`](packages/checkbox) · [`radio`](packages/radio) · [`toggle`](packages/toggle) · [`number`](packages/number) · [`slider`](packages/slider) · [`otp`](packages/otp) · [`checkcards`](packages/checkcards) · [`tag-input`](packages/tag-input) · [`emoji-picker`](packages/emoji-picker) · [`datepicker`](packages/datepicker) · [`timepicker`](packages/timepicker) · [`timezonepicker`](packages/timezonepicker) · [`date-range-picker`](packages/date-range-picker) · [`colorpicker`](packages/colorpicker) · [`filepicker`](packages/filepicker) · [`filter-builder`](packages/filter-builder) · [`countries`](packages/countries) · [`creditcard`](packages/creditcard)                                                                                                                                                           |
+| **Content**    | [`card`](packages/card) · [`divider`](packages/divider) · [`scroller`](packages/scroller) · [`qrcode`](packages/qrcode) · [`avatar`](packages/avatar) · [`accordion`](packages/accordion) · [`tag`](packages/tag) · [`tooltip`](packages/tooltip) · [`popover`](packages/popover) · [`empty-state`](packages/empty-state) · [`statistic`](packages/statistic) · [`rating`](packages/rating) · [`arc-meter`](packages/arc-meter) · [`timeline`](packages/timeline) · [`progress`](packages/progress) · [`timer`](packages/timer) · [`listview`](packages/listview) · [`contact-card`](packages/contact-card) · [`centered-content`](packages/centered-content) · [`sortable`](packages/sortable) · [`processing`](packages/processing) · [`horizontal-line-graph`](packages/horizontal-line-graph) · [`chart`](packages/chart) · [`map`](packages/map) · [`chat`](packages/chat) · [`calendar`](packages/calendar) · [`data-grid`](packages/data-grid) · [`video`](packages/video) · [`photo-gallery`](packages/photo-gallery) · [`lightbox`](packages/lightbox) |
+| **Navigation** | [`breadcrumb`](packages/breadcrumb) · [`bottom-nav`](packages/bottom-nav) · [`side-nav`](packages/side-nav) · [`navbar`](packages/navbar) · [`tab`](packages/tab) · [`pagination`](packages/pagination) · [`dropmenu`](packages/dropmenu) · [`context-menu`](packages/context-menu) · [`command-palette`](packages/command-palette) · [`profile-menu`](packages/profile-menu) · [`progress-steps`](packages/progress-steps) · [`theme-switcher`](packages/theme-switcher)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 Each package README includes installation instructions, examples, and an attribute table.
 You can also browse the rendered documentation and live previews at
@@ -238,25 +266,34 @@ stack that can run Node during the request or the build - Astro, Nuxt, Next.js, 
 static site generator - and the resulting HTML is plain markup that Rails, Laravel or
 Django can serve just as well.
 
-```js
-import { render } from "@lit-labs/ssr";
-import { collectResultSync } from "@lit-labs/ssr/lib/render-result.js";
-import { html } from "lit";
-import "@loomidev/components/button";
+[`@loomidev/ssr`](packages/ssr) takes a page's HTML and returns it with every LoomiUI element
+rendered, and has adapters for Astro and Vite:
 
-const markup = collectResultSync(render(html`<loomi-button>Save</loomi-button>`));
-// <loomi-button><template shadowrootmode="open"><style>…</style><button …>…</button></template></loomi-button>
+```js
+import "@loomidev/components/button";
+import { renderLoomiInHtml } from "@loomidev/ssr";
+
+renderLoomiInHtml("<loomi-button>Save</loomi-button>");
+// <loomi-button …><template shadowrootmode="open"><style>…</style><button …>…</button></template>Save</loomi-button>
 ```
+
+In a Lit codebase you can use `@lit-labs/ssr` directly on your own templates instead.
 
 Browsers parse that `<template shadowrootmode>` into a real shadow root during HTML
 parsing, so the component is visible and styled with no JavaScript at all. To make it
-interactive, load the component modules as usual; to have Lit adopt the server-rendered
-DOM rather than replace it, import Lit's hydration support **before** any component:
+interactive, load the component modules as usual. To have Lit adopt the server-rendered DOM
+rather than render it again, install Lit's hydration support with a static import, then load
+the components with a **dynamic** one:
 
 ```js
 import "@lit-labs/ssr-client/lit-element-hydrate-support.js";
-import "@loomidev/components/button";
+
+await import("./components.js"); // imports the LoomiUI components
 ```
+
+The order matters: the support only works if it runs before `lit` does, and a bundler is free
+to move `lit` ahead of it when both are static imports. If that happens the components discard
+the server-rendered DOM and render again.
 
 **One limitation to know.** A handful of components inspect their light-DOM children to
 decide what to render - `<loomi-select>` reading `<option>` elements, `<loomi-tabs>`

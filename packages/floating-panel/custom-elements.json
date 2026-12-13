@@ -109,6 +109,16 @@
           "kind": "class",
           "description": "`<loomi-floating-panel>` — a draggable, resizable panel that floats above the page,\nunanchored to any trigger. Open/close via `name` with `showLoomiFloatingPanel()` /\n`hideLoomiFloatingPanel()`, or the instance `show()` / `hide()` methods.",
           "name": "LoomiFloatingPanel",
+          "cssProperties": [
+            {
+              "description": "Duration of the open and close animation.",
+              "name": "--loomi-floating-panel-duration"
+            },
+            {
+              "description": "Stacking order of the panel.",
+              "name": "--loomi-floating-panel-z-index"
+            }
+          ],
           "slots": [
             {
               "description": "The panel body.",
@@ -303,12 +313,18 @@
             {
               "kind": "field",
               "name": "maxWidth",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "attribute": "max-width"
             },
             {
               "kind": "field",
               "name": "maxHeight",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "attribute": "max-height"
             },
@@ -545,14 +561,14 @@
           ],
           "events": [
             {
-              "name": "open",
+              "name": "loomi-open",
               "type": {
                 "text": "Event"
               },
-              "description": "Shown. @fires close - Dismissed."
+              "description": "Shown. @fires loomi-close - Dismissed."
             },
             {
-              "name": "close",
+              "name": "loomi-close",
               "type": {
                 "text": "Event"
               }
@@ -739,11 +755,17 @@
             },
             {
               "name": "max-width",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "fieldName": "maxWidth"
             },
             {
               "name": "max-height",
+              "type": {
+                "text": "number"
+              },
               "default": "Infinity",
               "fieldName": "maxHeight"
             },

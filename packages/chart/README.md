@@ -384,6 +384,40 @@ horizontal-bar-style layout next to other vertical content.
 </script>
 ```
 
+## Horizontal Bars
+
+Long category labels read better as rows. `orientation="horizontal"` works with one series,
+`value2`/`value3`, and grouped `values`. Labels wrap, and each value is printed beside its bar.
+
+```html
+<loomi-chart id="crops" type="bar" orientation="horizontal"></loomi-chart>
+
+<script type="module">
+  document.getElementById("crops").data = [
+    { label: "Maize and other cereals", value: 20005 },
+    { label: "Cassava", value: 14200 },
+    { label: "Cocoa (certified farms only)", value: 8120 },
+  ];
+</script>
+```
+
+Set `--loomi-chart-label-width` to change how wide the labels can get (40% by default).
+`series2-type="line"` has no effect on horizontal bars.
+
+## Formatting Values
+
+Axis labels, tooltips and totals are written for the page's `lang`, or the `locale` you set.
+`value-format` takes [`Intl.NumberFormat` options](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options)
+for units, currency or compact numbers.
+
+```html
+<loomi-chart id="sales" value-format='{"style":"currency","currency":"GHS","maximumFractionDigits":0}'></loomi-chart>
+```
+
+```js
+chart.valueFormat = { notation: "compact" }; // 20K
+```
+
 ## Showing the Legend
 
 Most useful for `pie`/`donut` charts where labels can't fit directly on the chart.
@@ -450,26 +484,29 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute         | Default    | Description                                                                                                                                                          |
-| ----------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`            | `bar`      | `bar` \| `line` \| `area` \| `pie` \| `donut` \| `radar` \| `radial` \| `scatter` \| `heatmap`                                                                       |
-| `data`            | `[]`       | Series - `{ label, value, value2?, value3?, values?, color?, color2?, color3? }[]`. Use `values: [{ label, value, color? }]` for heatmap rows or grouped bar series. |
-| `color`           | `primary`  | Primary series color.                                                                                                                                                |
-| `color2`          | `success`  | Second series color when points include `value2`.                                                                                                                    |
-| `series2-type`    | `bar`      | On `type="bar"`, set `line` to draw `value2` over the bars.                                                                                                          |
-| `series-label`    | `Series 1` | Tooltip label for the primary series.                                                                                                                                |
-| `series2-label`   | `Series 2` | Tooltip label for the second series.                                                                                                                                 |
-| `shade`           | `dark`     | `dark` \| `light` - lighter fills/strokes in `light` mode.                                                                                                           |
-| `show-border`     | `true`     | In `shade="light"`, outline shapes in a higher shade of their own color. No effect in `shade="dark"`. _(boolean)_                                                    |
-| `show-grid`       | `true`     | Horizontal dashed grid lines on cartesian charts. _(boolean)_                                                                                                        |
-| `show-tooltip`    | `true`     | Show label/value tooltips while hovering chart points. _(boolean)_                                                                                                   |
-| `show-y-axis`     | `true`     | Show a value axis with min/max labels (`bar`/`line`/`area`/`scatter`). _(boolean)_                                                                                   |
-| `vertical`        | `false`    | `type="line"` only - flips the axes so categories run top-to-bottom. _(boolean)_                                                                                     |
-| `show-legend`     | `false`    | Show a legend (most useful for pie/donut). _(boolean)_                                                                                                               |
-| `legend-position` | `bottom`   | `top` \| `bottom` \| `left` \| `right` - where the legend renders when `show-legend` is on.                                                                          |
-| `donut-radius`    | `44`       | Inner-hole radius (SVG units) for `type="donut"`.                                                                                                                    |
-| `with-gap`        | `false`    | Adds visible separation between `pie` and `donut` slices. _(boolean)_                                                                                                |
-| `exportable`      | `false`    | Shows a compact export menu for PNG, PDF, SVG, CSV, and JSON. _(boolean)_                                                                                            |
+| Attribute         | Default       | Description                                                                                                                                                          |
+| ----------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`            | `bar`         | `bar` \| `line` \| `area` \| `pie` \| `donut` \| `radar` \| `radial` \| `scatter` \| `heatmap`                                                                       |
+| `data`            | `[]`          | Series - `{ label, value, value2?, value3?, values?, color?, color2?, color3? }[]`. Use `values: [{ label, value, color? }]` for heatmap rows or grouped bar series. |
+| `color`           | `primary`     | Primary series color.                                                                                                                                                |
+| `color2`          | `success`     | Second series color when points include `value2`.                                                                                                                    |
+| `series2-type`    | `bar`         | On `type="bar"`, set `line` to draw `value2` over the bars.                                                                                                          |
+| `series-label`    | `Series 1`    | Tooltip label for the primary series.                                                                                                                                |
+| `series2-label`   | `Series 2`    | Tooltip label for the second series.                                                                                                                                 |
+| `shade`           | `dark`        | `dark` \| `light` - lighter fills/strokes in `light` mode.                                                                                                           |
+| `show-border`     | `true`        | In `shade="light"`, outline shapes in a higher shade of their own color. No effect in `shade="dark"`. _(boolean)_                                                    |
+| `show-grid`       | `true`        | Horizontal dashed grid lines on cartesian charts. _(boolean)_                                                                                                        |
+| `show-tooltip`    | `true`        | Show label/value tooltips while hovering chart points. _(boolean)_                                                                                                   |
+| `show-y-axis`     | `true`        | Show a value axis with min/max labels (`bar`/`line`/`area`/`scatter`). _(boolean)_                                                                                   |
+| `vertical`        | `false`       | `type="line"` only - flips the axes so categories run top-to-bottom. _(boolean)_                                                                                     |
+| `orientation`     | `vertical`    | `type="bar"` only - `horizontal` draws the bars as rows.                                                                                                             |
+| `value-format`    | _(none)_      | `Intl.NumberFormat` options for every printed value, as JSON.                                                                                                        |
+| `locale`          | page's `lang` | Locale for number formatting.                                                                                                                                        |
+| `show-legend`     | `false`       | Show a legend (most useful for pie/donut). _(boolean)_                                                                                                               |
+| `legend-position` | `bottom`      | `top` \| `bottom` \| `left` \| `right` - where the legend renders when `show-legend` is on.                                                                          |
+| `donut-radius`    | `44`          | Inner-hole radius (SVG units) for `type="donut"`.                                                                                                                    |
+| `with-gap`        | `false`       | Adds visible separation between `pie` and `donut` slices. _(boolean)_                                                                                                |
+| `exportable`      | `false`       | Shows a compact export menu for PNG, PDF, SVG, CSV, and JSON. _(boolean)_                                                                                            |
 
 > A compact chart for dashboards - supports a second series on `bar`/`line` via `value2`.
 > Its only runtime dependency is `@loomidev/tooltip`, used for polar-chart hover labels.

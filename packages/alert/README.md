@@ -227,7 +227,7 @@ it visible.
 
 const alert = document.querySelector("#subscription-expiry");
 
-alert.addEventListener("close", async (event) => {
+alert.addEventListener("loomi-close", async (event) => {
   event.preventDefault();
 
   // Run custom logic.
@@ -311,9 +311,9 @@ For theme activation, token overrides, and contrast guidance, see [Component Fou
 
 ## Events
 
-| Event   | Description                                                                          |
-| ------- | ------------------------------------------------------------------------------------ |
-| `close` | Fired when the dismiss button is activated. Cancelable via `event.preventDefault()`. |
+| Event         | Description                                                                          |
+| ------------- | ------------------------------------------------------------------------------------ |
+| `loomi-close` | Fired when the dismiss button is activated. Cancelable via `event.preventDefault()`. |
 
 ## Full Example
 

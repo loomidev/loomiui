@@ -87,6 +87,15 @@ picker.addEventListener("loomi-date-range-apply", (event) => {
 });
 ```
 
+## Language
+
+The built-in text, preset names and displayed dates follow the page-wide locale set with
+`setLoomiLocale()`. Set `locale` to use another language for one picker:
+
+```html
+<loomi-date-range-picker locale="fr"></loomi-date-range-picker>
+```
+
 ## Events
 
 | Event                          | Detail                |

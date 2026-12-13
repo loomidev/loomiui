@@ -19,6 +19,7 @@ export const Chart: ForwardRefExoticComponent<
     showGrid?: JSX.IntrinsicElements["loomi-chart"]["show-grid"];
     showTooltip?: JSX.IntrinsicElements["loomi-chart"]["show-tooltip"];
     withGap?: JSX.IntrinsicElements["loomi-chart"]["with-gap"];
+    valueFormat?: JSX.IntrinsicElements["loomi-chart"]["value-format"];
   }
 > = createComponent(
   "loomi-chart",
@@ -36,6 +37,7 @@ export const Chart: ForwardRefExoticComponent<
     showGrid: "show-grid",
     showTooltip: "show-tooltip",
     withGap: "with-gap",
+    valueFormat: "value-format",
   },
 ) as unknown as ForwardRefExoticComponent<
   JSX.IntrinsicElements["loomi-chart"] & {
@@ -51,5 +53,6 @@ export const Chart: ForwardRefExoticComponent<
     showGrid?: JSX.IntrinsicElements["loomi-chart"]["show-grid"];
     showTooltip?: JSX.IntrinsicElements["loomi-chart"]["show-tooltip"];
     withGap?: JSX.IntrinsicElements["loomi-chart"]["with-gap"];
+    valueFormat?: JSX.IntrinsicElements["loomi-chart"]["value-format"];
   }
 >;

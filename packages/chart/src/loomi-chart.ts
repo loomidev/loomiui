@@ -4,8 +4,11 @@ import {
   anchorFloatingPanel,
   type LoomiColor,
   LoomiElement,
+  loomiFormatNumber,
+  numberFormatAttribute,
   type LoomiFloatingPanelHandle,
   loomiStyles,
+  loomiT,
 } from "@loomidev/core";
 import "@loomidev/tooltip/loomi-tooltip.js";
 import { componentStyles } from "./generated/styles.css.js";
@@ -19,7 +22,6 @@ import {
   booleanAttribute,
   cartesianLayout,
   dataAttribute,
-  formatValue,
   gridLineYs,
   groupedSeriesLabels,
   hasGroupedValues,
@@ -45,6 +47,7 @@ import {
 import type {
   ChartColorContext,
   LoomiChartLegendPosition,
+  LoomiChartOrientation,
   LoomiChartPoint,
   LoomiChartSeriesType,
   LoomiChartShade,
@@ -55,6 +58,11 @@ import type {
  * `<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,
  * `area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via
  * `data` (`{ label, value, color? }`).
+ * @csspart rows - The list of rows with `orientation="horizontal"`.
+ * @csspart row-label - A row's category label.
+ * @csspart row-value - The value at the end of a horizontal bar.
+ * @cssprop --loomi-chart-label-width - Widest the labels get with `orientation="horizontal"`.
+ * @cssprop --loomi-chart-max-height - Maximum height of the chart.
  */
 @customElement("loomi-chart")
 export class LoomiChart extends LoomiElement {
@@ -71,7 +79,7 @@ export class LoomiChart extends LoomiElement {
   @property({ attribute: "series2-label" }) series2Label = "Series 2";
   @property({ attribute: "series3-label" }) series3Label = "Series 3";
   @property({ attribute: "series2-type" }) series2Type: LoomiChartSeriesType = "bar";
-  @property({ type: Boolean, attribute: "show-legend" }) showLegend = false;
+  @property({ converter: booleanAttribute, attribute: "show-legend" }) showLegend = false;
   @property({ attribute: "legend-position" }) legendPosition: LoomiChartLegendPosition = "bottom";
   @property({ type: Number, attribute: "donut-radius" }) donutRadius = 44;
   @property() shade: LoomiChartShade = "dark";
@@ -79,13 +87,23 @@ export class LoomiChart extends LoomiElement {
     true;
   @property({ type: Boolean, attribute: "show-y-axis", converter: booleanAttribute }) showYAxis =
     true;
-  @property({ type: Boolean, attribute: "show-grid" }) showGrid = true;
+  @property({ converter: booleanAttribute, attribute: "show-grid" }) showGrid = true;
   /** Show a tooltip while hovering chart points. Cartesian charts track the nearest point as you move across the plot. */
   @property({ type: Boolean, attribute: "show-tooltip", converter: booleanAttribute }) showTooltip =
     true;
   @property({ type: Boolean, attribute: "with-gap", converter: booleanAttribute }) withGap = false;
-  @property({ type: Boolean }) vertical = false;
-  @property({ type: Boolean }) exportable = false;
+  @property({ converter: booleanAttribute }) vertical = false;
+  /** `horizontal` lays `type="bar"` out as rows, which suits long category labels. */
+  @property() orientation: LoomiChartOrientation = "vertical";
+  /**
+   * How values are written in axes, tooltips and totals: an `Intl.NumberFormat` options
+   * object, e.g. `{ style: "currency", currency: "GHS" }`. JSON in the attribute form.
+   */
+  @property({ attribute: "value-format", converter: numberFormatAttribute })
+  valueFormat: Intl.NumberFormatOptions | null = null;
+  /** Locale for number formatting. Defaults to the page's `lang`. */
+  @property() locale = "";
+  @property({ converter: booleanAttribute }) exportable = false;
 
   @state() private hoverIndex = -1;
   @state() private heatmapRowIndex = -1;
@@ -130,7 +148,21 @@ export class LoomiChart extends LoomiElement {
   }
 
   private layoutOpts() {
-    return { showYAxis: this.showYAxis, vertical: this.vertical, donutRadius: this.donutRadius };
+    return {
+      showYAxis: this.showYAxis,
+      vertical: this.vertical,
+      donutRadius: this.donutRadius,
+      // Axis text is 8 units tall; digits run a little over half that wide.
+      axisLabelWidth: this.format(maxValue(this.data)).length * 4.8 + 12,
+    };
+  }
+
+  private format(value: number): string {
+    return loomiFormatNumber(value, this.valueFormat, this.locale);
+  }
+
+  private get isHorizontalBar(): boolean {
+    return this.type === "bar" && this.orientation === "horizontal";
   }
 
   private isBandTooltipType(): boolean {
@@ -157,6 +189,8 @@ export class LoomiChart extends LoomiElement {
       : (event.clientX - rect.left) / rect.width;
     this.pointerLeft = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
     this.pointerTop = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+    // Rows differ in height once a label wraps, so each row reports itself (see renderRows).
+    if (this.isHorizontalBar) return;
     let next = nearestIndex(this.type, this.data, this.layoutOpts(), ratio);
     if (next !== this.hoverIndex) this.hoverIndex = next;
     if (this.type === "heatmap") {
@@ -207,8 +241,8 @@ export class LoomiChart extends LoomiElement {
     const { padLeft, padTop, padBottom, height: H, max } = layout;
     return svg`
       <line class="loomi-axis" x1=${padLeft} y1=${padTop} x2=${padLeft} y2=${H - padBottom} vector-effect="non-scaling-stroke"></line>
-      <text class="loomi-ylabel" x=${padLeft - 8} y=${padTop + 4} text-anchor="end">${max}</text>
-      <text class="loomi-ylabel" x=${padLeft - 8} y=${H - padBottom + 4} text-anchor="end">0</text>
+      <text class="loomi-ylabel" x=${padLeft - 8} y=${padTop + 4} text-anchor="end">${this.format(max)}</text>
+      <text class="loomi-ylabel" x=${padLeft - 8} y=${H - padBottom + 4} text-anchor="end">${this.format(0)}</text>
     `;
   }
 
@@ -313,6 +347,87 @@ export class LoomiChart extends LoomiElement {
     `;
   }
 
+  /**
+   * Horizontal bars are HTML rather than SVG: labels wrap to as many lines as they need, the
+   * text keeps its size at any width, and a screen reader gets each label with its values.
+   */
+  private renderRows(): TemplateResult {
+    const multi = hasGroupedValues(this.data);
+    const seriesLabels = multi ? groupedSeriesLabels(this.data) : [];
+    const seriesCount = barSeriesCount(this.data);
+    const max = maxValue(this.data);
+
+    return html`<div
+      class="loomi-rows${this.showGrid ? " has-track" : ""}"
+      part="rows"
+      role="list"
+      aria-label="bar chart"
+    >
+      ${this.data.map(
+        (point, i) => html`<div
+          class="loomi-row${this.hoverIndex === i ? " is-active" : ""}"
+          role="listitem"
+          @pointerenter=${() => this.showTooltip && (this.hoverIndex = i)}
+        >
+          <span class="loomi-row-label" part="row-label">${point.label}</span>
+          <span class="loomi-row-bars">
+            ${Array.from({ length: seriesCount }, (_, s) => {
+              const value = barValueAt(point, s, seriesLabels);
+              if (value == null) return nothing;
+              const fill = multi
+                ? resolveGroupedSeriesFill(this.colorCtx, this.data, seriesLabels[s], s)
+                : resolveFill(this.colorCtx, point, i, false, s);
+              const border = multi
+                ? resolveGroupedSeriesBorder(this.colorCtx, this.data, seriesLabels[s], s)
+                : resolveBorder(this.colorCtx, point, i, false, s);
+              const width = Math.max(0, Math.min(100, (value / max) * 100));
+              return html`<span class="loomi-row-bar">
+                <span class="loomi-row-track"
+                  ><span
+                    class="loomi-row-fill"
+                    style="width:${width}%;background:${fill};${border ? `box-shadow:inset 0 0 0 1.5px ${border};` : ""}"
+                  ></span
+                ></span>
+                <span class="loomi-row-value" part="row-value">${this.format(value)}</span>
+              </span>`;
+            })}
+          </span>
+        </div>`,
+      )}
+    </div>`;
+  }
+
+  /** The rows drawn as a standalone SVG for the export menu, in the colors on screen. */
+  private rowsSvg(): string {
+    const escape = (text: string) =>
+      text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const color = getComputedStyle(this).color;
+    const labelWidth = 200;
+    const trackWidth = 360;
+    let y = 12;
+    const parts: string[] = [];
+    for (const row of this.renderRoot.querySelectorAll(".loomi-row")) {
+      const bars = [...row.querySelectorAll(".loomi-row-bar")];
+      const height = Math.max(1, bars.length) * 20;
+      const label = row.querySelector(".loomi-row-label")?.textContent ?? "";
+      parts.push(
+        `<text x="${labelWidth - 10}" y="${y + height / 2 + 4}" text-anchor="end">${escape(label)}</text>`,
+      );
+      bars.forEach((bar, i) => {
+        const fill = bar.querySelector<HTMLElement>(".loomi-row-fill")!;
+        const width = (parseFloat(fill.style.width) / 100) * trackWidth;
+        const top = y + i * 20;
+        parts.push(
+          `<rect x="${labelWidth}" y="${top + 3}" width="${width}" height="14" rx="4" fill="${getComputedStyle(fill).backgroundColor}"/>`,
+          `<text x="${labelWidth + width + 8}" y="${top + 14}">${escape(bar.querySelector(".loomi-row-value")?.textContent ?? "")}</text>`,
+        );
+      });
+      y += height + 8;
+    }
+    const width = labelWidth + trackWidth + 100;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${y + 4}" width="${width}" height="${y + 4}" font-family="sans-serif" font-size="12" fill="${color}">${parts.join("")}</svg>`;
+  }
+
   private renderSeries(showDots: boolean, showArea: boolean): SVGTemplateResult {
     const vertical = this.type === "line" && this.vertical;
     const layout = vertical
@@ -336,8 +451,8 @@ export class LoomiChart extends LoomiElement {
               this.showYAxis
                 ? svg`
                   <line class="loomi-axis" x1=${padLeft} y1=${H - padBottom} x2=${W - padRight} y2=${H - padBottom} vector-effect="non-scaling-stroke"></line>
-                  <text class="loomi-ylabel" x=${padLeft} y=${H - padBottom + 14} text-anchor="middle">0</text>
-                  <text class="loomi-ylabel" x=${W - padRight} y=${H - padBottom + 14} text-anchor="middle">${max}</text>
+                  <text class="loomi-ylabel" x=${padLeft} y=${H - padBottom + 14} text-anchor="middle">${this.format(0)}</text>
+                  <text class="loomi-ylabel" x=${W - padRight} y=${H - padBottom + 14} text-anchor="middle">${this.format(max)}</text>
                 `
                 : nothing
             }
@@ -451,7 +566,7 @@ export class LoomiChart extends LoomiElement {
             rx="2"
             fill=${fill}
             fill-opacity=${0.12 + (value / max) * 0.88}
-          ><title>${point.label} · ${row}: ${formatValue(value)}</title></rect>`;
+          ><title>${point.label} · ${row}: ${this.format(value)}</title></rect>`;
         }),
       )}
       ${this.data.map((point, i) => svg`<text class="loomi-xlabel" x=${padLeft + (i + 0.5) * cellW} y=${H - 4} text-anchor="middle">${point.label}</text>`)}
@@ -522,8 +637,8 @@ export class LoomiChart extends LoomiElement {
           vector-effect="non-scaling-stroke"
         ></path>`;
       })}
-      <text class="loomi-radial-total" x=${cx} y=${cy - 2} text-anchor="middle">${formatValue(total)}</text>
-      <text class="loomi-radial-label" x=${cx} y=${cy + 12} text-anchor="middle">Total</text>
+      <text class="loomi-radial-total" x=${cx} y=${cy - 2} text-anchor="middle">${this.format(total)}</text>
+      <text class="loomi-radial-label" x=${cx} y=${cy + 12} text-anchor="middle">${loomiT("chart.total")}</text>
     `;
   }
 
@@ -573,8 +688,8 @@ export class LoomiChart extends LoomiElement {
     const center =
       donut && this.data.length
         ? svg`
-            <text class="loomi-radial-total" x=${cx} y=${cy - 2} text-anchor="middle">${formatValue(total)}</text>
-            <text class="loomi-radial-label" x=${cx} y=${cy + 12} text-anchor="middle">Total</text>
+            <text class="loomi-radial-total" x=${cx} y=${cy - 2} text-anchor="middle">${this.format(total)}</text>
+            <text class="loomi-radial-label" x=${cx} y=${cy + 12} text-anchor="middle">${loomiT("chart.total")}</text>
           `
         : nothing;
 
@@ -595,7 +710,7 @@ export class LoomiChart extends LoomiElement {
             <span class="loomi-hit-area" style="left:${t.left}%;top:${t.top}%;width:${t.width}%;height:${t.height}%"></span>
             <div slot="content" class="loomi-chart-tip">
               <span class="loomi-chart-tip-label">${t.label}</span>
-              <span class="loomi-chart-tip-value">${formatValue(t.value)}</span>
+              <span class="loomi-chart-tip-value">${this.format(t.value)}</span>
             </div>
           </loomi-tooltip>
         `,
@@ -613,7 +728,7 @@ export class LoomiChart extends LoomiElement {
         return html`<div class="loomi-chart-tip-row">
           <span class="loomi-chart-tip-dot"></span>
           <span class="loomi-chart-tip-series">${label}</span>
-          <span class="loomi-chart-tip-value">${formatValue(sub.value)}</span>
+          <span class="loomi-chart-tip-value">${this.format(sub.value)}</span>
         </div>`;
       }
       return html`${labels.map((label, seriesIndex) => {
@@ -623,7 +738,7 @@ export class LoomiChart extends LoomiElement {
         return html`<div class="loomi-chart-tip-row">
           <span class="loomi-chart-tip-dot" style="background:${dotColor}"></span>
           <span class="loomi-chart-tip-series">${label}</span>
-          <span class="loomi-chart-tip-value">${formatValue(sub.value)}</span>
+          <span class="loomi-chart-tip-value">${this.format(sub.value)}</span>
         </div>`;
       })}`;
     }
@@ -632,21 +747,21 @@ export class LoomiChart extends LoomiElement {
       html`<div class="loomi-chart-tip-row">
         <span class="loomi-chart-tip-dot"></span>
         <span class="loomi-chart-tip-series">${this.seriesLabel}</span>
-        <span class="loomi-chart-tip-value">${formatValue(point.value)}</span>
+        <span class="loomi-chart-tip-value">${this.format(point.value)}</span>
       </div>`,
     ];
     if (point.value2 != null) {
       rows.push(html`<div class="loomi-chart-tip-row is-secondary">
         <span class="loomi-chart-tip-dot"></span>
         <span class="loomi-chart-tip-series">${this.series2Label}</span>
-        <span class="loomi-chart-tip-value">${formatValue(point.value2)}</span>
+        <span class="loomi-chart-tip-value">${this.format(point.value2)}</span>
       </div>`);
     }
     if (point.value3 != null) {
       rows.push(html`<div class="loomi-chart-tip-row is-tertiary">
         <span class="loomi-chart-tip-dot"></span>
         <span class="loomi-chart-tip-series">${this.series3Label}</span>
-        <span class="loomi-chart-tip-value">${formatValue(point.value3)}</span>
+        <span class="loomi-chart-tip-value">${this.format(point.value3)}</span>
       </div>`);
     }
     return html`${rows}`;
@@ -714,6 +829,7 @@ export class LoomiChart extends LoomiElement {
   }
 
   private serializeSvg(): string {
+    if (this.isHorizontalBar) return this.rowsSvg();
     const svgEl = this.renderRoot.querySelector("svg");
     if (!svgEl) return "";
     const clone = svgEl.cloneNode(true) as SVGSVGElement;
@@ -924,7 +1040,8 @@ export class LoomiChart extends LoomiElement {
       : `0 0 ${CARTESIAN.width} ${CARTESIAN.height}`;
     let body: SVGTemplateResult;
 
-    if (this.type === "bar") body = this.renderBars();
+    if (this.isHorizontalBar) body = svg``;
+    else if (this.type === "bar") body = this.renderBars();
     else if (this.type === "line") body = this.renderSeries(true, true);
     else if (this.type === "area") body = this.renderSeries(false, true);
     else if (this.type === "scatter") body = this.renderScatter();
@@ -942,7 +1059,11 @@ export class LoomiChart extends LoomiElement {
         @pointermove=${this.handlePointerMove}
         @pointerleave=${this.handlePointerLeave}
       >
-        <svg viewBox=${viewBox} role="img" aria-label="${this.type} chart">${body}</svg>
+        ${
+          this.isHorizontalBar
+            ? this.renderRows()
+            : html`<svg viewBox=${viewBox} role="img" aria-label="${this.type} chart">${body}</svg>`
+        }
         ${this.renderPointTooltips()}
         ${this.renderFloatingTooltip()}
       </div>
@@ -983,4 +1104,5 @@ export type {
   LoomiChartPoint,
   LoomiChartSubValue,
   LoomiChartLegendPosition,
+  LoomiChartOrientation,
 } from "./types.js";

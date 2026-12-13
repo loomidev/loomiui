@@ -20,6 +20,7 @@ export const Sortable: ForwardRefExoticComponent<
     multiDrag?: JSX.IntrinsicElements["loomi-sortable"]["multi-drag"];
     selectedClass?: JSX.IntrinsicElements["loomi-sortable"]["selected-class"];
     swapClass?: JSX.IntrinsicElements["loomi-sortable"]["swap-class"];
+    animationDuration?: JSX.IntrinsicElements["loomi-sortable"]["animation-duration"];
   }
 > = createComponent(
   "loomi-sortable",
@@ -35,6 +36,7 @@ export const Sortable: ForwardRefExoticComponent<
     multiDrag: "multi-drag",
     selectedClass: "selected-class",
     swapClass: "swap-class",
+    animationDuration: "animation-duration",
   },
 ) as unknown as ForwardRefExoticComponent<
   Omit<
@@ -50,5 +52,6 @@ export const Sortable: ForwardRefExoticComponent<
     multiDrag?: JSX.IntrinsicElements["loomi-sortable"]["multi-drag"];
     selectedClass?: JSX.IntrinsicElements["loomi-sortable"]["selected-class"];
     swapClass?: JSX.IntrinsicElements["loomi-sortable"]["swap-class"];
+    animationDuration?: JSX.IntrinsicElements["loomi-sortable"]["animation-duration"];
   }
 >;

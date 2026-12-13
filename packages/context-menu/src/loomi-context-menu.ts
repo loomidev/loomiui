@@ -9,6 +9,7 @@ import {
   positionFloatingSubmenu,
   supportsPopover,
   type LoomiSubmenuSide,
+  booleanAttribute,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon } from "@loomidev/icons";
 import { componentStyles } from "./generated/styles.css.js";
@@ -31,10 +32,10 @@ export class LoomiContextMenuItem extends LoomiElement {
 
   @property() icon = "";
   @property() shortcut = "";
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
-  @property({ type: Boolean }) header = false;
-  @property({ type: Boolean }) divider = false;
-  @property({ type: Boolean }) hover = true;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute }) header = false;
+  @property({ converter: booleanAttribute }) divider = false;
+  @property({ converter: booleanAttribute }) hover = true;
 
   @state() private hasSubmenuItems = false;
   @state() private menuIconRight = false;
@@ -281,18 +282,21 @@ export class LoomiContextMenuItem extends LoomiElement {
  *
  * @slot target - The region that opens the menu on contextmenu, ContextMenu, or Shift+F10.
  * @slot - `<loomi-context-menu-item>` children.
+ * @cssprop --loomi-context-menu-focus-ring - Colour of the focus ring around a focused menu item.
+ * @cssprop --loomi-context-menu-target-radius - Corner radius of the focus outline around the target area.
+ * @cssprop --loomi-context-menu-z-index - Default: `var(--loomi-dropmenu-z-index, 1000)`.
  */
 @customElement("loomi-context-menu")
 export class LoomiContextMenu extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) divided = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) divided = false;
   @property() placement: LoomiContextMenuPlacement = "auto";
-  @property({ type: Boolean }) scrollable = false;
+  @property({ converter: booleanAttribute }) scrollable = false;
   @property({ type: Number }) height = 200;
-  @property({ type: Boolean, attribute: "hide-after-click" }) hideAfterClick = true;
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, attribute: "hide-after-click" }) hideAfterClick = true;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
   /**
    * Accessible name for the trigger. The target is a `role="button"`, so it needs a name;
    * slotted text normally supplies one, but a target that is iconic — or empty until a

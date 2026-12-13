@@ -441,7 +441,10 @@ import "@loomidev/components/button";
 
 ## Events, Forms, and Shadow DOM Boundaries
 
-Public component events should be ordinary DOM events that work outside Shadow DOM:
+Public component events should be ordinary DOM events that work outside Shadow DOM. Events that
+mirror a native element keep the native name (`input`, `change`, `click`, media events such as
+`play`); every other component event is prefixed `loomi-` (`loomi-open`, `loomi-close`,
+`loomi-selection-change`):
 
 ```ts
 this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
@@ -451,13 +454,16 @@ Use `CustomEvent` when callers need structured detail:
 
 ```ts
 this.dispatchEvent(
-  new CustomEvent("selection-change", {
+  new CustomEvent("loomi-selection-change", {
     bubbles: true,
     composed: true,
     detail: { selected },
   }),
 );
 ```
+
+Boolean properties use `booleanAttribute` from `@loomidev/core` as their converter (not
+`type: Boolean`), so a default-on feature can be switched off in markup with `="false"`.
 
 Form controls use form-associated custom elements:
 

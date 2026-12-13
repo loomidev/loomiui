@@ -151,4 +151,198 @@ describe("loomi-calendar", () => {
       expect(menu!.getAttribute("label")).to.be.a("string").and.not.be.empty;
     });
   });
+
+  describe("responsive toolbar (gap 19)", () => {
+    async function sized(width: number, attrs = "") {
+      const wrapper = await fixture<HTMLDivElement>(
+        `<div style="width:${width}px"><loomi-calendar ${attrs}></loomi-calendar></div>`,
+      );
+      const el = wrapper.querySelector("loomi-calendar") as LoomiCalendar;
+      el.date = MARCH;
+      el.events = EVENTS as LoomiCalendar["events"];
+      await el.updateComplete;
+      // compact-view settles on the first ResizeObserver callback.
+      await nextFrame();
+      await nextFrame();
+      await el.updateComplete;
+      return el;
+    }
+    const part = (el: LoomiCalendar, name: string) =>
+      el.shadowRoot!.querySelector(`[part~="${name}"]`) as HTMLElement;
+
+    it("wraps the title onto its own row at phone width", async () => {
+      const el = await sized(375, "editable");
+      const title = part(el, "title").getBoundingClientRect();
+      const end = part(el, "toolbar-end").getBoundingClientRect();
+      expect(end.top, "navigation sits below the title").to.be.at.least(title.bottom - 1);
+      expect(part(el, "title").scrollWidth).to.be.at.most(part(el, "title").clientWidth + 1);
+    });
+
+    it("keeps one row on a wide calendar", async () => {
+      const el = await sized(1024);
+      const start = part(el, "toolbar-start").getBoundingClientRect();
+      const end = part(el, "toolbar-end").getBoundingClientRect();
+      expect(Math.abs(start.top - end.top)).to.be.below(12);
+    });
+
+    it("exposes toolbar parts", async () => {
+      const el = await sized(1024);
+      for (const name of ["toolbar", "toolbar-start", "toolbar-end", "title"]) {
+        expect(part(el, name), name).to.exist;
+      }
+    });
+
+    it("opens a narrow calendar in its compact view", async () => {
+      const narrow = await sized(375, 'compact-view="agenda"');
+      expect(narrow.view).to.equal("agenda");
+      const wide = await sized(1024, 'compact-view="agenda"');
+      expect(wide.view).to.equal("month");
+      const explicit = await sized(375, 'compact-view="agenda" view="week"');
+      expect(explicit.view, "an explicit view wins").to.equal("week");
+    });
+  });
+
+  describe("dragging", () => {
+    // Firefox throws when asked to capture a pointer that isn't really pressed, which a
+    // scripted one never is.
+    const { setPointerCapture } = Element.prototype;
+    before(() => {
+      Element.prototype.setPointerCapture = () => {};
+    });
+    after(() => {
+      Element.prototype.setPointerCapture = setPointerCapture;
+    });
+
+    const center = (node: Element) => {
+      const r = node.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    };
+    const pointer = (target: EventTarget, type: string, x: number, y: number) =>
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          pointerId: 1,
+          button: 0,
+          buttons: type === "pointerup" ? 0 : 1,
+          clientX: x,
+          clientY: y,
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    const record = (el: LoomiCalendar) => {
+      const changes: CustomEvent[] = [];
+      const clicks: CustomEvent[] = [];
+      el.addEventListener("loomi-event-change", (e) => changes.push(e as CustomEvent));
+      el.addEventListener("loomi-event-click", (e) => clicks.push(e as CustomEvent));
+      return { changes, clicks };
+    };
+    async function drag(el: LoomiCalendar, node: Element, to: { x: number; y: number }) {
+      const from = center(node);
+      pointer(node, "pointerdown", from.x, from.y);
+      pointer(window, "pointermove", (from.x + to.x) / 2, (from.y + to.y) / 2);
+      pointer(window, "pointermove", to.x, to.y);
+      pointer(window, "pointerup", to.x, to.y);
+      (node as HTMLElement).click();
+      await el.updateComplete;
+    }
+
+    describe("month view across weeks (gap 20)", () => {
+      const ALL_DAY = [
+        {
+          id: "trip",
+          title: "Trip",
+          start: new Date(2026, 2, 4),
+          end: new Date(2026, 2, 4, 23, 59),
+          isAllDay: true,
+        },
+      ];
+      async function month() {
+        const el = await fixture<LoomiCalendar>(
+          html`<loomi-calendar editable show-weekends .date=${MARCH} .events=${ALL_DAY} style="width:900px;height:700px"></loomi-calendar>`,
+        );
+        await el.updateComplete;
+        await nextFrame();
+        return el;
+      }
+      const cell = (el: LoomiCalendar, day: number, otherMonth = false) =>
+        Array.from(el.shadowRoot!.querySelectorAll(".month-cell")).find(
+          (c) =>
+            c.classList.contains("other-month") === otherMonth &&
+            c.querySelector(".day-num")!.textContent!.trim() === String(day),
+        )!;
+      const event = (el: LoomiCalendar) => el.shadowRoot!.querySelector(".spanning-event")!;
+
+      it("drops on a day in another week row", async () => {
+        const el = await month();
+        const { changes } = record(el);
+        await drag(el, event(el), center(cell(el, 20)));
+        expect(changes).to.have.lengthOf(1);
+        const start = changes[0].detail.event.start as Date;
+        expect([start.getMonth(), start.getDate()]).to.deep.equal([2, 20]);
+      });
+
+      it("drops on a next-month day shown in the grid", async () => {
+        const el = await month();
+        const { changes } = record(el);
+        await drag(el, event(el), center(cell(el, 2, true)));
+        const start = changes[0].detail.event.start as Date;
+        expect([start.getMonth(), start.getDate()]).to.deep.equal([3, 2]);
+      });
+
+      it("still moves within the same row", async () => {
+        const el = await month();
+        const { changes } = record(el);
+        await drag(el, event(el), center(cell(el, 6)));
+        expect((changes[0].detail.event.start as Date).getDate()).to.equal(6);
+      });
+    });
+
+    describe("clicks versus drags (gap 21)", () => {
+      async function week() {
+        const el = await fixture<LoomiCalendar>(
+          html`<loomi-calendar editable view="week" .date=${MARCH} .events=${EVENTS} style="width:900px;height:700px"></loomi-calendar>`,
+        );
+        await el.updateComplete;
+        await nextFrame();
+        return el;
+      }
+      const standup = (el: LoomiCalendar) =>
+        Array.from(el.shadowRoot!.querySelectorAll(".timed-event")).find((n) =>
+          n.textContent!.includes("Standup"),
+        )!;
+
+      it("a click emits a click and no change", async () => {
+        const el = await week();
+        const { changes, clicks } = record(el);
+        const node = standup(el);
+        const at = center(node);
+        pointer(node, "pointerdown", at.x, at.y);
+        pointer(window, "pointerup", at.x, at.y);
+        (node as HTMLElement).click();
+        expect(changes).to.have.lengthOf(0);
+        expect(clicks).to.have.lengthOf(1);
+      });
+
+      it("a sub-threshold jiggle emits no change", async () => {
+        const el = await week();
+        const { changes } = record(el);
+        const node = standup(el);
+        const at = center(node);
+        pointer(node, "pointerdown", at.x, at.y);
+        pointer(window, "pointermove", at.x + 2, at.y + 2);
+        pointer(window, "pointerup", at.x + 2, at.y + 2);
+        expect(changes).to.have.lengthOf(0);
+      });
+
+      it("a drag emits one change and no click", async () => {
+        const el = await week();
+        const { changes, clicks } = record(el);
+        const node = standup(el);
+        const at = center(node);
+        await drag(el, node, { x: at.x, y: at.y + 120 });
+        expect(changes).to.have.lengthOf(1);
+        expect(clicks).to.have.lengthOf(0);
+      });
+    });
+  });
 });

@@ -2,10 +2,9 @@
 
 ## Supported versions
 
-loomi is currently pre-1.0 (every package is versioned independently, starting at
-`0.x`). Only the **latest published version of each affected package** is supported
-with security fixes. There is no backport policy yet — that will be introduced once
-packages start reaching `1.0`.
+All `@loomidev/*` packages share one version number. Only the **latest published version**
+is supported with security fixes. Fixes are not backported to older versions, including
+`0.x`.
 
 ## Reporting a vulnerability
 

@@ -90,7 +90,7 @@
 
 .loomi-time {
   color: var(--loomi-text);
-  font-family: var(--loomi-font-sans, ui-sans-serif, system-ui, sans-serif);
+  font-family: var(--loomi-font-sans, var(--_loomi-font-sans-default));
   font-size: 1.9em;
   font-variant-numeric: tabular-nums;
   font-weight: 750;

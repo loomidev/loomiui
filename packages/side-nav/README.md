@@ -41,9 +41,45 @@ subtle separators between its items.
 Use `collapse-mode="hidden"` only when the toggle should hide the whole navigation instead
 of leaving its icons visible.
 
+## Brand, groups, badges and footer
+
+```html
+<loomi-side-nav label="Main" label-visible="false">
+  <img slot="header" src="/logo.svg" alt="Acme" height="24" />
+
+  <loomi-side-nav-item icon="home" label="Home" href="/"></loomi-side-nav-item>
+  <loomi-side-nav-group label="Work">
+    <loomi-side-nav-item icon="inbox" label="Orders" href="/orders" badge="12"></loomi-side-nav-item>
+    <loomi-side-nav-item icon="users" label="Team" href="/team">
+      <loomi-tag slot="badge" label="New"></loomi-tag>
+      Team
+    </loomi-side-nav-item>
+  </loomi-side-nav-group>
+
+  <div slot="footer">340 credits left</div>
+</loomi-side-nav>
+```
+
+`label` always names the navigation for screen readers. The `header` slot replaces it as the
+visible heading; `label-visible="false"` hides it without a replacement. In the icon rail the
+header is hidden, group headings become a line, and badges become a dot.
+
+## Small screens
+
+`mobile="drawer"` replaces the sidebar with a menu button below `mobile-below` (`768px` by
+default). The button opens the full navigation in a drawer, whatever the sidebar's `state`.
+
+```html
+<loomi-side-nav label="Main" mobile="drawer" mobile-below="48rem">…</loomi-side-nav>
+```
+
+Following a link, pressing <kbd>Esc</kbd> or pressing outside closes the drawer. To use your
+own button, hide the built-in one with `::part(open-button)` and call `openDrawer()`.
+
 ## Accessibility
 
-loomi-side-nav uses an `<aside>` with a labelled `<nav>`. Items render as links when
+loomi-side-nav renders a `<nav>` named by `label`. The mobile drawer is a modal `<dialog>`: focus
+stays inside it and returns to the menu button. Items render as links when
 `href` is present and buttons otherwise. Active links set `aria-current="page"`.
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
@@ -71,10 +107,14 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | --------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `state`         | `expanded`   | `expanded`, `icons`, or `hidden`.                                                                                                                      |
 | `collapse-mode` | `icons`      | Toggle target when expanded: `icons` or `hidden`.                                                                                                      |
-| `label`         | `Navigation` | Accessible label and visible header text.                                                                                                              |
+| `label`         | `Navigation` | Names the navigation, and heads it unless hidden.                                                                                                      |
 | `collapsible`   | `false`      | Shows the top-right control that collapses the navigation.                                                                                             |
 | `icon-size`     | `regular`    | Item icon size. `small` \| `regular` \| `medium` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
 | `divided`       | `false`      | Adds a subtle divider between navigation items.                                                                                                        |
+| `label-visible` | `true`       | Whether `label` is shown as a heading.                                                                                                                 |
+| `mobile`        | _(blank)_    | `drawer` uses a menu button and drawer on small screens.                                                                                               |
+| `mobile-below`  | `768px`      | Screen width below which `mobile` applies, in `px`, `em` or `rem`.                                                                                     |
+| `locale`        | _(blank)_    | Locale for the built-in text.                                                                                                                          |
 
 ### `<loomi-side-nav-item>`
 
@@ -83,23 +123,44 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `href`    | _(blank)_ | Renders the item as a link. Without it, the item is a button. |
 | `icon`    | _(blank)_ | Built-in Loomi icon name.                                     |
 | `label`   | _(blank)_ | Item text. Also used as fallback slot content.                |
+| `badge`   | _(blank)_ | Short count or tag at the end of the item.                    |
 | `active`  | `false`   | Marks the item as the current page.                           |
+
+### `<loomi-side-nav-group>`
+
+| Attribute | Default   | Description          |
+| --------- | --------- | -------------------- |
+| `label`   | _(blank)_ | The section heading. |
 
 ## Slots
 
-| Slot        | Description                          |
-| ----------- | ------------------------------------ |
-| _(default)_ | Content placed inside the component. |
+| Element                  | Slot        | Description                                       |
+| ------------------------ | ----------- | ------------------------------------------------- |
+| `<loomi-side-nav>`       | _(default)_ | Items and groups.                                 |
+| `<loomi-side-nav>`       | `header`    | Logo or brand, in place of the visible label.     |
+| `<loomi-side-nav>`       | `footer`    | Pinned below the items.                           |
+| `<loomi-side-nav-group>` | _(default)_ | Items.                                            |
+| `<loomi-side-nav-item>`  | _(default)_ | Item text, in place of `label`.                   |
+| `<loomi-side-nav-item>`  | `badge`     | Custom content in place of the `badge` attribute. |
+
+## Events
+
+| Event         | Description                   |
+| ------------- | ----------------------------- |
+| `loomi-open`  | The mobile drawer opened.     |
+| `loomi-close` | The mobile drawer is closing. |
 
 ## Methods
 
-| Method        | Description                                      |
-| ------------- | ------------------------------------------------ |
-| `expand()`    | Shows the full navigation.                       |
-| `collapse()`  | Moves to the configured `collapse-mode`.         |
-| `hideNav()`   | Hides the navigation completely.                 |
-| `showIcons()` | Shows the icon-only rail.                        |
-| `toggle()`    | Switches between `expanded` and `collapse-mode`. |
+| Method          | Description                                             |
+| --------------- | ------------------------------------------------------- |
+| `expand()`      | Shows the full navigation.                              |
+| `collapse()`    | Moves to the configured `collapse-mode`.                |
+| `hideNav()`     | Hides the navigation completely.                        |
+| `showIcons()`   | Shows the icon-only rail.                               |
+| `openDrawer()`  | Opens the mobile drawer. Does nothing on wider screens. |
+| `closeDrawer()` | Closes the mobile drawer.                               |
+| `toggle()`      | Switches between `expanded` and `collapse-mode`.        |
 
 <!-- bundle-size:start -->
 

@@ -54,6 +54,7 @@ const booleanAttribute = {
  * @csspart tag - An individual tag chip.
  * @fires input - Fired when draft text changes or tags are added/removed.
  * @fires change - Fired when tags are added/removed.
+ * @cssprop --loomi-tag-input-autocomplete-z-index - Stacking order of the suggestions panel.
  */
 @customElement("loomi-tag-input")
 export class LoomiTagInput extends LoomiElement {
@@ -95,14 +96,15 @@ export class LoomiTagInput extends LoomiElement {
   @property() color: LoomiColor | string = "primary";
   @property() shade: LoomiTagInputShade = "light";
   @property({ reflect: true }) mode: LoomiTagInputMode = "inside";
-  @property({ type: Boolean, reflect: true }) required = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   @property({ attribute: "suffix-icon" }) suffixIcon = "";
   @property() suffix = "";
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   @property({ type: Boolean, attribute: "show-focus-ring", converter: booleanAttribute })
   showFocusRing = true;
   @property({ type: Array, attribute: "autocomplete-data" }) autocompleteData: Array<

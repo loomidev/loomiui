@@ -163,20 +163,20 @@
             {
               "kind": "field",
               "name": "placeholder",
-              "default": "\"Pick an emoji\"",
-              "attribute": "placeholder",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Pick an emoji\"",
+              "attribute": "placeholder"
             },
             {
               "kind": "field",
               "name": "emptyText",
-              "default": "\"No emoji found\"",
-              "attribute": "empty-text",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"No emoji found\"",
+              "attribute": "empty-text"
             },
             {
               "kind": "field",
@@ -790,11 +790,17 @@
             },
             {
               "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER",
               "fieldName": "placeholder"
             },
             {
               "name": "empty-text",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_EMPTY_TEXT",
               "fieldName": "emptyText"
             },

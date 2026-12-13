@@ -8,5 +8,6 @@ export type {
   FilterBuilderOperator,
   FilterBuilderOption,
   FilterBuilderRule,
+  FilterBuilderRuleValue,
   FilterBuilderValue,
 } from "./types.js";

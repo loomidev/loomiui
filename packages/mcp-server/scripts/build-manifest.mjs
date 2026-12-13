@@ -23,6 +23,7 @@ const nonComponents = new Set([
   // documented below, not components of their own.
   "react",
   "react-types",
+  "ssr",
   ...bundleNames,
 ]);
 const CATEGORY = Object.fromEntries(

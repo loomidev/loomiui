@@ -88,29 +88,12 @@
             },
             {
               "kind": "field",
-              "name": "paginationStyleAlias",
-              "type": {
-                "text": "LoomiPaginationStyle | \"\""
-              },
-              "default": "\"\"",
-              "attribute": "pagination_style"
-            },
-            {
-              "kind": "field",
               "name": "showTotal",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
               "attribute": "show-total"
-            },
-            {
-              "kind": "field",
-              "name": "showTotalAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_total"
             },
             {
               "kind": "field",
@@ -123,14 +106,6 @@
             },
             {
               "kind": "field",
-              "name": "showPageNumberAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_page_number"
-            },
-            {
-              "kind": "field",
               "name": "showTotalPages",
               "type": {
                 "text": "boolean"
@@ -140,29 +115,12 @@
             },
             {
               "kind": "field",
-              "name": "showTotalPagesAlias",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "attribute": "show_total_pages"
-            },
-            {
-              "kind": "field",
               "name": "totalLabel",
-              "default": "\"Showing :a to :b of :c\"",
-              "attribute": "total-label",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "totalLabelAlias",
               "type": {
                 "text": "string"
               },
-              "default": "\"\"",
-              "attribute": "total_label"
+              "default": "\"Showing :a to :b of :c\"",
+              "attribute": "total-label"
             },
             {
               "kind": "field",
@@ -382,27 +340,12 @@
               "fieldName": "paginationStyle"
             },
             {
-              "name": "pagination_style",
-              "type": {
-                "text": "LoomiPaginationStyle | \"\""
-              },
-              "default": "\"\"",
-              "fieldName": "paginationStyleAlias"
-            },
-            {
               "name": "show-total",
               "type": {
                 "text": "boolean"
               },
               "default": "true",
               "fieldName": "showTotal"
-            },
-            {
-              "name": "show_total",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showTotalAlias"
             },
             {
               "name": "show-page-number",
@@ -413,13 +356,6 @@
               "fieldName": "showPageNumber"
             },
             {
-              "name": "show_page_number",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showPageNumberAlias"
-            },
-            {
               "name": "show-total-pages",
               "type": {
                 "text": "boolean"
@@ -428,24 +364,12 @@
               "fieldName": "showTotalPages"
             },
             {
-              "name": "show_total_pages",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "fieldName": "showTotalPagesAlias"
-            },
-            {
               "name": "total-label",
-              "default": "DEFAULT_TOTAL_LABEL",
-              "fieldName": "totalLabel"
-            },
-            {
-              "name": "total_label",
               "type": {
                 "text": "string"
               },
-              "default": "\"\"",
-              "fieldName": "totalLabelAlias"
+              "default": "DEFAULT_TOTAL_LABEL",
+              "fieldName": "totalLabel"
             },
             {
               "name": "locale",

@@ -109,13 +109,14 @@ export class LoomiInput extends LoomiElement {
   set value(value: string) {
     this._value = toControlValue(value);
   }
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean }) numeric = false;
-  @property({ type: Boolean, attribute: "with-dots" }) withDots = true;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute }) numeric = false;
+  @property({ converter: booleanAttribute, attribute: "with-dots" }) withDots = true;
   @property() mask = "";
   @property({ attribute: "dynamic-mask" }) dynamicMask: LoomiInputDynamicMask = "";
   @property() min = "";
@@ -139,16 +140,18 @@ export class LoomiInput extends LoomiElement {
   transparentPrefix = true;
   @property({ type: Boolean, attribute: "transparent-suffix", converter: booleanAttribute })
   transparentSuffix = true;
-  @property({ type: Boolean }) viewable = false;
-  @property({ type: Boolean }) clearable = false;
+  @property({ converter: booleanAttribute }) viewable = false;
+  @property({ converter: booleanAttribute }) clearable = false;
   @property() hint = "";
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, attribute: "show-placeholder-always" }) showPlaceholderAlways = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, attribute: "show-placeholder-always" })
+  showPlaceholderAlways = false;
   @property({ type: Boolean, attribute: "show-focus-ring", converter: booleanAttribute })
   showFocusRing = true;
 
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection, a failed async
    * check). Shows the field invalid with this message below it straight away, sets a
@@ -541,7 +544,7 @@ export class LoomiInput extends LoomiElement {
     const sourceHtml = this.hintSourceHtml();
 
     return html`<loomi-popover class="loomi-hint-popover" placement="top" .width=${280}>
-      <button type="button" slot="trigger" class="loomi-iconbtn" aria-label="Show hint">
+      <button type="button" slot="trigger" class="loomi-iconbtn" aria-label=${loomiT("input.showHint", {}, this.locale)}>
         ${helpIcon === nothing ? this.renderIcon("information-circle") : helpIcon}
       </button>
       <span class="loomi-hint-content">${sourceHtml === undefined ? this.hint : unsafeHTML(sourceHtml)}</span>

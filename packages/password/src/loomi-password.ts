@@ -29,7 +29,7 @@ import eyeSlashIcon from "@loomidev/icons/heroicons/outline/eye-slash.js";
 import checkCircleIcon from "@loomidev/icons/heroicons/outline/check-circle.js";
 import { componentStyles } from "./generated/styles.css.js";
 
-/** Like `type: Boolean`, but `attr="false"` reads as false — for attributes that default to true. */
+/** Like `converter: booleanAttribute`, but `attr="false"` reads as false — for attributes that default to true. */
 const booleanAttribute = {
   fromAttribute(value: string | null): boolean {
     return value !== null && value.toLowerCase() !== "false";
@@ -109,11 +109,12 @@ export class LoomiPassword extends LoomiElement {
   set value(value: string) {
     this._value = toControlValue(value);
   }
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
-  @property({ type: Boolean, attribute: "no-implicit-submit" }) noImplicitSubmit = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
+    false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property() variant: LoomiPasswordVariant = "default";
@@ -123,14 +124,16 @@ export class LoomiPassword extends LoomiElement {
   @property({ attribute: "prefix-icon" }) prefixIcon = "";
   @property({ type: Boolean, attribute: "transparent-prefix", converter: booleanAttribute })
   transparentPrefix = true;
-  @property({ type: Boolean }) viewable = true;
-  @property({ type: Boolean }) clearable = false;
+  @property({ converter: booleanAttribute }) viewable = true;
+  @property({ converter: booleanAttribute }) clearable = false;
   @property() strength = "";
   @property({ attribute: "strength-color" }) strengthColor = "";
   @property({ attribute: "error-message" }) errorMessage = "";
-  @property({ type: Boolean, attribute: "show-error-inline" }) showErrorInline = false;
-  @property({ type: Boolean, attribute: "show-placeholder-always" }) showPlaceholderAlways = false;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ converter: booleanAttribute, attribute: "show-error-inline" }) showErrorInline =
+    false;
+  @property({ converter: booleanAttribute, attribute: "show-placeholder-always" })
+  showPlaceholderAlways = false;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   /**
    * An error supplied from outside the component (a server-side rejection). Shows the field
    * invalid with this message below it straight away, sets a `customError` validity, and
@@ -418,11 +421,28 @@ export class LoomiPassword extends LoomiElement {
     const tokens = STRENGTH_ORDER.filter((token) => this.strength.includes(token));
     return tokens.map((token) => {
       if (token === "A")
-        return { token, label: "One uppercase letter", met: /[A-Z]/.test(this.value) };
+        return {
+          token,
+          label: loomiT("password.uppercase", {}, this.locale),
+          met: /[A-Z]/.test(this.value),
+        };
       if (token === "a")
-        return { token, label: "One lowercase letter", met: /[a-z]/.test(this.value) };
-      if (token === "1") return { token, label: "One number", met: /[0-9]/.test(this.value) };
-      return { token, label: "One special character", met: /[^A-Za-z0-9]/.test(this.value) };
+        return {
+          token,
+          label: loomiT("password.lowercase", {}, this.locale),
+          met: /[a-z]/.test(this.value),
+        };
+      if (token === "1")
+        return {
+          token,
+          label: loomiT("password.number", {}, this.locale),
+          met: /[0-9]/.test(this.value),
+        };
+      return {
+        token,
+        label: loomiT("password.special", {}, this.locale),
+        met: /[^A-Za-z0-9]/.test(this.value),
+      };
     });
   }
 
@@ -431,7 +451,7 @@ export class LoomiPassword extends LoomiElement {
     if (requirements.length === 0) return nothing;
 
     const style = this.strengthColor ? `--loomi-password-strength-color:${this.strengthColor}` : "";
-    return html`<ul class="loomi-strength" aria-label="Password requirements" style=${style}>
+    return html`<ul class="loomi-strength" aria-label=${loomiT("password.requirements", {}, this.locale)} style=${style}>
       ${requirements.map(
         (requirement) => html`<li class="loomi-strength-item ${requirement.met ? "met" : ""}">
           <span class="loomi-strength-check">${this.renderIcon("check-circle")}</span>

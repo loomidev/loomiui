@@ -7,9 +7,14 @@ row grouping, tree data, export, inline editing, virtual scrolling, pivot
 tables, charts integration, spreadsheet features, and state persistence - is
 an opt-in **module** you attach only when you need it.
 
+**Grid or table?** Use [`<loomi-table>`](../table) to show a list: search, sorting, paging and
+grouping are attributes, with nothing else to load. Use `<loomi-data-grid>` when people work
+in the data: resizable and pinned columns, cell-by-cell keyboard navigation, editing, export,
+or thousands of rows. Both take the same `columns`, so you can switch later.
+
 ## Accessibility
 
-- Roving cell focus: Arrow keys, Home/End, Page Up/Down; Space toggles row selection; Enter fires `loomi-row-action`.
+- Roving cell focus: Arrow keys, Home/End, Page Up/Down; Space toggles row selection; Enter (or a click on the row) fires `loomi-row-action`.
 - Module toolbars expose labelled controls (`aria-label` on filters and actions).
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
@@ -67,10 +72,15 @@ grid.data = [
 ### Core features
 
 - **Rendering** - pass `columns` + `data`; each column supports `formatter`
-  (string) or `cellRenderer` (full lit template) for custom cell content.
+  (string) or `cellRenderer` for [custom cell content](#custom-cells).
 - **Sorting** - set `column.sortable`; click a header to cycle
   asc → desc → none. Listen for `loomi-sort-change`.
-- **Pagination** - `pagination`, `page`, `page-size`, `total-rows` (for
+- **Row links** - set `rowHref` to a function returning each row's URL and the first cell
+  becomes a real `<a href>` (middle-click and new tab work); a click anywhere on the row
+  follows it. Call `preventDefault()` on `loomi-row-action` to route it client-side instead.
+- **Styling cells** - `::part(row)`, `::part(cell)`, `::part(row-link)`; links inside cells use
+  `--loomi-data-grid-link-color` (primary-600 by default).
+- **Pagination** - `pagination`, `page`, `page-size`, `page-size-options` (comma-separated), `total-rows` (for
   `server-side` mode). Listen for `loomi-page-change`.
 - **Selection** - `selectable` renders checkboxes; `selectedKeys` is a
   JavaScript property. Space bar toggles the focused row. Listen for
@@ -86,8 +96,41 @@ grid.data = [
 - **Keyboard navigation** - arrow keys move a roving cell focus, `Home`/`End`
   jump to the row's first/last column, `PageUp`/`PageDown` change page,
   `Enter` fires `loomi-row-action`, `Space` toggles selection.
-- **Custom cell rendering** - `column.cellRenderer(ctx)` returns anything
-  `lit-html` can render (templates, elements, strings).
+- **Custom cell rendering** - see [Custom cells](#custom-cells).
+
+### Custom cells
+
+`column.cellRenderer(ctx)` returns the content of a cell. It can be a DOM element from any
+framework, a string, or a Lit template. A string is shown as text; set `html: true` on the
+column to have it treated as HTML.
+
+```js
+grid.columns = [
+  {
+    key: "status",
+    cellRenderer: ({ value }) => {
+      const tag = document.createElement("loomi-tag");
+      tag.label = value;
+      return tag;
+    },
+  },
+  { key: "score", html: true, cellRenderer: ({ value }) => `<strong>${Number(value)}</strong>` },
+];
+```
+
+> With `html: true` the grid doesn't sanitize the string. Escape any value that came from a
+> user before putting it in.
+
+Or write the cell in plain HTML, as a `<template>` whose slot is `cell-` plus the column key.
+`{value}` is the cell's value and `{other_key}` any other field of the row. Values are inserted
+as text, so they need no escaping.
+
+```html
+<loomi-data-grid>
+  <template slot="cell-status"><loomi-tag label="{value}"></loomi-tag></template>
+  <template slot="cell-name"><a href="/people/{id}">{value}</a></template>
+</loomi-data-grid>
+```
 
 ### Server-side mode
 
@@ -114,6 +157,9 @@ import { exportModule } from "@loomidev/data-grid/modules/export.js";
 
 grid.modules = [filteringModule({ searchPlaceholder: "Search users" }), exportModule({ filename: "users" })];
 ```
+
+If you installed `@loomidev/components` instead, the same modules are at
+`@loomidev/components/data-grid/modules/filtering.js` and so on.
 
 ### Filtering (`modules/filtering.js`)
 
@@ -350,7 +396,7 @@ package root registers every LoomiUI component.
 | `loomi-page-change`       | `{ page, pageSize }`                                      |
 | `loomi-sort-change`       | `{ sort }`                                                |
 | `loomi-selection-change`  | `{ selectedKeys, selectedRows }`                          |
-| `loomi-row-action`        | `{ row, rowKey }`                                         |
+| `loomi-row-action`        | `{ row, rowKey, source, href? }` (cancelable)             |
 | `loomi-column-resize`     | `{ key, width }`                                          |
 | `loomi-cell-edit`         | `{ row, rowKey, columnKey, previousValue, value }`        |
 | `loomi-grid-toggle-row`   | `{ rowKey, row, expanded }` (row grouping / tree data)    |

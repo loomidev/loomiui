@@ -26,6 +26,9 @@ const booleanAttribute = {
  * `<loomi-card>` — shadcn/ui-style card root. Compose with the `loomi-card-*` parts.
  *
  * @slot - Card sections (`loomi-card-header`, `loomi-card-content`, `loomi-card-footer`, …).
+ * @cssprop --loomi-card-radius - Corner radius of the card.
+ * @cssprop --loomi-card-shadow - Box shadow used when `has-shadow` is on.
+ * @cssprop --loomi-card-spacing - Inner padding and the gap between the card's header, body and footer.
  */
 @customElement("loomi-card")
 export class LoomiCard extends LoomiElement {
@@ -43,12 +46,12 @@ export class LoomiCard extends LoomiElement {
   @property() url = "";
   /** Link target for `url`. Defaults to `_blank` for absolute `http(s)` URLs, else the same tab. */
   @property() target = "";
-  @property({ type: Boolean, attribute: "has-hover" }) hasHover = false;
+  @property({ converter: booleanAttribute, attribute: "has-hover" }) hasHover = false;
   @property({ type: Boolean, attribute: "has-shadow", converter: booleanAttribute }) hasShadow =
     true;
   @property({ type: Boolean, attribute: "has-border", converter: booleanAttribute }) hasBorder =
     true;
-  @property({ type: Boolean, reflect: true }) transparent = false;
+  @property({ converter: booleanAttribute, reflect: true }) transparent = false;
 
   /** The effective link target: explicit `target`, else a new tab for absolute URLs. */
   get linkTarget(): string {

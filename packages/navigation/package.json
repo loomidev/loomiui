@@ -38,12 +38,13 @@
     "@loomidev/command-palette": "workspace:^",
     "@loomidev/context-menu": "workspace:^",
     "@loomidev/dropmenu": "workspace:^",
+    "@loomidev/navbar": "workspace:^",
     "@loomidev/pagination": "workspace:^",
-    "@loomidev/tab": "workspace:^",
-    "@loomidev/theme-switcher": "workspace:^",
-    "@loomidev/side-nav": "workspace:^",
+    "@loomidev/profile-menu": "workspace:^",
     "@loomidev/progress-steps": "workspace:^",
-    "@loomidev/profile-menu": "workspace:^"
+    "@loomidev/side-nav": "workspace:^",
+    "@loomidev/tab": "workspace:^",
+    "@loomidev/theme-switcher": "workspace:^"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

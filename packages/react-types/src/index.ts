@@ -38,7 +38,7 @@ interface LoomiAlertAttributes {
 
 interface LoomiArcMeterAttributes {
   "active-marker"?: number;
-  "marker-color"?: LoomiAttributeValue;
+  "marker-color"?: string;
 }
 
 interface LoomiAutocompleteAttributes {
@@ -112,6 +112,7 @@ interface LoomiButtonGroupItemAttributes {
 }
 
 interface LoomiCalendarAttributes {
+  "compact-view"?: LoomiAttributeValue;
   "end-hour"?: number;
   "show-sidebar"?: boolean;
   "show-timezone"?: boolean;
@@ -157,6 +158,7 @@ interface LoomiChartAttributes {
   "show-legend"?: boolean;
   "show-tooltip"?: boolean;
   "show-y-axis"?: boolean;
+  "value-format"?: LoomiAttributeValue;
   "with-gap"?: boolean;
 }
 
@@ -214,8 +216,8 @@ interface LoomiColorpickerAttributes {
 }
 
 interface LoomiCommandPaletteAttributes {
-  "empty-description"?: LoomiAttributeValue;
-  "empty-title"?: LoomiAttributeValue;
+  "empty-description"?: string;
+  "empty-title"?: string;
 }
 
 interface LoomiContactCardAttributes {
@@ -235,7 +237,7 @@ interface LoomiContextMenuItemAttributes {
 
 interface LoomiCountriesAttributes {
   "aria-label"?: string;
-  "empty-placeholder"?: LoomiAttributeValue;
+  "empty-placeholder"?: string;
   "label-position"?: LoomiAttributeValue;
 }
 
@@ -248,10 +250,11 @@ interface LoomiCreditcardAttributes {
 }
 
 interface LoomiDataGridAttributes {
-  "empty-description"?: LoomiAttributeValue;
-  "empty-title"?: LoomiAttributeValue;
+  "empty-description"?: string;
+  "empty-title"?: string;
   "max-height"?: string;
   "page-size"?: number;
+  "page-size-options"?: LoomiAttributeValue;
   "row-key"?: string;
   "server-side"?: boolean;
   "sticky-header"?: boolean;
@@ -295,7 +298,7 @@ interface LoomiDropmenuItemAttributes {
 }
 
 interface LoomiEmojiPickerAttributes {
-  "empty-text"?: LoomiAttributeValue;
+  "empty-text"?: string;
   "selected-value"?: string;
   "show-categories"?: boolean;
   "show-text"?: boolean;
@@ -327,25 +330,25 @@ interface LoomiFilepickerAttributes {
   "has-border"?: boolean;
   "max-file-size"?: string;
   "max-files"?: number;
-  "placeholder-line1"?: LoomiAttributeValue;
-  "placeholder-line2"?: LoomiAttributeValue;
+  "placeholder-line1"?: string;
+  "placeholder-line2"?: string;
   "resize-height"?: number;
   "resize-width"?: number;
   "show-image-preview"?: boolean;
 }
 
 interface LoomiFilterBuilderAttributes {
-  "add-label"?: LoomiAttributeValue;
-  "apply-label"?: LoomiAttributeValue;
-  "empty-label"?: LoomiAttributeValue;
+  "add-label"?: string;
+  "apply-label"?: string;
+  "empty-label"?: string;
   "show-apply"?: boolean;
 }
 
 interface LoomiFloatingPanelAttributes {
   "auto-save-id"?: string;
   "drag-handle"?: boolean;
-  "max-height"?: LoomiAttributeValue;
-  "max-width"?: LoomiAttributeValue;
+  "max-height"?: number;
+  "max-width"?: number;
   "min-height"?: number;
   "min-width"?: number;
   "no-drag"?: boolean;
@@ -392,18 +395,32 @@ interface LoomiListviewItemAttributes {
   "as-flex"?: boolean;
 }
 
+interface LoomiMapAttributes {
+  "geo-object"?: string;
+  "id-key"?: string;
+  "label-key"?: string;
+  "show-legend"?: boolean;
+  "show-tooltip"?: boolean;
+  "tile-url"?: string;
+  "value-format"?: LoomiAttributeValue;
+}
+
 interface LoomiModalAttributes {
   "align-buttons"?: "left" | "center" | "right";
   "backdrop-can-close"?: boolean;
   "blur-size"?: "none" | LoomiSize;
-  "cancel-button-label"?: LoomiAttributeValue;
+  "cancel-button-label"?: string;
   "close-after-action"?: boolean;
   "icon-source"?: LoomiAttributeValue;
-  "ok-button-label"?: LoomiAttributeValue;
+  "ok-button-label"?: string;
   "prevent-scroll"?: boolean;
   "show-action-buttons"?: boolean;
   "show-close-icon"?: boolean;
   "stretch-action-buttons"?: boolean;
+}
+
+interface LoomiNavbarAttributes {
+  "collapse-below"?: string;
 }
 
 interface LoomiNotificationAttributes {
@@ -418,11 +435,12 @@ interface LoomiNumberAttributes {
 }
 
 interface LoomiOtpAttributes {
-  "error-message"?: LoomiAttributeValue;
+  "error-message"?: string;
   "hide-digits"?: boolean;
   "label-position"?: LoomiAttributeValue;
   "no-implicit-submit"?: boolean;
   "show-error-inline"?: boolean;
+  "show-separator"?: boolean;
   "total-digits"?: number;
 }
 
@@ -433,7 +451,7 @@ interface LoomiPaginationAttributes {
   "show-page-number"?: boolean;
   "show-total"?: boolean;
   "show-total-pages"?: boolean;
-  "total-label"?: LoomiAttributeValue;
+  "total-label"?: string;
 }
 
 interface LoomiPasswordAttributes {
@@ -465,9 +483,9 @@ interface LoomiPhotoGalleryAttributes {
   "show-square-toggle"?: boolean;
   "show-zoom-in"?: boolean;
   "show-zoom-out"?: boolean;
-  "slideshow-interval"?: LoomiAttributeValue;
+  "slideshow-interval"?: number;
   "square-thumbnails"?: boolean;
-  "thumb-size"?: LoomiAttributeValue;
+  "thumb-size"?: number;
 }
 
 interface LoomiPhotoGalleryItemAttributes {}
@@ -567,7 +585,7 @@ interface LoomiSelectAttributes {
   "aria-label"?: string;
   "empty-action-label"?: string;
   "empty-action-url"?: string;
-  "empty-placeholder"?: LoomiAttributeValue;
+  "empty-placeholder"?: string;
   "image-key"?: string;
   "label-key"?: string;
   "label-position"?: LoomiAttributeValue;
@@ -582,23 +600,32 @@ interface LoomiSelectAttributes {
 interface LoomiSideNavAttributes {
   "collapse-mode"?: LoomiAttributeValue;
   "icon-size"?: LoomiSize;
+  "label-visible"?: boolean;
+  "mobile-below"?: string;
 }
+
+interface LoomiSideNavGroupAttributes {}
 
 interface LoomiSideNavItemAttributes {}
 
 interface LoomiSkeletonAttributes {}
 
 interface LoomiSliderAttributes {
+  "accessible-label"?: string;
   "handle-variant"?: "default" | "square" | "line";
   "handle-width"?: string;
+  "max-label"?: string;
   "selected-end"?: number;
   "show-tooltip"?: boolean;
   "show-values"?: boolean;
   "track-radius"?: string;
+  "value-prefix"?: string;
+  "value-suffix"?: string;
   "value-target"?: string;
 }
 
 interface LoomiSortableAttributes {
+  "animation-duration"?: number;
   "handle-icon"?: string;
   "has-handle"?: boolean;
   "multi-drag"?: boolean;
@@ -638,11 +665,13 @@ interface LoomiTabAttributes {
 
 interface LoomiTableAttributes {
   "action-icons"?: LoomiAttributeValue;
-  "actions-title"?: LoomiAttributeValue;
+  "actions-title"?: string;
   "aria-label"?: string;
   "button-label"?: string;
   "column-aliases"?: LoomiAttributeValue;
   "default-page"?: number;
+  "divider-style"?: "regular" | "thin";
+  "empty-action"?: string;
   "exclude-columns"?: string;
   "group-by"?: string;
   "has-border"?: boolean;
@@ -651,12 +680,12 @@ interface LoomiTableAttributes {
   "id-key"?: string;
   "include-columns"?: string;
   "message-as-empty-state"?: boolean;
-  "no-data-message"?: LoomiAttributeValue;
+  "no-data-message"?: string;
   "page-size"?: number;
   "pagination-style"?: string;
   "row-template"?: string;
   "search-container"?: string;
-  "search-placeholder"?: LoomiAttributeValue;
+  "search-placeholder"?: string;
   "selected-value"?: string;
   "show-image"?: boolean;
   "show-page-number"?: boolean;
@@ -664,7 +693,7 @@ interface LoomiTableAttributes {
   "show-total"?: boolean;
   "show-total-pages"?: boolean;
   "sortable-columns"?: string;
-  "total-label"?: LoomiAttributeValue;
+  "total-label"?: string;
 }
 
 interface LoomiTabsAttributes {
@@ -672,8 +701,8 @@ interface LoomiTabsAttributes {
 }
 
 interface LoomiTagAttributes {
-  "can-close"?: boolean;
-  "icon-position"?: "prefix" | "suffix";
+  "icon-position"?: "left" | "right";
+  "show-close-icon"?: boolean;
 }
 
 interface LoomiTagInputAttributes {
@@ -713,13 +742,13 @@ interface LoomiTextareaAttributes {
 
 interface LoomiThemeSwitcherAttributes {
   "dark-icon"?: string;
-  "dark-text"?: LoomiAttributeValue;
+  "dark-text"?: string;
   "icon-right"?: boolean;
   "light-icon"?: string;
-  "light-text"?: LoomiAttributeValue;
+  "light-text"?: string;
   "show-labels"?: boolean;
   "system-icon"?: string;
-  "system-text"?: LoomiAttributeValue;
+  "system-text"?: string;
 }
 
 interface LoomiTimelineAttributes {}
@@ -727,6 +756,7 @@ interface LoomiTimelineAttributes {}
 interface LoomiTimelineItemAttributes {}
 
 interface LoomiTimepickerAttributes {
+  "hour-format"?: "12" | "24";
   "label-position"?: LoomiAttributeValue;
   "selected-value"?: string;
   "show-focus-ring"?: boolean;
@@ -742,7 +772,7 @@ interface LoomiTimerAttributes {
 
 interface LoomiTimezonepickerAttributes {
   "aria-label"?: string;
-  "empty-placeholder"?: LoomiAttributeValue;
+  "empty-placeholder"?: string;
   "label-position"?: LoomiAttributeValue;
 }
 
@@ -964,7 +994,9 @@ declare module "react" {
         HTMLElementTagNameMap["loomi-listview-item"],
         LoomiListviewItemAttributes
       >;
+      "loomi-map": LoomiReactProps<HTMLElementTagNameMap["loomi-map"], LoomiMapAttributes>;
       "loomi-modal": LoomiReactProps<HTMLElementTagNameMap["loomi-modal"], LoomiModalAttributes>;
+      "loomi-navbar": LoomiReactProps<HTMLElementTagNameMap["loomi-navbar"], LoomiNavbarAttributes>;
       "loomi-notification": LoomiReactProps<
         HTMLElementTagNameMap["loomi-notification"],
         LoomiNotificationAttributes
@@ -1042,6 +1074,10 @@ declare module "react" {
       "loomi-side-nav": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav"],
         LoomiSideNavAttributes
+      >;
+      "loomi-side-nav-group": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-side-nav-group"],
+        LoomiSideNavGroupAttributes
       >;
       "loomi-side-nav-item": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav-item"],
@@ -1321,7 +1357,9 @@ declare global {
         HTMLElementTagNameMap["loomi-listview-item"],
         LoomiListviewItemAttributes
       >;
+      "loomi-map": LoomiReactProps<HTMLElementTagNameMap["loomi-map"], LoomiMapAttributes>;
       "loomi-modal": LoomiReactProps<HTMLElementTagNameMap["loomi-modal"], LoomiModalAttributes>;
+      "loomi-navbar": LoomiReactProps<HTMLElementTagNameMap["loomi-navbar"], LoomiNavbarAttributes>;
       "loomi-notification": LoomiReactProps<
         HTMLElementTagNameMap["loomi-notification"],
         LoomiNotificationAttributes
@@ -1399,6 +1437,10 @@ declare global {
       "loomi-side-nav": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav"],
         LoomiSideNavAttributes
+      >;
+      "loomi-side-nav-group": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-side-nav-group"],
+        LoomiSideNavGroupAttributes
       >;
       "loomi-side-nav-item": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav-item"],

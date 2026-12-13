@@ -95,7 +95,7 @@ describe("form reset integration", () => {
       </loomi-select>
       <loomi-emoji-picker name="emoji" selected-value="😀" emojis="😀 😎"></loomi-emoji-picker>
       <loomi-datepicker name="date" selected-value="2026-08-12"></loomi-datepicker>
-      <loomi-timepicker name="time" format="24" selected-value="14:30"></loomi-timepicker>
+      <loomi-timepicker name="time" hour-format="24" selected-value="14:30"></loomi-timepicker>
       <loomi-timezonepicker name="timezone" selection="America/Toronto"></loomi-timezonepicker>
       <loomi-countries name="country" selection="CA"></loomi-countries>
       <loomi-colorpicker name="color" selected-value="#336699"></loomi-colorpicker>
