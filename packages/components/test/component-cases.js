@@ -108,7 +108,15 @@ export const CASES = [
     "loomi-listview-item",
     "<loomi-listview><loomi-listview-item>Row one</loomi-listview-item></loomi-listview>",
   ],
+  [
+    "loomi-map",
+    '<loomi-map selectable zoomable features=\'{"type":"Feature","id":"a","properties":{"name":"Plot A"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,0]]]}}\'></loomi-map>',
+  ],
   ["loomi-modal", null],
+  [
+    "loomi-navbar",
+    '<loomi-navbar><a slot="brand" href="/">Acme</a><a href="/docs">Docs</a></loomi-navbar>',
+  ],
   ["loomi-notification", null],
   ["loomi-number", '<loomi-number label="Quantity"></loomi-number>'],
   ["loomi-otp", null],
@@ -139,6 +147,10 @@ export const CASES = [
   ["loomi-scroller", null],
   ["loomi-select", null],
   ["loomi-side-nav", null],
+  [
+    "loomi-side-nav-group",
+    '<loomi-side-nav label="Main"><loomi-side-nav-group label="Work"><loomi-side-nav-item label="Orders"></loomi-side-nav-item></loomi-side-nav-group></loomi-side-nav>',
+  ],
   [
     "loomi-side-nav-item",
     '<loomi-side-nav label="Main"><loomi-side-nav-item label="Dashboard"></loomi-side-nav-item></loomi-side-nav>',

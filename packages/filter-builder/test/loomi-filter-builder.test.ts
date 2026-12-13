@@ -92,4 +92,70 @@ describe("loomi-filter-builder", () => {
         .empty;
     }
   });
+
+  describe("ranges and lists", () => {
+    const REGION = {
+      key: "region",
+      label: "Region",
+      type: "select" as const,
+      options: ["a", "b", "c"].map((value) => ({ value, label: value.toUpperCase() })),
+    };
+    const AGE = {
+      key: "age",
+      label: "Age",
+      type: "number" as const,
+      min: 18,
+      max: 99,
+      single: true,
+    };
+    const withRules = async (rules: LoomiFilterBuilder["rules"]) => {
+      const el = await fixture<LoomiFilterBuilder>(
+        html`<loomi-filter-builder .fields=${[AGE, REGION]} .rules=${rules}></loomi-filter-builder>`,
+      );
+      await el.updateComplete;
+      return el;
+    };
+    const selects = (el: LoomiFilterBuilder) => [
+      ...el.shadowRoot!.querySelectorAll<HTMLSelectElement>(".rule select, select"),
+    ];
+
+    it("shows each rule's own field and operator", async () => {
+      const el = await withRules([{ id: "1", field: "region", operator: "notEquals", value: "b" }]);
+      expect(selects(el).map((s) => s.value)).to.deep.equal(["region", "notEquals", "b"]);
+    });
+
+    it("gives a between rule a [min, max] value", async () => {
+      const el = await withRules([{ id: "1", field: "age", operator: "between", value: [20, 30] }]);
+      const [from, to] = el.shadowRoot!.querySelectorAll<HTMLInputElement>(".range input");
+      expect([from.value, to.value, from.min, to.max]).to.deep.equal(["20", "30", "18", "99"]);
+      from.value = "25";
+      from.dispatchEvent(new Event("input", { bubbles: true }));
+      expect(el.rules[0].value).to.deep.equal([25, 30]);
+      to.value = "";
+      to.dispatchEvent(new Event("input", { bubbles: true }));
+      expect(el.rules[0].value).to.deep.equal([25, ""]);
+      await expect(el).to.be.accessible();
+    });
+
+    it("collects every chosen option for in", async () => {
+      const el = await withRules([{ id: "1", field: "region", operator: "in", value: ["a"] }]);
+      const select = el.shadowRoot!.querySelector("loomi-select")!;
+      await select.updateComplete;
+      expect(select.values).to.deep.equal(["a"]);
+      select.shadowRoot!.querySelector<HTMLElement>('[role="combobox"], button')!.click();
+      await select.updateComplete;
+      const options = [...select.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
+      options.find((option) => option.textContent!.includes("C"))!.click();
+      expect(el.rules[0].value).to.deep.equal(["a", "c"]);
+    });
+
+    it("offers a single field once", async () => {
+      const el = await withRules([
+        { id: "1", field: "age", operator: "gt", value: 20 },
+        { id: "2", field: "region", operator: "equals", value: "a" },
+      ]);
+      const second = selects(el).filter((s) => s.value === "region")[0];
+      expect([...second.options].map((o) => o.disabled)).to.deep.equal([true, false]);
+    });
+  });
 });

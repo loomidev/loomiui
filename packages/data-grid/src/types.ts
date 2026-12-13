@@ -90,8 +90,17 @@ export interface DataGridColumn<TRecord extends DataGridRecord = DataGridRecord>
   /** Used by the row-grouping / pivot modules when summarizing this column. */
   aggregate?: DataGridAggregate;
   formatter?: (value: TRecord[keyof TRecord], row: TRecord) => string;
-  /** Full control over a cell's rendered content (return a lit template, string, or nothing). */
+  /**
+   * Full control over a cell's rendered content. Return a DOM `Node` (an element or
+   * fragment built with any framework), a string, a Lit template, or nothing. Strings are
+   * shown as text unless `html` is set.
+   */
   cellRenderer?: (ctx: DataGridCellContext<TRecord>) => unknown;
+  /**
+   * Treat the string `cellRenderer` returns as HTML. The grid doesn't sanitize it: escape
+   * any value that came from a user before putting it in the string.
+   */
+  html?: boolean;
 }
 
 export interface DataGridSort {

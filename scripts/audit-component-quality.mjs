@@ -16,6 +16,7 @@ const skip = new Set([
   // audited below, so the per-component README contract does not apply to them.
   "react",
   "react-types",
+  "ssr",
 ]);
 
 const requiredSections = ["## Accessibility", "## Responsive behavior", "## Dark mode"];

@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { loomiT } from "@loomidev/core";
 import { defineGridModule, type GridModule } from "../grid-module.js";
 import { formatCellValue } from "../grid-utils.js";
 import type { DataGridColumn, DataGridRecord } from "../types.js";
@@ -109,8 +110,8 @@ export function filteringModule<TRecord extends DataGridRecord = DataGridRecord>
       return html`
         <input
           type="search"
-          aria-label="Search rows"
-          placeholder=${options.searchPlaceholder ?? "Search rows"}
+          aria-label=${loomiT("dataGrid.searchRows")}
+          placeholder=${options.searchPlaceholder ?? loomiT("dataGrid.searchRows")}
           .value=${globalSearch}
           @input=${(event: Event) => {
             globalSearch = (event.target as HTMLInputElement).value;
@@ -128,8 +129,8 @@ export function filteringModule<TRecord extends DataGridRecord = DataGridRecord>
         <input
           type="text"
           class="column-filter"
-          aria-label=${`Filter ${column.label}`}
-          placeholder="Filter…"
+          aria-label=${loomiT("dataGrid.filterColumn", { column: column.label })}
+          placeholder=${loomiT("dataGrid.filterPlaceholder")}
           .value=${columnFilters.get(column.key)?.value ?? ""}
           @click=${(event: Event) => event.stopPropagation()}
           @input=${(event: Event) => {

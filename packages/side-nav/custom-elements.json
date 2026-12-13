@@ -17,6 +17,14 @@
         },
         {
           "kind": "js",
+          "name": "LoomiSideNavGroup",
+          "declaration": {
+            "name": "LoomiSideNavGroup",
+            "module": "./loomi-side-nav.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "LoomiSideNavItem",
           "declaration": {
             "name": "LoomiSideNavItem",
@@ -38,6 +46,22 @@
             "name": "LoomiSideNavCollapseMode",
             "module": "./loomi-side-nav.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiSideNavEventMap",
+          "declaration": {
+            "name": "LoomiSideNavEventMap",
+            "module": "./loomi-side-nav.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiSideNavMobile",
+          "declaration": {
+            "name": "LoomiSideNavMobile",
+            "module": "./loomi-side-nav.js"
+          }
         }
       ]
     },
@@ -49,10 +73,20 @@
           "kind": "class",
           "description": "`<loomi-side-nav-item>` — one link or button in a `<loomi-side-nav>`.",
           "name": "LoomiSideNavItem",
+          "cssParts": [
+            {
+              "description": "The badge pill drawn for the `badge` attribute.",
+              "name": "badge"
+            }
+          ],
           "slots": [
             {
               "description": "Item label. Falls back to the `label` attribute.",
               "name": ""
+            },
+            {
+              "description": "A count or tag at the end of the item. Falls back to the `badge` attribute.",
+              "name": "badge"
             }
           ],
           "members": [
@@ -82,6 +116,16 @@
               },
               "default": "\"\"",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "badge",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Short count or tag shown at the end of the item, e.g. `12` or `New`.",
+              "attribute": "badge"
             },
             {
               "kind": "field",
@@ -140,6 +184,15 @@
               "fieldName": "label"
             },
             {
+              "name": "badge",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Short count or tag shown at the end of the item, e.g. `12` or `New`.",
+              "fieldName": "badge"
+            },
+            {
               "name": "active",
               "type": {
                 "text": "boolean"
@@ -165,9 +218,82 @@
         },
         {
           "kind": "class",
+          "description": "`<loomi-side-nav-group>` — a labelled section of a `<loomi-side-nav>`.",
+          "name": "LoomiSideNavGroup",
+          "cssParts": [
+            {
+              "description": "The section heading.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`<loomi-side-nav-item>` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by the parent `<loomi-side-nav>` while it shows icons only.",
+              "attribute": "compact",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "onSlotChange",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "compact",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by the parent `<loomi-side-nav>` while it shows icons only.",
+              "fieldName": "compact"
+            }
+          ],
+          "superclass": {
+            "name": "LoomiElement",
+            "package": "@loomidev/core"
+          },
+          "tagName": "loomi-side-nav-group",
+          "customElement": true
+        },
+        {
+          "kind": "class",
           "description": "`<loomi-side-nav>` — vertical navigation for app sidebars.",
           "name": "LoomiSideNav",
           "cssProperties": [
+            {
+              "description": "Width of the mobile drawer.",
+              "name": "--loomi-nav-drawer-width"
+            },
             {
               "description": "Width of the collapsed (icon-only) sidebar.",
               "name": "--loomi-side-nav-icon-width"
@@ -181,10 +307,36 @@
               "name": "--loomi-side-nav-width"
             }
           ],
+          "cssParts": [
+            {
+              "description": "The sidebar surface.",
+              "name": "panel"
+            },
+            {
+              "description": "The row holding the brand or label and the collapse control.",
+              "name": "header"
+            },
+            {
+              "description": "The area around the footer slot.",
+              "name": "footer"
+            },
+            {
+              "description": "The menu button shown on small screens with `mobile=\"drawer\"`.",
+              "name": "open-button"
+            }
+          ],
           "slots": [
             {
-              "description": "`<loomi-side-nav-item>` elements.",
+              "description": "`<loomi-side-nav-item>` and `<loomi-side-nav-group>` elements.",
               "name": ""
+            },
+            {
+              "description": "Logo or brand, in place of the visible label. Hidden in the icon rail.",
+              "name": "header"
+            },
+            {
+              "description": "Pinned below the items, e.g. a plan or account summary.",
+              "name": "footer"
             }
           ],
           "members": [
@@ -222,7 +374,47 @@
                 "text": "string"
               },
               "default": "\"Navigation\"",
+              "description": "Names the navigation for assistive technology, and heads it unless `label-visible=\"false\"`.",
               "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "labelVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether `label` is also shown as a heading.",
+              "attribute": "label-visible"
+            },
+            {
+              "kind": "field",
+              "name": "mobile",
+              "type": {
+                "text": "LoomiSideNavMobile"
+              },
+              "default": "\"\"",
+              "description": "`drawer` swaps the sidebar for a menu button and an off-canvas drawer on small screens.",
+              "attribute": "mobile"
+            },
+            {
+              "kind": "field",
+              "name": "mobileBelow",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"768px\"",
+              "description": "Screen width below which `mobile` applies, e.g. `768px` or `48rem`.",
+              "attribute": "mobile-below"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "locale"
             },
             {
               "kind": "field",
@@ -254,6 +446,42 @@
               "description": "Item icon size: `small` | `regular` | `medium` | `big`.",
               "attribute": "icon-size",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hasHeader",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "drawer",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new LoomiNavDrawer(this, () => this.mobile === \"drawer\" ? belowBreakpoint(this.mobileBelow) : \"\", )"
+            },
+            {
+              "kind": "method",
+              "name": "openDrawer",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the drawer of a `mobile=\"drawer\"` side-nav. Does nothing on wider screens."
+            },
+            {
+              "kind": "method",
+              "name": "closeDrawer",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Closes the mobile drawer."
             },
             {
               "kind": "method",
@@ -302,18 +530,65 @@
             },
             {
               "kind": "field",
-              "name": "syncItemState",
-              "privacy": "private"
+              "name": "syncItems",
+              "description": "Passes the rail state and icon size on to the items. Runs by itself when items change."
             },
             {
               "kind": "method",
-              "name": "renderToggleIcon",
+              "name": "renderIcon",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "TemplateResult"
                 }
-              }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "onHeaderSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderPanel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "inDrawer",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "The mobile drawer opened.",
+              "name": "loomi-open"
+            },
+            {
+              "description": "The mobile drawer is closing.",
+              "name": "loomi-close"
             }
           ],
           "attributes": [
@@ -339,7 +614,43 @@
                 "text": "string"
               },
               "default": "\"Navigation\"",
+              "description": "Names the navigation for assistive technology, and heads it unless `label-visible=\"false\"`.",
               "fieldName": "label"
+            },
+            {
+              "name": "label-visible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether `label` is also shown as a heading.",
+              "fieldName": "labelVisible"
+            },
+            {
+              "name": "mobile",
+              "type": {
+                "text": "LoomiSideNavMobile"
+              },
+              "default": "\"\"",
+              "description": "`drawer` swaps the sidebar for a menu button and an off-canvas drawer on small screens.",
+              "fieldName": "mobile"
+            },
+            {
+              "name": "mobile-below",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"768px\"",
+              "description": "Screen width below which `mobile` applies, e.g. `768px` or `48rem`.",
+              "fieldName": "mobileBelow"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "locale"
             },
             {
               "name": "collapsible",
@@ -389,6 +700,22 @@
           "name": "loomi-side-nav-item",
           "declaration": {
             "name": "LoomiSideNavItem",
+            "module": "src/loomi-side-nav.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiSideNavGroup",
+          "declaration": {
+            "name": "LoomiSideNavGroup",
+            "module": "src/loomi-side-nav.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "loomi-side-nav-group",
+          "declaration": {
+            "name": "LoomiSideNavGroup",
             "module": "src/loomi-side-nav.ts"
           }
         },

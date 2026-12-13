@@ -1,6 +1,15 @@
 # @loomidev/progress
 
-`<loomi-progress-bar>`, `<loomi-progress-circle>`, `<loomi-progress-arc>`, and `<loomi-progress-steps>` - horizontal, circular, arc, and stepped progress indicators.
+Horizontal, circular, arc, and stepped progress indicators.
+
+This package has several tags, and none of them is `<loomi-progress>`:
+
+| Tag                                               | Shows                             |
+| ------------------------------------------------- | --------------------------------- |
+| `<loomi-progress-bar>`                            | A horizontal bar.                 |
+| `<loomi-progress-circle>`                         | A ring.                           |
+| `<loomi-progress-arc>`                            | A half-circle gauge.              |
+| `<loomi-progress-steps>`, `<loomi-progress-step>` | Numbered steps through a process. |
 
 ```bash
 npm install @loomidev/progress lit

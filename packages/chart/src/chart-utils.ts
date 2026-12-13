@@ -3,6 +3,7 @@ import type {
   CartesianLayout,
   ChartColorContext,
   ChartHoverTarget,
+  ChartLayoutOptions,
   LoomiChartPoint,
   LoomiChartType,
 } from "./types.js";
@@ -225,7 +226,7 @@ export function tooltipAnchor(
   type: LoomiChartType,
   data: LoomiChartPoint[],
   index: number,
-  opts: { showYAxis: boolean; vertical: boolean },
+  opts: ChartLayoutOptions,
 ): [number, number] {
   const layout = cartesianLayout(data, opts);
   const { height: H, padLeft, padTop, padBottom, bandWidth, max, points } = layout;
@@ -288,10 +289,10 @@ export function roundedTopRectBorderPath(
 
 export function cartesianLayout(
   data: LoomiChartPoint[],
-  opts: { showYAxis: boolean; vertical: boolean },
+  opts: ChartLayoutOptions,
 ): CartesianLayout {
   const { width: W, height: H, pad } = CARTESIAN;
-  const padLeft = opts.showYAxis ? 34 : pad;
+  const padLeft = opts.showYAxis ? Math.max(34, opts.axisLabelWidth ?? 0) : pad;
   const padRight = pad;
   const padTop = pad;
   const padBottom = pad;
@@ -411,7 +412,7 @@ function bandTarget(
 export function hoverTargets(
   type: LoomiChartType,
   data: LoomiChartPoint[],
-  opts: { showYAxis: boolean; vertical: boolean; donutRadius: number },
+  opts: ChartLayoutOptions & { donutRadius: number },
 ): ChartHoverTarget[] {
   if (type === "bar") {
     const layout = cartesianLayout(data, opts);
@@ -481,7 +482,7 @@ export function hoverTargets(
 export function nearestIndex(
   type: LoomiChartType,
   data: LoomiChartPoint[],
-  opts: { showYAxis: boolean; vertical: boolean },
+  opts: ChartLayoutOptions,
   ratio: number,
 ): number {
   if (!data.length) return -1;
@@ -543,12 +544,6 @@ export function nearestIndex(
   }
 
   return -1;
-}
-
-export function formatValue(value: number): string {
-  return Number.isInteger(value)
-    ? String(value)
-    : value.toLocaleString(undefined, { maximumFractionDigits: 1 });
 }
 
 export function pieTotal(data: LoomiChartPoint[]): number {

@@ -369,7 +369,7 @@ export class LoomiCalendar extends LoomiElement {
           <div class="main">
             ${this.renderToolbar()}
             <div class="body">
-              ${this.loading ? html`<div class="loading-overlay">Loading calendar…</div>` : nothing}
+              ${this.loading ? html`<div class="loading-overlay">${this.t("calendar.loading")}</div>` : nothing}
               ${this.view === "month" ? this.renderMonthView() : nothing}
               ${this.view === "agenda" ? this.renderAgendaView() : nothing}
               ${this.view === "resource" ? this.renderResourceView() : nothing}
@@ -390,13 +390,13 @@ export class LoomiCalendar extends LoomiElement {
     const nextEvent = getNextUpcomingEvent(this.events, new Date());
 
     return html`
-      <aside class="sidebar" aria-label="Calendar sidebar">
+      <aside class="sidebar" aria-label=${this.t("calendar.sidebar")}>
         <div class="sidebar-section">
           ${this.renderMiniCalendar(miniDate)}
         </div>
         <div class="sidebar-section sidebar-events">
-          <div class="sidebar-heading">Upcoming</div>
-          ${nextEvent ? this.renderUpcomingDetail(nextEvent) : html`<div class="sidebar-empty">No upcoming events</div>`}
+          <div class="sidebar-heading">${this.t("calendar.upcoming")}</div>
+          ${nextEvent ? this.renderUpcomingDetail(nextEvent) : html`<div class="sidebar-empty">${this.t("calendar.noUpcoming")}</div>`}
         </div>
       </aside>
     `;
@@ -418,26 +418,26 @@ export class LoomiCalendar extends LoomiElement {
 
     return html`
       <article class="upcoming-detail">
-        <header class="upcoming-header">
+        <div class="upcoming-header">
           <h3 class="upcoming-title">${event.title}</h3>
           ${
             this.editable
               ? html`
             <div class="upcoming-actions">
-              <button class="icon-btn" type="button" aria-label="Duplicate event" title="Duplicate" @click=${() => this.handleDuplicateEvent(event)}>
+              <button class="icon-btn" type="button" aria-label=${this.t("calendar.duplicateEvent")} title=${this.t("calendar.duplicate")} @click=${() => this.handleDuplicateEvent(event)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ICON_COPY}</svg>
               </button>
-              <button class="icon-btn" type="button" aria-label="Delete event" title="Delete" @click=${() => this.handleDeleteEvent(event)}>
+              <button class="icon-btn" type="button" aria-label=${this.t("calendar.deleteEvent")} title=${this.t("common.delete")} @click=${() => this.handleDeleteEvent(event)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ICON_TRASH}</svg>
               </button>
-              <button class="icon-btn" type="button" aria-label="Edit event" title="Edit" @click=${(clickEvent: Event) => this.handleEventClick(clickEvent, event)}>
+              <button class="icon-btn" type="button" aria-label=${this.t("calendar.editEvent")} title=${this.t("common.edit")} @click=${(clickEvent: Event) => this.handleEventClick(clickEvent, event)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ICON_EDIT}</svg>
               </button>
             </div>
           `
               : nothing
           }
-        </header>
+        </div>
 
         <div class="upcoming-meta">
           <div class="upcoming-meta-row">
@@ -488,7 +488,7 @@ export class LoomiCalendar extends LoomiElement {
               ${
                 this.editable
                   ? html`
-                <button class="guest-add" type="button" aria-label="Add guest" title="Add guest">
+                <button class="guest-add" type="button" aria-label=${this.t("calendar.addGuest")} title=${this.t("calendar.addGuest")}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${PLUS}</svg>
                 </button>
               `
@@ -496,9 +496,9 @@ export class LoomiCalendar extends LoomiElement {
               }
             </div>
             <p class="guest-summary">
-              <strong>${summary.total} guest${summary.total === 1 ? "" : "s"}</strong>
-              ${summary.yes ? html` | ${summary.yes} yes` : nothing}
-              ${summary.awaiting ? html` | ${summary.awaiting} awaiting` : nothing}
+              <strong>${this.t(summary.total === 1 ? "calendar.guestCountOne" : "calendar.guestCount", { count: summary.total })}</strong>
+              ${summary.yes ? html` | ${this.t("calendar.guestsYes", { count: summary.yes })}` : nothing}
+              ${summary.awaiting ? html` | ${this.t("calendar.guestsAwaiting", { count: summary.awaiting })}` : nothing}
             </p>
           </section>
         `
@@ -509,7 +509,7 @@ export class LoomiCalendar extends LoomiElement {
           event.description
             ? html`
           <section class="upcoming-about">
-            <h4 class="upcoming-about-title">About this event</h4>
+            <h4 class="upcoming-about-title">${this.t("calendar.aboutEvent")}</h4>
             <div class="upcoming-description">${this.renderEventDescription(event.description)}</div>
           </section>
         `
@@ -524,7 +524,7 @@ export class LoomiCalendar extends LoomiElement {
     return lines.map((line) => {
       const meetingMatch = line.match(/^Meeting ID:\s*(.+)$/i);
       if (meetingMatch) {
-        return html`<p class="upcoming-meeting-id">Meeting ID: ${meetingMatch[1]}</p>`;
+        return html`<p class="upcoming-meeting-id">${this.t("calendar.meetingId", { id: meetingMatch[1] })}</p>`;
       }
 
       const urlMatch = line.match(/(https?:\/\/[^\s]+)/);
@@ -546,13 +546,13 @@ export class LoomiCalendar extends LoomiElement {
     return html`
       <div class="mini-calendar">
         <div class="mini-calendar-header">
-          <button class="icon-btn" type="button" aria-label="Previous month" @click=${() => this.shiftMiniCalendar(-1)}>
+          <button class="icon-btn" type="button" aria-label=${this.t("datepicker.previousMonth")} @click=${() => this.shiftMiniCalendar(-1)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${PREV}</svg>
           </button>
           <button class="mini-calendar-title" type="button" @click=${() => this.updateDate(cloneDate(miniDate))}>
             ${loomiMonthName(this.resolvedLocale, miniDate.getMonth(), "short")} ${miniDate.getFullYear()}
           </button>
-          <button class="icon-btn" type="button" aria-label="Next month" @click=${() => this.shiftMiniCalendar(1)}>
+          <button class="icon-btn" type="button" aria-label=${this.t("datepicker.nextMonth")} @click=${() => this.shiftMiniCalendar(1)}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${NEXT}</svg>
           </button>
         </div>
@@ -592,7 +592,7 @@ export class LoomiCalendar extends LoomiElement {
       <loomi-modal
         class="calendar-modal"
         name=${this.createModalName}
-        title=${draft.eventId ? "Edit event" : this.t("calendar.form.newEvent")}
+        title=${this.t(draft.eventId ? "calendar.editEvent" : "calendar.form.newEvent")}
         ok-button-label=${this.t("calendar.form.save")}
         .locale=${this.locale}
         size="regular"
@@ -639,7 +639,7 @@ export class LoomiCalendar extends LoomiElement {
                 name="startTime"
                 .locale=${this.locale}
                 label=${this.t("calendar.form.startTime")}
-                format=${timeFormat}
+                hour-format=${timeFormat}
                 selected-value=${draft.startTime}
                 required
                 @change=${this.handleDraftTimeChange("startTime")}
@@ -666,7 +666,7 @@ export class LoomiCalendar extends LoomiElement {
                 name="endTime"
                 .locale=${this.locale}
                 label=${this.t("calendar.form.endTime")}
-                format=${timeFormat}
+                hour-format=${timeFormat}
                 selected-value=${draft.endTime}
                 required
                 @change=${this.handleDraftTimeChange("endTime")}
@@ -750,7 +750,7 @@ export class LoomiCalendar extends LoomiElement {
       <loomi-modal
         class="calendar-modal"
         name="loomi-calendar-reminder"
-        title=${draft.reminderId ? "Edit reminder" : "New reminder"}
+        title=${this.t(draft.reminderId ? "calendar.editReminder" : "calendar.newReminder")}
         ok-button-label=${this.t("calendar.form.save")}
         .locale=${this.locale}
         size="regular"
@@ -765,7 +765,7 @@ export class LoomiCalendar extends LoomiElement {
           <loomi-input
             name="reminderTitle"
             .locale=${this.locale}
-            label="Title"
+            label=${this.t("calendar.form.title")}
             .value=${draft.title}
             required
             @input=${this.handleReminderDraftInput("title")}
@@ -775,7 +775,7 @@ export class LoomiCalendar extends LoomiElement {
             <loomi-datepicker
               name="dueDate"
               .locale=${this.locale}
-              label="Due date"
+              label=${this.t("calendar.form.dueDate")}
               week-starts=${this.weekStarts}
               selected-value=${draft.dueDate}
               required
@@ -784,8 +784,8 @@ export class LoomiCalendar extends LoomiElement {
             <loomi-timepicker
               name="dueTime"
               .locale=${this.locale}
-              label="Due time"
-              format=${this.getTimepickerFormat()}
+              label=${this.t("calendar.form.dueTime")}
+              hour-format=${this.getTimepickerFormat()}
               selected-value=${draft.dueTime}
               required
               @change=${this.handleReminderDraftTimeChange}
@@ -803,7 +803,7 @@ export class LoomiCalendar extends LoomiElement {
 
           <loomi-toggle
             name="done"
-            label="Done"
+            label=${this.t("calendar.form.done")}
             label-position="right"
             ?checked=${draft.done}
             @change=${this.handleReminderDoneToggle}
@@ -828,16 +828,15 @@ export class LoomiCalendar extends LoomiElement {
       return nothing;
     }
     const name = target.kind === "event" ? target.event.title : target.reminder.title;
-    const label = target.kind === "event" ? "event" : "reminder";
 
     return html`
       <loomi-modal
         class="calendar-modal"
         name=${this.deleteModalName}
-        title=${`Delete ${label}?`}
+        title=${this.t(target.kind === "event" ? "calendar.deleteEventTitle" : "calendar.deleteReminderTitle")}
         type="error"
-        ok-button-label="Delete"
-        cancel-button-label="Cancel"
+        ok-button-label=${this.t("common.delete")}
+        cancel-button-label=${this.t("common.cancel")}
         .locale=${this.locale}
         size="small"
         ?open=${true}
@@ -847,7 +846,7 @@ export class LoomiCalendar extends LoomiElement {
         @loomi-cancel=${this.handleDeleteEventCancel}
         @loomi-close=${this.handleDeleteEventCancel}
       >
-        <p class="delete-copy">Delete <strong>${name}</strong>?</p>
+        <p class="delete-copy">${this.t("calendar.deleteConfirm", { name })}</p>
       </loomi-modal>
     `;
   }
@@ -859,8 +858,8 @@ export class LoomiCalendar extends LoomiElement {
         label=${loomiT("calendar.eventActions", {}, this.locale)}
         ?disabled=${!this._contextTarget}
       >
-        <loomi-context-menu-item icon="pencil-square" @click=${this.handleContextEdit}>Edit</loomi-context-menu-item>
-        <loomi-context-menu-item icon="trash" @click=${this.handleContextDelete}>Delete</loomi-context-menu-item>
+        <loomi-context-menu-item icon="pencil-square" @click=${this.handleContextEdit}>${this.t("common.edit")}</loomi-context-menu-item>
+        <loomi-context-menu-item icon="trash" @click=${this.handleContextDelete}>${this.t("common.delete")}</loomi-context-menu-item>
       </loomi-context-menu>
     `;
   }
@@ -915,11 +914,11 @@ export class LoomiCalendar extends LoomiElement {
             this.editable
               ? html`
             <loomi-dropmenu class="toolbar-add-menu" placement="right">
-              <button class="toolbar-btn icon-only" slot="trigger" type="button" aria-label="Add">
+              <button class="toolbar-btn icon-only" slot="trigger" type="button" aria-label=${this.t("calendar.add")}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${PLUS}</svg>
               </button>
-              <loomi-dropmenu-item icon="calendar" @click=${() => this.openCreateEventModal()}>Event</loomi-dropmenu-item>
-              <loomi-dropmenu-item icon="bell" @click=${() => this.openCreateReminderModal()}>Reminder</loomi-dropmenu-item>
+              <loomi-dropmenu-item icon="calendar" @click=${() => this.openCreateEventModal()}>${this.t("calendar.event")}</loomi-dropmenu-item>
+              <loomi-dropmenu-item icon="bell" @click=${() => this.openCreateReminderModal()}>${this.t("calendar.form.reminder")}</loomi-dropmenu-item>
             </loomi-dropmenu>
           `
               : nothing
@@ -1158,7 +1157,7 @@ export class LoomiCalendar extends LoomiElement {
         class="all-day-row"
         style=${`grid-template-columns: var(--loomi-calendar-time-axis-width, ${TIME_AXIS_WIDTH}px) repeat(${days.length}, minmax(0, 1fr))`}
       >
-        <div class="all-day-label">All day</div>
+        <div class="all-day-label">${this.t("calendar.form.allDay")}</div>
         <div
           class="all-day-track"
           style=${`grid-column: span ${days.length}; --lane-count: ${laneCount}; --day-count: ${days.length}`}
@@ -1254,7 +1253,7 @@ export class LoomiCalendar extends LoomiElement {
     const groups = buildAgendaGroups(this.events, rangeStart, rangeEnd);
 
     if (!groups.length) {
-      return html`<div class="empty-state">No events scheduled for this range.</div>`;
+      return html`<div class="empty-state">${this.t("calendar.noEvents")}</div>`;
     }
 
     return html`
@@ -1303,7 +1302,13 @@ export class LoomiCalendar extends LoomiElement {
   private renderResourceView() {
     const resources = this.resources.length
       ? this.resources
-      : [{ id: "default", label: "Schedule", color: "primary" as CalendarEventColor }];
+      : [
+          {
+            id: "default",
+            label: this.t("calendar.schedule"),
+            color: "primary" as CalendarEventColor,
+          },
+        ];
     const hourCount = this.endHour - this.startHour;
     const day = startOfDay(this.date);
 
@@ -1311,7 +1316,7 @@ export class LoomiCalendar extends LoomiElement {
       <div class="resource-view">
         <div class="resource-grid">
           <div class="resource-header">
-            <div class="resource-label">Resources</div>
+            <div class="resource-label">${this.t("calendar.views.resource")}</div>
             <div class="resource-hours">
               ${Array.from({ length: hourCount }, (_, index) => {
                 const hour = this.startHour + index;

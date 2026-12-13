@@ -19,6 +19,7 @@ const skip = new Set([
   "navigation",
   "content",
   "react-types",
+  "ssr",
   "react", // React wrapper package with no Lit declarations
 ]);
 

@@ -10,6 +10,15 @@ npm install @loomidev/modal lit
 import "@loomidev/modal";
 ```
 
+> **An open modal moves to the end of `<body>`**, so it always sits above the page, and moves
+> back when it closes. While it's open, code and CSS that look for it inside its original
+> parent won't find it:
+>
+> - Listen on the modal itself, not on an ancestor. In a handler, read the form from
+>   `event.currentTarget`.
+> - Find it with `document.querySelector()`, not `parent.querySelector()`.
+> - Style its content with a class on the content, not `.page loomi-modal …`.
+
 ## Default Modal
 
 Modals are usually triggered by an action - a button click, say. Every LoomiUI modal is

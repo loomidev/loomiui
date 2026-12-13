@@ -1,6 +1,14 @@
 import { css, html, nothing, type PropertyValues } from "lit";
 import { customElement, state } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, onClickOutside, booleanAttribute } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  onClickOutside,
+  booleanAttribute,
+  loomiT,
+  loomiDefaultText,
+  loomiDateFormatter,
+} from "@loomidev/core";
 import "@loomidev/button/loomi-button.js";
 import "@loomidev/datepicker/loomi-datepicker.js";
 import type {
@@ -11,11 +19,16 @@ import type {
   DateRangeValue,
 } from "./types.js";
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("en", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
+const DEFAULT_LABEL = "Date range";
+const DEFAULT_PLACEHOLDER = "Select date range";
+const DEFAULT_PRESET_LABELS: Record<string, string> = {
+  today: "Today",
+  yesterday: "Yesterday",
+  "last-7-days": "Last 7 days",
+  "last-30-days": "Last 30 days",
+  "this-month": "This month",
+  "last-month": "Last month",
+};
 
 function toIsoDate(date: Date) {
   const year = date.getFullYear();
@@ -38,7 +51,7 @@ function endOfMonth(date: Date) {
   return new Date(date.getFullYear(), date.getMonth() + 1, 0);
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, locale: string) {
   if (!value) {
     return "";
   }
@@ -48,7 +61,11 @@ function formatDate(value: string) {
     return value;
   }
 
-  return DATE_FORMATTER.format(parsed);
+  return loomiDateFormatter(locale, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(parsed);
 }
 
 function createDefaultPresets(referenceDate = new Date()): DateRangePreset[] {
@@ -65,34 +82,39 @@ function createDefaultPresets(referenceDate = new Date()): DateRangePreset[] {
   const lastMonthEnd = endOfMonth(lastMonthStart);
 
   return [
-    { id: "today", label: "Today", startDate: toIsoDate(today), endDate: toIsoDate(today) },
+    {
+      id: "today",
+      label: DEFAULT_PRESET_LABELS.today,
+      startDate: toIsoDate(today),
+      endDate: toIsoDate(today),
+    },
     {
       id: "yesterday",
-      label: "Yesterday",
+      label: DEFAULT_PRESET_LABELS.yesterday,
       startDate: toIsoDate(yesterday),
       endDate: toIsoDate(yesterday),
     },
     {
       id: "last-7-days",
-      label: "Last 7 days",
+      label: DEFAULT_PRESET_LABELS["last-7-days"],
       startDate: toIsoDate(last7Start),
       endDate: toIsoDate(today),
     },
     {
       id: "last-30-days",
-      label: "Last 30 days",
+      label: DEFAULT_PRESET_LABELS["last-30-days"],
       startDate: toIsoDate(last30Start),
       endDate: toIsoDate(today),
     },
     {
       id: "this-month",
-      label: "This month",
+      label: DEFAULT_PRESET_LABELS["this-month"],
       startDate: toIsoDate(thisMonthStart),
       endDate: toIsoDate(today),
     },
     {
       id: "last-month",
-      label: "Last month",
+      label: DEFAULT_PRESET_LABELS["last-month"],
       startDate: toIsoDate(lastMonthStart),
       endDate: toIsoDate(lastMonthEnd),
     },
@@ -124,6 +146,7 @@ export class LoomiDateRangePicker extends LoomiElement {
     min: {},
     max: {},
     comparison: { converter: booleanAttribute, reflect: true },
+    locale: {},
     showPresets: { attribute: "show-presets", converter: booleanAttribute, reflect: true },
   };
 
@@ -293,8 +316,10 @@ export class LoomiDateRangePicker extends LoomiElement {
   compareStartDate = "";
   compareEndDate = "";
   presetId = "custom";
-  label = "Date range";
-  placeholder = "Select date range";
+  label: string = DEFAULT_LABEL;
+  placeholder: string = DEFAULT_PLACEHOLDER;
+  /** Locale for the built-in text and the displayed dates. Defaults to the shared locale. */
+  locale = "";
   min = "";
   max = "";
   comparison = false;
@@ -335,10 +360,10 @@ export class LoomiDateRangePicker extends LoomiElement {
   render() {
     return html`
       <div class="field">
-        <label>${this.label}</label>
+        <label>${loomiDefaultText(this.label, DEFAULT_LABEL, "dateRangePicker.label", this.locale)}</label>
         <button class="trigger" type="button" aria-expanded=${this.open ? "true" : "false"} @click=${this.toggleOpen}>
           <span class="trigger-text">${this.getDisplayValue()}</span>
-          <span class="chevron">${this.open ? "Close" : "Open"}</span>
+          <span class="chevron">${loomiT(this.open ? "common.close" : "dateRangePicker.open", {}, this.locale)}</span>
         </button>
       </div>
       ${this.open ? this.renderPopover() : nothing}
@@ -355,17 +380,17 @@ export class LoomiDateRangePicker extends LoomiElement {
         <div class="content">
           ${this.showPresets ? this.renderPresets() : nothing}
           <div class="ranges">
-            ${this.renderRangeFields("Primary range", "startDate", "endDate")}
+            ${this.renderRangeFields(this.t("primaryRange"), "startDate", "endDate")}
             <label class="compare-toggle">
               <input type="checkbox" .checked=${this.comparison} @change=${this.handleComparisonToggle} />
-              <span>Compare to another range</span>
+              <span>${this.t("compare")}</span>
             </label>
-            ${this.comparison ? this.renderRangeFields("Comparison range", "compareStartDate", "compareEndDate") : nothing}
+            ${this.comparison ? this.renderRangeFields(this.t("comparisonRange"), "compareStartDate", "compareEndDate") : nothing}
           </div>
         </div>
         <div class="footer">
-          <loomi-button type="secondary" size="small" @click=${this.closePicker}>Cancel</loomi-button>
-          <loomi-button size="small" @click=${this.applyRange}>Apply</loomi-button>
+          <loomi-button type="secondary" size="small" @click=${this.closePicker}>${loomiT("common.cancel", {}, this.locale)}</loomi-button>
+          <loomi-button size="small" @click=${this.applyRange}>${loomiT("common.apply", {}, this.locale)}</loomi-button>
         </div>
       </section>
     `;
@@ -373,7 +398,7 @@ export class LoomiDateRangePicker extends LoomiElement {
 
   private renderPresets() {
     return html`
-      <nav class="presets" aria-label="Date range presets">
+      <nav class="presets" aria-label=${this.t("presets")}>
         ${this.presets.map((preset) => {
           const pressed = this.presetId === preset.id;
           return html`
@@ -383,7 +408,7 @@ export class LoomiDateRangePicker extends LoomiElement {
               aria-pressed=${pressed ? "true" : "false"}
               @click=${() => this.handlePresetClick(preset)}
             >
-              ${preset.label}
+              ${this.presetLabel(preset)}
             </button>
           `;
         })}
@@ -401,11 +426,12 @@ export class LoomiDateRangePicker extends LoomiElement {
         <span>${label}</span>
         <div class="range-grid">
           <label class="input-field">
-            <span>Start</span>
+            <span>${this.t("start")}</span>
             <loomi-datepicker
               size="small"
               format="yyyy-mm-dd"
-              placeholder="Select start date"
+              .locale=${this.locale}
+              placeholder=${this.t("selectStart")}
               .selectedValue=${this[startProperty]}
               min-date=${this.min || nothing}
               max-date=${this.max || nothing}
@@ -413,11 +439,12 @@ export class LoomiDateRangePicker extends LoomiElement {
             ></loomi-datepicker>
           </label>
           <label class="input-field">
-            <span>End</span>
+            <span>${this.t("end")}</span>
             <loomi-datepicker
               size="small"
               format="yyyy-mm-dd"
-              placeholder="Select end date"
+              .locale=${this.locale}
+              placeholder=${this.t("selectEnd")}
               .selectedValue=${this[endProperty]}
               min-date=${this.min || nothing}
               max-date=${this.max || nothing}
@@ -427,6 +454,23 @@ export class LoomiDateRangePicker extends LoomiElement {
         </div>
       </section>
     `;
+  }
+
+  private t(key: string): string {
+    return loomiT(`dateRangePicker.${key}`, {}, this.locale);
+  }
+
+  /** The built-in presets are translated; a preset with its own label keeps it. */
+  private presetLabel(preset: DateRangePreset): string {
+    const english = DEFAULT_PRESET_LABELS[preset.id];
+    return english === undefined
+      ? preset.label
+      : loomiDefaultText(
+          preset.label,
+          english,
+          `dateRangePicker.presetLabels.${preset.id}`,
+          this.locale,
+        );
   }
 
   private toggleOpen = (event: Event) => {
@@ -637,16 +681,22 @@ export class LoomiDateRangePicker extends LoomiElement {
 
   private getDisplayValue() {
     if (!this.startDate || !this.endDate) {
-      return this.placeholder;
+      return loomiDefaultText(
+        this.placeholder,
+        DEFAULT_PLACEHOLDER,
+        "dateRangePicker.placeholder",
+        this.locale,
+      );
     }
 
-    const primary = `${formatDate(this.startDate)} - ${formatDate(this.endDate)}`;
+    const primary = `${formatDate(this.startDate, this.locale)} - ${formatDate(this.endDate, this.locale)}`;
 
     if (!this.comparison || !this.compareStartDate || !this.compareEndDate) {
       return primary;
     }
 
-    return `${primary} compared with ${formatDate(this.compareStartDate)} - ${formatDate(this.compareEndDate)}`;
+    const comparison = `${formatDate(this.compareStartDate, this.locale)} - ${formatDate(this.compareEndDate, this.locale)}`;
+    return loomiT("dateRangePicker.comparedWith", { primary, comparison }, this.locale);
   }
 }
 

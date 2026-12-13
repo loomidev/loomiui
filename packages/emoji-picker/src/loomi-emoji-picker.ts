@@ -520,7 +520,7 @@ export class LoomiEmojiPicker extends LoomiElement {
     }
       ${
         this.showCategories
-          ? html`<div class="loomi-categories" aria-label="Emoji categories">
+          ? html`<div class="loomi-categories" aria-label=${loomiT("emojiPicker.categories", {}, this.locale)}>
             ${this.categories.map(
               (category) => html`<button
               class="loomi-category ${this.category === category ? "active" : ""}"

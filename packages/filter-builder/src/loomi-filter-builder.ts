@@ -7,6 +7,7 @@ import {
   loomiT,
   booleanAttribute,
 } from "@loomidev/core";
+import "@loomidev/select/loomi-select.js";
 import type {
   FilterBuilderApplyDetail,
   FilterBuilderChangeDetail,
@@ -15,6 +16,7 @@ import type {
   FilterBuilderLogic,
   FilterBuilderOperator,
   FilterBuilderRule,
+  FilterBuilderRuleValue,
   FilterBuilderValue,
 } from "./types.js";
 
@@ -27,27 +29,21 @@ const DEFAULT_EMPTY_LABEL = "No filters added";
 
 const OPERATORS_BY_TYPE: Record<FilterBuilderFieldType, FilterBuilderOperator[]> = {
   text: ["contains", "equals", "notEquals", "startsWith", "endsWith"],
-  number: ["equals", "notEquals", "gt", "gte", "lt", "lte"],
-  date: ["equals", "before", "after"],
+  number: ["equals", "notEquals", "gt", "gte", "lt", "lte", "between"],
+  date: ["equals", "before", "after", "between"],
   boolean: ["isTrue", "isFalse"],
-  select: ["equals", "notEquals"],
+  select: ["equals", "notEquals", "in", "notIn"],
 };
 
-const OPERATOR_LABELS: Record<FilterBuilderOperator, string> = {
-  contains: "contains",
-  equals: "equals",
-  notEquals: "does not equal",
-  startsWith: "starts with",
-  endsWith: "ends with",
-  gt: "is greater than",
-  gte: "is greater than or equal to",
-  lt: "is less than",
-  lte: "is less than or equal to",
-  before: "is before",
-  after: "is after",
-  isTrue: "is true",
-  isFalse: "is false",
-};
+/** A rule value as a list, for the operators that hold several. */
+function asList(value: unknown): (string | number)[] {
+  if (Array.isArray(value)) return value;
+  return typeof value === "number" || (typeof value === "string" && value !== "") ? [value] : [];
+}
+
+function currentOr(value: unknown, fallback: string): string | number {
+  return typeof value === "number" || typeof value === "string" ? value : fallback;
+}
 
 function createRuleId() {
   return `rule-${Math.random().toString(36).slice(2, 8)}`;
@@ -175,6 +171,27 @@ export class LoomiFilterBuilder extends LoomiElement {
       }
     }
 
+    loomi-select {
+      --loomi-field-spacing: 0;
+    }
+
+    .range {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 6px;
+      align-items: center;
+    }
+
+    .range-separator {
+      color: var(--loomi-filter-muted);
+      font-size: 13px;
+    }
+
+    .command:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
     select:focus,
     input:focus {
       border-color: var(--loomi-filter-accent);
@@ -237,13 +254,13 @@ export class LoomiFilterBuilder extends LoomiElement {
   render() {
     return html`
       <section class="shell">
-        <header class="header">
+        <div class="header">
           <h2 class="title">${loomiDefaultText(this.title, DEFAULT_TITLE, "filterBuilder.title", this.locale)}</h2>
           <div class="logic" aria-label=${loomiT("filterBuilder.logic", {}, this.locale)}>
-            ${this.renderLogicButton("and", "And")}
-            ${this.renderLogicButton("or", "Or")}
+            ${this.renderLogicButton("and", this.t("and"))}
+            ${this.renderLogicButton("or", this.t("or"))}
           </div>
-        </header>
+        </div>
         <div class="rules">
           ${
             this.rules.length === 0
@@ -252,7 +269,7 @@ export class LoomiFilterBuilder extends LoomiElement {
           }
         </div>
         <footer class="footer">
-          <button class="command" type="button" @click=${this.addRule}>${loomiDefaultText(this.addLabel, DEFAULT_ADD_LABEL, "filterBuilder.add", this.locale)}</button>
+          <button class="command" type="button" ?disabled=${this.fields.length > 0 && !this.availableFields().length} @click=${this.addRule}>${loomiDefaultText(this.addLabel, DEFAULT_ADD_LABEL, "filterBuilder.add", this.locale)}</button>
           ${
             this.showApply
               ? html`<button class="command apply" type="button" @click=${this.applyFilters}>${loomiDefaultText(this.applyLabel, DEFAULT_APPLY_LABEL, "filterBuilder.apply", this.locale)}</button>`
@@ -275,6 +292,21 @@ export class LoomiFilterBuilder extends LoomiElement {
     `;
   }
 
+  private t(key: string): string {
+    return loomiT(`filterBuilder.${key}`, {}, this.locale);
+  }
+
+  /** Whether a rule may use `field`: `single` fields take one rule, this one included. */
+  private isFieldAvailable(field: FilterBuilderField, ruleId?: string): boolean {
+    return (
+      !field.single || !this.rules.some((rule) => rule.field === field.key && rule.id !== ruleId)
+    );
+  }
+
+  private availableFields(): FilterBuilderField[] {
+    return this.fields.filter((field) => this.isFieldAvailable(field));
+  }
+
   private renderRule(rule: FilterBuilderRule) {
     const field = this.getField(rule.field);
     const operators = this.getOperators(field);
@@ -282,11 +314,18 @@ export class LoomiFilterBuilder extends LoomiElement {
 
     return html`
       <div class="rule">
-        <select aria-label=${loomiT("filterBuilder.field", {}, this.locale)} .value=${rule.field} @change=${(event: Event) => this.updateRuleField(rule.id, event)}>
-          ${this.fields.map((fieldOption) => html`<option value=${fieldOption.key}>${fieldOption.label}</option>`)}
+        <select aria-label=${loomiT("filterBuilder.field", {}, this.locale)} @change=${(event: Event) => this.updateRuleField(rule.id, event)}>
+          ${this.fields.map(
+            (fieldOption) =>
+              html`<option
+                value=${fieldOption.key}
+                .selected=${fieldOption.key === rule.field}
+                ?disabled=${!this.isFieldAvailable(fieldOption, rule.id)}
+              >${fieldOption.label}</option>`,
+          )}
         </select>
-        <select aria-label=${loomiT("filterBuilder.operator", {}, this.locale)} .value=${rule.operator} @change=${(event: Event) => this.updateRuleOperator(rule.id, event)}>
-          ${operators.map((operator) => html`<option value=${operator}>${OPERATOR_LABELS[operator]}</option>`)}
+        <select aria-label=${loomiT("filterBuilder.operator", {}, this.locale)} @change=${(event: Event) => this.updateRuleOperator(rule.id, event)}>
+          ${operators.map((operator) => html`<option value=${operator} .selected=${operator === rule.operator}>${this.t(`operators.${operator}`)}</option>`)}
         </select>
         ${valueHidden ? html`<span></span>` : this.renderValueInput(rule, field)}
         <button class="remove" type="button" aria-label=${loomiT("filterBuilder.remove", {}, this.locale)} @click=${() => this.removeRule(rule.id)}>
@@ -297,10 +336,23 @@ export class LoomiFilterBuilder extends LoomiElement {
   }
 
   private renderValueInput(rule: FilterBuilderRule, field: FilterBuilderField | undefined) {
+    if (rule.operator === "in" || rule.operator === "notIn") {
+      return html`
+        <loomi-select
+          multiple
+          aria-label=${this.t("value")}
+          .locale=${this.locale}
+          .data=${field?.options ?? []}
+          .selectedValue=${asList(rule.value).join(",")}
+          @loomi-select=${(event: Event) => this.updateRuleSelection(rule.id, event)}
+        ></loomi-select>
+      `;
+    }
+
     if (field?.type === "select") {
       return html`
-        <select aria-label=${loomiT("filterBuilder.value", {}, this.locale)} .value=${String(rule.value)} @change=${(event: Event) => this.updateRuleValue(rule.id, event)}>
-          ${(field.options ?? []).map((option) => html`<option value=${option.value}>${option.label}</option>`)}
+        <select aria-label=${loomiT("filterBuilder.value", {}, this.locale)} @change=${(event: Event) => this.updateRuleValue(rule.id, event)}>
+          ${(field.options ?? []).map((option) => html`<option value=${option.value} .selected=${option.value === String(rule.value)}>${option.label}</option>`)}
         </select>
       `;
     }
@@ -308,11 +360,38 @@ export class LoomiFilterBuilder extends LoomiElement {
     const inputType =
       field?.type === "number" ? "number" : field?.type === "date" ? "date" : "text";
 
+    if (rule.operator === "between") {
+      const [from = "", to = ""] = asList(rule.value);
+      return html`
+        <span class="range">
+          <input
+            aria-label=${this.t("minimum")}
+            type=${inputType}
+            min=${field?.min ?? nothing}
+            max=${field?.max ?? nothing}
+            .value=${String(from)}
+            @input=${(event: Event) => this.updateRuleRange(rule.id, 0, event)}
+          />
+          <span class="range-separator" aria-hidden="true">${this.t("rangeSeparator")}</span>
+          <input
+            aria-label=${this.t("maximum")}
+            type=${inputType}
+            min=${field?.min ?? nothing}
+            max=${field?.max ?? nothing}
+            .value=${String(to)}
+            @input=${(event: Event) => this.updateRuleRange(rule.id, 1, event)}
+          />
+        </span>
+      `;
+    }
+
     return html`
       <input
+        min=${field?.min ?? nothing}
+        max=${field?.max ?? nothing}
         aria-label=${loomiT("filterBuilder.value", {}, this.locale)}
         type=${inputType}
-        placeholder=${field?.placeholder ?? "Value"}
+        placeholder=${field?.placeholder ?? this.t("valuePlaceholder")}
         .value=${String(rule.value ?? "")}
         @input=${(event: Event) => this.updateRuleValue(rule.id, event)}
       />
@@ -320,7 +399,7 @@ export class LoomiFilterBuilder extends LoomiElement {
   }
 
   private addRule = () => {
-    const firstField = this.fields[0];
+    const firstField = this.availableFields()[0];
     if (!firstField) {
       return;
     }
@@ -393,6 +472,28 @@ export class LoomiFilterBuilder extends LoomiElement {
     this.dispatchChange();
   }
 
+  private setRuleValue(id: string, value: FilterBuilderRuleValue): void {
+    this.rules = this.rules.map((rule) => (rule.id === id ? { ...rule, value } : rule));
+    this.dispatchChange();
+  }
+
+  private updateRuleRange(id: string, end: 0 | 1, event: Event): void {
+    const rule = this.rules.find((entry) => entry.id === id);
+    if (!rule) return;
+    const raw = (event.target as HTMLInputElement).value;
+    const [from = "", to = ""] = asList(rule.value);
+    const range: (string | number)[] = [from, to];
+    // An emptied number input stays empty rather than becoming 0.
+    range[end] = raw !== "" && this.getField(rule.field)?.type === "number" ? Number(raw) : raw;
+    this.setRuleValue(id, range);
+  }
+
+  private updateRuleSelection(id: string, event: Event): void {
+    event.stopPropagation();
+    const { values } = (event as CustomEvent<{ values: string[] }>).detail;
+    this.setRuleValue(id, values);
+  }
+
   private applyFilters = () => {
     this.dispatchEvent(
       new CustomEvent<FilterBuilderApplyDetail>("loomi-filter-apply", {
@@ -436,7 +537,7 @@ export class LoomiFilterBuilder extends LoomiElement {
     field: FilterBuilderField | undefined,
     operator: FilterBuilderOperator,
     currentValue: unknown = "",
-  ) {
+  ): FilterBuilderRuleValue {
     if (operator === "isTrue") {
       return true;
     }
@@ -445,12 +546,29 @@ export class LoomiFilterBuilder extends LoomiElement {
       return false;
     }
 
+    if (operator === "in" || operator === "notIn") {
+      const known = new Set(field?.options?.map((option) => option.value));
+      return asList(currentValue).filter((value) => known.has(String(value)));
+    }
+
+    if (operator === "between") {
+      if (Array.isArray(currentValue)) return currentValue;
+      return [field?.min ?? currentOr(currentValue, ""), field?.max ?? ""];
+    }
+
+    // Coming back from a list operator, keep its first value.
+    if (Array.isArray(currentValue)) currentValue = currentValue[0];
+
     if (field?.type === "number") {
-      return typeof currentValue === "number" ? currentValue : 0;
+      return typeof currentValue === "number" ? currentValue : Number(field.min ?? 0);
     }
 
     if (field?.type === "select") {
-      return field.options?.[0]?.value ?? "";
+      return (
+        field.options?.find((option) => option.value === currentValue)?.value ??
+        field.options?.[0]?.value ??
+        ""
+      );
     }
 
     return typeof currentValue === "string" ? currentValue : "";

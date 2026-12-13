@@ -98,11 +98,17 @@ jobs:
       # The other half: that a browser can adopt that markup rather than replace it.
       - name: Server-rendered markup hydrates
         run: pnpm check:hydration
+      - name: HTML pages server-render
+        run: pnpm check:ssr-html
+      - name: Theme command line
+        run: pnpm check:theme-cli
       # Reports per-locale translation coverage against en; only fails on keys that don't
       # exist in en at all (a stale rename or typo) — partial locales are a supported,
       # documented contribution path (see packages/core/src/locales/index.ts).
       - name: Locale completeness
         run: pnpm check:i18n
+      - name: No hard-coded English in templates
+        run: pnpm check:hardcoded-text
       # Bundles an app that imports only <loomi-input> with code-splitting on and fails if
       # any locale but en loads up front — the others must stay in lazy, per-locale chunks.
       - name: Locales load on demand

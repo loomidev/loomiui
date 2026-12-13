@@ -39,6 +39,10 @@ export const dataGridStyles = css`
       0 1px 3px rgba(15, 23, 42, 0.09);
   }
 
+  .cell-template {
+    display: contents;
+  }
+
   .toolbar,
   .footer {
     display: flex;

@@ -998,7 +998,7 @@ export class LoomiTextEditor extends LoomiElement {
     if (!src) return false;
     this.restoreSavedSelection();
     this.insertHtml(
-      `<iframe src="${escapeHtml(src)}" title="Embedded video" loading="lazy" allowfullscreen></iframe>`,
+      `<iframe src="${escapeHtml(src)}" title="${escapeHtml(loomiT("textEditor.embeddedVideo", {}, this.locale))}" loading="lazy" allowfullscreen></iframe>`,
     );
     return true;
   }

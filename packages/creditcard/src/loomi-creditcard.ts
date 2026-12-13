@@ -358,7 +358,7 @@ export class LoomiCreditcard extends LoomiElement {
               type="text"
               inputmode="numeric"
               autocomplete="cc-exp"
-              placeholder="MM / YY"
+              placeholder=${loomiT("creditcard.expiryPlaceholder", {}, this.locale)}
               maxlength="5"
               .value=${formatExpiryDisplay(this.expiryMonth, this.expiryYear)}
               ?disabled=${this.disabled}
@@ -435,7 +435,7 @@ export class LoomiCreditcard extends LoomiElement {
               type="text"
               inputmode="numeric"
               autocomplete="cc-exp"
-              placeholder="MM/YY"
+              placeholder=${loomiT("creditcard.expiryPlaceholder", {}, this.locale)}
               maxlength="5"
               .value=${formatExpiryDisplay(this.expiryMonth, this.expiryYear)}
               ?disabled=${this.disabled}

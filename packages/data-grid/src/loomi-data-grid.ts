@@ -1,5 +1,6 @@
 import { html, nothing, type PropertyValues } from "lit";
 import { customElement } from "lit/decorators.js";
+import { unsafeHTML } from "lit/directives/unsafe-html.js";
 import {
   LoomiElement,
   loomiStyles,
@@ -8,6 +9,7 @@ import {
   loomiDefaultText,
   booleanAttribute,
 } from "@loomidev/core";
+import { CellTemplateCache } from "./cell-template.js";
 import { dataGridStyles } from "./data-grid-styles.js";
 import type {
   DataGridHost,
@@ -181,6 +183,8 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
   /** Full processed row set (post filter + sort + shape), exposed to modules via `ctx.rows`. */
   private processedRowsSnapshot: TRecord[] = [];
   private focusPending = false;
+  /** Stamped `<template slot="cell-KEY">` content, reused between renders. */
+  private readonly cellTemplates = new CellTemplateCache(this);
 
   private cleanupDarkWatch?: () => void;
 
@@ -587,19 +591,19 @@ export class LoomiDataGrid<TRecord extends DataGridRecord = DataGridRecord>
     }
 
     if (column.cellRenderer) {
-      return column.cellRenderer({
+      const content = column.cellRenderer({
         value: cell.row[column.key],
         row: cell.row,
         rowIndex: cell.rowIndex,
         column,
       });
+      return column.html && typeof content === "string" ? unsafeHTML(content) : content;
     }
 
-    if (column.formatter) {
-      return column.formatter(cell.row[column.key] as TRecord[keyof TRecord], cell.row);
-    }
-
-    return formatCellValue(cell.row[column.key]);
+    const text = column.formatter
+      ? column.formatter(cell.row[column.key] as TRecord[keyof TRecord], cell.row)
+      : formatCellValue(cell.row[column.key]);
+    return this.cellTemplates.stamp(cell.row, column.key, text) ?? text;
   }
 
   private renderFooter(totalRows: number, totalPages: number) {

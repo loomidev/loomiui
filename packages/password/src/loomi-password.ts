@@ -421,11 +421,28 @@ export class LoomiPassword extends LoomiElement {
     const tokens = STRENGTH_ORDER.filter((token) => this.strength.includes(token));
     return tokens.map((token) => {
       if (token === "A")
-        return { token, label: "One uppercase letter", met: /[A-Z]/.test(this.value) };
+        return {
+          token,
+          label: loomiT("password.uppercase", {}, this.locale),
+          met: /[A-Z]/.test(this.value),
+        };
       if (token === "a")
-        return { token, label: "One lowercase letter", met: /[a-z]/.test(this.value) };
-      if (token === "1") return { token, label: "One number", met: /[0-9]/.test(this.value) };
-      return { token, label: "One special character", met: /[^A-Za-z0-9]/.test(this.value) };
+        return {
+          token,
+          label: loomiT("password.lowercase", {}, this.locale),
+          met: /[a-z]/.test(this.value),
+        };
+      if (token === "1")
+        return {
+          token,
+          label: loomiT("password.number", {}, this.locale),
+          met: /[0-9]/.test(this.value),
+        };
+      return {
+        token,
+        label: loomiT("password.special", {}, this.locale),
+        met: /[^A-Za-z0-9]/.test(this.value),
+      };
     });
   }
 
@@ -434,7 +451,7 @@ export class LoomiPassword extends LoomiElement {
     if (requirements.length === 0) return nothing;
 
     const style = this.strengthColor ? `--loomi-password-strength-color:${this.strengthColor}` : "";
-    return html`<ul class="loomi-strength" aria-label="Password requirements" style=${style}>
+    return html`<ul class="loomi-strength" aria-label=${loomiT("password.requirements", {}, this.locale)} style=${style}>
       ${requirements.map(
         (requirement) => html`<li class="loomi-strength-item ${requirement.met ? "met" : ""}">
           <span class="loomi-strength-check">${this.renderIcon("check-circle")}</span>

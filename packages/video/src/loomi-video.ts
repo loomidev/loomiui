@@ -676,7 +676,7 @@ export class LoomiVideo extends LoomiElement {
         <button
           class="loomi-ctrl-btn"
           type="button"
-          aria-label=${this.playing ? "Pause" : "Play"}
+          aria-label=${loomiT(this.playing ? "video.pause" : "video.play", {}, this.locale)}
           @click=${this.togglePlay}
         >
           <loomi-icon name=${this.playing ? "pause" : "play"} size="1.15rem"></loomi-icon>
@@ -688,7 +688,7 @@ export class LoomiVideo extends LoomiElement {
           <button
             class="loomi-ctrl-btn"
             type="button"
-            aria-label=${this.muted || this.volume === 0 ? "Unmute" : "Mute"}
+            aria-label=${loomiT(this.muted || this.volume === 0 ? "video.unmute" : "video.mute", {}, this.locale)}
             @click=${this.toggleMute}
           >
             <loomi-icon
@@ -731,7 +731,7 @@ export class LoomiVideo extends LoomiElement {
             ? html`<button
               class="loomi-ctrl-btn"
               type="button"
-              aria-label=${this.isPiP ? "Exit picture-in-picture" : "Picture-in-picture"}
+              aria-label=${loomiT(this.isPiP ? "video.exitPictureInPicture" : "video.pictureInPicture", {}, this.locale)}
               @click=${this.togglePictureInPicture}
             >
               <loomi-icon name="rectangle-group" size="1.1rem"></loomi-icon>
@@ -743,7 +743,7 @@ export class LoomiVideo extends LoomiElement {
             ? html`<button
               class="loomi-ctrl-btn"
               type="button"
-              aria-label=${this.isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              aria-label=${loomiT(this.isFullscreen ? "video.exitFullscreen" : "video.fullscreen", {}, this.locale)}
               @click=${this.toggleFullscreen}
             >
               <loomi-icon

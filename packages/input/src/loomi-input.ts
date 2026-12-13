@@ -544,7 +544,7 @@ export class LoomiInput extends LoomiElement {
     const sourceHtml = this.hintSourceHtml();
 
     return html`<loomi-popover class="loomi-hint-popover" placement="top" .width=${280}>
-      <button type="button" slot="trigger" class="loomi-iconbtn" aria-label="Show hint">
+      <button type="button" slot="trigger" class="loomi-iconbtn" aria-label=${loomiT("input.showHint", {}, this.locale)}>
         ${helpIcon === nothing ? this.renderIcon("information-circle") : helpIcon}
       </button>
       <span class="loomi-hint-content">${sourceHtml === undefined ? this.hint : unsafeHTML(sourceHtml)}</span>

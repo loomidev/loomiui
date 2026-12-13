@@ -8,6 +8,7 @@ import {
   type LoomiColor,
   LoomiFieldErrorController,
   booleanAttribute,
+  loomiT,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -204,9 +205,9 @@ export class LoomiSlider extends LoomiElement {
 
   private handleLabel(which: "start" | "end"): string {
     const name = this.label || this.accessibleLabel;
-    if (!this.range) return name || "Value";
-    const bound = which === "start" ? "minimum" : "maximum";
-    return name ? `${name}, ${bound}` : which === "start" ? "Minimum value" : "Maximum value";
+    if (!this.range) return name || loomiT("slider.value");
+    if (!name) return loomiT(which === "start" ? "slider.minimumValue" : "slider.maximumValue");
+    return loomiT(which === "start" ? "slider.namedMinimum" : "slider.namedMaximum", { name });
   }
 
   private tooltipStyle(value: number): string {

@@ -74,6 +74,38 @@ function fillTemplate(template: string, row: Row): string {
 }
 
 /**
+ * A column of `<loomi-table>`, in the same shape `<loomi-data-grid>` takes, so one column
+ * list works for both. Grid-only options (resizing, pinning, editing) are ignored here.
+ */
+export interface LoomiTableColumn {
+  key: string;
+  /** Heading text. Defaults to `column-aliases`, then the key. */
+  label?: string;
+  align?: "start" | "center" | "end";
+  width?: string;
+  minWidth?: string;
+  maxWidth?: string;
+  /** Overrides the table's `sortable` / `sortable-columns` for this column. */
+  sortable?: boolean;
+  hidden?: boolean;
+  // Method syntax on purpose: a grid's column, typed to its own record, is assignable here.
+  /** Display text for the value. Sorting and search still use the raw value. */
+  formatter?(value: unknown, row: Record<string, unknown>): string;
+  /** Return a DOM `Node`, a string (shown as text unless `html` is set) or a Lit template. */
+  cellRenderer?(ctx: {
+    value: unknown;
+    row: Record<string, unknown>;
+    rowIndex: number;
+    column: LoomiTableColumn;
+  }): unknown;
+  /** Treat the string `cellRenderer` returns as HTML. Not sanitized: escape user input yourself. */
+  html?: boolean;
+}
+
+const cssLength = (value: string | undefined): string =>
+  value && /^[\d.]+(px|rem|em|%|ch|vw)$/.test(value.trim()) ? value.trim() : "";
+
+/**
  * `<loomi-table>` — a BladewindUI-inspired data table with manual slots, dynamic
  * rows, search, sorting, grouping, selection, checkboxes, pagination, empty states,
  * custom row templates and action icons.
@@ -108,7 +140,11 @@ export class LoomiTable extends LoomiElement {
 
   @property() name = "";
   @property({ type: Array }) data: Row[] = [];
-  @property({ type: Array }) columns: string[] = [];
+  /**
+   * The columns to show: keys, or the same `{ key, label, formatter, cellRenderer, … }`
+   * objects `<loomi-data-grid>` takes (set as a property; functions can't go in an attribute).
+   */
+  @property({ type: Array }) columns: (string | LoomiTableColumn)[] = [];
   @property({ attribute: "exclude-columns" }) excludeColumns = "";
   @property({ attribute: "include-columns" }) includeColumns = "";
   @property({ type: Object, attribute: "column-aliases" }) columnAliases: Record<string, string> =
@@ -204,6 +240,8 @@ export class LoomiTable extends LoomiElement {
   private get effectiveColumns(): string[] {
     let cols = this.columns.length
       ? this.columns
+          .filter((c) => typeof c === "string" || !c.hidden)
+          .map((c) => (typeof c === "string" ? c : c.key))
       : this.data.length
         ? Object.keys(this.data[0])
         : Object.keys(this.effectiveColumnAliases);
@@ -244,11 +282,42 @@ export class LoomiTable extends LoomiElement {
     return limit > 0 ? this.data.slice(0, limit) : this.data;
   }
 
+  /** The definition object for a column key, when `columns` holds one. */
+  private columnDef(key: string): LoomiTableColumn | undefined {
+    return this.columns.find((c): c is LoomiTableColumn => typeof c !== "string" && c.key === key);
+  }
+
   private headingText(col: string): string {
+    const label = this.columnDef(col)?.label;
+    if (label !== undefined) return label;
     return this.effectiveColumnAliases[col] ?? col.replace(/_/g, " ");
   }
 
+  private columnStyle(col: string): string | typeof nothing {
+    const def = this.columnDef(col);
+    if (!def) return nothing;
+    const style = [
+      def.align && ["start", "center", "end"].includes(def.align) ? `text-align:${def.align}` : "",
+      cssLength(def.width) && `width:${cssLength(def.width)}`,
+      cssLength(def.minWidth) && `min-width:${cssLength(def.minWidth)}`,
+      cssLength(def.maxWidth) && `max-width:${cssLength(def.maxWidth)}`,
+    ].filter(Boolean);
+    return style.length ? style.join(";") : nothing;
+  }
+
+  private renderCellValue(col: string, row: Row, rowIndex: number): unknown {
+    const column = this.columnDef(col);
+    const value = row[col];
+    if (column?.cellRenderer) {
+      const content = column.cellRenderer({ value, row, rowIndex, column });
+      return column.html && typeof content === "string" ? unsafeHTML(content) : content;
+    }
+    return column?.formatter ? column.formatter(value, row) : value;
+  }
+
   private isSortable(col: string): boolean {
+    const own = this.columnDef(col)?.sortable;
+    if (own !== undefined) return own;
     if (!this.sortable) return false;
     const sortableColumns = this.sortableColumns;
     if (!sortableColumns) return true;
@@ -632,6 +701,7 @@ export class LoomiTable extends LoomiElement {
     const active = this.sortKey === col;
     return html`<th
       class="${this.uppercasing ? "uppercasing" : ""} ${sortable ? "sortable" : ""}"
+      style=${this.columnStyle(col)}
       @click=${sortable ? () => this.toggleSort(col) : nothing}
     >
       <span class="loomi-th-inner">
@@ -651,7 +721,7 @@ export class LoomiTable extends LoomiElement {
           : nothing
       }
       ${this.showRowNumbers ? html`<td class="loomi-num-col">${offset + index + 1}</td>` : nothing}
-      ${cols.map((c) => html`<td data-row-id=${id} data-column=${c}>${row[c] as string}</td>`)}
+      ${cols.map((c) => html`<td data-row-id=${id} data-column=${c} style=${this.columnStyle(c)}>${this.renderCellValue(c, row, offset + index)}</td>`)}
       ${
         this.effectiveActions.length
           ? html`<td class="loomi-actions-col"><span class="loomi-actions" @click=${(e: Event) => e.stopPropagation()}>${this.effectiveActions.map((a) => this.renderActionIcon(a, row))}</span></td>`

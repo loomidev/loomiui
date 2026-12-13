@@ -237,4 +237,28 @@ describe("loomi-table", () => {
       await expect(el).to.be.accessible();
     });
   });
+
+  it("takes data-grid style column definitions", async () => {
+    const el = await fixture<LoomiTable>(html`
+      <loomi-table
+        .data=${[{ name: "Ama", pay: 1200, note: "<b>x</b>", secret: 1 }]}
+        .columns=${[
+          "name",
+          { key: "pay", label: "Salary", align: "end", formatter: (v: unknown) => `GHS ${v}` },
+          { key: "note", cellRenderer: ({ value }: { value: unknown }) => value },
+          { key: "note", hidden: true },
+          { key: "secret", hidden: true },
+        ]}
+      ></loomi-table>
+    `);
+    await el.updateComplete;
+    const cells = [...el.shadowRoot!.querySelectorAll<HTMLElement>("td[data-column]")];
+    expect(cells.map((c) => c.textContent!.trim())).to.deep.equal(["Ama", "GHS 1200", "<b>x</b>"]);
+    expect(getComputedStyle(cells[1]).textAlign).to.equal("end");
+    expect(el.shadowRoot!.querySelector("thead")!.textContent).to.contain("Salary");
+
+    el.columns = [{ key: "note", html: true, cellRenderer: ({ value }) => value }];
+    await el.updateComplete;
+    expect(el.shadowRoot!.querySelector("td[data-column] b")!.textContent).to.equal("x");
+  });
 });

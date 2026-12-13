@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { loomiT } from "@loomidev/core";
 import { defineGridModule, type GridModule, type GridModuleContext } from "../grid-module.js";
 import type { DataGridRecord, DataGridSavedView } from "../types.js";
 import type { DataGridFilter, DataGridFilterOperator, FilteringModule } from "./filtering.js";
@@ -138,9 +139,9 @@ export function savedViewsModule<TRecord extends DataGridRecord = DataGridRecord
 
       return html`
         <label class="saved-view-picker">
-          <span class="saved-view-label">View</span>
+          <span class="saved-view-label">${loomiT("dataGrid.view")}</span>
           <select
-            aria-label="Saved view"
+            aria-label=${loomiT("dataGrid.savedView")}
             .value=${activeViewId ?? ""}
             @change=${(event: Event) => {
               const viewId = (event.target as HTMLSelectElement).value;
@@ -148,7 +149,7 @@ export function savedViewsModule<TRecord extends DataGridRecord = DataGridRecord
               applyView(view, ctx);
             }}
           >
-            <option value="">${options.defaultLabel ?? "All rows"}</option>
+            <option value="">${options.defaultLabel ?? loomiT("dataGrid.allRows")}</option>
             ${views.map(
               (view) =>
                 html`<option value=${view.id} ?selected=${view.id === activeViewId}>${view.label}</option>`,

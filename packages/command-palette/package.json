@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-command-palette.ts": {
+    "./loomi-command-palette.js": {
       "types": "./dist/loomi-command-palette.d.ts",
       "import": "./dist/loomi-command-palette.js"
     }

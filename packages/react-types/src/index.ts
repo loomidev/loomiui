@@ -158,6 +158,7 @@ interface LoomiChartAttributes {
   "show-legend"?: boolean;
   "show-tooltip"?: boolean;
   "show-y-axis"?: boolean;
+  "value-format"?: LoomiAttributeValue;
   "with-gap"?: boolean;
 }
 
@@ -394,6 +395,16 @@ interface LoomiListviewItemAttributes {
   "as-flex"?: boolean;
 }
 
+interface LoomiMapAttributes {
+  "geo-object"?: string;
+  "id-key"?: string;
+  "label-key"?: string;
+  "show-legend"?: boolean;
+  "show-tooltip"?: boolean;
+  "tile-url"?: string;
+  "value-format"?: LoomiAttributeValue;
+}
+
 interface LoomiModalAttributes {
   "align-buttons"?: "left" | "center" | "right";
   "backdrop-can-close"?: boolean;
@@ -406,6 +417,10 @@ interface LoomiModalAttributes {
   "show-action-buttons"?: boolean;
   "show-close-icon"?: boolean;
   "stretch-action-buttons"?: boolean;
+}
+
+interface LoomiNavbarAttributes {
+  "collapse-below"?: string;
 }
 
 interface LoomiNotificationAttributes {
@@ -585,7 +600,11 @@ interface LoomiSelectAttributes {
 interface LoomiSideNavAttributes {
   "collapse-mode"?: LoomiAttributeValue;
   "icon-size"?: LoomiSize;
+  "label-visible"?: boolean;
+  "mobile-below"?: string;
 }
+
+interface LoomiSideNavGroupAttributes {}
 
 interface LoomiSideNavItemAttributes {}
 
@@ -975,7 +994,9 @@ declare module "react" {
         HTMLElementTagNameMap["loomi-listview-item"],
         LoomiListviewItemAttributes
       >;
+      "loomi-map": LoomiReactProps<HTMLElementTagNameMap["loomi-map"], LoomiMapAttributes>;
       "loomi-modal": LoomiReactProps<HTMLElementTagNameMap["loomi-modal"], LoomiModalAttributes>;
+      "loomi-navbar": LoomiReactProps<HTMLElementTagNameMap["loomi-navbar"], LoomiNavbarAttributes>;
       "loomi-notification": LoomiReactProps<
         HTMLElementTagNameMap["loomi-notification"],
         LoomiNotificationAttributes
@@ -1053,6 +1074,10 @@ declare module "react" {
       "loomi-side-nav": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav"],
         LoomiSideNavAttributes
+      >;
+      "loomi-side-nav-group": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-side-nav-group"],
+        LoomiSideNavGroupAttributes
       >;
       "loomi-side-nav-item": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav-item"],
@@ -1332,7 +1357,9 @@ declare global {
         HTMLElementTagNameMap["loomi-listview-item"],
         LoomiListviewItemAttributes
       >;
+      "loomi-map": LoomiReactProps<HTMLElementTagNameMap["loomi-map"], LoomiMapAttributes>;
       "loomi-modal": LoomiReactProps<HTMLElementTagNameMap["loomi-modal"], LoomiModalAttributes>;
+      "loomi-navbar": LoomiReactProps<HTMLElementTagNameMap["loomi-navbar"], LoomiNavbarAttributes>;
       "loomi-notification": LoomiReactProps<
         HTMLElementTagNameMap["loomi-notification"],
         LoomiNotificationAttributes
@@ -1410,6 +1437,10 @@ declare global {
       "loomi-side-nav": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav"],
         LoomiSideNavAttributes
+      >;
+      "loomi-side-nav-group": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-side-nav-group"],
+        LoomiSideNavGroupAttributes
       >;
       "loomi-side-nav-item": LoomiReactProps<
         HTMLElementTagNameMap["loomi-side-nav-item"],

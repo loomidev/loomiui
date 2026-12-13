@@ -81,6 +81,14 @@
         },
         {
           "kind": "js",
+          "name": "FilterBuilderRuleValue",
+          "declaration": {
+            "name": "FilterBuilderRuleValue",
+            "module": "./types.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "FilterBuilderValue",
           "declaration": {
             "name": "FilterBuilderValue",
@@ -209,6 +217,60 @@
             },
             {
               "kind": "method",
+              "name": "t",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "isFieldAvailable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "field",
+                  "type": {
+                    "text": "FilterBuilderField"
+                  }
+                },
+                {
+                  "name": "ruleId",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Whether a rule may use `field`: `single` fields take one rule, this one included."
+            },
+            {
+              "kind": "method",
+              "name": "availableFields",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FilterBuilderField[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "renderRule",
               "privacy": "private",
               "parameters": [
@@ -328,6 +390,84 @@
               ]
             },
             {
+              "kind": "method",
+              "name": "setRuleValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "FilterBuilderRuleValue"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateRuleRange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "end",
+                  "type": {
+                    "text": "0 | 1"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "updateRuleSelection",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
               "kind": "field",
               "name": "applyFilters",
               "privacy": "private"
@@ -377,6 +517,11 @@
               "kind": "method",
               "name": "defaultValueForField",
               "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "FilterBuilderRuleValue"
+                }
+              },
               "parameters": [
                 {
                   "name": "field",

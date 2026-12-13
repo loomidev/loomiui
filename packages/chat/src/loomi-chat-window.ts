@@ -377,7 +377,7 @@ export class LoomiChatWindow extends LoomiElement {
         ${this.conversations.map((conversation) => this.renderConversationRow(conversation))}
         ${
           this.conversations.length === 0
-            ? html`<div class="loomi-chat-conversations-empty">No conversations</div>`
+            ? html`<div class="loomi-chat-conversations-empty">${loomiT("chat.noConversations", {}, this.locale)}</div>`
             : nothing
         }
       </div>
@@ -439,7 +439,7 @@ export class LoomiChatWindow extends LoomiElement {
         <div class="loomi-chat-shell ${this.showConversations ? "with-conversations" : ""}">
           ${this.showConversations ? this.renderConversations() : nothing}
           <div class="loomi-chat-main">
-          <header class="loomi-chat-header">
+          <div class="loomi-chat-header">
             ${
               this.showHeaderAvatars && this.roster.length > 1
                 ? html`<div class="loomi-chat-header-avatars">${this.renderHeaderAvatars()}</div>`
@@ -468,7 +468,7 @@ export class LoomiChatWindow extends LoomiElement {
                 </loomi-tooltip>`
                 : nothing
             }
-          </header>
+          </div>
 
           <div class="loomi-chat-body">
             ${
@@ -536,8 +536,8 @@ export class LoomiChatWindow extends LoomiElement {
                     @change=${this.onAttachmentPicked("picture")}
                   />
                   <div class="loomi-chat-send-tools">
-                    <loomi-dropmenu placement="right" label="Attach">
-                      <span slot="trigger" class="loomi-chat-attach-trigger" title="Attach">
+                    <loomi-dropmenu placement="right" label=${loomiT("chat.attach", {}, this.locale)}>
+                      <span slot="trigger" class="loomi-chat-attach-trigger" title=${loomiT("chat.attach", {}, this.locale)}>
                         <loomi-icon name="plus"></loomi-icon>
                       </span>
                       <loomi-dropmenu-item icon="paper-clip" @click=${() => this.chooseAttachment("file")}>Attach file</loomi-dropmenu-item>

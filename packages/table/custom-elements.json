@@ -25,6 +25,14 @@
         },
         {
           "kind": "js",
+          "name": "LoomiTableColumn",
+          "declaration": {
+            "name": "LoomiTableColumn",
+            "module": "./loomi-table.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "LoomiTableActionDetail",
           "declaration": {
             "name": "LoomiTableActionDetail",
@@ -166,9 +174,10 @@
               "kind": "field",
               "name": "columns",
               "type": {
-                "text": "string[]"
+                "text": "(string | LoomiTableColumn)[]"
               },
               "default": "[]",
+              "description": "The columns to show: keys, or the same `{ key, label, formatter, cellRenderer, … }`\nobjects `<loomi-data-grid>` takes (set as a property; functions can't go in an attribute).",
               "attribute": "columns"
             },
             {
@@ -764,6 +773,25 @@
             },
             {
               "kind": "method",
+              "name": "columnDef",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "LoomiTableColumn | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The definition object for a column key, when `columns` holds one."
+            },
+            {
+              "kind": "method",
               "name": "headingText",
               "privacy": "private",
               "return": {
@@ -776,6 +804,54 @@
                   "name": "col",
                   "type": {
                     "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "columnStyle",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderCellValue",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row"
+                  }
+                },
+                {
+                  "name": "rowIndex",
+                  "type": {
+                    "text": "number"
                   }
                 }
               ]
@@ -1340,9 +1416,10 @@
             {
               "name": "columns",
               "type": {
-                "text": "string[]"
+                "text": "(string | LoomiTableColumn)[]"
               },
               "default": "[]",
+              "description": "The columns to show: keys, or the same `{ key, label, formatter, cellRenderer, … }`\nobjects `<loomi-data-grid>` takes (set as a property; functions can't go in an attribute).",
               "fieldName": "columns"
             },
             {

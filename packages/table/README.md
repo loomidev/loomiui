@@ -13,6 +13,10 @@ npm install @loomidev/table lit
 import "@loomidev/table";
 ```
 
+**Table or grid?** `<loomi-table>` is for showing a list. When people work in the data
+(resizing and pinning columns, editing, export, thousands of rows), use
+[`<loomi-data-grid>`](../data-grid). Both take the same `columns`, so you can switch later.
+
 ## Basic Usage
 
 Pass an array of row objects via the `.data` property (or a JSON-string `data`
@@ -92,6 +96,39 @@ By default every key on the first row becomes a column. Narrow that down with
   t.columnAliases = { first_name: "Name", department: "Team" };
 </script>
 ```
+
+## Column Definitions
+
+For control over each column, set `columns` to a list of objects, the same ones
+`<loomi-data-grid>` takes. Keys and objects can be mixed.
+
+```js
+table.columns = [
+  "first_name",
+  { key: "salary", label: "Pay", align: "end", formatter: (value) => `$${value.toLocaleString()}` },
+  {
+    key: "status",
+    sortable: false,
+    cellRenderer: ({ value, row }) => {
+      const tag = document.createElement("loomi-tag");
+      tag.label = value;
+      return tag;
+    },
+  },
+];
+```
+
+| Field                           | Description                                                                                                |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `key`                           | The row field to show.                                                                                     |
+| `label`                         | Heading text. Defaults to the column's alias, then its key.                                                |
+| `align`                         | `start`, `center` or `end`.                                                                                |
+| `width`, `minWidth`, `maxWidth` | A length such as `12rem` or `20%`.                                                                         |
+| `sortable`                      | Overrides the table's sorting setting for this column.                                                     |
+| `hidden`                        | Leaves the column out.                                                                                     |
+| `formatter(value, row)`         | Returns the text to show. Sorting and search still use the raw value.                                      |
+| `cellRenderer(ctx)`             | Returns a DOM element, a string or a Lit template. `ctx` is `{ value, row, rowIndex, column }`.            |
+| `html`                          | Treats a string from `cellRenderer` as HTML. It isn't sanitized, so escape anything that came from a user. |
 
 ## Action Icons
 
