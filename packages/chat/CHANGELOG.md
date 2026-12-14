@@ -1,5 +1,17 @@
 # @loomidev/chat
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/avatar@1.1.0
+  - @loomidev/button@1.1.0
+  - @loomidev/core@1.1.0
+  - @loomidev/dropmenu@1.1.0
+  - @loomidev/icon@1.1.0
+  - @loomidev/spinner@1.1.0
+  - @loomidev/tooltip@1.1.0
+
 ## 1.0.0
 
 ### Patch Changes

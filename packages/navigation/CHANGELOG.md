@@ -1,5 +1,22 @@
 # @loomidev/navigation
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/bottom-nav@1.1.0
+  - @loomidev/breadcrumb@1.1.0
+  - @loomidev/command-palette@1.1.0
+  - @loomidev/context-menu@1.1.0
+  - @loomidev/dropmenu@1.1.0
+  - @loomidev/navbar@1.1.0
+  - @loomidev/pagination@1.1.0
+  - @loomidev/profile-menu@1.1.0
+  - @loomidev/progress-steps@1.1.0
+  - @loomidev/side-nav@1.1.0
+  - @loomidev/tab@1.1.0
+  - @loomidev/theme-switcher@1.1.0
+
 ## 1.0.0
 
 ### Minor Changes
