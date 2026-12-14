@@ -1,5 +1,15 @@
 # @loomidev/video
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/button@1.1.0
+  - @loomidev/core@1.1.0
+  - @loomidev/icon@1.1.0
+  - @loomidev/slider@1.1.0
+  - @loomidev/spinner@1.1.0
+
 ## 1.0.0
 
 ### Patch Changes
