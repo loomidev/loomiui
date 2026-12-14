@@ -6,7 +6,7 @@
   margin-bottom: var(--loomi-field-spacing, var(--_loomi-field-spacing-default, 1rem));
   --loomi-cc-radius: 1rem;
 }
-:host([no-clearing]) {
+:host([no-clearing]:where(:not([no-clearing="false"], [no-clearing="0"]))) {
   margin-bottom: 0;
 }
 :host([hidden]) {

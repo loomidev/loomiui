@@ -93,7 +93,7 @@ table {
   line-height: 1.45;
   color: var(--loomi-text-secondary);
 }
-:host([transparent]) table,
+:host([transparent]:where(:not([transparent="false"], [transparent="0"]))) table,
 table.transparent {
   background: transparent;
 }

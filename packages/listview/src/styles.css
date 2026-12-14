@@ -10,7 +10,7 @@
   border-radius: var(--loomi-panel-radius, 0.6rem);
   overflow: hidden;
 }
-:host([transparent]) .loomi-listview {
+:host([transparent]:where(:not([transparent="false"], [transparent="0"]))) .loomi-listview {
   background: transparent;
 }
 
@@ -23,7 +23,7 @@
   min-width: 0;
   box-sizing: border-box;
 }
-:host([as-flex]) .loomi-li {
+:host([as-flex]:where(:not([as-flex="false"], [as-flex="0"]))) .loomi-li {
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;

@@ -157,6 +157,33 @@ export class LoomiElement extends LitElement {
     this.releaseTranslations = undefined;
   }
 
+  /**
+   * Setting a reflected on/off attribute to `"false"` switches the property off, but Lit
+   * doesn't write a property back while it's being set from its own attribute. The attribute
+   * would stay, and `:host([active])` would still match. Remove it, as the first render does.
+   */
+  override attributeChangedCallback(name: string, old: string | null, value: string | null): void {
+    super.attributeChangedCallback(name, old, value);
+    if (value === null || !this.hasUpdated) return;
+    const lower = value.toLowerCase();
+    if (lower !== "false" && lower !== "0") return;
+    for (const [key, options] of (this.constructor as typeof LitElement).elementProperties) {
+      if (!options.reflect || options.attribute === false) continue;
+      const attribute =
+        typeof options.attribute === "string" ? options.attribute : String(key).toLowerCase();
+      if (attribute !== name) continue;
+      const converter = options.converter;
+      if (
+        (this as unknown as Record<PropertyKey, unknown>)[key] === false &&
+        typeof converter === "object" &&
+        converter.toAttribute?.(false, options.type) === null
+      ) {
+        this.removeAttribute(name);
+      }
+      return;
+    }
+  }
+
   protected override update(changedProperties: PropertyValues<this>): void {
     super.update(changedProperties);
     this.syncLoomiNameClass();

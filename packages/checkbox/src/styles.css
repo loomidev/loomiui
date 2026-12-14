@@ -7,7 +7,7 @@
   align-items: flex-start;
   margin-bottom: 0.75rem;
 }
-:host([no-clearing]) {
+:host([no-clearing]:where(:not([no-clearing="false"], [no-clearing="0"]))) {
   margin-bottom: 0;
 }
 :host([hidden]) {

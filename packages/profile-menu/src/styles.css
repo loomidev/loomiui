@@ -67,7 +67,7 @@ loomi-card {
   order: 3;
 }
 
-:host([transparent]) .loomi-pm-trigger {
+:host([transparent]:where(:not([transparent="false"], [transparent="0"]))) .loomi-pm-trigger {
   background: transparent;
 }
 

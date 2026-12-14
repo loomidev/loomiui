@@ -26,3 +26,17 @@ describe("loomi-dropmenu: divided", () => {
     expect(line(el)).to.equal("1px");
   });
 });
+
+describe("loomi-dropmenu-item: radio", () => {
+  it('leaves a radio="false" item alone when a radio item is chosen', async () => {
+    const el = await fixture(html`<loomi-dropmenu label="Menu">
+      <loomi-dropmenu-item checkbox checked radio="false">Wrap</loomi-dropmenu-item>
+      <loomi-dropmenu-item radio checked>Left</loomi-dropmenu-item>
+      <loomi-dropmenu-item radio>Right</loomi-dropmenu-item>
+    </loomi-dropmenu>`);
+    const [wrap, left, right] = [...el.querySelectorAll("loomi-dropmenu-item")];
+    right.shadowRoot!.querySelector<HTMLElement>("[role]")!.click();
+    await right.updateComplete;
+    expect([wrap.checked, left.checked, right.checked]).to.deep.equal([true, false, true]);
+  });
+});

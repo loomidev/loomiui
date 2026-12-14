@@ -293,7 +293,9 @@ export class LoomiDropmenuItem extends LoomiElement {
   private uncheckRadioSiblings(): void {
     const root = (this.getRootNode() as Document | ShadowRoot) ?? document;
     for (const sibling of root.querySelectorAll<LoomiDropmenuItem>("loomi-dropmenu-item[radio]")) {
-      if (sibling !== this && sibling.group === this.group) sibling.checked = false;
+      // An authored `radio="false"` matches the selector too.
+      if (sibling !== this && sibling.radio && sibling.group === this.group)
+        sibling.checked = false;
     }
   }
 
