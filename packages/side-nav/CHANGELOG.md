@@ -1,5 +1,17 @@
 # @loomidev/side-nav
 
+## 1.2.0
+
+### Minor Changes
+
+- 7eb38ac: `<loomi-side-nav>` adds `--loomi-side-nav-item-height` and `--loomi-side-nav-gap`, so a long menu can fit on a short screen.
+
+### Patch Changes
+
+- Updated dependencies [d981db2]
+  - @loomidev/core@1.2.0
+  - @loomidev/icons@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @loomidev/tag-input
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [d981db2]
+  - @loomidev/core@1.2.0
+  - @loomidev/icons@1.2.0
+  - @loomidev/theme@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

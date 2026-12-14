@@ -1,5 +1,25 @@
 # @loomidev/navigation
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [d981db2]
+- Updated dependencies [39521b4]
+- Updated dependencies [7eb38ac]
+  - @loomidev/dropmenu@1.2.0
+  - @loomidev/profile-menu@1.2.0
+  - @loomidev/context-menu@1.2.0
+  - @loomidev/progress-steps@1.2.0
+  - @loomidev/side-nav@1.2.0
+  - @loomidev/bottom-nav@1.2.0
+  - @loomidev/breadcrumb@1.2.0
+  - @loomidev/command-palette@1.2.0
+  - @loomidev/navbar@1.2.0
+  - @loomidev/pagination@1.2.0
+  - @loomidev/tab@1.2.0
+  - @loomidev/theme-switcher@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes
