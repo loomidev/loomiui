@@ -137,7 +137,7 @@
   height: 1.1rem;
 }
 
-:host([transparent]) .loomi-drop {
+:host([transparent]:where(:not([transparent="false"], [transparent="0"]))) .loomi-drop {
   background: transparent;
 }
 .loomi-drop.borderless {

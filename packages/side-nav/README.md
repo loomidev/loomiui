@@ -64,6 +64,22 @@ of leaving its icons visible.
 visible heading; `label-visible="false"` hides it without a replacement. In the icon rail the
 header is hidden, group headings become a line, and badges become a dot.
 
+## Row height and spacing
+
+Set `--loomi-side-nav-item-height` and `--loomi-side-nav-gap` to fit more items on a short
+screen. Both work on the side nav or any element around it, and inside a media query:
+
+```css
+@media (max-height: 900px) {
+  loomi-side-nav {
+    --loomi-side-nav-item-height: 2.25rem;
+    --loomi-side-nav-gap: 0.125rem;
+  }
+}
+```
+
+An item still grows if its content is taller than the height you set.
+
 ## Small screens
 
 `mobile="drawer"` replaces the sidebar with a menu button below `mobile-below` (`768px` by
@@ -161,6 +177,15 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `openDrawer()`  | Opens the mobile drawer. Does nothing on wider screens. |
 | `closeDrawer()` | Closes the mobile drawer.                               |
 | `toggle()`      | Switches between `expanded` and `collapse-mode`.        |
+
+## CSS custom properties
+
+| Property                       | Default   | Description                                          |
+| ------------------------------ | --------- | ---------------------------------------------------- |
+| `--loomi-side-nav-item-height` | `2.5rem`  | Minimum height of each item.                         |
+| `--loomi-side-nav-gap`         | `0.25rem` | Space between items, including items inside a group. |
+| `--loomi-side-nav-width`       | `16rem`   | Width of the expanded sidebar.                       |
+| `--loomi-side-nav-icon-width`  | `4rem`    | Width of the icon-only rail.                         |
 
 <!-- bundle-size:start -->
 

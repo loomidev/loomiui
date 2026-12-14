@@ -71,7 +71,7 @@ export class LoomiSideNavItem extends LoomiElement {
         align-items: center;
         gap: 0.75rem;
         width: 100%;
-        min-height: 2.5rem;
+        min-height: var(--loomi-side-nav-item-height, 2.5rem);
         box-sizing: border-box;
         border: 0;
         border-radius: 0.375rem;
@@ -198,7 +198,7 @@ export class LoomiSideNavGroup extends LoomiElement {
       .group {
         display: flex;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: var(--loomi-side-nav-gap, 0.25rem);
       }
       .label {
         overflow: hidden;
@@ -253,7 +253,9 @@ export class LoomiSideNavGroup extends LoomiElement {
  * @csspart footer - The area around the footer slot.
  * @csspart open-button - The menu button shown on small screens with `mobile="drawer"`.
  * @cssprop --loomi-nav-drawer-width - Width of the mobile drawer.
+ * @cssprop --loomi-side-nav-gap - Space between items. Defaults to `0.25rem`.
  * @cssprop --loomi-side-nav-icon-width - Width of the collapsed (icon-only) sidebar.
+ * @cssprop --loomi-side-nav-item-height - Minimum height of each item. Defaults to `2.5rem`.
  * @cssprop --loomi-side-nav-item-icon-size - Width and height of each item's icon.
  * @cssprop --loomi-side-nav-width - Width of the expanded sidebar.
  */
@@ -400,7 +402,7 @@ export class LoomiSideNav extends LoomiElement {
         flex: 1 1 auto;
         min-height: 0;
         flex-direction: column;
-        gap: 0.25rem;
+        gap: var(--loomi-side-nav-gap, 0.25rem);
         overflow: hidden auto;
       }
       :host([divided]) nav {
@@ -408,8 +410,8 @@ export class LoomiSideNav extends LoomiElement {
       }
       :host([divided]) ::slotted(loomi-side-nav-item:not(:last-child)) {
         border-bottom: 1px solid var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, var(--loomi-surface-border, var(--_loomi-surface-border-default))));
-        padding-bottom: 0.25rem;
-        margin-bottom: 0.25rem;
+        padding-bottom: var(--loomi-side-nav-gap, 0.25rem);
+        margin-bottom: var(--loomi-side-nav-gap, 0.25rem);
       }
     `,
   ];

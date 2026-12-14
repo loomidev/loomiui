@@ -54,6 +54,6 @@ slot[name="title"]::slotted(*) {
 .loomi-inner {
   @apply px-[1.1rem] pb-[1.1rem] text-(--loomi-text-secondary);
 }
-:host([no-padding]) .loomi-inner {
+:host([no-padding]:where(:not([no-padding="false"], [no-padding="0"]))) .loomi-inner {
   @apply p-0;
 }
