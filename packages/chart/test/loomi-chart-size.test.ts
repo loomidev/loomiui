@@ -100,10 +100,11 @@ describe("loomi-chart size", () => {
     const axis = box(el, ".loomi-axis");
     expect(axis.left).to.be.closeTo(outer.left, 1);
     expect(axis.right).to.be.closeTo(outer.right, 1);
+    // Firefox rounds SVG text boxes out to whole pixels, hence the 2px.
     for (const label of el.shadowRoot!.querySelectorAll(".loomi-xlabel")) {
       const rect = label.getBoundingClientRect();
-      expect(rect.left).to.be.at.least(outer.left - 1);
-      expect(rect.right).to.be.at.most(outer.right + 1);
+      expect(rect.left).to.be.at.least(outer.left - 2);
+      expect(rect.right).to.be.at.most(outer.right + 2);
     }
   });
 

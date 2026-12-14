@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/scroller",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "<loomi-scroller> — a seamless, configurable ticker for any slotted content.",
   "repository": {
     "type": "git",

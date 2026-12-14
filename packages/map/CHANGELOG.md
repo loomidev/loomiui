@@ -1,5 +1,11 @@
 # @loomidev/map
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/core@1.1.0
+
 ## 1.0.0
 
 ### Minor Changes

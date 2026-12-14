@@ -1,5 +1,12 @@
 # @loomidev/react-types
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/components@1.1.0
+  - @loomidev/core@1.1.0
+
 ## 1.0.0
 
 ### Patch Changes

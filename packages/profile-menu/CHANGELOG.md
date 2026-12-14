@@ -1,5 +1,16 @@
 # @loomidev/profile-menu
 
+## 1.1.0
+
+### Patch Changes
+
+- @loomidev/avatar@1.1.0
+  - @loomidev/card@1.1.0
+  - @loomidev/core@1.1.0
+  - @loomidev/dropmenu@1.1.0
+  - @loomidev/icons@1.1.0
+  - @loomidev/theme@1.1.0
+
 ## 1.0.0
 
 ### Patch Changes

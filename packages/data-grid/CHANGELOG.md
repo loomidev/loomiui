@@ -1,5 +1,13 @@
 # @loomidev/data-grid
 
+## 1.1.0
+
+### Patch Changes
+
+- Updated dependencies [76e379f]
+  - @loomidev/chart@1.1.0
+  - @loomidev/core@1.1.0
+
 ## 1.0.0
 
 ### Minor Changes
