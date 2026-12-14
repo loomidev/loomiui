@@ -108,6 +108,45 @@ describe("loomi-side-nav", () => {
     expect(item.compact).to.equal(true);
   });
 
+  describe("row height and spacing", () => {
+    const layout = async (style: string, divided = false) => {
+      const el = await fixture<LoomiSideNav>(html`
+        <loomi-side-nav style=${style} ?divided=${divided}>
+          <loomi-side-nav-item label="One"></loomi-side-nav-item>
+          <loomi-side-nav-item label="Two"></loomi-side-nav-item>
+          <loomi-side-nav-group label="Group">
+            <loomi-side-nav-item label="Three"></loomi-side-nav-item>
+            <loomi-side-nav-item label="Four"></loomi-side-nav-item>
+          </loomi-side-nav-group>
+        </loomi-side-nav>
+      `);
+      await nextFrame();
+      const rows = [...el.querySelectorAll("loomi-side-nav-item")].map((item) =>
+        item.shadowRoot!.querySelector(".item")!.getBoundingClientRect(),
+      );
+      return {
+        heights: rows.map((row) => Math.round(row.height)),
+        gap: Math.round(rows[1].top - rows[0].bottom),
+        groupGap: Math.round(rows[3].top - rows[2].bottom),
+      };
+    };
+
+    it("keeps 40px rows 4px apart by default", async () => {
+      expect(await layout("")).to.deep.equal({ heights: [40, 40, 40, 40], gap: 4, groupGap: 4 });
+    });
+
+    it("takes both from custom properties, inside groups too", async () => {
+      expect(
+        await layout("--loomi-side-nav-item-height: 32px; --loomi-side-nav-gap: 2px"),
+      ).to.deep.equal({ heights: [32, 32, 32, 32], gap: 2, groupGap: 2 });
+    });
+
+    it("applies the gap on both sides of the line when divided", async () => {
+      expect((await layout("", true)).gap).to.equal(9);
+      expect((await layout("--loomi-side-nav-gap: 2px", true)).gap).to.equal(5);
+    });
+  });
+
   it('becomes a menu button and drawer on small screens with mobile="drawer"', async () => {
     await setViewport({ width: 400, height: 700 });
     try {

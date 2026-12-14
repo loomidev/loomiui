@@ -295,8 +295,16 @@
               "name": "--loomi-nav-drawer-width"
             },
             {
+              "description": "Space between items. Defaults to `0.25rem`.",
+              "name": "--loomi-side-nav-gap"
+            },
+            {
               "description": "Width of the collapsed (icon-only) sidebar.",
               "name": "--loomi-side-nav-icon-width"
+            },
+            {
+              "description": "Minimum height of each item. Defaults to `2.5rem`.",
+              "name": "--loomi-side-nav-item-height"
             },
             {
               "description": "Width and height of each item's icon.",
