@@ -1,5 +1,11 @@
 # @loomidev/contact-card
 
+## 1.0.1
+
+### Patch Changes
+
+- Republished 1.0.0, which never became available on npm and stopped `@loomidev/components` 1.0.0 from installing. Nothing else changed.
+
 ## 1.0.0
 
 ### Patch Changes
