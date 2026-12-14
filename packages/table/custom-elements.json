@@ -123,6 +123,10 @@
             {
               "description": "The horizontal scroll box around the `<table>`; a focusable, labelled `role=\"region\"` while the table overflows it.",
               "name": "scroll"
+            },
+            {
+              "description": "The rows-per-page picker shown with `page-size-options`.",
+              "name": "page-size"
             }
           ],
           "slots": [
@@ -386,6 +390,16 @@
               },
               "default": "25",
               "attribute": "page-size"
+            },
+            {
+              "kind": "field",
+              "name": "pageSizeOptions",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Choices for a rows-per-page picker beside the pagination; none by default. Attribute\nform: comma-separated, e.g. `page-size-options=\"10,25,50\"`. The current `page-size` is\nalways included.",
+              "attribute": "page-size-options"
             },
             {
               "kind": "field",
@@ -743,6 +757,36 @@
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "pageSizes",
+              "type": {
+                "text": "number[]"
+              },
+              "privacy": "private",
+              "description": "The picker's choices, smallest first; empty when `page-size-options` isn't set.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "emitPageChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderPageSizePicker",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              }
             },
             {
               "kind": "field",
@@ -1354,6 +1398,13 @@
           ],
           "events": [
             {
+              "name": "loomi-page-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "`detail: { page, pageSize }` when someone changes the page or the rows per page."
+            },
+            {
               "name": "loomi-selection-change",
               "type": {
                 "text": "CustomEvent"
@@ -1387,13 +1438,6 @@
                 "text": "CustomEvent"
               },
               "description": "`detail: { action }` when the empty-state button is clicked."
-            },
-            {
-              "name": "loomi-page-change",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "`detail: { page }` when the page changes."
             }
           ],
           "attributes": [
@@ -1605,6 +1649,15 @@
               },
               "default": "25",
               "fieldName": "pageSize"
+            },
+            {
+              "name": "page-size-options",
+              "type": {
+                "text": "number[]"
+              },
+              "default": "[]",
+              "description": "Choices for a rows-per-page picker beside the pagination; none by default. Attribute\nform: comma-separated, e.g. `page-size-options=\"10,25,50\"`. The current `page-size` is\nalways included.",
+              "fieldName": "pageSizeOptions"
             },
             {
               "name": "pagination-style",

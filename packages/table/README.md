@@ -334,6 +334,17 @@ With `page-size="5"` and twelve rows, each table above paginates across three pa
 Pagination styles: `arrows` (default), `numbers`, `dropdown` - same options as
 [`<loomi-pagination>`](../pagination), since that's exactly what renders underneath.
 
+Let people choose how many rows they see with `page-size-options`. The current `page-size` is
+always one of the choices, and picking another goes back to page 1:
+
+```html
+<loomi-table paginated page-size="10" page-size-options="10,25,50"></loomi-table>
+```
+
+If the rows change and the current page no longer exists, for example after a filter outside
+the table, the table moves to the last page that has rows. `loomi-page-change` fires only when
+someone changes the page or the rows per page.
+
 Customize the total text with `:a`, `:b`, and `:c` placeholders:
 
 ```html
@@ -540,6 +551,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `sortable-columns`       | _(all)_                          | Comma-separated sortable keys.                                                        |
 | `paginated`              | `false`                          | Enable pagination. _(boolean)_                                                        |
 | `page-size`              | `25`                             | Rows per page.                                                                        |
+| `page-size-options`      | _(none)_                         | Comma-separated choices for a rows-per-page picker, e.g. `10,25,50`.                  |
 | `pagination-style`       | `arrows`                         | `arrows` \| `numbers` \| `dropdown`                                                   |
 | `show-total`             | `true`                           | Show the pagination total label. _(boolean)_                                          |
 | `show-page-number`       | `true`                           | Show current page between arrow controls. _(boolean)_                                 |
@@ -574,7 +586,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `aria-label`             | _(blank)_                        | Names the horizontal scroll region while the table overflows (then `title`).          |
 | `nonce`                  | _(blank)_                        | Accepted as a no-op compatibility attribute.                                          |
 
-**Properties:** `selectedIds`, `selectedRows` (read-only current selection). **Parts:** `scroll` (the horizontal scroll box).
+**Properties:** `selectedIds`, `selectedRows` (read-only current selection). **Parts:** `scroll` (the horizontal scroll box), `page-size` (the rows-per-page picker).
 
 ## Slots
 
@@ -588,14 +600,14 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Events
 
-| Event                    | Description                                      |
-| ------------------------ | ------------------------------------------------ |
-| `loomi-action`           | Fired when a configured row action is activated. |
-| `loomi-action-call`      | Fired when an action-cell callback is requested. |
-| `loomi-empty-action`     | Fired when the empty-state action is activated.  |
-| `loomi-page-change`      | Fired when the page changes.                     |
-| `loomi-row-click`        | Fired when a row is activated.                   |
-| `loomi-selection-change` | Fired when the selection changes.                |
+| Event                    | Description                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| `loomi-action`           | Fired when a configured row action is activated.                                       |
+| `loomi-action-call`      | Fired when an action-cell callback is requested.                                       |
+| `loomi-empty-action`     | Fired when the empty-state action is activated.                                        |
+| `loomi-page-change`      | Fired when someone changes the page or the rows per page. `detail: { page, pageSize }` |
+| `loomi-row-click`        | Fired when a row is activated.                                                         |
+| `loomi-selection-change` | Fired when the selection changes.                                                      |
 
 ## Full Example
 

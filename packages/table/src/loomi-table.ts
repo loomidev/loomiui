@@ -60,6 +60,11 @@ function csv(value: string): string[] {
     .filter(Boolean);
 }
 
+const pageSizeOptionsConverter = {
+  fromAttribute: (value: string | null): number[] => csv(value ?? "").map(Number),
+  toAttribute: (value: number[]): string => value.join(","),
+};
+
 function escapeHtml(value: unknown): string {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -124,12 +129,13 @@ const cssLength = (value: string | undefined): string =>
  * @slot - `<tr>` elements created from script, when not using `data`.
  * @csspart scroll - The horizontal scroll box around the `<table>`; a focusable,
  *   labelled `role="region"` while the table overflows it.
+ * @csspart page-size - The rows-per-page picker shown with `page-size-options`.
  * @fires loomi-row-click - `detail: { row, id }` when a row is clicked.
  * @fires loomi-action - `detail: { name, row, action, click }` when an action icon is clicked.
  * @fires loomi-action-call - `detail: { name, row, action, click, resolvedClick }` for Bladewind-style click strings.
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
  * @fires loomi-empty-action - `detail: { action }` when the empty-state button is clicked.
- * @fires loomi-page-change - `detail: { page }` when the page changes.
+ * @fires loomi-page-change - `detail: { page, pageSize }` when someone changes the page or the rows per page.
  * @cssprop --loomi-table-divider - Colour of the line between rows.
  * @cssprop --loomi-table-heading-bg - Background of the header row.
  * @cssprop --loomi-table-row-tint - Background of striped rows.
@@ -173,6 +179,13 @@ export class LoomiTable extends LoomiElement {
 
   @property({ converter: booleanConverter }) paginated = false;
   @property({ type: Number, attribute: "page-size" }) pageSize = 25;
+  /**
+   * Choices for a rows-per-page picker beside the pagination; none by default. Attribute
+   * form: comma-separated, e.g. `page-size-options="10,25,50"`. The current `page-size` is
+   * always included.
+   */
+  @property({ attribute: "page-size-options", converter: pageSizeOptionsConverter })
+  pageSizeOptions: number[] = [];
   @property({ attribute: "pagination-style" }) paginationStyle = "arrows";
   @property({ converter: booleanConverter, attribute: "show-row-numbers" }) showRowNumbers = false;
   @property({ converter: booleanConverter, attribute: "show-total" }) showTotal = true;
@@ -225,6 +238,12 @@ export class LoomiTable extends LoomiElement {
       this.page = this.effectiveDefaultPage;
       this.initialized = true;
     }
+    // Fewer rows than before (a filter outside the table, say) can leave the current page
+    // empty. No rows at all keeps the page, so `default-page` survives until data arrives.
+    if (this.paginated && this.page > 1) {
+      const pages = Math.ceil(this.processed.length / this.effectivePageSize);
+      if (pages > 0 && this.page > pages) this.page = pages;
+    }
   }
 
   /** Currently selected row ids. */
@@ -267,6 +286,43 @@ export class LoomiTable extends LoomiElement {
 
   private get effectivePageSize(): number {
     return Math.max(1, Number(this.pageSize) || 25);
+  }
+
+  /** The picker's choices, smallest first; empty when `page-size-options` isn't set. */
+  private get pageSizes(): number[] {
+    const options = (this.pageSizeOptions ?? []).filter((n) => Number.isInteger(n) && n > 0);
+    if (!options.length) return [];
+    return [...new Set([...options, this.effectivePageSize])].sort((a, b) => a - b);
+  }
+
+  private emitPageChange(): void {
+    this.dispatchEvent(
+      new CustomEvent<LoomiTablePageChangeDetail>("loomi-page-change", {
+        bubbles: true,
+        composed: true,
+        detail: { page: this.page, pageSize: this.effectivePageSize },
+      }),
+    );
+  }
+
+  private renderPageSizePicker(): TemplateResult | typeof nothing {
+    const sizes = this.pageSizes;
+    if (!sizes.length) return nothing;
+    return html`<label class="loomi-page-size" part="page-size">
+      ${loomiT("dataGrid.rowsPerPage", {}, this.locale)}
+      <select
+        @change=${(e: Event) => {
+          this.pageSize = Number((e.target as HTMLSelectElement).value);
+          this.page = 1;
+          this.emitPageChange();
+        }}
+      >
+        ${sizes.map(
+          (size) =>
+            html`<option value=${size} .selected=${size === this.effectivePageSize}>${size}</option>`,
+        )}
+      </select>
+    </label>`;
   }
 
   private get effectiveDefaultPage(): number {
@@ -865,7 +921,7 @@ export class LoomiTable extends LoomiElement {
         </div>
 
         ${
-          this.paginated && this.processed.length > this.effectivePageSize
+          this.paginated && this.processed.length > (this.pageSizes[0] ?? this.effectivePageSize)
             ? html`<div class="loomi-footer">
               <loomi-pagination
                 .total=${this.processed.length}
@@ -878,16 +934,13 @@ export class LoomiTable extends LoomiElement {
                 .showTotalPages=${this.showTotalPages}
                 .totalLabel=${this.totalLabel}
                 @loomi-page-change=${(e: CustomEvent) => {
+                  // It crosses the shadow boundary by itself; the table sends its own.
+                  e.stopPropagation();
                   this.page = e.detail.page;
-                  this.dispatchEvent(
-                    new CustomEvent("loomi-page-change", {
-                      bubbles: true,
-                      composed: true,
-                      detail: e.detail,
-                    }),
-                  );
+                  this.emitPageChange();
                 }}
               ></loomi-pagination>
+              ${this.renderPageSizePicker()}
             </div>`
             : nothing
         }
@@ -921,6 +974,7 @@ export interface LoomiTableEmptyActionDetail {
 
 export interface LoomiTablePageChangeDetail {
   page: number;
+  pageSize: number;
 }
 
 /** Event map for `<loomi-table>`. `loomi-selection-change`, `loomi-empty-action`

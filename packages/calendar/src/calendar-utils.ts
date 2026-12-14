@@ -464,6 +464,17 @@ export function layoutSpanningEvents(days: Date[], events: CalendarEvent[]): Spa
   return positioned;
 }
 
+/** Lanes to keep free on a day so its own events start below the spanning ones. */
+export function lanesOverDay(layout: SpanningEventLayout[], dayIndex: number): number {
+  return layout.reduce(
+    (count, entry) =>
+      dayIndex >= entry.startIndex && dayIndex <= entry.endIndex
+        ? Math.max(count, entry.lane + 1)
+        : count,
+    0,
+  );
+}
+
 export function getUpcomingEvents(events: CalendarEvent[], from: Date, limit = 20) {
   const anchor = startOfDay(from).getTime();
   return [...events]
