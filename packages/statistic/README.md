@@ -187,6 +187,26 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `icon`        | Custom icon content.                                                                              |
 | `description` | Markup for the line under the number (e.g. a trend arrow). Wins over the `description` attribute. |
 
+## Styling
+
+| CSS part      | Description                         |
+| ------------- | ----------------------------------- |
+| `number`      | The number, with its currency.      |
+| `currency`    | The currency sign.                  |
+| `icon`        | The wrapper around the `icon` slot. |
+| `description` | The line under the number.          |
+| `link`        | The `<a>` rendered with `url`.      |
+
+| CSS custom property        | Default   | Description              |
+| -------------------------- | --------- | ------------------------ |
+| `--loomi-stat-number-size` | `1.85rem` | Font size of the number. |
+
+Make the number smaller where cards are narrow, so a long amount fits:
+
+```html
+<loomi-statistic label="Sales" number="18,900" currency="GH₵" style="--loomi-stat-number-size: 1.35rem"></loomi-statistic>
+```
+
 ## Full Example
 
 ```html

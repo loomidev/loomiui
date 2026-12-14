@@ -52,6 +52,7 @@ import {
   isSameDay,
   isToday,
   layoutResourceDayEvents,
+  lanesOverDay,
   layoutSpanningEvents,
   layoutTimedEvents,
   minutesFromDayStart,
@@ -991,21 +992,26 @@ export class LoomiCalendar extends LoomiElement {
         <div class="month-weeks">
           ${weeks.map((weekDays) => {
             const spanning = layoutSpanningEvents(weekDays, this.events);
-            const laneCount = spanning.reduce((max, entry) => Math.max(max, entry.lane + 1), 0);
             return html`
               <section class="month-week">
+                <div class="month-grid month-week-days" style=${`grid-template-columns: repeat(${weekDays.length}, minmax(0, 1fr))`}>
+                  ${weekDays.map((date, index) =>
+                    this.renderMonthCell(
+                      date,
+                      isOtherMonthMap.get(date.toDateString()) ?? false,
+                      lanesOverDay(spanning, index),
+                    ),
+                  )}
+                </div>
                 ${
-                  laneCount > 0
+                  spanning.length > 0
                     ? html`
-                  <div class="month-week-lanes" style=${`--lane-count: ${laneCount}; --day-count: ${weekDays.length}`}>
+                  <div class="month-week-lanes">
                     ${spanning.map((entry) => this.renderSpanningEvent(entry, weekDays.length))}
                   </div>
                 `
                     : nothing
                 }
-                <div class="month-grid month-week-days" style=${`grid-template-columns: repeat(${weekDays.length}, minmax(0, 1fr))`}>
-                  ${weekDays.map((date) => this.renderMonthCell(date, isOtherMonthMap.get(date.toDateString()) ?? false))}
-                </div>
               </section>
             `;
           })}
@@ -1014,7 +1020,7 @@ export class LoomiCalendar extends LoomiElement {
     `;
   }
 
-  private renderMonthCell(date: Date, isOtherMonth: boolean) {
+  private renderMonthCell(date: Date, isOtherMonth: boolean, laneCount: number) {
     const dayEvents = getSingleDayEventsForDate(this.events, date);
     const dayReminders = this.getRemindersForDate(date);
     const today = isToday(date);
@@ -1038,6 +1044,7 @@ export class LoomiCalendar extends LoomiElement {
           }}
           aria-label=${loomiDateFormatter(this.resolvedLocale, { dateStyle: "full" }).format(date)}
         >${date.getDate()}</button>
+        ${laneCount > 0 ? html`<div class="month-lane-space" style=${`--lane-count: ${laneCount}`}></div>` : nothing}
         ${visibleItems
           .slice(0, 3)
           .map((item) =>

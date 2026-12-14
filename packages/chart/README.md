@@ -366,6 +366,27 @@ The y-axis with min/max value labels is shown by default on `bar`, `line`, `area
   data='[{"label":"Jan","value":42},{"label":"Feb","value":38},{"label":"Mar","value":55},{"label":"Apr","value":48},{"label":"May","value":62},{"label":"Jun","value":58},{"label":"Jul","value":71},{"label":"Aug","value":65},{"label":"Sep","value":52},{"label":"Oct","value":60},{"label":"Nov","value":47},{"label":"Dec","value":54}]'></loomi-chart>
 ```
 
+## Size and Edges
+
+`bar`, `line`, `area`, `scatter` and `heatmap` charts fill the width of their container, and
+their text stays the same size at any width. They are 10rem tall once there is room for it.
+Set `--loomi-chart-max-height` on the chart for another height, or `none` to let the height
+keep growing with the width.
+
+```html
+<loomi-chart type="line" style="--loomi-chart-max-height: 16rem"
+  data='[{"label":"Jan","value":42},{"label":"Feb","value":38},{"label":"Mar","value":55}]'></loomi-chart>
+```
+
+The space on the left fits the longest y-axis number, so the numbers line up with a heading
+above the chart. `flush` removes the remaining space beside the plot. Without a y-axis, the
+plot then runs from edge to edge.
+
+```html
+<loomi-chart type="area" flush show-y-axis="false"
+  data='[{"label":"Jan","value":42},{"label":"Feb","value":38},{"label":"Mar","value":55}]'></loomi-chart>
+```
+
 ## Vertical Line Charts
 
 `vertical` (only on `type="line"`) flips the axes so categories run top-to-bottom and the
@@ -498,6 +519,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `show-grid`       | `true`        | Horizontal dashed grid lines on cartesian charts. _(boolean)_                                                                                                        |
 | `show-tooltip`    | `true`        | Show label/value tooltips while hovering chart points. _(boolean)_                                                                                                   |
 | `show-y-axis`     | `true`        | Show a value axis with min/max labels (`bar`/`line`/`area`/`scatter`). _(boolean)_                                                                                   |
+| `flush`           | `false`       | Leave no space beside the plot on `bar`/`line`/`area`/`scatter`/`heatmap`. _(boolean)_                                                                               |
 | `vertical`        | `false`       | `type="line"` only - flips the axes so categories run top-to-bottom. _(boolean)_                                                                                     |
 | `orientation`     | `vertical`    | `type="bar"` only - `horizontal` draws the bars as rows.                                                                                                             |
 | `value-format`    | _(none)_      | `Intl.NumberFormat` options for every printed value, as JSON.                                                                                                        |
@@ -507,6 +529,13 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `donut-radius`    | `44`          | Inner-hole radius (SVG units) for `type="donut"`.                                                                                                                    |
 | `with-gap`        | `false`       | Adds visible separation between `pie` and `donut` slices. _(boolean)_                                                                                                |
 | `exportable`      | `false`       | Shows a compact export menu for PNG, PDF, SVG, CSV, and JSON. _(boolean)_                                                                                            |
+
+## CSS custom properties
+
+| Property                    | Default | Description                                                                          |
+| --------------------------- | ------- | ------------------------------------------------------------------------------------ |
+| `--loomi-chart-max-height`  | `10rem` | Height of the chart once it is wide enough to reach it. `none` grows with the width. |
+| `--loomi-chart-label-width` | `40%`   | Widest the labels get with `orientation="horizontal"`.                               |
 
 > A compact chart for dashboards - supports a second series on `bar`/`line` via `value2`.
 > Its only runtime dependency is `@loomidev/tooltip`, used for polar-chart hover labels.

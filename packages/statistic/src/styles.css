@@ -105,7 +105,7 @@ a.loomi-stat {
   font-size: 0.85rem;
 }
 .loomi-number {
-  font-size: 1.85rem;
+  font-size: var(--loomi-stat-number-size, 1.85rem);
   font-weight: 700;
   color: var(--loomi-text);
   line-height: 1.1;

@@ -297,6 +297,110 @@ describe("loomi-calendar", () => {
       });
     });
 
+    describe("month view spanning lanes", () => {
+      const allDay = (id: string, from: number, to = from) => ({
+        id,
+        title: id,
+        start: new Date(2026, 2, from),
+        end: new Date(2026, 2, to, 23, 59),
+        isAllDay: true,
+      });
+      const timed = (id: string, day: number, hour: number) => ({
+        id,
+        title: id,
+        start: new Date(2026, 2, day, hour),
+        end: new Date(2026, 2, day, hour + 1),
+      });
+      async function month(events: object[], height = 700) {
+        const el = await fixture<LoomiCalendar>(
+          html`<loomi-calendar editable show-weekends .date=${MARCH} .events=${events as LoomiCalendar["events"]} style=${`width:900px;height:${height}px`}></loomi-calendar>`,
+        );
+        await el.updateComplete;
+        await nextFrame();
+        return el;
+      }
+      const cell = (el: LoomiCalendar, day: number) =>
+        Array.from(el.shadowRoot!.querySelectorAll(".month-cell:not(.other-month)")).find(
+          (c) => c.querySelector(".day-num")!.textContent!.trim() === String(day),
+        )!;
+      const spanning = (el: LoomiCalendar, title: string) =>
+        Array.from(el.shadowRoot!.querySelectorAll(".spanning-event")).find((n) =>
+          n.textContent!.includes(title),
+        )!;
+      const box = (node: Element) => node.getBoundingClientRect();
+
+      it("draws an all-day event under its day number, inside its cell", async () => {
+        const el = await month([allDay("Holiday", 16), timed("Standup", 16, 9)]);
+        const day = cell(el, 16);
+        const event = box(spanning(el, "Holiday"));
+        expect(event.top).to.be.at.least(box(day.querySelector(".day-num")!).bottom);
+        expect(event.left).to.be.at.least(box(day).left);
+        expect(event.right).to.be.at.most(box(day).right);
+        expect(event.bottom).to.be.at.most(box(day).bottom);
+        const pill = box(day.querySelector(".event-pill")!);
+        expect(pill.top, "timed events follow the lanes").to.be.at.least(event.bottom);
+      });
+
+      it("grows a week to fit its lanes and events instead of covering the next one", async () => {
+        const el = await month(
+          [
+            allDay("Retreat", 16, 18),
+            allDay("Audit", 17, 19),
+            ...[9, 10, 11, 12].map((hour) => timed(`Call ${hour}`, 17, hour)),
+          ],
+          500,
+        );
+        const weeks = Array.from(el.shadowRoot!.querySelectorAll(".month-week"));
+        const row = cell(el, 17).closest(".month-week")!;
+        const next = box(weeks[weeks.indexOf(row) + 1]);
+        expect(box(spanning(el, "Audit")).top).to.be.at.least(box(spanning(el, "Retreat")).bottom);
+        for (const node of row.querySelectorAll(".month-cell, .spanning-event, .event-pill")) {
+          expect(box(node).bottom).to.be.at.most(next.top + 0.5);
+        }
+      });
+
+      it("keeps a day clear of lanes that don't cross it", async () => {
+        const el = await month([allDay("Retreat", 16, 18), timed("Standup", 20, 9)]);
+        const day = cell(el, 20);
+        expect(day.querySelector(".month-lane-space")).to.equal(null);
+      });
+
+      it("spans a three-day event over three columns", async () => {
+        const el = await month([allDay("Retreat", 16, 18)]);
+        const event = box(spanning(el, "Retreat"));
+        expect(event.left).to.be.closeTo(box(cell(el, 16)).left, 6);
+        expect(event.right).to.be.closeTo(box(cell(el, 18)).right, 6);
+      });
+
+      it("drops on the day under the pointer in another week", async () => {
+        const el = await month([allDay("Retreat", 16), allDay("Audit", 24, 26)]);
+        const { changes } = record(el);
+        await drag(el, spanning(el, "Retreat"), center(cell(el, 25)));
+        expect((changes[0].detail.event.start as Date).getDate()).to.equal(25);
+      });
+
+      it("resizes to the day under the pointer", async () => {
+        const el = await month([allDay("Retreat", 16, 17)]);
+        const { changes } = record(el);
+        const handle = spanning(el, "Retreat").querySelector(".resize-end")!;
+        await drag(el, handle, center(cell(el, 19)));
+        expect((changes[0].detail.event.start as Date).getDate()).to.equal(16);
+        expect((changes[0].detail.event.end as Date).getDate()).to.equal(19);
+      });
+
+      it("lets clicks between events reach the cell", async () => {
+        const el = await month([allDay("Retreat", 16)]);
+        cell(el, 18).scrollIntoView({ block: "center" });
+        const other = box(cell(el, 18));
+        const event = box(spanning(el, "Retreat"));
+        const hit = el.shadowRoot!.elementFromPoint(
+          other.left + other.width / 2,
+          event.top + event.height / 2,
+        );
+        expect(hit).to.equal(cell(el, 18));
+      });
+    });
+
     describe("clicks versus drags (gap 21)", () => {
       async function week() {
         const el = await fixture<LoomiCalendar>(

@@ -33,6 +33,11 @@
   height: auto;
   overflow: visible;
 }
+/* Fills its box at any width: the drawing area is measured from it (see measure()). */
+.loomi-chart svg.is-cartesian {
+  aspect-ratio: 320 / 132;
+  min-height: min(7rem, var(--loomi-chart-max-height));
+}
 /* orientation="horizontal": every row shares one grid, so the labels line up. */
 .loomi-rows {
   display: grid;

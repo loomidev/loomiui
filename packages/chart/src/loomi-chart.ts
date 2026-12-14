@@ -15,6 +15,7 @@ import { componentStyles } from "./generated/styles.css.js";
 import {
   BAR_WIDTH_RATIO,
   CARTESIAN,
+  CARTESIAN_SCALE,
   POLAR,
   accentStyle,
   barSeriesCount,
@@ -54,6 +55,20 @@ import type {
   LoomiChartType,
 } from "./types.js";
 
+/** Space between a y-axis number and the axis, in viewBox units. */
+const AXIS_LABEL_GAP = 8;
+
+/** Properties that change the drawing's size or its y-axis numbers. */
+const MEASURED_PROPS = [
+  "type",
+  "data",
+  "orientation",
+  "vertical",
+  "showYAxis",
+  "valueFormat",
+  "locale",
+] as const;
+
 /**
  * `<loomi-chart>` — SVG charts inspired by shadcn/ui and Untitled UI: `bar`, `line`,
  * `area`, `pie`, `donut`, `radar`, `radial`, `scatter`, or `heatmap`. Pass a single series via
@@ -62,7 +77,7 @@ import type {
  * @csspart row-label - A row's category label.
  * @csspart row-value - The value at the end of a horizontal bar.
  * @cssprop --loomi-chart-label-width - Widest the labels get with `orientation="horizontal"`.
- * @cssprop --loomi-chart-max-height - Maximum height of the chart.
+ * @cssprop --loomi-chart-max-height - Height of the chart once it is wide enough to reach it (`10rem`). `none` lets the height keep growing with the width.
  */
 @customElement("loomi-chart")
 export class LoomiChart extends LoomiElement {
@@ -93,6 +108,8 @@ export class LoomiChart extends LoomiElement {
     true;
   @property({ type: Boolean, attribute: "with-gap", converter: booleanAttribute }) withGap = false;
   @property({ converter: booleanAttribute }) vertical = false;
+  /** Draw to the chart's left and right edges, so it lines up with the content around it. */
+  @property({ type: Boolean, converter: booleanAttribute }) flush = false;
   /** `horizontal` lays `type="bar"` out as rows, which suits long category labels. */
   @property() orientation: LoomiChartOrientation = "vertical";
   /**
@@ -110,6 +127,12 @@ export class LoomiChart extends LoomiElement {
   @state() private pointerLeft = 0;
   @state() private pointerTop = 0;
   @state() private exportMenuOpen = false;
+  /** Size of the drawing on screen, in viewBox units. */
+  @state() private plotWidth: number = CARTESIAN.width;
+  @state() private plotHeight: number = CARTESIAN.height;
+  /** Measured width of the longest y-axis label; 0 until there is one to measure. */
+  @state() private axisTextWidth = 0;
+  private sizeObserver?: ResizeObserver;
   @query(".loomi-chart-export-trigger") private floatAnchorEl?: HTMLElement;
   @query(".loomi-chart-export-menu") private floatPanelEl?: HTMLElement;
   private floating?: LoomiFloatingPanelHandle;
@@ -152,9 +175,29 @@ export class LoomiChart extends LoomiElement {
       showYAxis: this.showYAxis,
       vertical: this.vertical,
       donutRadius: this.donutRadius,
-      // Axis text is 8 units tall; digits run a little over half that wide.
-      axisLabelWidth: this.format(maxValue(this.data)).length * 4.8 + 12,
+      flush: this.flush,
+      width: this.plotWidth,
+      height: this.plotHeight,
+      // Axis text is 8 units tall; digits run a little over half that wide. The label sits
+      // 8 units from the axis.
+      axisLabelWidth:
+        (this.axisTextWidth || this.format(maxValue(this.data)).length * 4.8) + AXIS_LABEL_GAP,
     };
+  }
+
+  private showsXLabel(index: number, bandWidth: number): boolean {
+    return showXLabel(
+      index,
+      bandWidth,
+      Math.max(0, ...this.data.map((d) => String(d.label ?? "").length)),
+    );
+  }
+
+  /** Keeps the first and last labels inside a `flush` line chart, whose points touch its edges. */
+  private pointLabelAnchor(index: number): "start" | "middle" | "end" {
+    if (!this.flush || this.data.length < 2) return "middle";
+    if (index === 0 && !this.showYAxis) return "start";
+    return index === this.data.length - 1 ? "end" : "middle";
   }
 
   private format(value: number): string {
@@ -196,16 +239,16 @@ export class LoomiChart extends LoomiElement {
     if (this.type === "heatmap") {
       const rows = groupedSeriesLabels(this.data);
       const padLeft = this.heatmapPadLeft(rows);
-      const x = ((event.clientX - rect.left) / rect.width) * CARTESIAN.width;
-      const plotWidth = CARTESIAN.width - padLeft - CARTESIAN.pad;
+      const x = ((event.clientX - rect.left) / rect.width) * this.plotWidth;
+      const plotWidth = this.plotWidth - padLeft - (this.flush ? 0 : CARTESIAN.pad);
       next = Math.max(
         0,
         Math.min(this.data.length - 1, Math.floor(((x - padLeft) / plotWidth) * this.data.length)),
       );
       if (next !== this.hoverIndex) this.hoverIndex = next;
       const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-      const plotTop = CARTESIAN.pad / CARTESIAN.height;
-      const plotBottom = (CARTESIAN.height - CARTESIAN.pad) / CARTESIAN.height;
+      const plotTop = CARTESIAN.pad / this.plotHeight;
+      const plotBottom = (this.plotHeight - CARTESIAN.pad) / this.plotHeight;
       const plotRatio = (y - plotTop) / (plotBottom - plotTop);
       this.heatmapRowIndex = Math.max(
         0,
@@ -241,8 +284,8 @@ export class LoomiChart extends LoomiElement {
     const { padLeft, padTop, padBottom, height: H, max } = layout;
     return svg`
       <line class="loomi-axis" x1=${padLeft} y1=${padTop} x2=${padLeft} y2=${H - padBottom} vector-effect="non-scaling-stroke"></line>
-      <text class="loomi-ylabel" x=${padLeft - 8} y=${padTop + 4} text-anchor="end">${this.format(max)}</text>
-      <text class="loomi-ylabel" x=${padLeft - 8} y=${H - padBottom + 4} text-anchor="end">${this.format(0)}</text>
+      <text class="loomi-ylabel" x=${padLeft - AXIS_LABEL_GAP} y=${padTop + 4} text-anchor="end">${this.format(max)}</text>
+      <text class="loomi-ylabel" x=${padLeft - AXIS_LABEL_GAP} y=${H - padBottom + 4} text-anchor="end">${this.format(0)}</text>
     `;
   }
 
@@ -330,7 +373,7 @@ export class LoomiChart extends LoomiElement {
         return svg`
           ${bars}
           ${
-            showXLabel(i, bandWidth)
+            this.showsXLabel(i, bandWidth)
               ? svg`<text class="loomi-xlabel" x=${padLeft + i * bandWidth + bandWidth / 2} y=${H - padBottom + 12} text-anchor="middle">${d.label}</text>`
               : nothing
           }
@@ -431,7 +474,7 @@ export class LoomiChart extends LoomiElement {
   private renderSeries(showDots: boolean, showArea: boolean): SVGTemplateResult {
     const vertical = this.type === "line" && this.vertical;
     const layout = vertical
-      ? verticalLineLayout(this.data, this.showYAxis)
+      ? verticalLineLayout(this.data, this.layoutOpts())
       : cartesianLayout(this.data, this.layoutOpts());
     const { width: W, height: H, padLeft, padTop, padRight, padBottom, max, points } = layout;
     const line = points.map((p) => `${p[0]},${p[1]}`).join(" ");
@@ -487,8 +530,8 @@ export class LoomiChart extends LoomiElement {
               }
               <circle class="loomi-dot${active ? " is-active" : ""}" cx=${x} cy=${y} r=${active ? 3.5 : 2.5} vector-effect="non-scaling-stroke"></circle>
               ${
-                !vertical && showXLabel(i, layout.bandWidth)
-                  ? svg`<text class="loomi-xlabel" x=${x} y=${H - padBottom + 12} text-anchor="middle">${this.data[i].label}</text>`
+                !vertical && this.showsXLabel(i, layout.bandWidth)
+                  ? svg`<text class="loomi-xlabel" x=${x} y=${H - padBottom + 12} text-anchor=${this.pointLabelAnchor(i)}>${this.data[i].label}</text>`
                   : vertical
                     ? svg`<text class="loomi-xlabel" x=${padLeft - 8} y=${y + 4} text-anchor="end">${this.data[i].label}</text>`
                     : nothing
@@ -496,8 +539,8 @@ export class LoomiChart extends LoomiElement {
             `;
             })
           : points.map(([x], i) =>
-              showXLabel(i, layout.bandWidth)
-                ? svg`<text class="loomi-xlabel" x=${x} y=${H - padBottom + 12} text-anchor="middle">${this.data[i].label}</text>`
+              this.showsXLabel(i, layout.bandWidth)
+                ? svg`<text class="loomi-xlabel" x=${x} y=${H - padBottom + 12} text-anchor=${this.pointLabelAnchor(i)}>${this.data[i].label}</text>`
                 : svg``,
             )
       }
@@ -527,7 +570,7 @@ export class LoomiChart extends LoomiElement {
             vector-effect="non-scaling-stroke"
           ></circle>
           ${
-            showXLabel(i, bandWidth)
+            this.showsXLabel(i, bandWidth)
               ? svg`<text class="loomi-xlabel" x=${padLeft + i * bandWidth + bandWidth / 2} y=${H - padBottom + 12} text-anchor="middle">${d.label}</text>`
               : nothing
           }
@@ -538,9 +581,10 @@ export class LoomiChart extends LoomiElement {
 
   private renderHeatmap(): SVGTemplateResult {
     const rows = groupedSeriesLabels(this.data);
-    const { width: W, height: H, pad } = CARTESIAN;
+    const { pad } = CARTESIAN;
+    const { plotWidth: W, plotHeight: H } = this;
     const padLeft = this.heatmapPadLeft(rows);
-    const padRight = pad;
+    const padRight = this.flush ? 0 : pad;
     const padTop = pad;
     const padBottom = pad;
     const cellW = (W - padLeft - padRight) / Math.max(1, this.data.length);
@@ -1002,14 +1046,50 @@ export class LoomiChart extends LoomiElement {
     `;
   }
 
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (this.hasUpdated) this.observeSize();
+  }
+
+  override firstUpdated(): void {
+    this.observeSize();
+  }
+
+  /** Fires before the first paint, so the chart never shows at the unmeasured size. */
+  private observeSize(): void {
+    const canvas = this.renderRoot.querySelector(".loomi-canvas");
+    if (!canvas) return;
+    this.sizeObserver ??= new ResizeObserver(() => this.measure());
+    this.sizeObserver.observe(canvas);
+  }
+
+  private measure(): void {
+    if (isPolarType(this.type) || this.isHorizontalBar) return;
+    const svgEl = this.renderRoot.querySelector("svg");
+    const { width = 0, height = 0 } = svgEl?.getBoundingClientRect() ?? {};
+    // Hidden: keep the last size.
+    if (!svgEl || width <= 0 || height <= 0) return;
+    const box = getComputedStyle(svgEl);
+    // The computed size ignores transforms such as a dialog's entrance animation.
+    this.plotWidth = (parseFloat(box.width) || width) / CARTESIAN_SCALE;
+    this.plotHeight = (parseFloat(box.height) || height) / CARTESIAN_SCALE;
+    if (this.type === "heatmap") return;
+    const labels = [...svgEl.querySelectorAll<SVGTextElement>(".loomi-ylabel")];
+    const widest = Math.max(0, ...labels.map((label) => label.getComputedTextLength()));
+    if (Math.abs(widest - this.axisTextWidth) > 0.5) this.axisTextWidth = widest;
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.sizeObserver?.disconnect();
     this.releaseFloatingPanel();
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     super.updated(changed);
     this.syncFloatingPanel();
+    // A new type or longer numbers need a fresh fit even though the box stays the same size.
+    if (MEASURED_PROPS.some((name) => changed.has(name))) this.measure();
   }
 
   /**
@@ -1037,7 +1117,7 @@ export class LoomiChart extends LoomiElement {
     const polar = isPolarType(this.type);
     const viewBox = polar
       ? `0 0 ${POLAR.size} ${POLAR.size}`
-      : `0 0 ${CARTESIAN.width} ${CARTESIAN.height}`;
+      : `0 0 ${this.plotWidth} ${this.plotHeight}`;
     let body: SVGTemplateResult;
 
     if (this.isHorizontalBar) body = svg``;
@@ -1062,7 +1142,7 @@ export class LoomiChart extends LoomiElement {
         ${
           this.isHorizontalBar
             ? this.renderRows()
-            : html`<svg viewBox=${viewBox} role="img" aria-label="${this.type} chart">${body}</svg>`
+            : html`<svg class=${polar ? "" : "is-cartesian"} viewBox=${viewBox} role="img" aria-label="${this.type} chart">${body}</svg>`
         }
         ${this.renderPointTooltips()}
         ${this.renderFloatingTooltip()}
