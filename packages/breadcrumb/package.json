@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/breadcrumb",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "<loomi-breadcrumb> — a navigation trail showing the current page's location, web component.",
   "repository": {
     "type": "git",

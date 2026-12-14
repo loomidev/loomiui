@@ -1,5 +1,16 @@
 # @loomidev/progress-steps
 
+## 1.2.0
+
+### Minor Changes
+
+- 39521b4: `<loomi-progress-steps>` accepts `orientation="auto"`, which stacks the steps when their container is too narrow for them side by side, uses less padding at `size="small"`, and adds `--loomi-progress-step-padding` and `--loomi-progress-step-panel-padding`. CSS in `<loomi-table>`'s `<template slot="styles">` now always wins over the table's own styles. `<loomi-profile-menu>`, `<loomi-dropmenu>` and `<loomi-context-menu>` no longer draw lines between items when `divided` is off or `"false"`.
+
+### Patch Changes
+
+- Updated dependencies [39521b4]
+  - @loomidev/progress@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

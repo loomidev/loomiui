@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/ssr",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Server-renders <loomi-*> elements found in an HTML string, with Astro and Vite adapters.",
   "repository": {
     "type": "git",
