@@ -1,5 +1,16 @@
 # @loomidev/theme-switcher
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [d981db2]
+- Updated dependencies [39521b4]
+  - @loomidev/core@1.2.0
+  - @loomidev/dropmenu@1.2.0
+  - @loomidev/icon@1.2.0
+  - @loomidev/icons@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes

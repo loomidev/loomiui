@@ -1,5 +1,16 @@
 # @loomidev/video
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [d981db2]
+  - @loomidev/button@1.2.0
+  - @loomidev/core@1.2.0
+  - @loomidev/icon@1.2.0
+  - @loomidev/slider@1.2.0
+  - @loomidev/spinner@1.2.0
+
 ## 1.1.0
 
 ### Patch Changes
