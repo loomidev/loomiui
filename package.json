@@ -54,7 +54,7 @@
     "@lit-labs/ssr": "^4.1.0",
     "@lit-labs/ssr-client": "^1.1.8",
     "@open-wc/testing": "^5.0.0",
-    "@rollup/plugin-node-resolve": "^15.3.1",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@web/dev-server-esbuild": "^2.0.1",
     "@web/dev-server-rollup": "^1.0.1",
     "@web/test-runner": "^1.0.1",
