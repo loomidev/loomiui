@@ -31,6 +31,9 @@
     "check:ssr": "node scripts/check-ssr.mjs",
     "check:hydration": "node scripts/check-hydration.mjs",
     "check:i18n": "node scripts/check-i18n-completeness.mjs",
+    "check:hardcoded-text": "node scripts/check-hardcoded-text.mjs",
+    "check:ssr-html": "pnpm --filter @loomidev/ssr test",
+    "check:theme-cli": "node --test packages/theme/test/*.test.mjs",
     "check:locale-split": "node scripts/check-locale-split.mjs",
     "check:bundle-size": "node scripts/check-bundle-size.mjs",
     "check:icon-bundlers": "node scripts/check-icon-bundlers.mjs",
@@ -42,7 +45,7 @@
     "cem": "node scripts/generate-cem.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "node scripts/new-npm-packages.mjs && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

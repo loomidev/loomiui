@@ -1,6 +1,6 @@
 import { html, nothing, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, cssColor } from "@loomidev/core";
+import { LoomiElement, loomiStyles, cssColor, booleanAttribute, loomiT } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
 export interface LoomiGraphSegment {
@@ -21,8 +21,8 @@ export class LoomiHorizontalLineGraph extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
   @property({ type: Array }) data: LoomiGraphSegment[] = [];
-  @property({ type: Boolean, attribute: "show-legend" }) showLegend = true;
-  @property({ type: Boolean, attribute: "show-values" }) showValues = true;
+  @property({ converter: booleanAttribute, attribute: "show-legend" }) showLegend = true;
+  @property({ converter: booleanAttribute, attribute: "show-values" }) showValues = true;
 
   private color(seg: LoomiGraphSegment, i: number): string {
     const c = seg.color === "yellow" ? "warning" : seg.color || FALLBACK[i % FALLBACK.length];
@@ -35,7 +35,8 @@ export class LoomiHorizontalLineGraph extends LoomiElement {
     const summary = this.data
       .map((seg) => `${seg.label} ${Math.round(((seg.value || 0) / total) * 100)}%`)
       .join(", ");
-    const ariaLabel = summary ? `Segment breakdown: ${summary}` : "Segment breakdown";
+    const name = loomiT("horizontalLineGraph.label");
+    const ariaLabel = summary ? `${name}: ${summary}` : name;
 
     return html`<div class="loomi-hlg" role="img" aria-label=${ariaLabel}>
       <div class="loomi-bar" aria-hidden="true">

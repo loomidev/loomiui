@@ -33,6 +33,7 @@ export const DataGrid: ForwardRefExoticComponent<
     emptyDescription?: JSX.IntrinsicElements["loomi-data-grid"]["empty-description"];
     maxHeight?: JSX.IntrinsicElements["loomi-data-grid"]["max-height"];
     pageSize?: JSX.IntrinsicElements["loomi-data-grid"]["page-size"];
+    pageSizeOptions?: JSX.IntrinsicElements["loomi-data-grid"]["page-size-options"];
     totalRows?: JSX.IntrinsicElements["loomi-data-grid"]["total-rows"];
     serverSide?: JSX.IntrinsicElements["loomi-data-grid"]["server-side"];
     stickyHeader?: JSX.IntrinsicElements["loomi-data-grid"]["sticky-header"];
@@ -56,6 +57,7 @@ export const DataGrid: ForwardRefExoticComponent<
     emptyDescription: "empty-description",
     maxHeight: "max-height",
     pageSize: "page-size",
+    pageSizeOptions: "page-size-options",
     totalRows: "total-rows",
     serverSide: "server-side",
     stickyHeader: "sticky-header",
@@ -87,6 +89,7 @@ export const DataGrid: ForwardRefExoticComponent<
     emptyDescription?: JSX.IntrinsicElements["loomi-data-grid"]["empty-description"];
     maxHeight?: JSX.IntrinsicElements["loomi-data-grid"]["max-height"];
     pageSize?: JSX.IntrinsicElements["loomi-data-grid"]["page-size"];
+    pageSizeOptions?: JSX.IntrinsicElements["loomi-data-grid"]["page-size-options"];
     totalRows?: JSX.IntrinsicElements["loomi-data-grid"]["total-rows"];
     serverSide?: JSX.IntrinsicElements["loomi-data-grid"]["server-side"];
     stickyHeader?: JSX.IntrinsicElements["loomi-data-grid"]["sticky-header"];

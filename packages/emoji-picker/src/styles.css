@@ -14,7 +14,7 @@
   flex-direction: column;
   gap: 0.35rem;
   color: var(--loomi-text);
-  font-family: var(--loomi-font-sans);
+  font-family: var(--loomi-font-sans, var(--_loomi-font-sans-default));
   font-size: 0.95rem;
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/filter-builder",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-filter-builder> — a structured filter editor for tables, reports, and server-side query workflows.",
   "repository": {
     "type": "git",
@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-filter-builder.ts": {
+    "./loomi-filter-builder.js": {
       "types": "./dist/loomi-filter-builder.d.ts",
       "import": "./dist/loomi-filter-builder.js"
     }
@@ -39,7 +39,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@loomidev/core": "workspace:^"
+    "@loomidev/core": "workspace:^",
+    "@loomidev/select": "workspace:^"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

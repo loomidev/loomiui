@@ -43,6 +43,7 @@ function arcPath(startRatio: number, endRatio: number): string {
 
 /**
  * `<loomi-arc-meter>` — a semi-circle meter with evenly spaced marker stops.
+ * @cssprop --loomi-arc-meter-width - Width of the meter; the height follows the arc's aspect ratio.
  */
 @customElement("loomi-arc-meter")
 export class LoomiArcMeter extends LoomiElement {
@@ -50,7 +51,7 @@ export class LoomiArcMeter extends LoomiElement {
 
   @property({ type: Number }) markers = 4;
   @property({ type: Number, attribute: "active-marker" }) activeMarker = 1;
-  @property({ attribute: "marker-color" }) markerColor = DEFAULT_MARKER_COLOR;
+  @property({ attribute: "marker-color" }) markerColor: string = DEFAULT_MARKER_COLOR;
   @property() title = "Low";
   @property() description = "Protection level";
 

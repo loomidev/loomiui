@@ -1,6 +1,12 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, accentVars, type LoomiColor } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiStyles,
+  accentVars,
+  type LoomiColor,
+  booleanAttribute,
+} from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon } from "@loomidev/icons";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -24,8 +30,8 @@ export class LoomiTimelineItem extends LoomiElement {
 
   @property() date = "";
   @property() content = "";
-  @property({ type: Boolean }) completed = false;
-  @property({ type: Boolean }) stacked = false;
+  @property({ converter: booleanAttribute }) completed = false;
+  @property({ converter: booleanAttribute }) stacked = false;
   @property() anchor: "small" | "big" = "small";
   @property() icon = "";
   @property() avatar = "";
@@ -71,8 +77,8 @@ export class LoomiTimelineItem extends LoomiElement {
 export class LoomiTimeline extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
 
-  @property({ type: Boolean }) stacked = false;
-  @property({ type: Boolean }) completed = false;
+  @property({ converter: booleanAttribute }) stacked = false;
+  @property({ converter: booleanAttribute }) completed = false;
   @property() anchor: "small" | "big" = "small";
   @property() icon = "";
   @property() placement: LoomiTimelinePlacement = "left";

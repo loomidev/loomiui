@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/calendar",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-calendar> — a production calendar and resource scheduler for admin and SaaS templates.",
   "repository": {
     "type": "git",
@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-calendar.ts": {
+    "./loomi-calendar.js": {
       "types": "./dist/loomi-calendar.d.ts",
       "import": "./dist/loomi-calendar.js"
     }

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/icons",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "Shared icon registry for loomi components: Heroicons loaded one icon at a time, plus opt-in disk-based Iconsax and Untitled UI sets.",
   "repository": {
     "type": "git",
@@ -21,17 +21,30 @@
   ],
   "sideEffects": [
     "./dist/all.js",
-    "./dist/generated/sources/*.js"
+    "./dist/index.js",
+    "./dist/generated/sources/*.js",
+    "./dist/server.js"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
+      "loomi-manual-icons": "./dist/manual.js",
+      "node": "./dist/server.js",
       "import": "./dist/index.js"
     },
     "./all": {
       "types": "./dist/all.d.ts",
       "import": "./dist/all.js"
     },
+    "./manual": {
+      "types": "./dist/manual.d.ts",
+      "import": "./dist/manual.js"
+    },
+    "./svg": {
+      "types": "./dist/svg.d.ts",
+      "import": "./dist/svg.js"
+    },
+    "./svg/*": "./dist/svg/*",
     "./iconsax": {
       "types": "./dist/generated/sources/iconsax.d.ts",
       "import": "./dist/generated/sources/iconsax.js"

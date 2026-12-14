@@ -36,6 +36,7 @@ export const Calendar: ForwardRefExoticComponent<
     onLoomiReminderDelete?: (e: LoomiCalendarEventMap["loomi-reminder-delete"]) => void;
     onLoomiEventDuplicate?: (e: LoomiCalendarEventMap["loomi-event-duplicate"]) => void;
     onLoomiReminderCreate?: (e: LoomiCalendarEventMap["loomi-reminder-create"]) => void;
+    compactView?: JSX.IntrinsicElements["loomi-calendar"]["compact-view"];
     weekStarts?: JSX.IntrinsicElements["loomi-calendar"]["week-starts"];
     showTimezone?: JSX.IntrinsicElements["loomi-calendar"]["show-timezone"];
     showWeekends?: JSX.IntrinsicElements["loomi-calendar"]["show-weekends"];
@@ -63,6 +64,7 @@ export const Calendar: ForwardRefExoticComponent<
     "loomi-reminder-create": "onLoomiReminderCreate",
   },
   {
+    compactView: "compact-view",
     weekStarts: "week-starts",
     showTimezone: "show-timezone",
     showWeekends: "show-weekends",
@@ -102,6 +104,7 @@ export const Calendar: ForwardRefExoticComponent<
     onLoomiReminderDelete?: (e: LoomiCalendarEventMap["loomi-reminder-delete"]) => void;
     onLoomiEventDuplicate?: (e: LoomiCalendarEventMap["loomi-event-duplicate"]) => void;
     onLoomiReminderCreate?: (e: LoomiCalendarEventMap["loomi-reminder-create"]) => void;
+    compactView?: JSX.IntrinsicElements["loomi-calendar"]["compact-view"];
     weekStarts?: JSX.IntrinsicElements["loomi-calendar"]["week-starts"];
     showTimezone?: JSX.IntrinsicElements["loomi-calendar"]["show-timezone"];
     showWeekends?: JSX.IntrinsicElements["loomi-calendar"]["show-weekends"];

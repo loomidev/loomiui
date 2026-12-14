@@ -7,7 +7,7 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const packagesDir = path.join(rootDir, "packages");
 // React integration packages are skipped for the same reason as in
 // audit-component-quality.mjs: they wrap components rather than being ones.
-const skip = new Set(["mcp-server", "icons", "react", "react-types"]);
+const skip = new Set(["mcp-server", "icons", "react", "react-types", "ssr"]);
 
 function bullets(items) {
   return items.map((item) => `- ${item}`).join("\n");

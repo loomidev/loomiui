@@ -176,7 +176,7 @@
           "events": [
             {
               "description": "Fired when dismissed (the alert hides itself unless prevented).",
-              "name": "close"
+              "name": "loomi-close"
             }
           ],
           "attributes": [

@@ -1,5 +1,16 @@
 # @loomidev/photo-gallery
 
+## 1.0.0
+
+### Patch Changes
+
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/core@1.0.0
+  - @loomidev/icon@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes

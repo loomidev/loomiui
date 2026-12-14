@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/date-range-picker",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-date-range-picker> — a reporting-friendly range control for dashboards, tables, and billing views.",
   "repository": {
     "type": "git",
@@ -28,7 +28,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./loomi-date-range-picker.ts": {
+    "./loomi-date-range-picker.js": {
       "types": "./dist/loomi-date-range-picker.d.ts",
       "import": "./dist/loomi-date-range-picker.js"
     }

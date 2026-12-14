@@ -66,16 +66,37 @@ Each `fields` entry's `type` picks the value control it renders (a `select` for 
 | `type`    | Value control                          | Default operators                                           |
 | --------- | -------------------------------------- | ----------------------------------------------------------- |
 | `text`    | Text input                             | `contains`, `equals`, `notEquals`, `startsWith`, `endsWith` |
-| `number`  | Number input                           | `equals`, `notEquals`, `gt`, `gte`, `lt`, `lte`             |
-| `date`    | Date input                             | `equals`, `before`, `after`                                 |
+| `number`  | Number input                           | `equals`, `notEquals`, `gt`, `gte`, `lt`, `lte`, `between`  |
+| `date`    | Date input                             | `equals`, `before`, `after`, `between`                      |
 | `boolean` | _(none - operator alone is the value)_ | `isTrue`, `isFalse`                                         |
-| `select`  | `field.options` dropdown               | `equals`, `notEquals`                                       |
+| `select`  | `field.options` dropdown               | `equals`, `notEquals`, `in`, `notIn`                        |
 
 ```js
 builder.fields = [
   { key: "revenue", label: "Revenue", type: "number", operators: ["gte", "lte"] },
 ];
 ```
+
+### Ranges and lists
+
+`between` shows two inputs and gives the rule a `[min, max]` value; an end left empty is `""`.
+`in` and `notIn` show a multi-select and give the rule a list of option values.
+
+```js
+builder.fields = [
+  { key: "age", label: "Age", type: "number", min: 18, max: 99, single: true },
+  { key: "region", label: "Region", type: "select", options: regions },
+];
+builder.rules = [
+  { id: "1", field: "age", operator: "between", value: [18, 35] },
+  { id: "2", field: "region", operator: "in", value: ["ashanti", "bono"] },
+];
+```
+
+`min` and `max` limit what the inputs accept. `single` allows one rule for the field: it's
+disabled in the other rows' field lists once used.
+
+If you handle rule values on a server, note that `between`, `in` and `notIn` send arrays.
 
 ## Accessibility
 

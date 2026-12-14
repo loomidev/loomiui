@@ -17,6 +17,7 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  booleanAttribute,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { LOOMI_COUNTRIES, type LoomiCountryRecord } from "./generated/countries-data.js";
@@ -175,20 +176,21 @@ export class LoomiCountries extends LoomiElement {
   @property({ attribute: "aria-label" }) accessibilityLabel = "";
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiFieldLabelPosition = "default";
-  @property() placeholder = DEFAULT_PLACEHOLDER;
+  @property() placeholder: string = DEFAULT_PLACEHOLDER;
   @property() locale = "";
   @property() selection = "";
   /** The phone-mode number portion, excluding the dial code. */
   @property() value = "";
   /** Phone-mode-only formatting mask, e.g. `"(999) 999-9999"` — same syntax as `<loomi-input>`'s `mask`. Overrides the selected country's auto-detected mask; leave blank to use that default. */
   @property() mask = "";
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  @property({ type: Boolean, reflect: true }) readonly = false;
-  @property({ type: Boolean, reflect: true }) required = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) readonly = false;
+  @property({ converter: booleanAttribute, reflect: true }) required = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
-  @property({ attribute: "empty-placeholder" }) emptyPlaceholder = DEFAULT_EMPTY_PLACEHOLDER;
-  @property({ type: Boolean, reflect: true }) invalid = false;
+  @property({ attribute: "empty-placeholder" }) emptyPlaceholder: string =
+    DEFAULT_EMPTY_PLACEHOLDER;
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
 
   @state() private open = false;
   @query(".loomi-countries") private floatAnchorEl?: HTMLElement;

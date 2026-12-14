@@ -1,5 +1,13 @@
 # @loomidev/react
 
+## 1.0.0
+
+### Patch Changes
+
+- Updated dependencies [c50fb32]
+  - @loomidev/components@1.0.0
+  - @loomidev/react-types@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes

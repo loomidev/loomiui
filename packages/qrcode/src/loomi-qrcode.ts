@@ -1,6 +1,6 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property } from "lit/decorators.js";
-import { LoomiElement, loomiStyles } from "@loomidev/core";
+import { LoomiElement, loomiStyles, booleanAttribute, loomiT } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { generateQrCode, type LoomiQrErrorCorrection } from "./qrcode-generator.js";
 
@@ -40,15 +40,15 @@ export class LoomiQrCode extends LoomiElement {
   @property() foreground = "var(--loomi-text, var(--_loomi-text-default))";
   @property() background = "var(--loomi-surface, var(--_loomi-surface-default))";
   @property() radius: LoomiQrRadius = "medium";
-  @property({ type: Boolean }) gradient = false;
+  @property({ converter: booleanAttribute }) gradient = false;
   @property({ attribute: "gradient-from" }) gradientFrom = "var(--loomi-primary-600)";
   @property({ attribute: "gradient-to" }) gradientTo = "var(--loomi-cyan-500)";
   @property({ type: Number, attribute: "module-radius" }) moduleRadius = 0;
-  @property({ type: Boolean, attribute: "corner-borders" }) cornerBorders = false;
+  @property({ converter: booleanAttribute, attribute: "corner-borders" }) cornerBorders = false;
   @property({ attribute: "corner-border-color" }) cornerBorderColor = "var(--loomi-primary-600)";
   @property({ attribute: "corner-border-width" }) cornerBorderWidth = "4px";
   @property({ attribute: "corner-border-length" }) cornerBorderLength = "34px";
-  @property({ type: Boolean, attribute: "gradient-scan" }) gradientScan = false;
+  @property({ converter: booleanAttribute, attribute: "gradient-scan" }) gradientScan = false;
   @property({ attribute: "scan-color" }) scanColor = "rgba(14, 165, 233, 0.72)";
   @property({ attribute: "scan-duration" }) scanDuration = "2.4s";
   /**
@@ -100,7 +100,7 @@ export class LoomiQrCode extends LoomiElement {
     const radiusClass = RADIUS_CLASS[this.normalizedRadius];
 
     if (!value) {
-      return html`<div class="loomi-qrcode ${radiusClass} empty" style=${this.wrapperStyle} role="img" aria-label="QR code">
+      return html`<div class="loomi-qrcode ${radiusClass} empty" style=${this.wrapperStyle} role="img" aria-label=${loomiT("qrcode.label")}>
         <span class="loomi-empty-mark" aria-hidden="true"></span>
       </div>`;
     }
@@ -110,7 +110,7 @@ export class LoomiQrCode extends LoomiElement {
       const quietZone = Math.max(0, Math.floor(this.quietZone));
       const viewBoxSize = qr.size + quietZone * 2;
       const moduleFill = this.gradient ? `url(#${this.gradientId})` : this.foreground;
-      const label = this.accessibilityLabel || `QR code for ${value}`;
+      const label = this.accessibilityLabel || loomiT("qrcode.labelFor", { value });
 
       return html`<div
         class="loomi-qrcode ${radiusClass} ${this.cornerBorders ? "with-corners" : ""}"
@@ -135,9 +135,9 @@ export class LoomiQrCode extends LoomiElement {
         class="loomi-qrcode ${radiusClass} error"
         style=${this.wrapperStyle}
         role="img"
-        aria-label="QR code unavailable"
+        aria-label=${loomiT("qrcode.unavailable")}
       >
-        <span>Unable to encode QR code</span>
+        <span>${loomiT("qrcode.error")}</span>
       </div>`;
     }
   }

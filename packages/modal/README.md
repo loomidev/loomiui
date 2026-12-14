@@ -10,6 +10,15 @@ npm install @loomidev/modal lit
 import "@loomidev/modal";
 ```
 
+> **An open modal moves to the end of `<body>`**, so it always sits above the page, and moves
+> back when it closes. While it's open, code and CSS that look for it inside its original
+> parent won't find it:
+>
+> - Listen on the modal itself, not on an ancestor. In a handler, read the form from
+>   `event.currentTarget`.
+> - Find it with `document.querySelector()`, not `parent.querySelector()`.
+> - Style its content with a class on the content, not `.page loomi-modal …`.
+
 ## Default Modal
 
 Modals are usually triggered by an action - a button click, say. Every LoomiUI modal is
@@ -180,10 +189,10 @@ Loomi modals fire real DOM events - listen for `ok`/`cancel` on the modal elemen
 
 <script type="module">
   const modal = document.querySelector('loomi-modal[name="confirm-delete"]');
-  modal.addEventListener("ok", () => {
+  modal.addEventListener("loomi-ok", () => {
     deleteUser().then(() => modal.hide());
   });
-  modal.addEventListener("cancel", () => console.log("kept the user"));
+  modal.addEventListener("loomi-cancel", () => console.log("kept the user"));
 </script>
 ```
 
@@ -337,12 +346,12 @@ Boolean attributes can be omitted, present, or set to `"false"` in HTML, for exa
 
 ## Events
 
-| Event    | Description                                 |
-| -------- | ------------------------------------------- |
-| `cancel` | Fired when the cancel action is activated.  |
-| `close`  | Fired when the component closes.            |
-| `ok`     | Fired when the confirm action is activated. |
-| `open`   | Fired when the component opens.             |
+| Event          | Description                                 |
+| -------------- | ------------------------------------------- |
+| `loomi-cancel` | Fired when the cancel action is activated.  |
+| `loomi-close`  | Fired when the component closes.            |
+| `loomi-ok`     | Fired when the confirm action is activated. |
+| `loomi-open`   | Fired when the component opens.             |
 
 ## Full Example
 

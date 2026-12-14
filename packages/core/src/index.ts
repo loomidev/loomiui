@@ -4,6 +4,7 @@ import { elevationStyles } from "./elevation.js";
 import { focusStyles } from "./focus.js";
 import { onLoomiTranslationsChange } from "./translation-events.js";
 import { motionStyles } from "./motion.js";
+import { handleLoomiLinkClick } from "./navigate.js";
 export * from "./caret.js";
 export * from "./dark-mode.js";
 export * from "./elevation.js";
@@ -14,7 +15,11 @@ export * from "./implicit-submit.js";
 export * from "./mention.js";
 export * from "./menu-nav.js";
 export * from "./motion.js";
+export * from "./nav-drawer.js";
+export * from "./navigate.js";
+export * from "./number-format.js";
 export * from "./overlay.js";
+export * from "./scroll-lock.js";
 export * from "./size.js";
 export * from "./value.js";
 export * from "./field-error.js";
@@ -111,9 +116,36 @@ export class LoomiElement extends LitElement {
   private appliedLoomiNameClass = "";
   private releaseTranslations?: () => void;
 
+  private loomiLinkClickRoot?: ShadowRoot;
+  private onLoomiLinkClick = (event: Event): void =>
+    handleLoomiLinkClick(this, event as MouseEvent);
+
+  /**
+   * Server-rendered markup arrives with a filled shadow root, which Lit only adopts when its
+   * hydration support was installed before `lit-element` loaded. Bundlers can quietly break
+   * that order, and Lit would then render a second copy beside the server's. Start from an
+   * empty root instead: the component re-renders, but never twice.
+   */
+  protected override createRenderRoot(): HTMLElement | DocumentFragment {
+    const root = this.shadowRoot;
+    const ctor = this.constructor as typeof LitElement;
+    if (root?.firstChild && !ctor.observedAttributes.includes("defer-hydration")) {
+      root.replaceChildren();
+    }
+    return super.createRenderRoot();
+  }
+
   override connectedCallback(): void {
     super.connectedCallback();
     this.syncLoomiNameClass();
+    // Every link a component renders reports `loomi-navigate` before the browser follows
+    // it (see navigate.ts). Bubble phase, so a component's own click handler on the
+    // anchor (breadcrumb's cancelable event, say) runs first.
+    const root = this.shadowRoot;
+    if (root && this.loomiLinkClickRoot !== root) {
+      root.addEventListener("click", this.onLoomiLinkClick);
+      this.loomiLinkClickRoot = root;
+    }
     // Re-render translated copy when the shared locale switches or a locale finishes
     // loading (built-in locales other than `en` arrive asynchronously).
     this.releaseTranslations ??= onLoomiTranslationsChange(() => this.requestUpdate());
@@ -239,33 +271,4 @@ export function onClickOutside(el: Element, handler: () => void): () => void {
     document.removeEventListener("click", listener, true);
     document.removeEventListener("contextmenu", listener, true);
   };
-}
-
-let scrollLockCount = 0;
-let previousBodyOverflow = "";
-let previousDocumentOverflow = "";
-
-/**
- * Refcounted document scroll lock shared by every overlay component (modal, drawer,
- * …). A single counter — rather than one per component package — so e.g. closing a
- * confirm modal opened from within an open drawer doesn't prematurely unlock the page.
- */
-export function lockBodyScroll(): void {
-  if (scrollLockCount === 0) {
-    previousBodyOverflow = document.body.style.overflow;
-    previousDocumentOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-  }
-  scrollLockCount += 1;
-}
-
-/** Releases one `lockBodyScroll()` call; only restores `overflow` once every caller has released. */
-export function unlockBodyScroll(): void {
-  if (scrollLockCount === 0) return;
-  scrollLockCount -= 1;
-  if (scrollLockCount === 0) {
-    document.body.style.overflow = previousBodyOverflow;
-    document.documentElement.style.overflow = previousDocumentOverflow;
-  }
 }

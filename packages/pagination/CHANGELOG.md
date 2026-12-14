@@ -1,5 +1,18 @@
 # @loomidev/pagination
 
+## 1.0.0
+
+### Patch Changes
+
+- ce3b7a4: - New library-wide `loomi-navigate` event. Every component that renders or follows a same-origin link fires it (bubbling, composed, cancelable, `detail: { href, originalEvent }`) before the browser navigates, so any client-side router can take over with one `document` listener. Modified clicks, `target="_blank"`, `download` and cross-origin links are left alone. `loomiNavigate(host, href)` in `@loomidev/core` does the same for navigation started from script.
+  - `loomi-button`: new `inverse` attribute for dark surfaces, tunable with `--loomi-button-inverse-fg`, `--loomi-button-inverse-on-fg` and `--loomi-button-inverse-hover`.
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/core@1.0.0
+  - @loomidev/icons@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes

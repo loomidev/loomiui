@@ -1,5 +1,65 @@
 # @loomidev/calendar
 
+## 1.0.0
+
+### Minor Changes
+
+- 9936eb3: `loomi-calendar` fixes for gaps found building Objees:
+  
+  - Month-view drag drops on the cell under the pointer, so events can move to another week or to a previous/next-month day shown in the grid.
+  - Drag and resize only emit `loomi-event-change` after the pointer moves more than 4px and the time actually changes. A plain click no longer emits a change, and the click that ends a drag no longer emits `loomi-event-click`.
+  - The toolbar wraps onto two rows below 560px of the calendar's own width, and exposes `toolbar`, `toolbar-start`, `toolbar-end` and `title` parts. Month-view pills hide the start time at that width.
+  - New `compact-view` attribute: the view to open in when the calendar is narrow, unless `view` was set.
+
+### Patch Changes
+
+- c50fb32: The rest of the Famakat gap report.
+  
+  New packages:
+  
+  - `loomi-navbar`: a site header with brand, links and actions that collapses into a drawer.
+  - `loomi-map`: shades regions from GeoJSON or TopoJSON by value, and draws boundaries, optionally over map tiles.
+  - `@loomidev/ssr`: `renderLoomiInHtml(html)` server-renders the `<loomi-*>` elements in a page, with Astro and Vite adapters. The palette is written once per page, and styles can be moved into shared files.
+  
+  New options:
+  
+  - `loomi-side-nav`: `header` and `footer` slots, `badge` on items, `<loomi-side-nav-group>`, `label-visible`, and `mobile="drawer"`.
+  - `loomi-chart`: `orientation="horizontal"` for bars, plus `value-format` and `locale`. Values now have thousands separators by default.
+  - `loomi-filter-builder`: `between`, `in` and `notIn` operators, and `min`, `max` and `single` on fields. Number, date and select fields offer the new operators by default, and their rule values are arrays.
+  - `loomi-table`: `columns` takes the same column objects as `loomi-data-grid`.
+  - `loomi-data-grid`: cells can be written as `<template slot="cell-KEY">`, or returned as an HTML string with `html: true`.
+  - `@loomidev/components/data-grid/modules/*` exposes the data-grid modules.
+  - `@loomidev/theme`: `ramps.css` and `loomi theme --primary "#0E7C66"` derive a palette from one brand color.
+  - `@loomidev/icons`: `@loomidev/icons/manual` leaves out the lazy loader table, and `@loomidev/icons/svg` returns Heroicons as SVG strings.
+  - `loomi-date-range-picker`: `locale`.
+  
+  Fixes:
+  
+  - Built-in text that was hard-coded in English can now be translated.
+  - Server-rendered components no longer show twice when Lit's hydration support loads too late.
+  - `loomi-filter-builder` selects show each rule's actual field, operator and value.
+  - The `./loomi-*.js` entry points of calendar, command-palette, date-range-picker and filter-builder resolve.
+  - `loomi-side-nav` names its `<nav>` and no longer adds an extra `<aside>` landmark.
+  - `loomi-filter-builder`, `loomi-chat-window` and `loomi-calendar` no longer add a page-level banner landmark.
+  - React's `Modal` has an `onLoomiCancel` prop.
+- Updated dependencies [ecb0fb6]
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/datepicker@1.0.0
+  - @loomidev/core@1.0.0
+  - @loomidev/toggle@1.0.0
+  - @loomidev/input@1.0.0
+  - @loomidev/modal@1.0.0
+  - @loomidev/context-menu@1.0.0
+  - @loomidev/dropmenu@1.0.0
+  - @loomidev/select@1.0.0
+  - @loomidev/tag-input@1.0.0
+  - @loomidev/textarea@1.0.0
+  - @loomidev/timepicker@1.0.0
+  - @loomidev/tooltip@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes

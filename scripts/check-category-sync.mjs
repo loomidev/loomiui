@@ -22,6 +22,7 @@ const nonComponents = new Set([
   "navigation",
   "react-types", // types-only; not a component package
   "react", // React wrapper; not a component package
+  "ssr", // server-rendering helper; not a component package
 ]);
 const bundles = ["forms", "content", "navigation"];
 

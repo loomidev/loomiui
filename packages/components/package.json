@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/components",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "The whole loomi component library in one install. Re-exports every individual @loomidev/* component package.",
   "repository": {
     "type": "git",
@@ -330,6 +330,50 @@
       "types": "./dist/data-grid.d.ts",
       "import": "./dist/data-grid.js"
     },
+    "./data-grid/modules/charts.js": {
+      "types": "./dist/data-grid/modules/charts.d.ts",
+      "import": "./dist/data-grid/modules/charts.js"
+    },
+    "./data-grid/modules/export.js": {
+      "types": "./dist/data-grid/modules/export.d.ts",
+      "import": "./dist/data-grid/modules/export.js"
+    },
+    "./data-grid/modules/filtering.js": {
+      "types": "./dist/data-grid/modules/filtering.d.ts",
+      "import": "./dist/data-grid/modules/filtering.js"
+    },
+    "./data-grid/modules/inline-editing.js": {
+      "types": "./dist/data-grid/modules/inline-editing.d.ts",
+      "import": "./dist/data-grid/modules/inline-editing.js"
+    },
+    "./data-grid/modules/pivot.js": {
+      "types": "./dist/data-grid/modules/pivot.d.ts",
+      "import": "./dist/data-grid/modules/pivot.js"
+    },
+    "./data-grid/modules/row-grouping.js": {
+      "types": "./dist/data-grid/modules/row-grouping.d.ts",
+      "import": "./dist/data-grid/modules/row-grouping.js"
+    },
+    "./data-grid/modules/saved-views.js": {
+      "types": "./dist/data-grid/modules/saved-views.d.ts",
+      "import": "./dist/data-grid/modules/saved-views.js"
+    },
+    "./data-grid/modules/spreadsheet.js": {
+      "types": "./dist/data-grid/modules/spreadsheet.d.ts",
+      "import": "./dist/data-grid/modules/spreadsheet.js"
+    },
+    "./data-grid/modules/state-persistence.js": {
+      "types": "./dist/data-grid/modules/state-persistence.d.ts",
+      "import": "./dist/data-grid/modules/state-persistence.js"
+    },
+    "./data-grid/modules/tree-data.js": {
+      "types": "./dist/data-grid/modules/tree-data.d.ts",
+      "import": "./dist/data-grid/modules/tree-data.js"
+    },
+    "./data-grid/modules/virtual-scrolling.js": {
+      "types": "./dist/data-grid/modules/virtual-scrolling.d.ts",
+      "import": "./dist/data-grid/modules/virtual-scrolling.js"
+    },
     "./date-range-picker": {
       "types": "./dist/date-range-picker.d.ts",
       "import": "./dist/date-range-picker.js"
@@ -345,6 +389,14 @@
     "./profile-menu": {
       "types": "./dist/profile-menu.d.ts",
       "import": "./dist/profile-menu.js"
+    },
+    "./navbar": {
+      "types": "./dist/navbar.d.ts",
+      "import": "./dist/navbar.js"
+    },
+    "./map": {
+      "types": "./dist/map.d.ts",
+      "import": "./dist/map.js"
     }
   },
   "scripts": {
@@ -358,9 +410,9 @@
     "@loomidev/arc-meter": "workspace:^",
     "@loomidev/autocomplete": "workspace:^",
     "@loomidev/avatar": "workspace:^",
-    "@loomidev/breadcrumb": "workspace:^",
     "@loomidev/bell": "workspace:^",
     "@loomidev/bottom-nav": "workspace:^",
+    "@loomidev/breadcrumb": "workspace:^",
     "@loomidev/button": "workspace:^",
     "@loomidev/button-group": "workspace:^",
     "@loomidev/calendar": "workspace:^",
@@ -371,9 +423,8 @@
     "@loomidev/checkbox": "workspace:^",
     "@loomidev/checkcards": "workspace:^",
     "@loomidev/clipboard": "workspace:^",
-    "@loomidev/command-palette": "workspace:^",
-    "@loomidev/otp": "workspace:^",
     "@loomidev/colorpicker": "workspace:^",
+    "@loomidev/command-palette": "workspace:^",
     "@loomidev/contact-card": "workspace:^",
     "@loomidev/context-menu": "workspace:^",
     "@loomidev/core": "workspace:^",
@@ -397,15 +448,18 @@
     "@loomidev/input": "workspace:^",
     "@loomidev/lightbox": "workspace:^",
     "@loomidev/listview": "workspace:^",
+    "@loomidev/map": "workspace:^",
     "@loomidev/modal": "workspace:^",
+    "@loomidev/navbar": "workspace:^",
     "@loomidev/notification": "workspace:^",
     "@loomidev/number": "workspace:^",
+    "@loomidev/otp": "workspace:^",
     "@loomidev/pagination": "workspace:^",
     "@loomidev/password": "workspace:^",
     "@loomidev/photo-gallery": "workspace:^",
-    "@loomidev/profile-menu": "workspace:^",
     "@loomidev/popover": "workspace:^",
     "@loomidev/processing": "workspace:^",
+    "@loomidev/profile-menu": "workspace:^",
     "@loomidev/progress": "workspace:^",
     "@loomidev/progress-steps": "workspace:^",
     "@loomidev/qrcode": "workspace:^",
@@ -415,10 +469,10 @@
     "@loomidev/scroller": "workspace:^",
     "@loomidev/select": "workspace:^",
     "@loomidev/side-nav": "workspace:^",
+    "@loomidev/skeleton": "workspace:^",
     "@loomidev/slider": "workspace:^",
     "@loomidev/sortable": "workspace:^",
     "@loomidev/spinner": "workspace:^",
-    "@loomidev/skeleton": "workspace:^",
     "@loomidev/split-button": "workspace:^",
     "@loomidev/statistic": "workspace:^",
     "@loomidev/tab": "workspace:^",
@@ -430,8 +484,8 @@
     "@loomidev/theme": "workspace:^",
     "@loomidev/theme-switcher": "workspace:^",
     "@loomidev/timeline": "workspace:^",
-    "@loomidev/timer": "workspace:^",
     "@loomidev/timepicker": "workspace:^",
+    "@loomidev/timer": "workspace:^",
     "@loomidev/timezonepicker": "workspace:^",
     "@loomidev/toggle": "workspace:^",
     "@loomidev/tooltip": "workspace:^",

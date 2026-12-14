@@ -7,7 +7,9 @@ const inputs = (el: LoomiOtp): HTMLInputElement[] =>
 
 describe("loomi-otp", () => {
   it("splits odd digit counts with the larger group on the right", async () => {
-    const el = await fixture<LoomiOtp>(html`<loomi-otp total-digits="7" separator></loomi-otp>`);
+    const el = await fixture<LoomiOtp>(
+      html`<loomi-otp total-digits="7" show-separator></loomi-otp>`,
+    );
     const children = Array.from(el.shadowRoot!.querySelector(".loomi-otp")!.children);
     const separatorIndex = children.findIndex((child) =>
       child.classList.contains("loomi-separator"),
@@ -28,7 +30,9 @@ describe("loomi-otp", () => {
   });
 
   it("splits even digit counts equally around the separator", async () => {
-    const el = await fixture<LoomiOtp>(html`<loomi-otp total-digits="6" separator></loomi-otp>`);
+    const el = await fixture<LoomiOtp>(
+      html`<loomi-otp total-digits="6" show-separator></loomi-otp>`,
+    );
     const children = Array.from(el.shadowRoot!.querySelector(".loomi-otp")!.children);
     const separatorIndex = children.findIndex((child) =>
       child.classList.contains("loomi-separator"),
@@ -61,7 +65,7 @@ describe("loomi-otp", () => {
   });
 
   it("keeps mask as an alias for hiding digits", async () => {
-    const el = await fixture<LoomiOtp>(html`<loomi-otp mask></loomi-otp>`);
+    const el = await fixture<LoomiOtp>(html`<loomi-otp hide-digits></loomi-otp>`);
     const [first] = inputs(el);
 
     first.value = "3";

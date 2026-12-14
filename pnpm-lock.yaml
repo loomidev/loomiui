@@ -33,7 +33,7 @@ importers:
         version: 9.39.5
       '@lit-labs/ssr':
         specifier: ^4.1.0
-        version: 4.1.0
+        version: 4.1.0(@types/node@22.20.8)
       '@lit-labs/ssr-client':
         specifier: ^1.1.8
         version: 1.1.8
@@ -93,7 +93,7 @@ importers:
         version: 8.73.0(eslint@10.15.0(jiti@2.7.0))(typescript@5.9.3)
       vite:
         specifier: ^8.3.8
-        version: 8.3.8(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 8.3.8(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   packages/accordion:
     dependencies:
@@ -735,9 +735,15 @@ importers:
       '@loomidev/listview':
         specifier: workspace:^
         version: link:../listview
+      '@loomidev/map':
+        specifier: workspace:^
+        version: link:../map
       '@loomidev/modal':
         specifier: workspace:^
         version: link:../modal
+      '@loomidev/navbar':
+        specifier: workspace:^
+        version: link:../navbar
       '@loomidev/notification':
         specifier: workspace:^
         version: link:../notification
@@ -938,6 +944,9 @@ importers:
       '@loomidev/listview':
         specifier: workspace:^
         version: link:../listview
+      '@loomidev/map':
+        specifier: workspace:^
+        version: link:../map
       '@loomidev/photo-gallery':
         specifier: workspace:^
         version: link:../photo-gallery
@@ -1325,6 +1334,9 @@ importers:
       '@loomidev/core':
         specifier: workspace:^
         version: link:../core
+      '@loomidev/select':
+        specifier: workspace:^
+        version: link:../select
     devDependencies:
       lit:
         specifier: ^3.3.3
@@ -1577,6 +1589,19 @@ importers:
         specifier: ^5.6.3
         version: 5.9.3
 
+  packages/map:
+    dependencies:
+      '@loomidev/core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
   packages/mcp-server:
     dependencies:
       '@modelcontextprotocol/sdk':
@@ -1621,6 +1646,22 @@ importers:
         specifier: ^5.6.3
         version: 5.9.3
 
+  packages/navbar:
+    dependencies:
+      '@loomidev/core':
+        specifier: workspace:^
+        version: link:../core
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
+    devDependencies:
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
   packages/navigation:
     dependencies:
       '@loomidev/bottom-nav':
@@ -1638,6 +1679,9 @@ importers:
       '@loomidev/dropmenu':
         specifier: workspace:^
         version: link:../dropmenu
+      '@loomidev/navbar':
+        specifier: workspace:^
+        version: link:../navbar
       '@loomidev/pagination':
         specifier: workspace:^
         version: link:../pagination
@@ -2240,6 +2284,31 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
+  packages/ssr:
+    dependencies:
+      '@lit-labs/ssr':
+        specifier: ^4.1.0
+        version: 4.1.0(@types/node@22.20.8)
+      '@loomidev/theme':
+        specifier: workspace:^
+        version: link:../theme
+      parse5:
+        specifier: ^7.3.0
+        version: 7.3.0
+    devDependencies:
+      '@loomidev/button':
+        specifier: workspace:^
+        version: link:../button
+      '@types/node':
+        specifier: ^22.0.0
+        version: 22.20.8
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
       typescript:
         specifier: ^5.6.3
         version: 5.9.3
@@ -3776,6 +3845,9 @@ packages:
   '@types/mkdirp@1.0.2':
     resolution: {integrity: sha512-o0K1tSO0Dx5X6xlU5F1D6625FawhC3dU3iqr25lluNv/+/QIVH8RLNEiVokgIZo+mz+87w/3Mkg/VvQS+J51fQ==}
 
+  '@types/node@22.20.8':
+    resolution: {integrity: sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA==}
+
   '@types/node@26.6.6':
     resolution: {integrity: sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==}
 
@@ -5066,8 +5138,8 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
-  minimatch@11.0.10:
-    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+  minimatch@11.0.13:
+    resolution: {integrity: sha512-TWcAlkmh2ownNpGJH476QHAIPg4OOf/tp1RsGS6xsvdc9xmrhRvImOZamqTrcW6z22e/DAuMnGwGPS0loIE88w==}
     engines: {node: 20 || >=22}
 
   mitt@3.0.1:
@@ -5596,6 +5668,9 @@ packages:
     resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==}
     hasBin: true
 
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
@@ -6033,7 +6108,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 11.0.10
+      minimatch: 11.0.13
     transitivePeerDependencies:
       - supports-color
 
@@ -6123,7 +6198,7 @@ snapshots:
 
   '@lit-labs/ssr-dom-shim@1.6.0': {}
 
-  '@lit-labs/ssr@4.1.0':
+  '@lit-labs/ssr@4.1.0(@types/node@22.20.8)':
     dependencies:
       '@lit-labs/ssr-client': 1.1.8
       '@lit-labs/ssr-dom-shim': 1.6.0
@@ -6135,6 +6210,8 @@ snapshots:
       lit-html: 3.3.3
       node-fetch: 3.3.2
       parse5: 7.3.0
+    optionalDependencies:
+      '@types/node': 22.20.8
 
   '@lit/reactive-element@2.1.2':
     dependencies:
@@ -6705,6 +6782,10 @@ snapshots:
     dependencies:
       '@types/node': 26.6.6
 
+  '@types/node@22.20.8':
+    dependencies:
+      undici-types: 6.21.0
+
   '@types/node@26.6.6':
     dependencies:
       undici-types: 8.9.0
@@ -6832,7 +6913,7 @@ snapshots:
       '@typescript-eslint/types': 8.73.0
       '@typescript-eslint/visitor-keys': 8.73.0
       debug: 4.4.3
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@5.9.3)
@@ -7572,7 +7653,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.10
+      minimatch: 11.0.13
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -8191,7 +8272,7 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
-  minimatch@11.0.10:
+  minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.13
@@ -8749,6 +8830,8 @@ snapshots:
 
   ua-parser-js@1.0.41: {}
 
+  undici-types@6.21.0: {}
+
   undici-types@8.9.0: {}
 
   unpipe@1.0.0: {}
@@ -8765,7 +8848,7 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  vite@8.3.8(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -8773,6 +8856,7 @@ snapshots:
       rolldown: 1.2.19
       tinyglobby: 0.2.17
     optionalDependencies:
+      '@types/node': 22.20.8
       esbuild: 0.28.2
       fsevents: 2.3.3
       jiti: 2.7.0

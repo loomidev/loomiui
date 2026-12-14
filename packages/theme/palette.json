@@ -11,5 +11,22 @@
     "error": "red",
     "warning": "amber",
     "gray": "gray"
+  },
+  "ramp": {
+    "comment": "How far each shade of a generated ramp is mixed from the brand color (shade 600) towards white or black, in percent of brand color.",
+    "white": {
+      "50": 6,
+      "100": 13,
+      "200": 26,
+      "300": 45,
+      "400": 66,
+      "500": 84
+    },
+    "black": {
+      "700": 84,
+      "800": 70,
+      "900": 57,
+      "950": 38
+    }
   }
 }

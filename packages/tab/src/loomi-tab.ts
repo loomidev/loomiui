@@ -6,6 +6,8 @@ import {
   accentVars,
   watchDarkMode,
   type LoomiColor,
+  booleanAttribute,
+  loomiNavigate,
 } from "@loomidev/core";
 import {
   hasLoomiIcon,
@@ -39,10 +41,34 @@ export class LoomiTab extends LoomiElement {
   @property({ attribute: "icon-source" }) iconSource: LoomiIconSource = "heroicons";
   /** Icon style: `outline` (default), `solid`, or `twotone` (iconsax only). */
   @property({ attribute: "icon-variant" }) iconVariant: LoomiIconType = "outline";
-  @property({ type: Boolean, reflect: true }) active = false;
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) active = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   /** Make this heading a real link to this URL (open-in-new-tab, crawlable, no script needed). */
   @property() url = "";
+
+  // The tab's own attributes are the source of truth, as `<option selected>` is for
+  // `<select>`: a framework that patches `active`, `label`, `icon` or `disabled` in place
+  // after first render must see the heading bar follow. A tab turned active after its
+  // first update deactivates its siblings, then the parent re-renders.
+  override updated(changed: PropertyValues<this>): void {
+    const parent = this.closest("loomi-tabs") as LoomiTabs | null;
+    if (!parent) return;
+    if (this.active && changed.get("active") === false) {
+      for (const sibling of parent.querySelectorAll("loomi-tab")) {
+        if (sibling !== this && sibling.active) sibling.active = false;
+      }
+    }
+    const watched = [
+      "active",
+      "label",
+      "icon",
+      "iconSource",
+      "iconVariant",
+      "disabled",
+      "url",
+    ] as const;
+    if (watched.some((key) => changed.has(key))) parent.requestUpdate();
+  }
 
   override render(): TemplateResult {
     return html`<div class="loomi-panel" role="tabpanel" ?hidden=${!this.active}>
@@ -110,7 +136,7 @@ export class LoomiTabs extends LoomiElement {
   private activate(tab: LoomiTab): void {
     if (tab.disabled) return;
     if (tab.url) {
-      location.href = tab.url;
+      loomiNavigate(this, tab.url);
       return;
     }
     for (const t of this.tabs) t.active = t === tab;

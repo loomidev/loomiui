@@ -1,5 +1,17 @@
 # @loomidev/otp
 
+## 1.0.0
+
+### Patch Changes
+
+- Updated dependencies [ecb0fb6]
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/notification@1.0.0
+  - @loomidev/core@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes

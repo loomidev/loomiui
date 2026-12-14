@@ -58,6 +58,10 @@ change.
 2. Add the plain-language notes for the release, `release-notes/v<next version>.md` (see
    [release-notes/README.md](../release-notes/README.md)), to the release PR into `main`,
    and merge it with CI green.
+   If the release adds a new package, first run `npm login` and then
+   `node scripts/new-npm-packages.mjs --claim` from that branch. npm's trusted publishing
+   can't create a package, so this publishes an empty `0.0.0` and lets the Release workflow
+   publish to it. `pnpm release` stops before publishing anything if a package is missing.
 3. Watch the Release workflow. With pending changesets it opens or updates the
    version-packages PR.
 4. Review versions and generated changelogs in that PR; do not edit package versions by

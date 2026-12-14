@@ -56,6 +56,8 @@ export const calendarStyles = css`
     flex: 1;
     min-width: 0;
     min-height: 0;
+    /* Responsive rules follow the calendar's own width, not the viewport's. */
+    container: loomi-calendar / inline-size;
   }
 
   .sidebar {
@@ -1656,6 +1658,38 @@ export const calendarStyles = css`
     .agenda-item {
       grid-template-columns: 1fr;
       gap: 6px;
+    }
+  }
+
+  /* Narrow calendars: title on its own row, navigation and view select below. */
+  @container loomi-calendar (max-width: 560px) {
+    .toolbar {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+
+    .toolbar-start {
+      flex: 1 0 100%;
+    }
+
+    .toolbar-end {
+      flex: 1 0 100%;
+      justify-content: flex-end;
+    }
+
+    .title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Give the title the whole pill; at this width the time cut it to a letter. */
+    .event-pill-time {
+      display: none;
+    }
+
+    .event-pill {
+      padding-inline: 6px;
     }
   }
 `;

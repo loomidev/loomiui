@@ -1,6 +1,6 @@
 import { html, nothing, type PropertyValues, type TemplateResult, isServer } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
-import { LoomiElement, loomiStyles, accentVars } from "@loomidev/core";
+import { LoomiElement, loomiStyles, accentVars, booleanAttribute } from "@loomidev/core";
 import {
   hasLoomiIcon,
   loomiIcon,
@@ -58,7 +58,7 @@ export class LoomiIcon extends LoomiElement {
   /** Accessible label; when omitted the icon is `aria-hidden`. */
   @property() label = "";
   /** Render the icon on a rounded, primary-colored background badge. */
-  @property({ type: Boolean, reflect: true }) branded = false;
+  @property({ converter: booleanAttribute, reflect: true }) branded = false;
   /** Badge background: a light primary tint, or a solid primary fill. Only applies when `branded`. */
   @property() shade: "light" | "dark" = "light";
   /** Badge corner radius. Only applies when `branded`. */

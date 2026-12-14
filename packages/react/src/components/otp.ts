@@ -12,6 +12,7 @@ export const Otp: ForwardRefExoticComponent<
     onChange?: (e: CustomEvent) => void;
     labelPosition?: JSX.IntrinsicElements["loomi-otp"]["label-position"];
     totalDigits?: JSX.IntrinsicElements["loomi-otp"]["total-digits"];
+    showSeparator?: JSX.IntrinsicElements["loomi-otp"]["show-separator"];
     hideDigits?: JSX.IntrinsicElements["loomi-otp"]["hide-digits"];
     noImplicitSubmit?: JSX.IntrinsicElements["loomi-otp"]["no-implicit-submit"];
     errorMessage?: JSX.IntrinsicElements["loomi-otp"]["error-message"];
@@ -23,6 +24,7 @@ export const Otp: ForwardRefExoticComponent<
   {
     labelPosition: "label-position",
     totalDigits: "total-digits",
+    showSeparator: "show-separator",
     hideDigits: "hide-digits",
     noImplicitSubmit: "no-implicit-submit",
     errorMessage: "error-message",
@@ -35,6 +37,7 @@ export const Otp: ForwardRefExoticComponent<
     onChange?: (e: CustomEvent) => void;
     labelPosition?: JSX.IntrinsicElements["loomi-otp"]["label-position"];
     totalDigits?: JSX.IntrinsicElements["loomi-otp"]["total-digits"];
+    showSeparator?: JSX.IntrinsicElements["loomi-otp"]["show-separator"];
     hideDigits?: JSX.IntrinsicElements["loomi-otp"]["hide-digits"];
     noImplicitSubmit?: JSX.IntrinsicElements["loomi-otp"]["no-implicit-submit"];
     errorMessage?: JSX.IntrinsicElements["loomi-otp"]["error-message"];

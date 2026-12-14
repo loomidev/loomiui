@@ -1,7 +1,7 @@
 {
   "name": "@loomidev/progress",
-  "version": "0.18.0",
-  "description": "<loomi-progress-bar>/<loomi-progress-circle>/<loomi-progress-steps> — progress indicators.",
+  "version": "1.0.0",
+  "description": "Progress indicators: <loomi-progress-bar>, <loomi-progress-circle>, <loomi-progress-arc>, and <loomi-progress-steps> with <loomi-progress-step>.",
   "repository": {
     "type": "git",
     "url": "https://github.com/loomidev/loomiui.git",

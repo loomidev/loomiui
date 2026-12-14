@@ -11,6 +11,7 @@ export const Timepicker: ForwardRefExoticComponent<
     onInput?: (e: Event) => void;
     onChange?: (e: LoomiTimepickerEventMap["change"]) => void;
     tpStyle?: JSX.IntrinsicElements["loomi-timepicker"]["tp-style"];
+    hourFormat?: JSX.IntrinsicElements["loomi-timepicker"]["hour-format"];
     selectedValue?: JSX.IntrinsicElements["loomi-timepicker"]["selected-value"];
     labelPosition?: JSX.IntrinsicElements["loomi-timepicker"]["label-position"];
     showFocusRing?: JSX.IntrinsicElements["loomi-timepicker"]["show-focus-ring"];
@@ -20,6 +21,7 @@ export const Timepicker: ForwardRefExoticComponent<
   { input: "onInput", change: "onChange" },
   {
     tpStyle: "tp-style",
+    hourFormat: "hour-format",
     selectedValue: "selected-value",
     labelPosition: "label-position",
     showFocusRing: "show-focus-ring",
@@ -29,6 +31,7 @@ export const Timepicker: ForwardRefExoticComponent<
     onInput?: (e: Event) => void;
     onChange?: (e: LoomiTimepickerEventMap["change"]) => void;
     tpStyle?: JSX.IntrinsicElements["loomi-timepicker"]["tp-style"];
+    hourFormat?: JSX.IntrinsicElements["loomi-timepicker"]["hour-format"];
     selectedValue?: JSX.IntrinsicElements["loomi-timepicker"]["selected-value"];
     labelPosition?: JSX.IntrinsicElements["loomi-timepicker"]["label-position"];
     showFocusRing?: JSX.IntrinsicElements["loomi-timepicker"]["show-focus-ring"];

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/otp",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-otp> — a one-time-passcode (OTP/PIN) input.",
   "repository": {
     "type": "git",

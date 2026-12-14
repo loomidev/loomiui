@@ -533,4 +533,54 @@ describe("loomi-data-grid (grid semantics)", () => {
     const tabbable = cells.filter((c) => c.getAttribute("tabindex") === "0");
     expect(tabbable, "roving tabindex exposes a single entry point").to.have.lengthOf(1);
   });
+
+  describe("custom cells without Lit", () => {
+    const row = {
+      id: "1",
+      name: '<img src=x onerror="window.__pwned=1">',
+      url: "javascript:alert(1)",
+    };
+
+    it("accepts DOM nodes, text and opted-in HTML", async () => {
+      const el = (await fixture(html`
+        <loomi-data-grid
+          .columns=${[
+            {
+              key: "id",
+              cellRenderer: () =>
+                Object.assign(document.createElement("em"), { textContent: "node" }),
+            },
+            { key: "name", cellRenderer: () => "<i>text</i>" },
+            { key: "url", html: true, cellRenderer: () => "<strong>html</strong>" },
+          ]}
+          .data=${[row]}
+        ></loomi-data-grid>
+      `)) as HTMLElement & { updateComplete: Promise<boolean> };
+      await el.updateComplete;
+      const root = el.shadowRoot!;
+      expect(root.querySelector("em")!.textContent).to.equal("node");
+      expect(root.querySelector("i")).to.equal(null);
+      expect(root.querySelector("strong")!.textContent).to.equal("html");
+    });
+
+    it("fills a template slot with values as plain text", async () => {
+      const el = (await fixture(html`
+        <loomi-data-grid .columns=${[{ key: "name" }]} .data=${[row]}>
+          <template slot="cell-name"
+            ><a class="cell-link" href="/p/{id}" onclick="go('{value}')">{value}</a
+            ><a class="bad" href="{url}">x</a></template
+          >
+        </loomi-data-grid>
+      `)) as HTMLElement & { updateComplete: Promise<boolean>; data: unknown[] };
+      await el.updateComplete;
+      const link = el.shadowRoot!.querySelector<HTMLAnchorElement>(".cell-link")!;
+      expect(link.getAttribute("href")).to.equal("/p/1");
+      expect(link.textContent).to.equal(row.name);
+      expect(link.hasAttribute("onclick")).to.equal(false);
+      expect(el.shadowRoot!.querySelector(".bad")!.hasAttribute("href")).to.equal(false);
+      el.data = [{ ...row, name: "Ama" }];
+      await el.updateComplete;
+      expect(el.shadowRoot!.querySelector(".cell-link")!.textContent).to.equal("Ama");
+    });
+  });
 });

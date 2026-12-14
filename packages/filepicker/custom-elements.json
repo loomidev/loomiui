@@ -132,20 +132,20 @@
             {
               "kind": "field",
               "name": "placeholderLine1",
-              "default": "\"Choose files or drag and drop to upload\"",
-              "attribute": "placeholder-line1",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"Choose files or drag and drop to upload\"",
+              "attribute": "placeholder-line1"
             },
             {
               "kind": "field",
               "name": "placeholderLine2",
-              "default": "\"%s up to %s\"",
-              "attribute": "placeholder-line2",
               "type": {
                 "text": "string"
-              }
+              },
+              "default": "\"%s up to %s\"",
+              "attribute": "placeholder-line2"
             },
             {
               "kind": "field",
@@ -839,11 +839,17 @@
             },
             {
               "name": "placeholder-line1",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER_LINE1",
               "fieldName": "placeholderLine1"
             },
             {
               "name": "placeholder-line2",
+              "type": {
+                "text": "string"
+              },
               "default": "DEFAULT_PLACEHOLDER_LINE2",
               "fieldName": "placeholderLine2"
             },

@@ -9,6 +9,8 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LOOMI_CONTROL_SIZES,
+  booleanAttribute,
+  loomiNavigate,
 } from "@loomidev/core";
 import { loomiIcon } from "@loomidev/icons";
 import { buttonStyles } from "./generated/styles.css.js";
@@ -63,6 +65,9 @@ const BORDER_WIDTH: Record<number, string> = {
  * @slot prefix - Content rendered before the icon/label.
  * @slot suffix - Content rendered after the label.
  * @csspart button - The underlying `<button>`/`<a>` element.
+ * @cssprop --loomi-button-inverse-fg - With `inverse`: outline text/border colour, and a solid button's fill. Default white.
+ * @cssprop --loomi-button-inverse-on-fg - With `inverse`: a solid button's text colour. Default primary-700.
+ * @cssprop --loomi-button-inverse-hover - With `inverse`: outline hover fill. Default 12% white.
  * @fires click - Native click event (composed; crosses the shadow boundary).
  */
 @customElement("loomi-button")
@@ -137,14 +142,19 @@ export class LoomiButton extends LoomiElement {
    * Render as an outline (surface fill, colored border + text). Primary-only: a
    * `secondary` button is already an outline, so this has no effect on it.
    */
-  @property({ type: Boolean }) outline = false;
+  @property({ converter: booleanAttribute }) outline = false;
+  /**
+   * For dark surfaces (a hero, a footer, a coloured band): an outline/secondary button
+   * becomes a white outline, a solid button becomes white with brand-coloured text.
+   */
+  @property({ converter: booleanAttribute, reflect: true }) inverse = false;
 
   /**
    * Render as a circle: square dimensions (width = height), full radius, and no
    * horizontal padding — overriding `radius`. Intended ONLY for icon buttons (set
    * `icon` and drop an `aria-label` for the accessible name); a text label is hidden.
    */
-  @property({ type: Boolean, reflect: true }) circle = false;
+  @property({ converter: booleanAttribute, reflect: true }) circle = false;
 
   /** Border width for secondary and outline buttons: 1 or 2. */
   @property({ type: Number, attribute: "border-width" }) borderWidth = 1;
@@ -153,16 +163,16 @@ export class LoomiButton extends LoomiElement {
   @property() icon = "";
 
   /** Position the icon after the label instead of before it. */
-  @property({ type: Boolean, attribute: "icon-right" }) iconRight = false;
+  @property({ converter: booleanAttribute, attribute: "icon-right" }) iconRight = false;
 
   /** Include a spinner (hidden until `show-spinner`). */
-  @property({ type: Boolean, attribute: "has-spinner" }) hasSpinner = false;
+  @property({ converter: booleanAttribute, attribute: "has-spinner" }) hasSpinner = false;
 
   /** Show the spinner. Only has effect when `has-spinner` is set. */
-  @property({ type: Boolean, attribute: "show-spinner" }) showSpinner = false;
+  @property({ converter: booleanAttribute, attribute: "show-spinner" }) showSpinner = false;
 
   /** Disable the button. */
-  @property({ type: Boolean, reflect: true }) disabled = false;
+  @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
   /** Render as `button` or as an `a` (link). */
   @property({ reflect: true }) tag: LoomiButtonTag = "button";
@@ -171,16 +181,17 @@ export class LoomiButton extends LoomiElement {
   @property() href = "";
 
   /** Render the `<button>` as `type="submit"` so it submits a form. */
-  @property({ type: Boolean, attribute: "can-submit" }) canSubmit = false;
+  @property({ converter: booleanAttribute, attribute: "can-submit" }) canSubmit = false;
 
   /** Show the focus ring on keyboard focus. */
-  @property({ type: Boolean, attribute: "show-focus-ring" }) showFocusRing = true;
+  @property({ converter: booleanAttribute, attribute: "show-focus-ring" }) showFocusRing = true;
 
   /** Stretch to fill the container's width (host `display: block`), label centered. */
-  @property({ type: Boolean, attribute: "full-width", reflect: true }) fullWidth = false;
+  @property({ converter: booleanAttribute, attribute: "full-width", reflect: true }) fullWidth =
+    false;
 
   /** Uppercase the label. */
-  @property({ type: Boolean }) uppercase = false;
+  @property({ converter: booleanAttribute }) uppercase = false;
 
   /**
    * With `can-submit`, sent with the form as `name=value` when this button submits it, so
@@ -406,7 +417,7 @@ export class LoomiButton extends LoomiElement {
     // Navigate directly rather than clicking the inner <a>, which would fire a second
     // click on the host.
     const anchor = this.controlElement;
-    if (anchor instanceof HTMLAnchorElement && anchor.href) window.location.assign(anchor.href);
+    if (anchor instanceof HTMLAnchorElement && anchor.href) loomiNavigate(this, anchor.href);
   }
 
   private onClick = (event: Event): void => {

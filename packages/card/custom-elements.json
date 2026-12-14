@@ -73,6 +73,20 @@
           "kind": "class",
           "description": "`<loomi-card>` — shadcn/ui-style card root. Compose with the `loomi-card-*` parts.",
           "name": "LoomiCard",
+          "cssProperties": [
+            {
+              "description": "Corner radius of the card.",
+              "name": "--loomi-card-radius"
+            },
+            {
+              "description": "Box shadow used when `has-shadow` is on.",
+              "name": "--loomi-card-shadow"
+            },
+            {
+              "description": "Inner padding and the gap between the card's header, body and footer.",
+              "name": "--loomi-card-spacing"
+            }
+          ],
           "slots": [
             {
               "description": "Card sections (`loomi-card-header`, `loomi-card-content`, `loomi-card-footer`, …).",

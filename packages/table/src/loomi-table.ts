@@ -27,7 +27,7 @@ type Row = Record<string, unknown>;
 
 export interface LoomiActionIcon {
   icon: string;
-  /** Event name dispatched in the `action` event detail (defaults to `icon`). */
+  /** Event name dispatched in the `loomi-action` event detail (defaults to `icon`). */
   name?: string;
   tip?: string;
   color?: string;
@@ -74,6 +74,38 @@ function fillTemplate(template: string, row: Row): string {
 }
 
 /**
+ * A column of `<loomi-table>`, in the same shape `<loomi-data-grid>` takes, so one column
+ * list works for both. Grid-only options (resizing, pinning, editing) are ignored here.
+ */
+export interface LoomiTableColumn {
+  key: string;
+  /** Heading text. Defaults to `column-aliases`, then the key. */
+  label?: string;
+  align?: "start" | "center" | "end";
+  width?: string;
+  minWidth?: string;
+  maxWidth?: string;
+  /** Overrides the table's `sortable` / `sortable-columns` for this column. */
+  sortable?: boolean;
+  hidden?: boolean;
+  // Method syntax on purpose: a grid's column, typed to its own record, is assignable here.
+  /** Display text for the value. Sorting and search still use the raw value. */
+  formatter?(value: unknown, row: Record<string, unknown>): string;
+  /** Return a DOM `Node`, a string (shown as text unless `html` is set) or a Lit template. */
+  cellRenderer?(ctx: {
+    value: unknown;
+    row: Record<string, unknown>;
+    rowIndex: number;
+    column: LoomiTableColumn;
+  }): unknown;
+  /** Treat the string `cellRenderer` returns as HTML. Not sanitized: escape user input yourself. */
+  html?: boolean;
+}
+
+const cssLength = (value: string | undefined): string =>
+  value && /^[\d.]+(px|rem|em|%|ch|vw)$/.test(value.trim()) ? value.trim() : "";
+
+/**
  * `<loomi-table>` — a BladewindUI-inspired data table with manual slots, dynamic
  * rows, search, sorting, grouping, selection, checkboxes, pagination, empty states,
  * custom row templates and action icons.
@@ -98,6 +130,9 @@ function fillTemplate(template: string, row: Row): string {
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
  * @fires loomi-empty-action - `detail: { action }` when the empty-state button is clicked.
  * @fires loomi-page-change - `detail: { page }` when the page changes.
+ * @cssprop --loomi-table-divider - Colour of the line between rows.
+ * @cssprop --loomi-table-heading-bg - Background of the header row.
+ * @cssprop --loomi-table-row-tint - Background of striped rows.
  */
 @customElement("loomi-table")
 export class LoomiTable extends LoomiElement {
@@ -105,30 +140,24 @@ export class LoomiTable extends LoomiElement {
 
   @property() name = "";
   @property({ type: Array }) data: Row[] = [];
-  @property({ type: Array }) columns: string[] = [];
+  /**
+   * The columns to show: keys, or the same `{ key, label, formatter, cellRenderer, … }`
+   * objects `<loomi-data-grid>` takes (set as a property; functions can't go in an attribute).
+   */
+  @property({ type: Array }) columns: (string | LoomiTableColumn)[] = [];
   @property({ attribute: "exclude-columns" }) excludeColumns = "";
-  @property({ attribute: "exclude_columns" }) excludeColumnsAlias = "";
   @property({ attribute: "include-columns" }) includeColumns = "";
-  @property({ attribute: "include_columns" }) includeColumnsAlias = "";
   @property({ type: Object, attribute: "column-aliases" }) columnAliases: Record<string, string> =
     {};
-  @property({ type: Object, attribute: "column_aliases" }) columnAliasesAlias?: Record<
-    string,
-    string
-  >;
   @property() layout: "auto" | "custom" = "auto";
   @property({ attribute: "row-template" }) rowTemplate = "";
-  @property({ attribute: "row_template" }) rowTemplateAlias = "";
 
   @property({ converter: booleanConverter }) striped = false;
   @property({ converter: booleanConverter }) divided = true;
-  @property() divider: "regular" | "thin" = "regular";
+  @property({ attribute: "divider-style" }) dividerStyle: "regular" | "thin" = "regular";
   @property({ converter: booleanConverter, attribute: "has-hover" }) hasHover = false;
-  @property({ converter: booleanConverter, attribute: "has_hover" }) hasHoverAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "has-shadow" }) hasShadow = true;
-  @property({ converter: booleanConverter, attribute: "has_shadow" }) hasShadowAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "has-border" }) hasBorder = false;
-  @property({ converter: booleanConverter, attribute: "has_border" }) hasBorderAlias?: boolean;
   @property({ converter: booleanConverter }) compact = false;
   @property({ converter: booleanConverter }) celled = false;
   @property({ converter: booleanConverter }) transparent = false;
@@ -136,61 +165,39 @@ export class LoomiTable extends LoomiElement {
 
   @property({ converter: booleanConverter }) searchable = false;
   @property({ attribute: "search-container" }) searchContainer = "";
-  @property({ attribute: "search-placeholder" }) searchPlaceholder = DEFAULT_SEARCH_PLACEHOLDER;
-  @property({ attribute: "search_placeholder" }) searchPlaceholderAlias = "";
+  @property({ attribute: "search-placeholder" }) searchPlaceholder: string =
+    DEFAULT_SEARCH_PLACEHOLDER;
   @property() locale = "";
   @property({ converter: booleanConverter }) sortable = false;
   @property({ attribute: "sortable-columns" }) sortableColumns = "";
-  @property({ attribute: "sortable_columns" }) sortableColumnsAlias = "";
 
   @property({ converter: booleanConverter }) paginated = false;
   @property({ type: Number, attribute: "page-size" }) pageSize = 25;
-  @property({ type: Number, attribute: "page_size" }) pageSizeAlias?: number;
   @property({ attribute: "pagination-style" }) paginationStyle = "arrows";
-  @property({ attribute: "pagination_style" }) paginationStyleAlias = "";
   @property({ converter: booleanConverter, attribute: "show-row-numbers" }) showRowNumbers = false;
-  @property({ converter: booleanConverter, attribute: "show_row_numbers" })
-  showRowNumbersAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "show-total" }) showTotal = true;
-  @property({ converter: booleanConverter, attribute: "show_total" }) showTotalAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "show-page-number" }) showPageNumber = true;
-  @property({ converter: booleanConverter, attribute: "show_page_number" })
-  showPageNumberAlias?: boolean;
   @property({ converter: booleanConverter, attribute: "show-total-pages" }) showTotalPages = false;
-  @property({ converter: booleanConverter, attribute: "show_total_pages" })
-  showTotalPagesAlias?: boolean;
   @property({ type: Number, attribute: "default-page" }) defaultPage = 1;
-  @property({ type: Number, attribute: "default_page" }) defaultPageAlias?: number;
   @property({ type: Number }) limit = 0;
-  @property({ attribute: "total-label" }) totalLabel = DEFAULT_TOTAL_LABEL;
-  @property({ attribute: "total_label" }) totalLabelAlias = "";
+  @property({ attribute: "total-label" }) totalLabel: string = DEFAULT_TOTAL_LABEL;
 
   @property({ converter: booleanConverter }) selectable = false;
   @property({ converter: booleanConverter }) checkable = false;
   @property({ attribute: "id-key" }) idKey = "id";
-  @property({ attribute: "id_key" }) idKeyAlias = "";
   @property({ attribute: "selected-value" }) selectedValue = "";
-  @property({ attribute: "selected_value" }) selectedValueAlias = "";
 
   @property({ type: Array, attribute: "action-icons" }) actionIcons: LoomiActionIcon[] = [];
-  @property({ type: Array, attribute: "action_icons" }) actionIconsAlias?: LoomiActionIcon[];
-  @property({ attribute: "actions-title" }) actionsTitle = DEFAULT_ACTIONS_TITLE;
-  @property({ attribute: "actions_title" }) actionsTitleAlias = "";
-  @property({ attribute: "no-data-message" }) noDataMessage = DEFAULT_NO_DATA_MESSAGE;
-  @property({ attribute: "no_data_message" }) noDataMessageAlias = "";
+  @property({ attribute: "actions-title" }) actionsTitle: string = DEFAULT_ACTIONS_TITLE;
+  @property({ attribute: "no-data-message" }) noDataMessage: string = DEFAULT_NO_DATA_MESSAGE;
   @property({ converter: booleanConverter, attribute: "message-as-empty-state" })
   messageAsEmptyState = false;
-  @property({ converter: booleanConverter, attribute: "message_as_empty_state" })
-  messageAsEmptyStateAlias?: boolean;
   @property() image = "empty-state.svg";
   @property() heading = "";
   @property({ attribute: "button-label" }) buttonLabel = "";
-  @property({ attribute: "button_label" }) buttonLabelAlias = "";
   @property({ converter: booleanConverter, attribute: "show-image" }) showImage = true;
-  @property({ converter: booleanConverter, attribute: "show_image" }) showImageAlias?: boolean;
-  @property({ attribute: "onclick" }) emptyOnclick = "";
-  @property({ attribute: "groupby" }) groupBy = "";
-  @property({ attribute: "group-by" }) groupByAlias = "";
+  @property({ attribute: "empty-action" }) emptyAction = "";
+  @property({ attribute: "group-by" }) groupBy = "";
   @property({ converter: booleanConverter }) clickable = false;
   @property() nonce = "";
   /**
@@ -213,7 +220,7 @@ export class LoomiTable extends LoomiElement {
 
   override willUpdate(): void {
     if (!this.initialized) {
-      const selected = this.selectedValueAlias || this.selectedValue;
+      const selected = this.selectedValue;
       if (selected) this.checked = new Set(csv(selected));
       this.page = this.effectiveDefaultPage;
       this.initialized = true;
@@ -233,11 +240,13 @@ export class LoomiTable extends LoomiElement {
   private get effectiveColumns(): string[] {
     let cols = this.columns.length
       ? this.columns
+          .filter((c) => typeof c === "string" || !c.hidden)
+          .map((c) => (typeof c === "string" ? c : c.key))
       : this.data.length
         ? Object.keys(this.data[0])
         : Object.keys(this.effectiveColumnAliases);
-    const include = this.includeColumnsAlias || this.includeColumns;
-    const exclude = this.excludeColumnsAlias || this.excludeColumns;
+    const include = this.includeColumns;
+    const exclude = this.excludeColumns;
     if (include) {
       const inc = csv(include);
       cols = inc.filter((c) => cols.includes(c) || this.effectiveColumnAliases[c]);
@@ -249,23 +258,23 @@ export class LoomiTable extends LoomiElement {
   }
 
   private get effectiveColumnAliases(): Record<string, string> {
-    return this.columnAliasesAlias ?? this.columnAliases ?? {};
+    return this.columnAliases ?? {};
   }
 
   private get effectiveActions(): LoomiActionIcon[] {
-    return this.actionIconsAlias ?? this.actionIcons ?? [];
+    return this.actionIcons ?? [];
   }
 
   private get effectivePageSize(): number {
-    return Math.max(1, Number(this.pageSizeAlias ?? this.pageSize) || 25);
+    return Math.max(1, Number(this.pageSize) || 25);
   }
 
   private get effectiveDefaultPage(): number {
-    return Math.max(1, Number(this.defaultPageAlias ?? this.defaultPage) || 1);
+    return Math.max(1, Number(this.defaultPage) || 1);
   }
 
   private get effectiveIdKey(): string {
-    return this.idKeyAlias || this.idKey;
+    return this.idKey;
   }
 
   private get sourceRows(): Row[] {
@@ -273,13 +282,44 @@ export class LoomiTable extends LoomiElement {
     return limit > 0 ? this.data.slice(0, limit) : this.data;
   }
 
+  /** The definition object for a column key, when `columns` holds one. */
+  private columnDef(key: string): LoomiTableColumn | undefined {
+    return this.columns.find((c): c is LoomiTableColumn => typeof c !== "string" && c.key === key);
+  }
+
   private headingText(col: string): string {
+    const label = this.columnDef(col)?.label;
+    if (label !== undefined) return label;
     return this.effectiveColumnAliases[col] ?? col.replace(/_/g, " ");
   }
 
+  private columnStyle(col: string): string | typeof nothing {
+    const def = this.columnDef(col);
+    if (!def) return nothing;
+    const style = [
+      def.align && ["start", "center", "end"].includes(def.align) ? `text-align:${def.align}` : "",
+      cssLength(def.width) && `width:${cssLength(def.width)}`,
+      cssLength(def.minWidth) && `min-width:${cssLength(def.minWidth)}`,
+      cssLength(def.maxWidth) && `max-width:${cssLength(def.maxWidth)}`,
+    ].filter(Boolean);
+    return style.length ? style.join(";") : nothing;
+  }
+
+  private renderCellValue(col: string, row: Row, rowIndex: number): unknown {
+    const column = this.columnDef(col);
+    const value = row[col];
+    if (column?.cellRenderer) {
+      const content = column.cellRenderer({ value, row, rowIndex, column });
+      return column.html && typeof content === "string" ? unsafeHTML(content) : content;
+    }
+    return column?.formatter ? column.formatter(value, row) : value;
+  }
+
   private isSortable(col: string): boolean {
+    const own = this.columnDef(col)?.sortable;
+    if (own !== undefined) return own;
     if (!this.sortable) return false;
-    const sortableColumns = this.sortableColumnsAlias || this.sortableColumns;
+    const sortableColumns = this.sortableColumns;
     if (!sortableColumns) return true;
     return csv(sortableColumns).includes(col);
   }
@@ -326,9 +366,9 @@ export class LoomiTable extends LoomiElement {
   private get rowTemplateHtml(): string {
     // A <template slot="row"> lives in the light DOM, which is unreadable while server
     // rendering; fall back to the attribute forms, which are.
-    if (isServer) return this.rowTemplateAlias || this.rowTemplate;
+    if (isServer) return this.rowTemplate;
     const template = this.querySelector<HTMLTemplateElement>('template[slot="row"]');
-    return template?.innerHTML || this.rowTemplateAlias || this.rowTemplate;
+    return template?.innerHTML || this.rowTemplate;
   }
 
   private get headerTemplateHtml(): string {
@@ -374,9 +414,7 @@ export class LoomiTable extends LoomiElement {
     tpl.innerHTML = `<table><thead><tr>${header}</tr></thead></table>`;
     const cells = Array.from(tpl.content.querySelectorAll("th, td"));
     const hasData = this.data.length > 0;
-    const offset =
-      (this.checkable && hasData ? 1 : 0) +
-      ((this.showRowNumbersAlias ?? this.showRowNumbers) && hasData ? 1 : 0);
+    const offset = (this.checkable && hasData ? 1 : 0) + (this.showRowNumbers && hasData ? 1 : 0);
     const rules: string[] = [];
     let column = offset;
     for (const cell of cells) {
@@ -578,7 +616,7 @@ export class LoomiTable extends LoomiElement {
 
   private get searchField(): TemplateResult {
     const searchPlaceholder = loomiDefaultText(
-      this.searchPlaceholderAlias || this.searchPlaceholder,
+      this.searchPlaceholder,
       DEFAULT_SEARCH_PLACEHOLDER,
       "table.searchPlaceholder",
       this.locale,
@@ -629,11 +667,11 @@ export class LoomiTable extends LoomiElement {
   }
 
   private renderEmpty(colSpan: number, noDataMessage: string): TemplateResult {
-    const messageAsEmptyState = this.messageAsEmptyStateAlias ?? this.messageAsEmptyState;
+    const messageAsEmptyState = this.messageAsEmptyState;
     if (!messageAsEmptyState)
       return html`<tr><td class="loomi-empty" colspan=${colSpan}>${noDataMessage}</td></tr>`;
-    const showImage = this.showImageAlias ?? this.showImage;
-    const buttonLabel = this.buttonLabelAlias || this.buttonLabel;
+    const showImage = this.showImage;
+    const buttonLabel = this.buttonLabel;
     return html`<tr><td class="loomi-empty" colspan=${colSpan}>
       <div class="loomi-empty-state">
         ${showImage ? html`<img src=${this.image} alt="" />` : nothing}
@@ -642,7 +680,7 @@ export class LoomiTable extends LoomiElement {
         ${
           buttonLabel
             ? html`<button class="loomi-empty-button" type="button" @click=${() => {
-                const action = this.emptyOnclick;
+                const action = this.emptyAction;
                 this.dispatchEvent(
                   new CustomEvent("loomi-empty-action", {
                     bubbles: true,
@@ -663,6 +701,7 @@ export class LoomiTable extends LoomiElement {
     const active = this.sortKey === col;
     return html`<th
       class="${this.uppercasing ? "uppercasing" : ""} ${sortable ? "sortable" : ""}"
+      style=${this.columnStyle(col)}
       @click=${sortable ? () => this.toggleSort(col) : nothing}
     >
       <span class="loomi-th-inner">
@@ -681,8 +720,8 @@ export class LoomiTable extends LoomiElement {
           ? html`<td class="loomi-check-col"><loomi-checkbox no-clearing .checked=${selected} @click=${(e: Event) => e.stopPropagation()} @change=${(e: Event) => this.toggleRow(id, (e.target as HTMLInputElement & { checked: boolean }).checked)}></loomi-checkbox></td>`
           : nothing
       }
-      ${(this.showRowNumbersAlias ?? this.showRowNumbers) ? html`<td class="loomi-num-col">${offset + index + 1}</td>` : nothing}
-      ${cols.map((c) => html`<td data-row-id=${id} data-column=${c}>${row[c] as string}</td>`)}
+      ${this.showRowNumbers ? html`<td class="loomi-num-col">${offset + index + 1}</td>` : nothing}
+      ${cols.map((c) => html`<td data-row-id=${id} data-column=${c} style=${this.columnStyle(c)}>${this.renderCellValue(c, row, offset + index)}</td>`)}
       ${
         this.effectiveActions.length
           ? html`<td class="loomi-actions-col"><span class="loomi-actions" @click=${(e: Event) => e.stopPropagation()}>${this.effectiveActions.map((a) => this.renderActionIcon(a, row))}</span></td>`
@@ -713,7 +752,7 @@ export class LoomiTable extends LoomiElement {
     const rows = this.pageRows;
     if (rows.length === 0) return this.renderEmpty(colSpan, noDataMessage);
 
-    const groupBy = this.groupByAlias || this.groupBy;
+    const groupBy = this.groupBy;
     const out: TemplateResult[] = [];
     const offset = this.paginated ? (this.page - 1) * this.effectivePageSize : 0;
     const indexedRows = rows.map((row, i) => ({ row, pageIndex: i, absoluteIndex: offset + i }));
@@ -744,13 +783,13 @@ export class LoomiTable extends LoomiElement {
   override render(): TemplateResult {
     const cols = this.effectiveColumns;
     const actionsTitle = loomiDefaultText(
-      this.actionsTitleAlias || this.actionsTitle,
+      this.actionsTitle,
       DEFAULT_ACTIONS_TITLE,
       "table.actionsTitle",
       this.locale,
     );
     const noDataMessage = loomiDefaultText(
-      this.noDataMessageAlias || this.noDataMessage,
+      this.noDataMessage,
       DEFAULT_NO_DATA_MESSAGE,
       "table.noDataMessage",
       this.locale,
@@ -759,14 +798,14 @@ export class LoomiTable extends LoomiElement {
       1,
       cols.length +
         (this.checkable ? 1 : 0) +
-        ((this.showRowNumbersAlias ?? this.showRowNumbers) ? 1 : 0) +
+        (this.showRowNumbers ? 1 : 0) +
         (this.effectiveActions.length ? 1 : 0),
     );
     const tableCls = [
       this.striped ? "striped" : "",
       this.divided ? "divided" : "",
-      this.divider === "thin" ? "thin" : "",
-      (this.hasHoverAlias ?? this.hasHover) ? "hoverable" : "",
+      this.dividerStyle === "thin" ? "thin" : "",
+      this.hasHover ? "hoverable" : "",
       this.compact ? "compact" : "",
       this.celled ? "celled" : "",
       this.selectable || this.clickable ? "clickable" : "",
@@ -775,10 +814,7 @@ export class LoomiTable extends LoomiElement {
     const hasData = this.data.length > 0;
     const hasTemplateHeader = !!this.headerTemplateHtml;
 
-    const shellCls = [
-      (this.hasBorderAlias ?? this.hasBorder) ? "bordered" : "",
-      (this.hasShadowAlias ?? this.hasShadow) ? "shadow" : "",
-    ].join(" ");
+    const shellCls = [this.hasBorder ? "bordered" : "", this.hasShadow ? "shadow" : ""].join(" ");
 
     const footerHtml = this.footerTemplateHtml;
     const columnCss = this.columnOptionCss();
@@ -810,7 +846,7 @@ export class LoomiTable extends LoomiElement {
                     ? html`<th class="loomi-check-col"><loomi-checkbox no-clearing .checked=${this.allChecked} @change=${(e: Event) => this.toggleAll((e.target as HTMLInputElement & { checked: boolean }).checked)}></loomi-checkbox></th>`
                     : nothing
                 }
-                ${(this.showRowNumbersAlias ?? this.showRowNumbers) && hasData ? html`<th class="loomi-num-col ${this.uppercasing ? "uppercasing" : ""}">#</th>` : nothing}
+                ${this.showRowNumbers && hasData ? html`<th class="loomi-num-col ${this.uppercasing ? "uppercasing" : ""}">#</th>` : nothing}
                 ${
                   hasTemplateHeader
                     ? unsafeHTML(this.headerTemplateHtml)
@@ -836,11 +872,11 @@ export class LoomiTable extends LoomiElement {
                 .pageSize=${this.effectivePageSize}
                 .page=${this.page}
                 .locale=${this.locale}
-                .paginationStyle=${this.paginationStyleAlias || this.paginationStyle}
-                .showTotal=${this.showTotalAlias ?? this.showTotal}
-                .showPageNumber=${this.showPageNumberAlias ?? this.showPageNumber}
-                .showTotalPages=${this.showTotalPagesAlias ?? this.showTotalPages}
-                .totalLabel=${this.totalLabelAlias || this.totalLabel}
+                .paginationStyle=${this.paginationStyle}
+                .showTotal=${this.showTotal}
+                .showPageNumber=${this.showPageNumber}
+                .showTotalPages=${this.showTotalPages}
+                .totalLabel=${this.totalLabel}
                 @loomi-page-change=${(e: CustomEvent) => {
                   this.page = e.detail.page;
                   this.dispatchEvent(

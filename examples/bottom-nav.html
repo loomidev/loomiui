@@ -76,10 +76,9 @@
   <body>
     <h1>&lt;loomi-bottom-nav&gt;</h1>
     <p class="lead">
-      Mobile bottom navigation with icons, badges, eight active-state styles, and a
-      routing-agnostic <code>loomi-change</code> event. Each example below is boxed in a
-      "phone" frame purely as a demo device (see the CSS comment) — in a real app the bar
-      docks to the real viewport.
+      Mobile bottom navigation with icons, badges, eight active-state styles, and a routing-agnostic
+      <code>loomi-change</code> event. Each example below is boxed in a "phone" frame purely as a
+      demo device (see the CSS comment) — in a real app the bar docks to the real viewport.
     </p>
 
     <!-- Basic -->
@@ -88,7 +87,7 @@
       <div class="row">
         <div class="phone">
           <div class="phone-content"><p>Page content scrolls here.</p></div>
-          <loomi-bottom-nav active="home">
+          <loomi-bottom-nav value="home">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
             <loomi-bottom-nav-item value="orders" icon="archive-box">Orders</loomi-bottom-nav-item>
             <loomi-bottom-nav-item value="profile" icon="user">Profile</loomi-bottom-nav-item>
@@ -120,9 +119,11 @@
           </label>
           <div class="phone" style="margin-top: 0.75rem">
             <div class="phone-content"><p>Pick a style above.</p></div>
-            <loomi-bottom-nav id="style-demo" active="home" active-style="pill" color="primary">
+            <loomi-bottom-nav id="style-demo" value="home" active-style="pill" color="primary">
               <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
-              <loomi-bottom-nav-item value="search" icon="magnifying-glass">Search</loomi-bottom-nav-item>
+              <loomi-bottom-nav-item value="search" icon="magnifying-glass"
+                >Search</loomi-bottom-nav-item
+              >
               <loomi-bottom-nav-item value="profile" icon="user">Profile</loomi-bottom-nav-item>
             </loomi-bottom-nav>
           </div>
@@ -136,9 +137,11 @@
       <div class="row">
         <div class="phone">
           <div class="phone-content"><p>Cart has 3 items.</p></div>
-          <loomi-bottom-nav active="cart" active-style="dot" color="error">
+          <loomi-bottom-nav value="cart" active-style="dot" color="error">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
-            <loomi-bottom-nav-item value="cart" icon="shopping-cart" badge="3">Cart</loomi-bottom-nav-item>
+            <loomi-bottom-nav-item value="cart" icon="shopping-cart" badge="3"
+              >Cart</loomi-bottom-nav-item
+            >
             <loomi-bottom-nav-item value="account" icon="user">Account</loomi-bottom-nav-item>
           </loomi-bottom-nav>
         </div>
@@ -151,9 +154,11 @@
       <div class="row">
         <div class="phone" style="background: #eef2ff">
           <div class="phone-content"><p>Floating, rounded, elevated island.</p></div>
-          <loomi-bottom-nav active="cart" variant="floating" active-style="pill" color="success">
+          <loomi-bottom-nav value="cart" variant="floating" active-style="pill" color="success">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
-            <loomi-bottom-nav-item value="cart" icon="shopping-cart" badge="3">Cart</loomi-bottom-nav-item>
+            <loomi-bottom-nav-item value="cart" icon="shopping-cart" badge="3"
+              >Cart</loomi-bottom-nav-item
+            >
             <loomi-bottom-nav-item value="account" icon="user">Account</loomi-bottom-nav-item>
           </loomi-bottom-nav>
         </div>
@@ -166,7 +171,7 @@
       <div class="row">
         <div class="phone">
           <div class="phone-content"><p>color="warning"</p></div>
-          <loomi-bottom-nav active="star" active-style="background" color="warning">
+          <loomi-bottom-nav value="star" active-style="background" color="warning">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
             <loomi-bottom-nav-item value="star" icon="star">Starred</loomi-bottom-nav-item>
             <loomi-bottom-nav-item value="heart" icon="heart">Liked</loomi-bottom-nav-item>
@@ -174,9 +179,11 @@
         </div>
         <div class="phone">
           <div class="phone-content"><p>color="error", active-style="border"</p></div>
-          <loomi-bottom-nav active="home" active-style="border" color="error">
+          <loomi-bottom-nav value="home" active-style="border" color="error">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
-            <loomi-bottom-nav-item value="search" icon="magnifying-glass">Search</loomi-bottom-nav-item>
+            <loomi-bottom-nav-item value="search" icon="magnifying-glass"
+              >Search</loomi-bottom-nav-item
+            >
             <loomi-bottom-nav-item value="user" icon="user">Profile</loomi-bottom-nav-item>
           </loomi-bottom-nav>
         </div>
@@ -189,9 +196,11 @@
       <div class="row">
         <div class="phone">
           <div class="phone-content"><p>"Orders" is disabled — try Tab/Arrow keys.</p></div>
-          <loomi-bottom-nav active="home">
+          <loomi-bottom-nav value="home">
             <loomi-bottom-nav-item value="home" icon="home">Home</loomi-bottom-nav-item>
-            <loomi-bottom-nav-item value="orders" icon="archive-box" disabled>Orders</loomi-bottom-nav-item>
+            <loomi-bottom-nav-item value="orders" icon="archive-box" disabled
+              >Orders</loomi-bottom-nav-item
+            >
             <loomi-bottom-nav-item value="profile" icon="user">Profile</loomi-bottom-nav-item>
           </loomi-bottom-nav>
         </div>
@@ -203,14 +212,16 @@
       <h2>Real links (<code>href</code>) with <code>prevent-default</code></h2>
       <p style="color:#64748b; font-size:0.85rem; max-width:32rem">
         These items have real <code>href</code>s (view-source to check), but
-        <code>prevent-default</code> stops the actual navigation so this demo page doesn't
-        redirect — <code>loomi-change</code> still fires either way.
+        <code>prevent-default</code> stops the actual navigation so this demo page doesn't redirect
+        — <code>loomi-change</code> still fires either way.
       </p>
       <div class="row">
         <div class="phone">
           <div class="phone-content"><p>Inspect: items are real &lt;a&gt; tags.</p></div>
-          <loomi-bottom-nav active="home">
-            <loomi-bottom-nav-item name="home" icon="home" href="/home" prevent-default>Home</loomi-bottom-nav-item>
+          <loomi-bottom-nav value="home">
+            <loomi-bottom-nav-item name="home" icon="home" href="/home" prevent-default
+              >Home</loomi-bottom-nav-item
+            >
             <loomi-bottom-nav-item name="orders" icon="archive-box" href="/orders" prevent-default
               >Orders</loomi-bottom-nav-item
             >
