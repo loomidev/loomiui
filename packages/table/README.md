@@ -439,7 +439,8 @@ cells. These cover it:
   `::part(footer-cell)`. A `part` you write on an element in the template is kept too, so
   `<span part="status">` can be styled with `loomi-table::part(status)`.
 - **Your own CSS**: a `<template slot="styles">` holding a `<style>` is applied inside the
-  table.
+  table. The table's own styles are in a cascade layer, so your rules win whatever their
+  specificity: `td { padding: 0.25rem; }` is enough.
 
 ```html
 <loomi-table>

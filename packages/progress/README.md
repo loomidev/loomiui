@@ -234,7 +234,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | ------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- |
 | `current`     | `1`          | Current step number, starting at 1.                                                                               |
 | `color`       | `primary`    | Any loomi color.                                                                                                  |
-| `orientation` | `horizontal` | `horizontal` \| `vertical`                                                                                        |
+| `orientation` | `horizontal` | `horizontal` \| `vertical` \| `auto` (stacks the steps when their container is narrow)                            |
 | `size`        | `regular`    | `small` \| `regular`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
 | `variant`     | `circle`     | `circle` \| `bar`                                                                                                 |
 | `clickable`   | `false`      | Lets child steps update `current` when selected. _(boolean)_                                                      |

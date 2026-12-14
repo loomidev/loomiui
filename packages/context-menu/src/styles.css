@@ -43,7 +43,9 @@
 ::slotted(loomi-context-menu-item) {
   display: block;
 }
-:host([divided]) ::slotted(loomi-context-menu-item:not(:last-child)) {
+/* An authored `divided="false"` stays on the element, so presence alone isn't enough. */
+:host([divided]:not([divided="false"], [divided="0"]))
+  ::slotted(loomi-context-menu-item:not(:last-child)) {
   border-bottom: 1px solid var(--loomi-surface-border-subtle);
 }
 

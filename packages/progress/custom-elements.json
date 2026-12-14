@@ -65,6 +65,14 @@
         },
         {
           "kind": "js",
+          "name": "LoomiProgressStepOrientation",
+          "declaration": {
+            "name": "LoomiProgressStepOrientation",
+            "module": "./loomi-progress.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "LoomiProgressStepsOrientation",
           "declaration": {
             "name": "LoomiProgressStepsOrientation",
@@ -935,7 +943,7 @@
               "kind": "field",
               "name": "orientation",
               "type": {
-                "text": "LoomiProgressStepsOrientation"
+                "text": "LoomiProgressStepOrientation"
               },
               "default": "\"horizontal\"",
               "attribute": "orientation",
@@ -1188,7 +1196,7 @@
             {
               "name": "orientation",
               "type": {
-                "text": "LoomiProgressStepsOrientation"
+                "text": "LoomiProgressStepOrientation"
               },
               "default": "\"horizontal\"",
               "fieldName": "orientation"
@@ -1246,6 +1254,16 @@
           "kind": "class",
           "description": "`<loomi-progress-steps>` — a horizontal or vertical progress stepper.",
           "name": "LoomiProgressSteps",
+          "cssProperties": [
+            {
+              "description": "Padding around each horizontal step's header. Defaults to `1rem 2rem`, or `0.625rem 1.25rem` at `size=\"small\"`.",
+              "name": "--loomi-progress-step-padding"
+            },
+            {
+              "description": "Padding around the content panel under horizontal interactive steps. Defaults to `1.5rem 2rem`, or `1rem 1.25rem` at `size=\"small\"`.",
+              "name": "--loomi-progress-step-panel-padding"
+            }
+          ],
           "slots": [
             {
               "description": "`<loomi-progress-step>` children.",
@@ -1286,6 +1304,7 @@
                 "text": "LoomiProgressStepsOrientation"
               },
               "default": "\"horizontal\"",
+              "description": "`horizontal`, `vertical`, or `auto` to stack the steps only when space is short.",
               "attribute": "orientation"
             },
             {
@@ -1343,6 +1362,24 @@
                 "text": "(\n    step: LoomiProgressStep,\n    next: number,\n  ) => boolean | Promise<boolean> | undefined"
               },
               "description": "Optional synchronous or asynchronous forward-navigation validator."
+            },
+            {
+              "kind": "field",
+              "name": "stacked",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether `auto` is currently stacked. Starts false so hydration matches the server."
+            },
+            {
+              "kind": "field",
+              "name": "sizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -1459,6 +1496,42 @@
             },
             {
               "kind": "field",
+              "name": "resolvedOrientation",
+              "type": {
+                "text": "LoomiProgressStepOrientation"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "observeWidth",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Watches a zero-height strip rather than the host: stacking changes the host's height,\nwhich would notify the observer from inside its own callback."
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The host is as wide as its container in either layout, so this can't flip-flop."
+            },
+            {
+              "kind": "field",
+              "name": "onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "syncSteps",
               "privacy": "private"
             },
@@ -1513,6 +1586,7 @@
                 "text": "LoomiProgressStepsOrientation"
               },
               "default": "\"horizontal\"",
+              "description": "`horizontal`, `vertical`, or `auto` to stack the steps only when space is short.",
               "fieldName": "orientation"
             },
             {

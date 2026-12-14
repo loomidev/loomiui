@@ -46,3 +46,28 @@ describe("loomi-table: styling hand-written rows", () => {
     expect(q(".actions").justifyContent).to.be.oneOf(["flex-end", "flow-end"]);
   });
 });
+
+describe("loomi-table: page styles against the table's own", () => {
+  it('lets <template slot="styles"> win with equal or lower specificity', async () => {
+    const el = await fixture<LoomiTable>(html`<loomi-table
+      paginated
+      page-size="1"
+      .data=${[{ a: "1" }, { a: "2" }]}
+    >
+      <template slot="styles"><style>.loomi-footer { display: none; } td { padding: 3px; }</style></template>
+    </loomi-table>`);
+    const root = el.shadowRoot!;
+    expect(getComputedStyle(root.querySelector(".loomi-footer")!).display).to.equal("none");
+    expect(getComputedStyle(root.querySelector("tbody td")!).paddingLeft).to.equal("3px");
+  });
+
+  it("keeps its own styles when the page adds none", async () => {
+    const el = await fixture<LoomiTable>(
+      html`<loomi-table paginated page-size="1" .data=${[{ a: "1" }, { a: "2" }]}></loomi-table>`,
+    );
+    const root = el.shadowRoot!;
+    expect(getComputedStyle(el).display).to.equal("block");
+    expect(getComputedStyle(root.querySelector(".loomi-footer")!).display).to.equal("flex");
+    expect(getComputedStyle(root.querySelector("tbody td")!).paddingLeft).to.equal("16px");
+  });
+});

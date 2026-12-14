@@ -208,6 +208,26 @@ Use `size="small"` for smaller markers; the default is `regular`. Steps are
 interactive by default, so add `interactive="false"` when every step's content
 should stay visible instead of only the current step's.
 
+## Sizing and padding
+
+`size="small"` uses smaller markers and less padding than the default `regular`. To set
+the padding yourself, use these custom properties on the group:
+
+| CSS custom property                   | Default                                | Description                                                          |
+| ------------------------------------- | -------------------------------------- | -------------------------------------------------------------------- |
+| `--loomi-progress-step-padding`       | `1rem 2rem` (`0.625rem 1.25rem` small) | Padding around each horizontal step's header.                        |
+| `--loomi-progress-step-panel-padding` | `1.5rem 2rem` (`1rem 1.25rem` small)   | Padding around the content panel under horizontal interactive steps. |
+
+```html
+<loomi-progress-steps size="small" current="2" style="--loomi-progress-step-padding: 0.375rem 1.25rem">
+  <loomi-progress-step label="Submitted"></loomi-progress-step>
+  <loomi-progress-step label="In review"></loomi-progress-step>
+  <loomi-progress-step label="Approved"></loomi-progress-step>
+</loomi-progress-steps>
+```
+
+Keep at least `1.125rem` on the right so text stays clear of the divider.
+
 ## Accessibility
 
 The wrapper renders a list of steps, marks the current step with `aria-current="step"`,
@@ -222,9 +242,20 @@ Horizontal steps share the available width and keep labels aligned with their ma
 The horizontal group resets step block margins so surrounding prose styles cannot
 shift individual steps out of alignment.
 Use `orientation="vertical"` for narrow panels, sidebars, or flows with longer
-descriptions. The component does not switch orientation automatically at a
-breakpoint; update the group's `orientation` in your application if the layout
-should change with the available space.
+descriptions.
+
+Set `orientation="auto"` to keep the steps side by side while there is room and stack them
+when there isn't, for example on a phone. It follows the width of the steps' own container,
+not the screen. Steps stack when each would get less than `12.5rem` (`11rem` at
+`size="small"`, `7rem` with `variant="bar"`).
+
+```html
+<loomi-progress-steps orientation="auto" current="2">
+  <loomi-progress-step label="Account" description="Create your profile"></loomi-progress-step>
+  <loomi-progress-step label="Billing" description="Add payment details"></loomi-progress-step>
+  <loomi-progress-step label="Confirm" description="Review and finish"></loomi-progress-step>
+</loomi-progress-steps>
+```
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
