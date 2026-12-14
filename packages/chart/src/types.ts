@@ -36,6 +36,11 @@ export interface ChartLayoutOptions {
   vertical: boolean;
   /** Room (in viewBox units) the longest y-axis label needs. */
   axisLabelWidth?: number;
+  /** Drawing area in viewBox units. Defaults to `CARTESIAN`. */
+  width?: number;
+  height?: number;
+  /** Leave no space beside the plot. */
+  flush?: boolean;
 }
 
 /** Resolved layout for cartesian charts (bar, line, area, scatter). */

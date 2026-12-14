@@ -136,4 +136,15 @@ describe("loomi-statistic", () => {
     const ico = el.shadowRoot!.querySelector<HTMLElement>(".loomi-ico")!;
     expect(getComputedStyle(ico).display).to.equal("none");
   });
+
+  it("sizes the number with --loomi-stat-number-size and exposes it as a part", async () => {
+    const el = await fixture<LoomiStatistic>(
+      html`<loomi-statistic number="18,900" currency="GH₵"></loomi-statistic>`,
+    );
+    const number = el.shadowRoot!.querySelector<HTMLElement>('[part="number"]')!;
+    expect(getComputedStyle(number).fontSize).to.equal("29.6px");
+    el.style.setProperty("--loomi-stat-number-size", "20px");
+    expect(getComputedStyle(number).fontSize).to.equal("20px");
+    expect(number.querySelector('[part="currency"]')!.textContent).to.equal("GH₵");
+  });
 });

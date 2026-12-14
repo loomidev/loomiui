@@ -53,13 +53,36 @@
 
 .loomi-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.75rem 1rem;
   padding: 0.75rem 1rem;
   border-top: 1px solid var(--loomi-surface-border-subtle);
   background: var(--loomi-surface);
 }
 .loomi-footer loomi-pagination {
-  width: 100%;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.loomi-page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--loomi-text-muted);
+}
+.loomi-page-size select {
+  height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--loomi-surface-border);
+  border-radius: var(--loomi-control-radius, 0.4rem);
+  background: var(--loomi-surface);
+  color: var(--loomi-text-secondary);
+  font: inherit;
+}
+.loomi-page-size select:focus-visible {
+  outline: 2px solid var(--loomi-focus-ring-color);
+  outline-offset: 2px;
 }
 
 table {

@@ -323,6 +323,8 @@ Style the toolbar from outside with `::part(toolbar)`, `::part(toolbar-start)`, 
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
+In month view, all-day and multi-day events sit under the day numbers of the days they cover, with the day's timed events below them. A week grows when its events need more room, and the month scrolls if it no longer fits.
+
 ## Dark mode
 
 - Selected days and primary actions use `--loomi-text-on-primary` on accent fills.

@@ -21,13 +21,18 @@ export const PALETTE = [
 export const BAR_WIDTH_RATIO = 0.45;
 export const HOVER_HIT_PCT = 9;
 
+/** Drawing area used until the chart has been measured (and on the server). */
 export const CARTESIAN = { width: 320, height: 132, pad: 18 } as const;
 
-/** Skip crowded x-axis labels so month names stay legible without overlapping. */
-export function showXLabel(index: number, bandWidth: number): boolean {
-  if (bandWidth >= 20) return true;
-  if (bandWidth >= 14) return index % 2 === 0;
-  return index % 3 === 0;
+/** CSS pixels per viewBox unit once measured, so 8-unit axis text is 10px at any width. */
+export const CARTESIAN_SCALE = 1.25;
+
+/** Skip crowded x-axis labels so they stay legible without overlapping. */
+export function showXLabel(index: number, bandWidth: number, longestLabel = 0): boolean {
+  const base = bandWidth >= 20 ? 1 : bandWidth >= 14 ? 2 : 3;
+  // Text is 8 units tall and averages about half that wide per character.
+  const needed = bandWidth > 0 ? Math.ceil((longestLabel * 4) / bandWidth) : 1;
+  return index % Math.max(base, needed) === 0;
 }
 export const POLAR = { size: 180, cx: 90, cy: 90, radius: 80, radarRadius: 64 } as const;
 
@@ -291,9 +296,10 @@ export function cartesianLayout(
   data: LoomiChartPoint[],
   opts: ChartLayoutOptions,
 ): CartesianLayout {
-  const { width: W, height: H, pad } = CARTESIAN;
-  const padLeft = opts.showYAxis ? Math.max(34, opts.axisLabelWidth ?? 0) : pad;
-  const padRight = pad;
+  const { pad } = CARTESIAN;
+  const { width: W = CARTESIAN.width, height: H = CARTESIAN.height } = opts;
+  const padLeft = opts.showYAxis ? (opts.axisLabelWidth ?? 34) : opts.flush ? 0 : pad;
+  const padRight = opts.flush ? 0 : pad;
   const padTop = pad;
   const padBottom = pad;
   const max = maxValue(data);
@@ -322,9 +328,11 @@ export function cartesianLayout(
   };
 }
 
-export function verticalLineLayout(data: LoomiChartPoint[], showYAxis: boolean): CartesianLayout {
-  const W = CARTESIAN.width;
-  const H = CARTESIAN.height;
+export function verticalLineLayout(
+  data: LoomiChartPoint[],
+  opts: ChartLayoutOptions,
+): CartesianLayout {
+  const { showYAxis, width: W = CARTESIAN.width, height: H = CARTESIAN.height } = opts;
   const padLeft = 40;
   const padTop = 16;
   const padRight = 16;
@@ -421,7 +429,7 @@ export function hoverTargets(
   }
 
   if (type === "line" && opts.vertical) {
-    const layout = verticalLineLayout(data, opts.showYAxis);
+    const layout = verticalLineLayout(data, opts);
     const { width: W, height: H, padTop, bandWidth } = layout;
     return data.map((d, i) =>
       bandTarget(0, padTop + i * bandWidth - bandWidth / 2, W, bandWidth, W, H, i, d),
@@ -491,7 +499,7 @@ export function nearestIndex(
   if (n === 1) return 0;
 
   if (type === "line" && opts.vertical) {
-    const layout = verticalLineLayout(data, opts.showYAxis);
+    const layout = verticalLineLayout(data, opts);
     const y = clamped * layout.height;
     let best = 0;
     let bestDist = Infinity;

@@ -33,7 +33,21 @@
           "kind": "class",
           "description": "`<loomi-statistic>` — a dashboard stat showing a `number` and `label`, with optional\ncurrency, icon (slot) and loading spinner.",
           "name": "LoomiStatistic",
+          "cssProperties": [
+            {
+              "description": "Font size of the number.",
+              "name": "--loomi-stat-number-size"
+            }
+          ],
           "cssParts": [
+            {
+              "description": "The number, with its currency.",
+              "name": "number"
+            },
+            {
+              "description": "The currency sign.",
+              "name": "currency"
+            },
             {
               "description": "The secondary line under the number.",
               "name": "description"

@@ -682,6 +682,7 @@ interface LoomiTableAttributes {
   "message-as-empty-state"?: boolean;
   "no-data-message"?: string;
   "page-size"?: number;
+  "page-size-options"?: LoomiAttributeValue;
   "pagination-style"?: string;
   "row-template"?: string;
   "search-container"?: string;

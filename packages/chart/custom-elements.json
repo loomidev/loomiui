@@ -36,7 +36,17 @@
           "type": {
             "text": "{ width: 320, height: 132, pad: 18 }"
           },
-          "default": "{ width: 320, height: 132, pad: 18 }"
+          "default": "{ width: 320, height: 132, pad: 18 }",
+          "description": "Drawing area used until the chart has been measured (and on the server)."
+        },
+        {
+          "kind": "variable",
+          "name": "CARTESIAN_SCALE",
+          "type": {
+            "text": "number"
+          },
+          "default": "1.25",
+          "description": "CSS pixels per viewBox unit once measured, so 8-unit axis text is 10px at any width."
         },
         {
           "kind": "function",
@@ -58,9 +68,13 @@
               "type": {
                 "text": "number"
               }
+            },
+            {
+              "name": "longestLabel",
+              "default": "0"
             }
           ],
-          "description": "Skip crowded x-axis labels so month names stay legible without overlapping."
+          "description": "Skip crowded x-axis labels so they stay legible without overlapping."
         },
         {
           "kind": "variable",
@@ -693,9 +707,9 @@
               }
             },
             {
-              "name": "showYAxis",
+              "name": "opts",
               "type": {
-                "text": "boolean"
+                "text": "ChartLayoutOptions"
               }
             }
           ]
@@ -856,6 +870,14 @@
           "name": "CARTESIAN",
           "declaration": {
             "name": "CARTESIAN",
+            "module": "src/chart-utils.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CARTESIAN_SCALE",
+          "declaration": {
+            "name": "CARTESIAN_SCALE",
             "module": "src/chart-utils.ts"
           }
         },
@@ -1210,7 +1232,7 @@
               "name": "--loomi-chart-label-width"
             },
             {
-              "description": "Maximum height of the chart.",
+              "description": "Height of the chart once it is wide enough to reach it (`10rem`). `none` lets the height keep growing with the width.",
               "name": "--loomi-chart-max-height"
             }
           ],
@@ -1405,6 +1427,16 @@
             },
             {
               "kind": "field",
+              "name": "flush",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draw to the chart's left and right edges, so it lines up with the content around it.",
+              "attribute": "flush"
+            },
+            {
+              "kind": "field",
               "name": "orientation",
               "type": {
                 "text": "LoomiChartOrientation"
@@ -1489,6 +1521,41 @@
             },
             {
               "kind": "field",
+              "name": "plotWidth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "Size of the drawing on screen, in viewBox units."
+            },
+            {
+              "kind": "field",
+              "name": "plotHeight",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "axisTextWidth",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0",
+              "description": "Measured width of the longest y-axis label; 0 until there is one to measure."
+            },
+            {
+              "kind": "field",
+              "name": "sizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "floatAnchorEl",
               "type": {
                 "text": "HTMLElement | undefined"
@@ -1567,6 +1634,49 @@
               "kind": "method",
               "name": "layoutOpts",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "showsXLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "bandWidth",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "pointLabelAnchor",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "\"start\" | \"middle\" | \"end\""
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Keeps the first and last labels inside a `flush` line chart, whose points touch its edges."
             },
             {
               "kind": "method",
@@ -2101,6 +2211,27 @@
             },
             {
               "kind": "method",
+              "name": "observeSize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Fires before the first paint, so the chart never shows at the unmeasured size."
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
               "name": "syncFloatingPanel",
               "privacy": "private",
               "return": {
@@ -2276,6 +2407,15 @@
               },
               "default": "false",
               "fieldName": "vertical"
+            },
+            {
+              "name": "flush",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Draw to the chart's left and right edges, so it lines up with the content around it.",
+              "fieldName": "flush"
             },
             {
               "name": "orientation",

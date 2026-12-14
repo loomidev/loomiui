@@ -28,7 +28,10 @@ const booleanAttribute = {
  * @slot icon - Leading (or trailing) icon/illustration.
  * @slot description - Secondary line under the number (e.g. a trend arrow). Wins over the
  *   `description` attribute when both are set. Hidden while `show-spinner` is on.
+ * @csspart number - The number, with its currency.
+ * @csspart currency - The currency sign.
  * @csspart description - The secondary line under the number.
+ * @cssprop --loomi-stat-number-size - Font size of the number.
  */
 @customElement("loomi-statistic")
 export class LoomiStatistic extends LoomiElement {
@@ -124,8 +127,8 @@ export class LoomiStatistic extends LoomiElement {
           ${
             this.showSpinner
               ? html`<svg class="loomi-spinner" viewBox="0 0 24 24" fill="none" aria-label=${loomiT("common.loading", {}, this.locale)}><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity="0.25"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>`
-              : html`<div class="loomi-number ${this.currency && this.currencyPosition === "right" ? "currency-right" : ""}">
-                ${this.currency ? html`<span class="loomi-currency">${this.currency}</span>` : null}
+              : html`<div class="loomi-number ${this.currency && this.currencyPosition === "right" ? "currency-right" : ""}" part="number">
+                ${this.currency ? html`<span class="loomi-currency" part="currency">${this.currency}</span>` : null}
                 <span>${this.number}</span>
               </div>`
           }

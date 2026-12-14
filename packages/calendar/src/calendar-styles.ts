@@ -519,11 +519,12 @@ export const calendarStyles = css`
     overflow: auto;
   }
 
+  /* Grows past its share when its events need the room; the month then scrolls. */
   .month-week {
+    position: relative;
     display: flex;
     flex-direction: column;
-    flex: 1;
-    min-height: 0;
+    flex: 1 0 auto;
     border-bottom: 1px solid var(--loomi-calendar-border-subtle);
   }
 
@@ -531,15 +532,24 @@ export const calendarStyles = css`
     border-bottom: 0;
   }
 
+  /* Laid over the week's cells, below their day numbers (cell padding + number). Each
+     cell keeps the space free with .month-lane-space. Clicks between events reach the cell. */
   .month-week-lanes {
-    position: relative;
-    min-height: calc(var(--lane-count, 1) * 24px + 8px);
-    border-bottom: 1px solid var(--loomi-calendar-border-subtle);
-    background: color-mix(in srgb, var(--loomi-calendar-surface-muted) 40%, transparent);
+    position: absolute;
+    inset: 34px 0 auto;
+    pointer-events: none;
   }
 
-  .month-week-days {
-    flex: 1;
+  .month-week-lanes .spanning-event {
+    height: 20px;
+    padding-block: 0;
+    line-height: 18px;
+    pointer-events: auto;
+  }
+
+  .month-lane-space {
+    flex: none;
+    height: calc(var(--lane-count) * 24px - 4px);
   }
 
   .spanning-event {
@@ -966,9 +976,8 @@ export const calendarStyles = css`
   .month-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-auto-rows: minmax(112px, 1fr);
-    flex: 1;
-    min-height: 0;
+    grid-auto-rows: minmax(112px, auto);
+    flex: 1 0 auto;
   }
 
   .month-cell {
@@ -1652,7 +1661,7 @@ export const calendarStyles = css`
     }
 
     .month-grid {
-      grid-auto-rows: minmax(96px, 1fr);
+      grid-auto-rows: minmax(96px, auto);
     }
 
     .agenda-item {
