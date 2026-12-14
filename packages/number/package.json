@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/number",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "<loomi-number> — a themeable number stepper input with increment/decrement buttons.",
   "repository": {
     "type": "git",

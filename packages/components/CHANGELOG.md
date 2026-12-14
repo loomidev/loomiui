@@ -1,5 +1,133 @@
 # @loomidev/components
 
+## 1.0.0
+
+### Minor Changes
+
+- c50fb32: The rest of the Famakat gap report.
+  
+  New packages:
+  
+  - `loomi-navbar`: a site header with brand, links and actions that collapses into a drawer.
+  - `loomi-map`: shades regions from GeoJSON or TopoJSON by value, and draws boundaries, optionally over map tiles.
+  - `@loomidev/ssr`: `renderLoomiInHtml(html)` server-renders the `<loomi-*>` elements in a page, with Astro and Vite adapters. The palette is written once per page, and styles can be moved into shared files.
+  
+  New options:
+  
+  - `loomi-side-nav`: `header` and `footer` slots, `badge` on items, `<loomi-side-nav-group>`, `label-visible`, and `mobile="drawer"`.
+  - `loomi-chart`: `orientation="horizontal"` for bars, plus `value-format` and `locale`. Values now have thousands separators by default.
+  - `loomi-filter-builder`: `between`, `in` and `notIn` operators, and `min`, `max` and `single` on fields. Number, date and select fields offer the new operators by default, and their rule values are arrays.
+  - `loomi-table`: `columns` takes the same column objects as `loomi-data-grid`.
+  - `loomi-data-grid`: cells can be written as `<template slot="cell-KEY">`, or returned as an HTML string with `html: true`.
+  - `@loomidev/components/data-grid/modules/*` exposes the data-grid modules.
+  - `@loomidev/theme`: `ramps.css` and `loomi theme --primary "#0E7C66"` derive a palette from one brand color.
+  - `@loomidev/icons`: `@loomidev/icons/manual` leaves out the lazy loader table, and `@loomidev/icons/svg` returns Heroicons as SVG strings.
+  - `loomi-date-range-picker`: `locale`.
+  
+  Fixes:
+  
+  - Built-in text that was hard-coded in English can now be translated.
+  - Server-rendered components no longer show twice when Lit's hydration support loads too late.
+  - `loomi-filter-builder` selects show each rule's actual field, operator and value.
+  - The `./loomi-*.js` entry points of calendar, command-palette, date-range-picker and filter-builder resolve.
+  - `loomi-side-nav` names its `<nav>` and no longer adds an extra `<aside>` landmark.
+  - `loomi-filter-builder`, `loomi-chat-window` and `loomi-calendar` no longer add a page-level banner landmark.
+  - React's `Modal` has an `onLoomiCancel` prop.
+
+### Patch Changes
+
+- Updated dependencies [9936eb3]
+- Updated dependencies [ecb0fb6]
+- Updated dependencies [c2403f9]
+- Updated dependencies [c50fb32]
+- Updated dependencies [ce3b7a4]
+- Updated dependencies [82a1093]
+  - @loomidev/calendar@1.0.0
+  - @loomidev/datepicker@1.0.0
+  - @loomidev/notification@1.0.0
+  - @loomidev/progress@1.0.0
+  - @loomidev/slider@1.0.0
+  - @loomidev/data-grid@1.0.0
+  - @loomidev/core@1.0.0
+  - @loomidev/tab@1.0.0
+  - @loomidev/statistic@1.0.0
+  - @loomidev/checkbox@1.0.0
+  - @loomidev/radio@1.0.0
+  - @loomidev/toggle@1.0.0
+  - @loomidev/theme@1.0.0
+  - @loomidev/emoji-picker@1.0.0
+  - @loomidev/timer@1.0.0
+  - @loomidev/icons@1.0.0
+  - @loomidev/navbar@1.0.0
+  - @loomidev/map@1.0.0
+  - @loomidev/side-nav@1.0.0
+  - @loomidev/chart@1.0.0
+  - @loomidev/filter-builder@1.0.0
+  - @loomidev/table@1.0.0
+  - @loomidev/date-range-picker@1.0.0
+  - @loomidev/command-palette@1.0.0
+  - @loomidev/chat@1.0.0
+  - @loomidev/creditcard@1.0.0
+  - @loomidev/horizontal-line-graph@1.0.0
+  - @loomidev/input@1.0.0
+  - @loomidev/modal@1.0.0
+  - @loomidev/password@1.0.0
+  - @loomidev/qrcode@1.0.0
+  - @loomidev/text-editor@1.0.0
+  - @loomidev/video@1.0.0
+  - @loomidev/button@1.0.0
+  - @loomidev/pagination@1.0.0
+  - @loomidev/filepicker@1.0.0
+  - @loomidev/otp@1.0.0
+  - @loomidev/progress-steps@1.0.0
+  - @loomidev/accordion@1.0.0
+  - @loomidev/alert@1.0.0
+  - @loomidev/arc-meter@1.0.0
+  - @loomidev/autocomplete@1.0.0
+  - @loomidev/avatar@1.0.0
+  - @loomidev/bell@1.0.0
+  - @loomidev/bottom-nav@1.0.0
+  - @loomidev/breadcrumb@1.0.0
+  - @loomidev/button-group@1.0.0
+  - @loomidev/card@1.0.0
+  - @loomidev/centered-content@1.0.0
+  - @loomidev/checkcards@1.0.0
+  - @loomidev/clipboard@1.0.0
+  - @loomidev/colorpicker@1.0.0
+  - @loomidev/contact-card@1.0.0
+  - @loomidev/context-menu@1.0.0
+  - @loomidev/countries@1.0.0
+  - @loomidev/divider@1.0.0
+  - @loomidev/drawer@1.0.0
+  - @loomidev/dropmenu@1.0.0
+  - @loomidev/empty-state@1.0.0
+  - @loomidev/fab@1.0.0
+  - @loomidev/floating-panel@1.0.0
+  - @loomidev/icon@1.0.0
+  - @loomidev/lightbox@1.0.0
+  - @loomidev/listview@1.0.0
+  - @loomidev/number@1.0.0
+  - @loomidev/photo-gallery@1.0.0
+  - @loomidev/popover@1.0.0
+  - @loomidev/processing@1.0.0
+  - @loomidev/profile-menu@1.0.0
+  - @loomidev/rating@1.0.0
+  - @loomidev/resizable@1.0.0
+  - @loomidev/scroller@1.0.0
+  - @loomidev/select@1.0.0
+  - @loomidev/skeleton@1.0.0
+  - @loomidev/sortable@1.0.0
+  - @loomidev/spinner@1.0.0
+  - @loomidev/split-button@1.0.0
+  - @loomidev/tag@1.0.0
+  - @loomidev/tag-input@1.0.0
+  - @loomidev/textarea@1.0.0
+  - @loomidev/theme-switcher@1.0.0
+  - @loomidev/timeline@1.0.0
+  - @loomidev/timepicker@1.0.0
+  - @loomidev/timezonepicker@1.0.0
+  - @loomidev/tooltip@1.0.0
+
 ## 0.18.0
 
 ### Patch Changes
