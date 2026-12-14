@@ -6,6 +6,7 @@ export {
   LoomiProgressSteps,
   type LoomiProgressLabelPosition,
   type LoomiProgressStepState,
+  type LoomiProgressStepOrientation,
   type LoomiProgressStepsOrientation,
   type LoomiProgressStepsVariant,
   type LoomiProgressStepSelectDetail,

@@ -1,4 +1,5 @@
 import {
+  css,
   html,
   nothing,
   render as litRender,
@@ -142,7 +143,13 @@ const cssLength = (value: string | undefined): string =>
  */
 @customElement("loomi-table")
 export class LoomiTable extends LoomiElement {
-  static override styles = loomiStyles(componentStyles);
+  // Adopted sheets sort after any `<style>` in the shadow root, so without a layer the
+  // table's own rules would beat equally specific ones from `<template slot="styles">`.
+  static override styles = loomiStyles(css`
+    @layer loomi-table {
+      ${componentStyles}
+    }
+  `);
 
   @property() name = "";
   @property({ type: Array }) data: Row[] = [];

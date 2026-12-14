@@ -1,5 +1,5 @@
-import { html, nothing, svg, type TemplateResult, isServer } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { html, nothing, svg, type PropertyValues, type TemplateResult, isServer } from "lit";
+import { customElement, property, state } from "lit/decorators.js";
 import {
   LoomiElement,
   loomiStyles,
@@ -27,10 +27,22 @@ const booleanAttributeConverter = {
 export type LoomiProgressLabelPosition =
   "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
 export type LoomiProgressStepState = "complete" | "current" | "upcoming" | "error";
-export type LoomiProgressStepsOrientation = "horizontal" | "vertical";
+/** The layout a step is drawn in. */
+export type LoomiProgressStepOrientation = "horizontal" | "vertical";
+/** `auto` is horizontal, or vertical while the steps don't have room side by side. */
+export type LoomiProgressStepsOrientation = LoomiProgressStepOrientation | "auto";
 /** The part of the canonical size scale steps support. */
 const STEP_SIZES = ["small", "regular"] as const satisfies readonly LoomiSize[];
 export type LoomiProgressStepsVariant = "circle" | "bar";
+
+/**
+ * Narrowest a step can be, in rem, before `orientation="auto"` stacks the group. Circle
+ * steps spend part of that on padding and the marker; bar steps are all label.
+ */
+const MIN_STEP_REM = {
+  circle: { small: 11, regular: 12.5 },
+  bar: { small: 7, regular: 7 },
+} as const;
 
 const STEP_CHECK = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4 4 10-10" />`;
 const STEP_CHEVRON = svg`<path d="M 0 0 L 19 50 L 0 100" vector-effect="non-scaling-stroke" />`;
@@ -278,7 +290,7 @@ export class LoomiProgressStep extends LoomiElement {
   @property({ converter: booleanAttribute, reflect: true }) last = false;
   @property({ converter: booleanAttribute, attribute: "hide-index" }) hideIndex = false;
   @property({ type: Number, attribute: "step-index" }) stepIndex = 0;
-  @property({ reflect: true }) orientation: LoomiProgressStepsOrientation = "horizontal";
+  @property({ reflect: true }) orientation: LoomiProgressStepOrientation = "horizontal";
   @property() color: LoomiColor = "primary" as LoomiColor;
   /** Marker size: `small` | `regular`. */
   @property() size: LoomiSize = "regular";
@@ -401,6 +413,11 @@ export class LoomiProgressStep extends LoomiElement {
  *
  * @slot - `<loomi-progress-step>` children.
  * @fires loomi-progress-steps-change - `detail: { current, step }`.
+ * @cssprop --loomi-progress-step-padding - Padding around each horizontal step's header.
+ *   Defaults to `1rem 2rem`, or `0.625rem 1.25rem` at `size="small"`.
+ * @cssprop --loomi-progress-step-panel-padding - Padding around the content panel under
+ *   horizontal interactive steps. Defaults to `1.5rem 2rem`, or `1rem 1.25rem` at
+ *   `size="small"`.
  */
 @customElement("loomi-progress-steps")
 export class LoomiProgressSteps extends LoomiElement {
@@ -411,6 +428,7 @@ export class LoomiProgressSteps extends LoomiElement {
 
   @property({ type: Number }) current = 1;
   @property() color: LoomiColor = "primary" as LoomiColor;
+  /** `horizontal`, `vertical`, or `auto` to stack the steps only when space is short. */
   @property() orientation: LoomiProgressStepsOrientation = "horizontal";
   /** Marker size: `small` | `regular`. */
   @property() size: LoomiSize = "regular";
@@ -431,6 +449,9 @@ export class LoomiProgressSteps extends LoomiElement {
     step: LoomiProgressStep,
     next: number,
   ) => boolean | Promise<boolean>;
+  /** Whether `auto` is currently stacked. Starts false so hydration matches the server. */
+  @state() private stacked = false;
+  private sizeObserver?: ResizeObserver;
   private navigating = false;
   private validationErrors = new WeakSet<LoomiProgressStep>();
 
@@ -548,9 +569,53 @@ export class LoomiProgressSteps extends LoomiElement {
     return this.interactive && this.steps.some((step) => LoomiProgressSteps.hasContent(step));
   }
 
+  private get resolvedOrientation(): LoomiProgressStepOrientation {
+    if (this.orientation === "auto") return this.stacked ? "vertical" : "horizontal";
+    return this.orientation;
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    if (this.hasUpdated) this.observeWidth();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.sizeObserver?.disconnect();
+  }
+
+  /**
+   * Watches a zero-height strip rather than the host: stacking changes the host's height,
+   * which would notify the observer from inside its own callback.
+   */
+  private observeWidth(): void {
+    const strip = this.renderRoot.querySelector(".loomi-steps-width");
+    if (!strip) return;
+    this.sizeObserver ??= new ResizeObserver(() => this.measure());
+    this.sizeObserver.observe(strip);
+  }
+
+  /** The host is as wide as its container in either layout, so this can't flip-flop. */
+  private measure(): void {
+    if (this.orientation !== "auto") return;
+    const width = this.clientWidth;
+    // Hidden: keep the last layout.
+    if (width <= 0) return;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const variant = this.variant === "bar" ? "bar" : "circle";
+    const size = resolveLoomiSize(this.size, STEP_SIZES);
+    this.stacked = width < this.steps.length * MIN_STEP_REM[variant][size] * rem;
+  }
+
+  private onSlotChange = (): void => {
+    this.syncSteps();
+    this.measure();
+  };
+
   private syncSteps = (): void => {
     const steps = this.steps;
     const interactive = this.isInteractive;
+    const orientation = this.resolvedOrientation;
     steps.forEach((step, index) => {
       if (!this.seenSteps.has(step)) {
         this.seenSteps.add(step);
@@ -560,12 +625,12 @@ export class LoomiProgressSteps extends LoomiElement {
       step.stepIndex = stepNumber;
       step.last = stepNumber === steps.length;
       if (!step.hasAttribute("color")) step.color = this.color;
-      step.orientation = this.orientation;
+      step.orientation = orientation;
       step.size = this.size;
       step.variant = this.variant;
       if (!step.hasAttribute("clickable")) step.clickable = this.clickable || interactive;
       step.contentHidden = interactive && stepNumber !== this.current;
-      step.panelLayout = interactive && this.orientation === "horizontal";
+      step.panelLayout = interactive && orientation === "horizontal";
 
       if (!this.authoredState.has(step)) {
         step.completed = stepNumber < this.current;
@@ -589,15 +654,21 @@ export class LoomiProgressSteps extends LoomiElement {
 
   override firstUpdated(): void {
     this.syncSteps();
+    this.observeWidth();
+  }
+
+  protected override updated(changed: PropertyValues<this>): void {
+    // Width changes arrive through the observer; these change the answer without one.
+    if (changed.has("orientation") || changed.has("size") || changed.has("variant")) this.measure();
   }
 
   override render(): TemplateResult {
-    return html`<div
-      class="loomi-steps ${this.orientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.isInteractive ? "panels" : ""}"
+    return html`<div class="loomi-steps-width"></div><div
+      class="loomi-steps ${this.resolvedOrientation} ${resolveLoomiSize(this.size, STEP_SIZES)} ${this.variant} ${this.isInteractive ? "panels" : ""}"
       role="list"
       style=${accentVars(this.color) + `--step-count:${this.steps.length || 1};`}
       @loomi-progress-step-select=${this.onStepSelect}
-    ><slot @slotchange=${this.syncSteps}></slot></div>`;
+    ><slot @slotchange=${this.onSlotChange}></slot></div>`;
   }
 }
 

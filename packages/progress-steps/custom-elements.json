@@ -33,6 +33,14 @@
         },
         {
           "kind": "js",
+          "name": "LoomiProgressStepOrientation",
+          "declaration": {
+            "name": "LoomiProgressStepOrientation",
+            "module": "@loomidev/progress"
+          }
+        },
+        {
+          "kind": "js",
           "name": "LoomiProgressStepsOrientation",
           "declaration": {
             "name": "LoomiProgressStepsOrientation",
@@ -75,6 +83,14 @@
           "name": "LoomiProgressStepState",
           "declaration": {
             "name": "LoomiProgressStepState",
+            "module": "@loomidev/progress"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiProgressStepOrientation",
+          "declaration": {
+            "name": "LoomiProgressStepOrientation",
             "module": "@loomidev/progress"
           }
         },

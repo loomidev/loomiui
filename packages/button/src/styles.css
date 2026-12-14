@@ -23,13 +23,13 @@
   display: none;
 }
 
-:host([block]),
+:host([block]:where(:not([block="false"], [block="0"]))),
 :host([full-width]) {
   display: block;
   width: 100%;
 }
 
-:host([block]) .loomi-btn,
+:host([block]:where(:not([block="false"], [block="0"]))) .loomi-btn,
 :host([full-width]) .loomi-btn {
   width: 100%;
   justify-content: center;

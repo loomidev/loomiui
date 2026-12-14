@@ -210,6 +210,9 @@
   flex: none;
 }
 
+.loomi-steps-width {
+  height: 0;
+}
 .loomi-steps {
   display: flex;
   width: 100%;
@@ -411,7 +414,10 @@ a.loomi-step-control {
 .loomi-step.circle.horizontal {
   position: relative;
   height: 100%;
-  padding: 1rem 2rem;
+  padding: var(--loomi-progress-step-padding, 1rem 2rem);
+}
+.loomi-step.small.circle.horizontal {
+  padding: var(--loomi-progress-step-padding, 0.625rem 1.25rem);
 }
 /* Top-aligned, not centered: centering against the copy drops a step's marker whenever
    its description wraps to an extra line, so markers across the row stop lining up. */
@@ -501,14 +507,20 @@ a.loomi-step-control {
   position: relative;
   grid-row: 1;
   grid-column: var(--step-column);
-  padding: 1rem 2rem;
+  padding: var(--loomi-progress-step-padding, 1rem 2rem);
+}
+:host([panel-layout]) .loomi-step.small .loomi-step-head {
+  padding: var(--loomi-progress-step-padding, 0.625rem 1.25rem);
 }
 :host([panel-layout]) .loomi-step-body {
   grid-row: 2;
   grid-column: 1 / -1;
   margin: 0;
-  padding: 1.5rem 2rem;
+  padding: var(--loomi-progress-step-panel-padding, 1.5rem 2rem);
   border-top: 1px solid var(--loomi-surface-border);
+}
+:host([panel-layout]) .loomi-step.small .loomi-step-body {
+  padding: var(--loomi-progress-step-panel-padding, 1rem 1.25rem);
 }
 :host([panel-layout]) .loomi-step-bar {
   grid-row: 1;

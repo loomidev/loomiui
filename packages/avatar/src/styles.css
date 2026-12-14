@@ -157,14 +157,15 @@
 }
 
 /* group */
-:host([stacked]) {
+:host([stacked]:where(:not([stacked="false"], [stacked="0"]))) {
   display: inline-flex;
   --loomi-av-stack-offset: var(--loomi-av-stack-space, calc(var(--loomi-av-size) * -0.36));
 }
 ::slotted(loomi-avatar) {
   display: inline-flex;
 }
-:host([stacked]) ::slotted(loomi-avatar:not(:first-child)) {
+:host([stacked]:where(:not([stacked="false"], [stacked="0"])))
+  ::slotted(loomi-avatar:not(:first-child)) {
   margin-inline-start: var(--loomi-av-stack-offset);
 }
 slot {

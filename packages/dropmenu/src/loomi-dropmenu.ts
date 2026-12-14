@@ -2,6 +2,7 @@ import { html, nothing, svg, type PropertyValues, type TemplateResult } from "li
 import { customElement, property, query, state } from "lit/decorators.js";
 import {
   LoomiElement,
+  booleanAttribute,
   loomiStyles,
   nextMenuFocusIndex,
   onClickOutside,
@@ -43,16 +44,6 @@ export type LoomiDropmenuPlacement = "auto" | "left" | "right" | LoomiPanelPlace
  * default for a caret at the end of a button pair; a dropmenu's small icon trigger has
  * always aligned the other way, so it maps explicitly rather than passing `auto` through.)
  */
-/** `hover="false"` turns the tint off; a bare `hover` (or no attribute) keeps it on. */
-const booleanAttribute = {
-  fromAttribute(value: string | null): boolean {
-    return value !== null && value.toLowerCase() !== "false";
-  },
-  toAttribute(value: boolean): string | null {
-    return value ? "" : "false";
-  },
-};
-
 const PLACEMENT_ALIASES: Record<string, LoomiPanelPlacement> = {
   auto: "bottom-start",
   left: "bottom-start",
@@ -302,7 +293,9 @@ export class LoomiDropmenuItem extends LoomiElement {
   private uncheckRadioSiblings(): void {
     const root = (this.getRootNode() as Document | ShadowRoot) ?? document;
     for (const sibling of root.querySelectorAll<LoomiDropmenuItem>("loomi-dropmenu-item[radio]")) {
-      if (sibling !== this && sibling.group === this.group) sibling.checked = false;
+      // An authored `radio="false"` matches the selector too.
+      if (sibling !== this && sibling.radio && sibling.group === this.group)
+        sibling.checked = false;
     }
   }
 
