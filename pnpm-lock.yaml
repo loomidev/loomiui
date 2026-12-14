@@ -45,8 +45,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1
       '@web/dev-server-rollup':
-        specifier: ^0.6.4
-        version: 0.6.4
+        specifier: ^1.0.1
+        version: 1.0.1
       '@web/test-runner':
         specifier: ^1.0.1
         version: 1.0.1(yauzl@2.10.0)
@@ -3821,6 +3821,9 @@ packages:
   '@types/koa@2.15.2':
     resolution: {integrity: sha512-CB+iyjjh1uS5N6/CKwXvw0qA7USMS2WVc4Tjf660yCjhdvqzNr8gdFcIawB41zGGptOQ+d1fnpaQWIIUXYxR3w==}
 
+  '@types/koa@2.15.4':
+    resolution: {integrity: sha512-WnEXJo9r+x6QBfF2L9moNyYosTgcc6+aA2J1ErVQenlca4aUO7rCsolpzWXdXQD3zLm04K2f8xM4NxQ++rLv7A==}
+
   '@types/mkdirp@1.0.2':
     resolution: {integrity: sha512-o0K1tSO0Dx5X6xlU5F1D6625FawhC3dU3iqr25lluNv/+/QIVH8RLNEiVokgIZo+mz+87w/3Mkg/VvQS+J51fQ==}
 
@@ -3953,21 +3956,17 @@ packages:
     resolution: {integrity: sha512-G8Ws3YKHERDw8iYQ3z6kqguvAv6wRJnqyJDwL+9RPMtBmtnUDRbNiue3Whu9SFpCUkcEt3bTKRXpjXPUj+DbQQ==}
     engines: {node: '>=22.0.0'}
 
-  '@web/dev-server-core@0.7.5':
-    resolution: {integrity: sha512-Da65zsiN6iZPMRuj4Oa6YPwvsmZmo5gtPWhW2lx3GTUf5CAEapjVpZVlUXnKPL7M7zRuk72jSsIl8lo+XpTCtw==}
-    engines: {node: '>=18.0.0'}
-
   '@web/dev-server-core@1.0.4':
     resolution: {integrity: sha512-89nMggpNC5typxswsZ0e5U4gznlttpKSK76Lat7LkeouWxjfdVY7a1ZZjoqcLUCagq2n0q/Dn9fojbrw4XhGBw==}
+    engines: {node: '>=22.0.0'}
+
+  '@web/dev-server-core@1.0.5':
+    resolution: {integrity: sha512-ljUKKuwDLqUE/f9s25Cg7L9RZNxIP2kkZHzC8eVtFwf+jww5aNdnzVVT4kcMAl1KWjMuUt7KOUlLP8vWjs1Nng==}
     engines: {node: '>=22.0.0'}
 
   '@web/dev-server-esbuild@2.0.1':
     resolution: {integrity: sha512-V43PhisCtZFZ2j4TFIAgDUDl+e2OA3Lr4TJorMY9LWsNZ9a87j0iVP62ti2plPwC8xB9mEKRI0JUuRU71cNtJw==}
     engines: {node: '>=22.0.0'}
-
-  '@web/dev-server-rollup@0.6.4':
-    resolution: {integrity: sha512-sJZfTGCCrdku5xYnQQG51odGI092hKY9YFM0X3Z0tRY3iXKXcYRaLZrErw5KfCxr6g0JRuhe4BBhqXTA5Q2I3Q==}
-    engines: {node: '>=18.0.0'}
 
   '@web/dev-server-rollup@1.0.1':
     resolution: {integrity: sha512-sdpnmTzwDPc27Vye/4jaSAq16Ghs5rLDxACtCo0MYIW3x4mkCBCOwx5rMB0mMXr/dWXQQBv6vYZM4bhRfVoCHA==}
@@ -3977,10 +3976,6 @@ packages:
     resolution: {integrity: sha512-nmlhkOOWwljnr0Juyz8S88Z+MBirM+YPidFWJFHr+x95GHuiyk7hOYzjUlzya1JlPFEFq3hyjlzyD0mZv199XA==}
     engines: {node: '>=22.0.0'}
     hasBin: true
-
-  '@web/parse5-utils@2.1.1':
-    resolution: {integrity: sha512-7rBVZEMGfrq2iPcAEwJ0KSNSvmA2a6jT2CK8/gyIOHgn4reg7bSSRbzyWIEYWyIkeRoYEukX/aW+nAeCgSSqhQ==}
-    engines: {node: '>=18.0.0'}
 
   '@web/parse5-utils@3.0.1':
     resolution: {integrity: sha512-bkjaP87set5BWuAiP2tL7RZQ6YvNzT7cKJknKwKKIZf+bQQNufN7FfIZt/xlSKpG5IyMUwTrWoIdfVuSRFwlQw==}
@@ -5752,18 +5747,6 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.11:
-    resolution: {integrity: sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==}
-    engines: {node: '>=8.3.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: ^5.0.2
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@7.5.14:
     resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
@@ -5776,8 +5759,20 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@7.5.15:
+    resolution: {integrity: sha512-BJnqpJuX9+Jc4vWQXoqKT7rjr5k5kc6PfFjtc8MeMgZGRaEBVcMwOpXqh5JIfSnm27PDlllxHggyUvB8CSMM1g==}
+    engines: {node: '>=8.3.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: ^5.0.2
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6654,7 +6649,7 @@ snapshots:
   '@types/body-parser@1.19.6':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 26.6.6
+      '@types/node': 22.20.8
 
   '@types/chai-dom@1.11.3':
     dependencies:
@@ -6676,7 +6671,7 @@ snapshots:
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 22.20.8
 
   '@types/content-disposition@0.5.9': {}
 
@@ -6699,7 +6694,7 @@ snapshots:
 
   '@types/express-serve-static-core@5.1.3':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 22.20.8
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -6730,7 +6725,7 @@ snapshots:
 
   '@types/koa-compose@3.2.9':
     dependencies:
-      '@types/koa': 2.15.2
+      '@types/koa': 2.15.4
 
   '@types/koa@2.15.2':
     dependencies:
@@ -6742,6 +6737,16 @@ snapshots:
       '@types/keygrip': 1.0.6
       '@types/koa-compose': 3.2.9
       '@types/node': 26.6.6
+
+  '@types/koa@2.15.4':
+    dependencies:
+      '@types/accepts': 1.3.7
+      '@types/cookies': 0.9.2
+      '@types/http-assert': 1.5.6
+      '@types/http-errors': 2.0.5
+      '@types/keygrip': 1.0.6
+      '@types/koa-compose': 3.2.9
+      '@types/node': 22.20.8
 
   '@types/mkdirp@1.0.2':
     dependencies:
@@ -6784,12 +6789,12 @@ snapshots:
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 26.6.6
+      '@types/node': 22.20.8
 
   '@types/serve-static@2.2.0':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 26.6.6
+      '@types/node': 22.20.8
 
   '@types/sinon-chai@3.2.12':
     dependencies:
@@ -6913,31 +6918,6 @@ snapshots:
 
   '@web/config-loader@1.0.1': {}
 
-  '@web/dev-server-core@0.7.5':
-    dependencies:
-      '@types/koa': 2.15.2
-      '@types/ws': 7.4.7
-      '@web/parse5-utils': 2.1.1
-      chokidar: 4.0.3
-      clone: 2.1.2
-      es-module-lexer: 1.7.0
-      get-stream: 6.0.1
-      is-stream: 2.0.1
-      isbinaryfile: 5.0.7
-      koa: 2.16.4
-      koa-etag: 4.0.0
-      koa-send: 5.0.1
-      koa-static: 5.0.0
-      lru-cache: 8.0.5
-      mime-types: 2.1.35
-      parse5: 6.0.1
-      picomatch: 2.3.2
-      ws: 7.5.11
-    transitivePeerDependencies:
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-
   '@web/dev-server-core@1.0.4':
     dependencies:
       '@types/koa': 2.15.2
@@ -6964,6 +6944,32 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@web/dev-server-core@1.0.5':
+    dependencies:
+      '@types/koa': 2.15.4
+      '@types/ws': 7.4.7
+      '@web/parse5-utils': 3.0.1
+      chokidar: 4.0.3
+      clone: 2.1.2
+      es-module-lexer: 1.7.0
+      get-stream: 6.0.1
+      is-stream: 2.0.1
+      isbinaryfile: 5.0.7
+      koa: 2.16.4
+      koa-etag: 4.0.0
+      koa-send: 5.0.1
+      koa-static: 5.0.0
+      lru-cache: 8.0.5
+      mime-types: 2.1.35
+      parse5: 6.0.1
+      picomatch: 2.3.2
+      portfinder: 1.0.38
+      ws: 7.5.15
+    transitivePeerDependencies:
+      - bufferutil
+      - supports-color
+      - utf-8-validate
+
   '@web/dev-server-esbuild@2.0.1':
     dependencies:
       '@mdn/browser-compat-data': 4.2.1
@@ -6976,23 +6982,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@web/dev-server-rollup@0.6.4':
-    dependencies:
-      '@rollup/plugin-node-resolve': 15.3.1(rollup@4.70.2)
-      '@web/dev-server-core': 0.7.5
-      nanocolors: 0.2.13
-      parse5: 6.0.1
-      rollup: 4.70.2
-      whatwg-url: 14.2.0
-    transitivePeerDependencies:
-      - bufferutil
-      - supports-color
-      - utf-8-validate
-
   '@web/dev-server-rollup@1.0.1':
     dependencies:
       '@rollup/plugin-node-resolve': 15.3.1(rollup@4.70.2)
-      '@web/dev-server-core': 1.0.4
+      '@web/dev-server-core': 1.0.5
       nanocolors: 0.2.13
       parse5: 6.0.1
       rollup: 4.70.2
@@ -7022,11 +7015,6 @@ snapshots:
       - bufferutil
       - supports-color
       - utf-8-validate
-
-  '@web/parse5-utils@2.1.1':
-    dependencies:
-      '@types/parse5': 6.0.3
-      parse5: 6.0.1
 
   '@web/parse5-utils@3.0.1':
     dependencies:
@@ -8440,7 +8428,7 @@ snapshots:
       devtools-protocol: 0.0.1717327
       typed-query-selector: 2.12.4
       webdriver-bidi-protocol: 1.0.2
-      ws: 8.23.0
+      ws: 8.23.2
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -8862,11 +8850,11 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.11: {}
-
   ws@7.5.14: {}
 
-  ws@8.23.0: {}
+  ws@7.5.15: {}
+
+  ws@8.23.2: {}
 
   y18n@5.0.8: {}
 
