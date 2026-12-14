@@ -93,7 +93,9 @@ table {
   line-height: 1.45;
   color: var(--loomi-text-secondary);
 }
-:host([transparent]:where(:not([transparent="false"], [transparent="0"]))) table,
+/* The shell, toolbar and footer paint the surface too, so clear them along with the table. */
+:host([transparent]:where(:not([transparent="false"], [transparent="0"])))
+  :is(.loomi-shell, .loomi-toolbar, .loomi-footer, table),
 table.transparent {
   background: transparent;
 }

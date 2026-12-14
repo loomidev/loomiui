@@ -572,7 +572,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `divided`                | `true`                           | Row divider lines. _(boolean)_                                                        |
 | `celled`                 | `false`                          | Borders on every cell, like a spreadsheet. _(boolean)_                                |
 | `compact`                | `false`                          | Tighter row padding. _(boolean)_                                                      |
-| `transparent`            | `false`                          | Removes the table's own background. _(boolean)_                                       |
+| `transparent`            | `false`                          | Lets the page show through; the heading row keeps its tint. _(boolean)_               |
 | `has-hover`              | `false`                          | Highlights rows on hover. _(boolean)_                                                 |
 | `has-shadow`             | `true`                           | Outer drop shadow. _(boolean)_                                                        |
 | `has-border`             | `false`                          | Outer border. _(boolean)_                                                             |
