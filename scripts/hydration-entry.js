@@ -33,26 +33,32 @@ for (const wrapper of document.querySelectorAll("[data-case]")) {
   before.set(tag, { shadow: true, nodes: count });
 }
 
-// Change a value as soon as the element is defined, before it hydrates (see check-hydration.mjs).
-const early = document.querySelector("[data-early] loomi-select");
+// Change a value before the select hydrates (see check-hydration.mjs): once as soon as
+// it's defined, and once right away, before the definitions load.
+const early = document.querySelector('[data-early="defined"] loomi-select');
+const parsed = document.querySelector('[data-early="parse"] loomi-select');
 let changedBeforeHydration = false;
 const earlyChange = customElements.whenDefined("loomi-select").then(() => {
   changedBeforeHydration = !early.hasUpdated;
   early.setAttribute("selected-value", "donor");
   return early.updateComplete;
 });
-
-for (const node of early.shadowRoot.querySelectorAll("*")) node.__ssrMark = true;
+parsed.setAttribute("selected-value", "donor");
 
 await import("../packages/components/dist/index.js");
 await earlyChange;
-window.__ssrEarly = {
-  changedBeforeHydration,
-  shown: early.shadowRoot.querySelector('[part~="trigger"]').textContent.trim(),
-  // Rendered afresh rather than adopted (see LoomiElement.requestUpdate): one copy, still styled.
-  copies: early.shadowRoot.querySelectorAll('[part~="trigger"]').length,
+await parsed.updateComplete;
+const report = (select, before) => ({
+  changedBeforeHydration: before,
+  shown: select.shadowRoot.querySelector('[part~="trigger"]').textContent.trim(),
+  // Rendered afresh rather than adopted (see LoomiElement): one copy, still styled.
+  copies: select.shadowRoot.querySelectorAll('[part~="trigger"]').length,
   styled:
-    !!early.shadowRoot.querySelector("style") || early.shadowRoot.adoptedStyleSheets.length > 0,
+    !!select.shadowRoot.querySelector("style") || select.shadowRoot.adoptedStyleSheets.length > 0,
+});
+window.__ssrEarly = {
+  defined: report(early, changedBeforeHydration),
+  parse: report(parsed, true),
 };
 
 const results = {};

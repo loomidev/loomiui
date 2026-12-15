@@ -65,7 +65,9 @@ try {
     path.join(tmpDir, "index.html"),
     "<!doctype html><html><body>\n" +
       sections +
-      "\n<div data-early>" +
+      '\n<div data-early="defined">' +
+      early +
+      '</div>\n<div data-early="parse">' +
       early +
       "</div>" +
       '\n<script type="module" src="./bundle.js"></script>\n</body></html>',
@@ -138,15 +140,20 @@ try {
           adopted += 1;
         }
       }
-      const changed = await page.evaluate(() => window.__ssrEarly);
-      if (!changed.changedBeforeHydration) {
-        failures.push(["(early change)", "the select hydrated before its value was changed"]);
-      } else if (!changed.shown.includes("Become a donor")) {
-        failures.push(["(early change)", `the select still shows "${changed.shown}"`]);
-      } else if (changed.copies !== 1) {
-        failures.push(["(early change)", `${changed.copies} copies of the select were rendered`]);
-      } else if (!changed.styled) {
-        failures.push(["(early change)", "the select lost its styles"]);
+      // "defined": changed once the element is defined, before it hydrates.
+      // "parse": changed before the definitions load, as a page's inline script would.
+      const changes = await page.evaluate(() => window.__ssrEarly);
+      for (const [when, changed] of Object.entries(changes)) {
+        const label = `(early change, ${when})`;
+        if (!changed.changedBeforeHydration) {
+          failures.push([label, "the select hydrated before its value was changed"]);
+        } else if (!changed.shown.includes("Become a donor")) {
+          failures.push([label, `the select still shows "${changed.shown}"`]);
+        } else if (changed.copies !== 1) {
+          failures.push([label, `${changed.copies} copies of the select were rendered`]);
+        } else if (!changed.styled) {
+          failures.push([label, "the select lost its styles"]);
+        }
       }
     }
   } finally {
