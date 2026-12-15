@@ -1,5 +1,15 @@
 # @loomidev/button
 
+## 1.3.1
+
+### Patch Changes
+
+- 0e28b80: A value a script changes after a server-rendered component loads, but before it hydrates, is now shown with Lit's own hydration support too, not only with `@loomidev/ssr/hydrate`. The component renders afresh in that case instead of keeping the server's HTML. `@loomidev/ssr/hydrate` is now the same as Lit's import.
+- Updated dependencies [0e28b80]
+  - @loomidev/core@1.3.1
+  - @loomidev/icons@1.3.1
+  - @loomidev/theme@1.3.1
+
 ## 1.3.0
 
 ### Minor Changes
