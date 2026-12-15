@@ -1,10 +1,17 @@
-import { LitElement, type CSSResultGroup, type PropertyValues } from "lit";
+import { LitElement, isServer, type CSSResultGroup, type PropertyValues } from "lit";
 import { themeStyles, type LoomiColor } from "@loomidev/theme";
 import { elevationStyles } from "./elevation.js";
 import { focusStyles } from "./focus.js";
 import { onLoomiTranslationsChange } from "./translation-events.js";
 import { motionStyles } from "./motion.js";
 import { handleLoomiLinkClick } from "./navigate.js";
+const SERVED = "loomi-served";
+const servedKey = (el: Element): string =>
+  "" +
+  [...Array.from(el.attributes, (a) => (a.name === SERVED ? "" : a.name + a.value)).join()].reduce(
+    (hash, c) => (hash * 31 + c.charCodeAt(0)) | 0,
+    0,
+  );
 export * from "./caret.js";
 export * from "./dark-mode.js";
 export * from "./elevation.js";
@@ -137,6 +144,10 @@ export class LoomiElement extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    // The page changed an attribute before this element loaded (an inline script, say):
+    // Lit's hydration would keep the server's HTML for the old value, so render afresh.
+    const served = this.getAttribute(SERVED);
+    if (served && served !== servedKey(this)) this.dropServedRender();
     this.syncLoomiNameClass();
     // Every link a component renders reports `loomi-navigate` before the browser follows
     // it (see navigate.ts). Bubble phase, so a component's own click handler on the
@@ -196,13 +207,22 @@ export class LoomiElement extends LitElement {
     // changed after connecting but before hydrating would never show. Render afresh instead,
     // keeping the server's <style> (with hydration, Lit never adopted the component's styles).
     // Changes made during an update, and internal state, are the component's own.
+    if (args.length > 1 && !this.inLoomiUpdate && !args[2]?.state) this.dropServedRender();
+  }
+
+  private dropServedRender(): void {
     const self = this as { _$needsHydration?: boolean };
-    if (args.length > 1 && !this.inLoomiUpdate && !args[2]?.state && self._$needsHydration) {
-      self._$needsHydration = false;
-      for (const node of [...this.renderRoot.childNodes]) {
-        if (node.nodeName !== "STYLE") node.remove();
-      }
+    if (!self._$needsHydration) return;
+    self._$needsHydration = false;
+    for (const node of [...this.renderRoot.childNodes]) {
+      if (node.nodeName !== "STYLE") node.remove();
     }
+  }
+
+  // On the server, note the host's attributes as served (see connectedCallback).
+  override setAttribute(name: string, value: string): void {
+    super.setAttribute(name, value);
+    if (isServer && name !== SERVED) super.setAttribute(SERVED, servedKey(this));
   }
 
   protected override performUpdate(): void {

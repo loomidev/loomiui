@@ -141,7 +141,7 @@ API change.
 against the up-front cost, just as a consumer's bundler would split it off. It gzips the
 result and compares it against the committed budget in `scripts/bundle-size-budget.json`,
 failing if a package grew more than 10%, or past a fixed ceiling in the script's
-`HARD_LIMITS` (the button's 10 KB). Every run prints a size table, which CI adds to the job
+`HARD_LIMITS` (the button's 10,400 B). Every run prints a size table, which CI adds to the job
 summary; `node scripts/check-bundle-size.mjs --readme` rewrites each README's Bundle size
 section from the same numbers. If the growth
 is an intentional part of the change (a new dependency, a larger feature), regenerate the
