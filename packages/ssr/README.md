@@ -61,11 +61,12 @@ await import("./components.js"); // imports the LoomiUI components
 With two static imports, a bundler can move `lit` ahead of the hydration support. The components
 then render again from scratch, so nothing breaks, but the work done on the server is lost.
 
-`@loomidev/ssr/hydrate` is Lit's own hydration support
-(`@lit-labs/ssr-client/lit-element-hydrate-support.js`) with one fix, so use it in place of that
-import. With Lit's alone, a value your script changes just after a component loads can be missed:
-a select's form value changes, for example, but the page still shows the old label. If you change
-an attribute before the component has loaded, wait for it first:
+`@loomidev/ssr/hydrate` is the same as Lit's own
+`@lit-labs/ssr-client/lit-element-hydrate-support.js`, so either import works.
+
+A value your script changes just after a component loads, before it hydrates, is shown too: the
+component renders afresh instead of keeping the server's HTML. If you change an attribute before
+the component has loaded at all, wait for it first:
 
 ```js
 await customElements.whenDefined("loomi-select");

@@ -28,14 +28,14 @@
 
 ### Minor Changes
 
-- ecb0fb6: API additions from the Famakat gap report:
+- ecb0fb6: API additions from gaps found while building an app with LoomiUI:
   
   - `loomi-datepicker`: a `value` attribute sets the initial date, like `<input value>`. `selected-value` still works but is deprecated.
   - `showLoomiNotification()` also accepts an options object: `showLoomiNotification({ title, message, type, dismissIn, name })`.
   - `loomi-progress-steps`: `interactive` (still default `true`) only applies when a step has content, so a plain status stepper is no longer clickable and has no empty panel.
   - `loomi-slider`: new `label`, `accessible-label`, `value-prefix`, `value-suffix` and `max-label`. The formatted value is also the handles' `aria-valuetext`.
   - `loomi-data-grid`: `rowHref` makes each row a real link; `loomi-row-action` now carries `source` (`pointer` or `keyboard`) and `href`, and is cancelable; new `row`, `cell` and `row-link` parts; links in cells use `--loomi-data-grid-link-color`.
-- c2403f9: Fixes for gaps found building Famakat:
+- c2403f9: Fixes for gaps found while building an app with LoomiUI:
   
   - `loomi-data-grid`: the rows-per-page select now shows the actual `page-size`; new `page-size-options` attribute (comma-separated); footer text is translatable (`dataGrid.previous`, `next`, `pageOf`, `rowCount`, `pageSizeOption`).
   - `loomi-tabs`: changing a tab's `active`, `label`, `icon`, `disabled` or `url` after first render now updates the heading bar, so frameworks can patch tabs in place.
@@ -43,7 +43,7 @@
   - `loomi-checkbox`, `loomi-radio`, `loomi-toggle`: the error message sits under the control instead of beside a long label.
   - Theme: `--loomi-font-sans` set on `:root` now reaches every component.
   - `@loomidev/icons`: under the `node` export condition (SSR), every Heroicon is registered up front, so named icons appear in server-rendered HTML.
-- c50fb32: The rest of the Famakat gap report.
+- c50fb32: The rest of the gaps found while building an app with LoomiUI.
   
   New packages:
   

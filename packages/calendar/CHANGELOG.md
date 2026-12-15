@@ -77,7 +77,7 @@
 
 ### Patch Changes
 
-- c50fb32: The rest of the Famakat gap report.
+- c50fb32: The rest of the gaps found while building an app with LoomiUI.
   
   New packages:
   

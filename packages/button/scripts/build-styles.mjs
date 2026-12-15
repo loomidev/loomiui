@@ -16,6 +16,8 @@ buildComponentStyles(import.meta.url, {
   safelistColors: ["primary", "secondary", "info", "success", "error", "warning", "gray"],
   // Authored sources scanned for statically-used utilities.
   sources: ["./src/loomi-button.ts", "./src/icons.ts"],
+  // Words from comments that Tailwind would otherwise ship as unused utilities.
+  ignoreClasses: ["fixed", "static", "container", "block", "shadow", "ring", "outline"],
   exportName: "buttonStyles",
   styleDoc:
     "Compiled, Shadow-DOM-scoped styles for <loomi-button>. Colors resolve via `var(--loomi-*)`.",

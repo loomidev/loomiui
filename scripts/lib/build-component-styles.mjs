@@ -36,6 +36,8 @@ import { expandSemanticRefs } from "./semantic-tokens.mjs";
  * @param {string[]} [options.safelistColors] Palette subset `{color}` expands to.
  * @param {string[]} [options.sources] Authored source files (relative to the
  *   package root) to scan for statically-used utility classes.
+ * @param {string[]} [options.ignoreClasses] Words the scanner would take for utilities
+ *   (from comments or prose in the sources) that the component never uses as classes.
  * @param {string} [options.exportName] Name of the exported CSSResult
  *   (default `componentStyles`).
  * @param {string} [options.styleDoc] JSDoc line for the exported CSSResult.
@@ -115,6 +117,10 @@ ${lines.join("\n")}
 /* Scan only authored sources for statically-used utilities. */
 ${options.sources.map((s) => `@source ${JSON.stringify(toScanGlob(s))};`).join("\n")}
 `;
+  }
+
+  if (options.ignoreClasses?.length) {
+    sourceScan += `@source not inline(${JSON.stringify(options.ignoreClasses.join(" "))});\n`;
   }
 
   // `source(none)` disables Tailwind's automatic content scan; components list
