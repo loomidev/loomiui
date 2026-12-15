@@ -4,7 +4,7 @@ import type { LoomiProgressStep, LoomiProgressSteps } from "../dist/index.js";
 
 const steps = html`
   <loomi-progress-step label="Submit details" description="14 Dec 2026"></loomi-progress-step>
-  <loomi-progress-step label="Famakat checks" description="Within two days"></loomi-progress-step>
+  <loomi-progress-step label="Review" description="Within two days"></loomi-progress-step>
   <loomi-progress-step label="Verified" description="Ready to go"></loomi-progress-step>
 `;
 const group = (box: Element) => box.querySelector<LoomiProgressSteps>("loomi-progress-steps")!;

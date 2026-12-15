@@ -51,7 +51,7 @@
 
 ### Minor Changes
 
-- c50fb32: The rest of the Famakat gap report.
+- c50fb32: The rest of the gaps found while building an app with LoomiUI.
   
   New packages:
   
@@ -85,7 +85,7 @@
 
 ### Patch Changes
 
-- c2403f9: Fixes for gaps found building Famakat:
+- c2403f9: Fixes for gaps found while building an app with LoomiUI:
   
   - `loomi-data-grid`: the rows-per-page select now shows the actual `page-size`; new `page-size-options` attribute (comma-separated); footer text is translatable (`dataGrid.previous`, `next`, `pageOf`, `rowCount`, `pageSizeOption`).
   - `loomi-tabs`: changing a tab's `active`, `label`, `icon`, `disabled` or `url` after first render now updates the heading bar, so frameworks can patch tabs in place.
