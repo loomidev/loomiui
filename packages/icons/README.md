@@ -74,7 +74,9 @@ import { defaultClientConditions } from "vite";
 export default { resolve: { conditions: ["loomi-manual-icons", ...defaultClientConditions] } };
 ```
 
-An icon you haven't registered then renders nothing.
+An icon you haven't registered then renders nothing, and its name is logged once in the console.
+The icons components draw themselves, such as a drawer's close button, are built in and need no
+registering.
 
 ### Icons as plain SVG
 

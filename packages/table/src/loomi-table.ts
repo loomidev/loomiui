@@ -18,11 +18,18 @@ import {
   loomiT,
   cssColor,
 } from "@loomidev/core";
-import { hasLoomiIcon, loomiIcon, type LoomiIconVariant } from "@loomidev/icons";
+import { hasLoomiIcon, loomiIcon, provideLoomiIcons, type LoomiIconVariant } from "@loomidev/icons";
 import "@loomidev/checkbox/loomi-checkbox.js";
 import "@loomidev/input/loomi-input.js";
 import "@loomidev/pagination/loomi-pagination.js";
+import magnifyingGlassIcon from "@loomidev/icons/heroicons/outline/magnifying-glass.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "magnifying-glass": magnifyingGlassIcon,
+});
 
 type Row = Record<string, unknown>;
 
@@ -199,6 +206,12 @@ export class LoomiTable extends LoomiElement {
   @property({ converter: booleanConverter, attribute: "show-page-number" }) showPageNumber = true;
   @property({ converter: booleanConverter, attribute: "show-total-pages" }) showTotalPages = false;
   @property({ type: Number, attribute: "default-page" }) defaultPage = 1;
+  /**
+   * The page being shown, starting at 1. Set it to go to a page, for example back to 1 when a
+   * filter outside the table changes. It follows the page controls, and setting it doesn't
+   * fire `loomi-page-change`.
+   */
+  @property({ type: Number }) page = 1;
   @property({ type: Number }) limit = 0;
   @property({ attribute: "total-label" }) totalLabel: string = DEFAULT_TOTAL_LABEL;
 
@@ -230,7 +243,6 @@ export class LoomiTable extends LoomiElement {
   @state() private query = "";
   @state() private sortKey = "";
   @state() private sortDir: "asc" | "desc" = "asc";
-  @state() private page = 1;
   @state() private checked = new Set<string>();
   @state() private initialized = false;
   /** Whether `.loomi-scroll` is currently wider than its box (horizontally scrollable). */
@@ -239,10 +251,11 @@ export class LoomiTable extends LoomiElement {
   private externalSearchMount?: HTMLDivElement;
 
   override willUpdate(): void {
+    this.page = Math.max(1, Math.floor(Number(this.page)) || 1);
     if (!this.initialized) {
       const selected = this.selectedValue;
       if (selected) this.checked = new Set(csv(selected));
-      this.page = this.effectiveDefaultPage;
+      if (this.page === 1) this.page = this.effectiveDefaultPage;
       this.initialized = true;
     }
     // Fewer rows than before (a filter outside the table, say) can leave the current page

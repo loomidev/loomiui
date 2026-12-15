@@ -17,7 +17,31 @@ import {
   type LoomiChatMessageData,
   type LoomiChatParticipant,
 } from "./chat-utils.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import arrowDownIcon from "@loomidev/icons/heroicons/outline/arrow-down.js";
+import arrowPathIcon from "@loomidev/icons/heroicons/outline/arrow-path.js";
+import arrowUpIcon from "@loomidev/icons/heroicons/outline/arrow-up.js";
+import chatBubbleLeftEllipsisIcon from "@loomidev/icons/heroicons/outline/chat-bubble-left-ellipsis.js";
+import microphoneIcon from "@loomidev/icons/heroicons/outline/microphone.js";
+import paperClipIcon from "@loomidev/icons/heroicons/outline/paper-clip.js";
+import photoIcon from "@loomidev/icons/heroicons/outline/photo.js";
+import plusIcon from "@loomidev/icons/heroicons/outline/plus.js";
+import userPlusIcon from "@loomidev/icons/heroicons/outline/user-plus.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "arrow-down": arrowDownIcon,
+  "arrow-path": arrowPathIcon,
+  "arrow-up": arrowUpIcon,
+  "chat-bubble-left-ellipsis": chatBubbleLeftEllipsisIcon,
+  microphone: microphoneIcon,
+  "paper-clip": paperClipIcon,
+  photo: photoIcon,
+  plus: plusIcon,
+  "user-plus": userPlusIcon,
+});
 
 export type LoomiChatWindowMessage = LoomiChatMessageData;
 

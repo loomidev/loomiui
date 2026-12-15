@@ -194,6 +194,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -353,6 +356,9 @@ importers:
       '@loomidev/dropmenu':
         specifier: workspace:^
         version: link:../dropmenu
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@loomidev/input':
         specifier: workspace:^
         version: link:../input
@@ -471,6 +477,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@loomidev/spinner':
         specifier: workspace:^
         version: link:../spinner
@@ -1175,6 +1184,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -1353,6 +1365,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -1550,6 +1565,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -1629,6 +1647,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -1716,6 +1737,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -1841,6 +1865,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
     devDependencies:
       '@loomidev/theme':
         specifier: workspace:^
@@ -2293,6 +2320,9 @@ importers:
       '@lit-labs/ssr':
         specifier: ^4.1.0
         version: 4.1.0(@types/node@22.20.8)
+      '@lit-labs/ssr-client':
+        specifier: ^1.1.8
+        version: 1.1.8
       '@loomidev/theme':
         specifier: workspace:^
         version: link:../theme
@@ -2716,6 +2746,9 @@ importers:
       '@loomidev/icon':
         specifier: workspace:^
         version: link:../icon
+      '@loomidev/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@loomidev/slider':
         specifier: workspace:^
         version: link:../slider

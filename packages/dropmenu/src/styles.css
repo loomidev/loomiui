@@ -187,8 +187,8 @@ a.loomi-item {
 .loomi-item.hoverable:hover,
 .loomi-item.hoverable:focus-visible,
 :host(:focus-within) .loomi-item.has-submenu {
-  background: var(--loomi-surface-hover-primary);
-  color: var(--loomi-text-on-primary, var(--loomi-white));
+  background: var(--loomi-option-hover-bg, var(--loomi-surface-hover-primary));
+  color: var(--loomi-option-hover-fg, var(--loomi-text-on-primary, var(--loomi-white)));
 }
 .loomi-item.hoverable:hover svg,
 .loomi-item.hoverable:hover .loomi-shortcut,
@@ -224,8 +224,8 @@ a.loomi-item {
 }
 .loomi-item.destructive.hoverable:hover,
 .loomi-item.destructive.hoverable:focus-visible {
-  background: var(--loomi-error-600);
-  color: var(--loomi-text-on-primary, var(--loomi-white));
+  background: var(--loomi-option-destructive-hover-bg, var(--loomi-error-600));
+  color: var(--loomi-option-destructive-hover-fg, var(--loomi-text-on-primary, var(--loomi-white)));
 }
 .loomi-item svg,
 .loomi-submenu-icon {

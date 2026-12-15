@@ -13,7 +13,19 @@ import {
   booleanAttribute,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import chevronLeftIcon from "@loomidev/icons/heroicons/outline/chevron-left.js";
+import chevronRightIcon from "@loomidev/icons/heroicons/outline/chevron-right.js";
+import xMarkIcon from "@loomidev/icons/heroicons/outline/x-mark.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "chevron-left": chevronLeftIcon,
+  "chevron-right": chevronRightIcon,
+  "x-mark": xMarkIcon,
+});
 
 /**
  * `<loomi-lightbox-image>` — wraps a single image so clicking it opens a fullscreen

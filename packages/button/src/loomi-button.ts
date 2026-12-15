@@ -65,6 +65,9 @@ const BORDER_WIDTH: Record<number, string> = {
  * @slot prefix - Content rendered before the icon/label.
  * @slot suffix - Content rendered after the label.
  * @csspart button - The underlying `<button>`/`<a>` element.
+ * @cssprop --loomi-button-bg - Fill of a solid button with no `color`. Default primary-600.
+ * @cssprop --loomi-button-fg - Text colour of a solid button with no `color`. Default `--loomi-text-on-primary`.
+ * @cssprop --loomi-button-hover - Hover fill of a solid button with no `color`. Default `--loomi-button-bg` if set, else primary-700.
  * @cssprop --loomi-button-inverse-fg - With `inverse`: outline text/border colour, and a solid button's fill. Default white.
  * @cssprop --loomi-button-inverse-on-fg - With `inverse`: a solid button's text colour. Default primary-700.
  * @cssprop --loomi-button-inverse-hover - With `inverse`: outline hover fill. Default 12% white.
@@ -286,7 +289,7 @@ export class LoomiButton extends LoomiElement {
   }
 
   private get effectiveColor(): LoomiButtonColor {
-    if (this.color && isLoomiButtonColor(this.color)) return this.color;
+    if (isLoomiButtonColor(this.color)) return this.color;
     return this.type === "secondary" ? "secondary" : "primary";
   }
 
@@ -317,6 +320,8 @@ export class LoomiButton extends LoomiElement {
       `bg-${c}-600`,
       `loomi-btn--on-${c}`,
       `hover:bg-${c}-700`,
+      // Without a `color` it's the main button, which --loomi-button-* can recolour.
+      isLoomiButtonColor(this.color) ? "" : "loomi-btn--main",
       "border",
       "border-transparent",
     ];

@@ -457,6 +457,16 @@
             },
             {
               "kind": "field",
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The page being shown, starting at 1. Set it to go to a page, for example back to 1 when a\nfilter outside the table changes. It follows the page controls, and setting it doesn't\nfire `loomi-page-change`.",
+              "attribute": "page"
+            },
+            {
+              "kind": "field",
               "name": "limit",
               "type": {
                 "text": "number"
@@ -653,15 +663,6 @@
               },
               "privacy": "private",
               "default": "\"asc\""
-            },
-            {
-              "kind": "field",
-              "name": "page",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "1"
             },
             {
               "kind": "field",
@@ -1706,6 +1707,15 @@
               },
               "default": "1",
               "fieldName": "defaultPage"
+            },
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The page being shown, starting at 1. Set it to go to a page, for example back to 1 when a\nfilter outside the table changes. It follows the page controls, and setting it doesn't\nfire `loomi-page-change`.",
+              "fieldName": "page"
             },
             {
               "name": "limit",

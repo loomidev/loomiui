@@ -27,4 +27,20 @@ describe("manual icons entry", () => {
     manual.provideLoomiIcons({ bell: loomiIconSvg("bell") as never });
     expect(manual.hasLoomiIcon("bell")).to.equal(true);
   });
+
+  it("logs a missing name once", () => {
+    const original = console.warn;
+    const logged: string[] = [];
+    console.warn = (message: string) => logged.push(message);
+    try {
+      manual.hasLoomiIcon("not-provided");
+      manual.hasLoomiIcon("not-provided", "solid");
+      manual.hasLoomiIcon("");
+      manual.hasLoomiIcon("bell");
+    } finally {
+      console.warn = original;
+    }
+    expect(logged).to.have.lengthOf(1);
+    expect(logged[0]).to.contain('"not-provided"');
+  });
 });

@@ -57,6 +57,8 @@ const booleanAttribute = {
  *   committed by leaving the field (composed).
  * @fires loomi-select - `detail: { item, value, label }` when a suggestion is picked.
  * @cssprop --loomi-autocomplete-panel-z-index - Stacking order of the suggestions panel.
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-autocomplete")
 export class LoomiAutocomplete extends LoomiElement {
@@ -181,8 +183,8 @@ export class LoomiAutocomplete extends LoomiElement {
       }
       .loomi-option:hover,
       .loomi-option.active {
-        background: var(--loomi-surface-hover-primary, var(--_loomi-surface-hover-primary-default));
-        color: var(--loomi-text-on-primary, var(--_loomi-text-on-primary-default, var(--loomi-white)));
+        background: var(--loomi-option-hover-bg, var(--loomi-surface-hover-primary, var(--_loomi-surface-hover-primary-default)));
+        color: var(--loomi-option-hover-fg, var(--loomi-text-on-primary, var(--_loomi-text-on-primary-default, var(--loomi-white))));
       }
       .loomi-option:hover .loomi-option-desc,
       .loomi-option.active .loomi-option-desc { color: inherit; }

@@ -49,6 +49,16 @@
           "kind": "class",
           "description": "`<loomi-timezonepicker>` — a searchable dropdown over the full IANA timezone\ndatabase (`Intl.supportedValuesOf(\"timeZone\")`), each row showing its current local\ntime and live UTC offset (DST-aware, recomputed — not a baked-in value).\n\n`selection` accepts a canonical IANA id (e.g. `\"Africa/Accra\"`) or a bare city name\n(e.g. `\"Accra\"`), case-insensitively.\n\nForm-associated: submits the IANA id under `name`.",
           "name": "LoomiTimezonepicker",
+          "cssProperties": [
+            {
+              "description": "Background of the highlighted row. Default `--loomi-surface-hover-primary`.",
+              "name": "--loomi-option-hover-bg"
+            },
+            {
+              "description": "Text colour of the highlighted row. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-option-hover-fg"
+            }
+          ],
           "cssParts": [
             {
               "description": "The clickable trigger.",

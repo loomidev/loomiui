@@ -263,6 +263,20 @@ Override any palette slot from your page - no build step, no Tailwind:
 }
 ```
 
+To give the main button its own colour and leave the brand palette alone, set
+`--loomi-button-bg`, `--loomi-button-fg` (text) and `--loomi-button-hover`:
+
+```css
+:root {
+  --loomi-button-bg: #18181b;
+  --loomi-button-hover: #3f3f46;
+}
+```
+
+They apply to solid buttons with no `color`, including the ones inside components such as
+the date range picker and modal. A button with a `color`, `color="primary"` included, keeps its palette
+colour. Without `--loomi-button-hover`, the fill stays the same on hover.
+
 Shape and density are themeable the same way, so the `radius`/`size` attributes stay as
 per-instance presets while these set the global default:
 

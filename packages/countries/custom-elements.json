@@ -49,6 +49,16 @@
           "kind": "class",
           "description": "`<loomi-countries>` — a searchable country dropdown with flag icons next to each\nname. Defaults to a full country list (`mode=\"names\"`); set `mode=\"phone\"` to show\njust the selected country's flag + dial code beside a phone-number input instead.\n\n`selection` accepts a country name, ISO 3166-1 alpha-2 code, or dial code, and the\nproperty reflects back to the resolved alpha-2 code once a match is found.\n\nForm-associated: submits the alpha-2 code under `name` in `names` mode, or\n`<dial code><number>` in `phone` mode. The phone-mode number field always accepts\ndigits only, and auto-formats them using the selected country's typical national\nnumber layout (e.g. picking Ghana formats \"241234567\" as `(241)234-567`) — set\n`mask` (same Alpine-style `9`/`a`/`*` syntax as `<loomi-input>`'s `mask`) to override it.",
           "name": "LoomiCountries",
+          "cssProperties": [
+            {
+              "description": "Background of the highlighted row. Default `--loomi-surface-hover-primary`.",
+              "name": "--loomi-option-hover-bg"
+            },
+            {
+              "description": "Text colour of the highlighted row. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-option-hover-fg"
+            }
+          ],
           "cssParts": [
             {
               "description": "The bordered container (`phone` mode only).",

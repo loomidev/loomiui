@@ -345,6 +345,16 @@ If the rows change and the current page no longer exists, for example after a fi
 the table, the table moves to the last page that has rows. `loomi-page-change` fires only when
 someone changes the page or the rows per page.
 
+Set `page` to go to a page yourself, for example back to the first one when a filter outside
+the table changes:
+
+```js
+table.data = filteredRows;
+table.page = 1;
+```
+
+`page` follows the page controls too, so you can read it at any time.
+
 Customize the total text with `:a`, `:b`, and `:c` placeholders:
 
 ```html
@@ -557,7 +567,8 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `show-total`             | `true`                           | Show the pagination total label. _(boolean)_                                          |
 | `show-page-number`       | `true`                           | Show current page between arrow controls. _(boolean)_                                 |
 | `show-total-pages`       | `false`                          | Show `current / total` for arrow pagination. _(boolean)_                              |
-| `default-page`           | `1`                              | Initial selected page.                                                                |
+| `page`                   | `1`                              | The page being shown. Set it to go to a page; it follows the page controls.           |
+| `default-page`           | `1`                              | Initial selected page, when `page` isn't set.                                         |
 | `limit`                  | `0`                              | Max total rows to display (`0` = no limit).                                           |
 | `total-label`            | `Showing :a to :b of :c records` | Pagination total label placeholders.                                                  |
 | `selectable`             | `false`                          | Row clicks toggle selection. _(boolean)_                                              |

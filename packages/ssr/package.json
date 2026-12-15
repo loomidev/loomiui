@@ -19,7 +19,9 @@
     "dist",
     "custom-elements.json"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "./dist/hydrate.js"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -28,6 +30,10 @@
     "./astro": {
       "types": "./dist/astro.d.ts",
       "import": "./dist/astro.js"
+    },
+    "./hydrate": {
+      "types": "./dist/hydrate.d.ts",
+      "import": "./dist/hydrate.js"
     },
     "./vite": {
       "types": "./dist/vite.d.ts",
@@ -42,6 +48,7 @@
   },
   "dependencies": {
     "@lit-labs/ssr": "^4.1.0",
+    "@lit-labs/ssr-client": "^1.1.8",
     "@loomidev/theme": "workspace:^",
     "parse5": "^7.3.0"
   },

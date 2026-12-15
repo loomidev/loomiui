@@ -14,7 +14,20 @@ import {
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
 import type { LoomiFilepicker } from "@loomidev/filepicker";
+import { provideLoomiIcons } from "@loomidev/icons";
+import cameraSolidIcon from "@loomidev/icons/heroicons/solid/camera.js";
+import checkBadgeSolidIcon from "@loomidev/icons/heroicons/solid/check-badge.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons(
+  {
+    camera: cameraSolidIcon,
+    "check-badge": checkBadgeSolidIcon,
+  },
+  "solid",
+);
 
 /**
  * `<loomi-avatar>` — a rounded image or initials avatar with optional status dot.

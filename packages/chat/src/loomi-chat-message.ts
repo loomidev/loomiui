@@ -10,7 +10,17 @@ import {
   type LoomiChatAttachment,
   type LoomiChatParticipantColor,
 } from "./chat-utils.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import arrowDownTrayIcon from "@loomidev/icons/heroicons/outline/arrow-down-tray.js";
+import documentIcon from "@loomidev/icons/heroicons/outline/document.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "arrow-down-tray": arrowDownTrayIcon,
+  document: documentIcon,
+});
 
 const booleanAttribute = {
   fromAttribute(value: string | null): boolean {
