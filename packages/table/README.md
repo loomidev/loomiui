@@ -456,7 +456,7 @@ cells. These cover it:
   apply to the whole column (header, body and footer).
 - **Built-in cell helpers** usable inside templates: `align-end`, `align-center`,
   `nowrap`, `tabular` (tabular numerals) and `sr-only` (visually hidden). Links in cells
-  get the primary colour.
+  get the primary color.
 - **Ready-made cell content**: `badge` (a status pill; add `badge-success`,
   `badge-error`, `badge-warning`, `badge-info`, `badge-primary` or `badge-gray`),
   `muted` (a smaller secondary line under the main text), `thumb` (a 40px square image)

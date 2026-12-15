@@ -1,5 +1,17 @@
 # @loomidev/table
 
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [db66329]
+- Updated dependencies [3dc2104]
+  - @loomidev/core@1.3.2
+  - @loomidev/input@1.3.2
+  - @loomidev/checkbox@1.3.2
+  - @loomidev/icons@1.3.2
+  - @loomidev/pagination@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/core",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Shared runtime assets for loomi components: theme styles, palette, the accent helper and small DOM utilities. The loomi analogue of BladewindUI's core package.",
   "repository": {
     "type": "git",

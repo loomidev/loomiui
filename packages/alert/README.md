@@ -94,8 +94,6 @@ Leading icons are displayed when you set either the `type` or `icon` attribute.
 </loomi-alert>
 ```
 
-<p>&nbsp;</p>
-
 It is possible to also hide the leading icon by setting `show-icon="false"`.
 
 ```html
@@ -103,8 +101,6 @@ It is possible to also hide the leading icon by setting `show-icon="false"`.
   Pay up your bill to prevent service interruption.
 </loomi-alert>
 ```
-
-<p>&nbsp;</p>
 
 With the default close-icon behavior, setting `show-icon="false"` hides both icons.
 
@@ -128,8 +124,6 @@ Leading icons, avatars, and the close icon are vertically centered by default. S
 </loomi-alert>
 ```
 
-<p>&nbsp;</p>
-
 ```html
 <loomi-alert type="warning" icon-placement="top">
   Your payment method needs attention. Update it before the next
@@ -141,8 +135,8 @@ Leading icons, avatars, and the close icon are vertically centered by default. S
 
 ## Custom Colors
 
-Setting `type` to `info`, `error`, `warning` and `success` automatically sets default colours.
-You can override these colours by setting `color`, giving you direct control over the
+Setting `type` to `info`, `error`, `warning` and `success` automatically sets default colors.
+You can override these colors by setting `color`, giving you direct control over the
 alert's visual treatment. You can use any standard loomi color token (for example,
 `primary`, `success`, `warning`, or `error`) and pair it with either `shade="light"` or
 `shade="dark"`.
@@ -168,8 +162,6 @@ The untyped default has no leading icon. The four explicit types have default ic
 | error   | Errors that require immediate action. | `hand-raised`          |
 | warning | Cautions about potential issues.      | `exclamation-triangle` |
 | success | Confirmations of successful actions.  | `check-circle`         |
-
-<p>&nbsp;</p>
 
 Use the `icon` prop to replace the default alert icon with any icon from the shared
 [`@loomidev/icons`](/icons) registry.
@@ -349,8 +341,6 @@ cd /path/to/your-app
 npm install @loomidev/alert lit
 ```
 
-<p>&nbsp;</p>
-
 If you are contributing to LoomiUI itself, first move to the top-level `components` folder. That is where the main `package.json` for all packages lives, and `pnpm --filter` commands should be run from there:
 
 ```bash
@@ -362,8 +352,6 @@ pnpm --filter @loomidev/alert typecheck
 ### Choose your framework
 
 Pick the setup that matches how your app is built. Each option below shows the recommended way to load `<loomi-alert>` so it is registered before use.
-
-<p>&nbsp;</p>
 
 <loomi-tabs>
 <loomi-tab label="HTML" active>

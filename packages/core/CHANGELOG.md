@@ -1,5 +1,12 @@
 # @loomidev/core
 
+## 1.3.2
+
+### Patch Changes
+
+- db66329: Server-rendered components now show attributes the page changed before their code loaded (an inline script setting `selected-value`, say). Lit's hydration used to keep the server's HTML for the old value.
+- @loomidev/theme@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes
