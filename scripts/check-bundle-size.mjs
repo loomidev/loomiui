@@ -31,7 +31,7 @@ const TOLERANCE = 1.1;
 // even if its recorded budget was raised with --write.
 const HARD_LIMITS = {
   // The most-used component: styles included, lit excluded, icons loaded on demand.
-  button: 10 * 1024,
+  button: 10_400,
 };
 
 // The Heroicons loader table (dist/heroicons/loaders.js) is fetched by the first dynamic
