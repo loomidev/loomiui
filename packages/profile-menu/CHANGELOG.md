@@ -1,5 +1,17 @@
 # @loomidev/profile-menu
 
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [db66329]
+  - @loomidev/core@1.3.2
+  - @loomidev/avatar@1.3.2
+  - @loomidev/card@1.3.2
+  - @loomidev/dropmenu@1.3.2
+  - @loomidev/icons@1.3.2
+  - @loomidev/theme@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

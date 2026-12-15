@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/empty-state",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "<loomi-empty-state> — a friendly placeholder for empty content.",
   "repository": {
     "type": "git",
