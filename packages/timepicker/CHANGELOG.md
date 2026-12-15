@@ -1,5 +1,16 @@
 # @loomidev/timepicker
 
+## 1.3.0
+
+### Patch Changes
+
+- Updated dependencies [34b2e1f]
+- Updated dependencies [e276c15]
+- Updated dependencies [34b2e1f]
+  - @loomidev/modal@1.3.0
+  - @loomidev/core@1.3.0
+  - @loomidev/icons@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes
