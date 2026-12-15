@@ -2,7 +2,23 @@ import { html, nothing, svg, type PropertyValues, type TemplateResult } from "li
 import { customElement, property } from "lit/decorators.js";
 import { LoomiElement, loomiStyles, loomiT } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import arrowsPointingInIcon from "@loomidev/icons/heroicons/outline/arrows-pointing-in.js";
+import arrowsPointingOutIcon from "@loomidev/icons/heroicons/outline/arrows-pointing-out.js";
+import chevronUpIcon from "@loomidev/icons/heroicons/outline/chevron-up.js";
+import minusIcon from "@loomidev/icons/heroicons/outline/minus.js";
+import xMarkIcon from "@loomidev/icons/heroicons/outline/x-mark.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "arrows-pointing-in": arrowsPointingInIcon,
+  "arrows-pointing-out": arrowsPointingOutIcon,
+  "chevron-up": chevronUpIcon,
+  minus: minusIcon,
+  "x-mark": xMarkIcon,
+});
 
 type ResizeDir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 interface Rect {

@@ -153,8 +153,8 @@
 }
 .loomi-option:hover,
 .loomi-option.active {
-  background: var(--loomi-surface-hover-primary);
-  color: var(--loomi-text-on-primary, var(--loomi-white));
+  background: var(--loomi-option-hover-bg, var(--loomi-surface-hover-primary));
+  color: var(--loomi-option-hover-fg, var(--loomi-text-on-primary, var(--loomi-white)));
 }
 .loomi-option:hover .loomi-check,
 .loomi-option.active .loomi-check {

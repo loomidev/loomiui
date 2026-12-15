@@ -63,6 +63,43 @@ describe("loomi-table paging", () => {
     await expect(el).to.be.accessible();
   });
 
+  it("goes to the page you set, without an event", async () => {
+    const el = await table();
+    const events: unknown[] = [];
+    el.addEventListener("loomi-page-change", (e) => events.push(e));
+    el.page = 3;
+    await el.updateComplete;
+    expect(first(el)).to.contain("Row 11");
+    Object.assign(el, { data: rows(20), page: 1 });
+    await el.updateComplete;
+    expect(first(el)).to.contain("Row 1");
+    expect(pager(el)!.page).to.equal(1);
+    expect(events).to.have.lengthOf(0);
+  });
+
+  it("keeps page in step with the controls and the rows", async () => {
+    const el = await table();
+    await next(el);
+    expect(el.page).to.equal(2);
+    el.page = 99;
+    await el.updateComplete;
+    expect(el.page).to.equal(3);
+    for (const bad of [0, -2, NaN]) {
+      el.page = bad;
+      await el.updateComplete;
+      expect(el.page).to.equal(1);
+    }
+  });
+
+  it("starts on the page attribute, over default-page", async () => {
+    const el = await fixture<LoomiTable>(
+      html`<loomi-table paginated page-size="5" page="3" default-page="2"></loomi-table>`,
+    );
+    el.data = rows(12);
+    await el.updateComplete;
+    expect(first(el)).to.contain("Row 11");
+  });
+
   it("changes the rows per page, goes back to page 1 and stays available", async () => {
     const el = await table({ pageSizeOptions: [5, 25] });
     await next(el);

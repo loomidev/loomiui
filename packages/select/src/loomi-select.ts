@@ -56,6 +56,8 @@ const booleanAttribute = {
  * @fires input - Fired when the user changes the selection, after `value` has updated (composed).
  * @fires change - Fired when the user changes the selection (composed).
  * @cssprop --loomi-select-panel-z-index - Stacking order of the options panel.
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-select")
 export class LoomiSelect extends LoomiElement {

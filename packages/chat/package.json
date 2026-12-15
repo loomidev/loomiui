@@ -48,6 +48,7 @@
     "@loomidev/core": "workspace:^",
     "@loomidev/dropmenu": "workspace:^",
     "@loomidev/icon": "workspace:^",
+    "@loomidev/icons": "workspace:^",
     "@loomidev/spinner": "workspace:^",
     "@loomidev/tooltip": "workspace:^"
   },

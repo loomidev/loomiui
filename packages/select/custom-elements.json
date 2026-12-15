@@ -53,6 +53,14 @@
             {
               "description": "Stacking order of the options panel.",
               "name": "--loomi-select-panel-z-index"
+            },
+            {
+              "description": "Background of the highlighted row. Default `--loomi-surface-hover-primary`.",
+              "name": "--loomi-option-hover-bg"
+            },
+            {
+              "description": "Text colour of the highlighted row. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-option-hover-fg"
             }
           ],
           "cssParts": [

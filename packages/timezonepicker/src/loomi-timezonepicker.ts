@@ -212,6 +212,8 @@ function browserZoneId(): string {
  * @csspart panel - The dropdown panel.
  * @fires loomi-select - `detail: { id, city, region, offsetLabel }` when a zone is chosen.
  * @fires change - Fired when the selection changes (composed).
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-timezonepicker")
 export class LoomiTimezonepicker extends LoomiElement {

@@ -399,6 +399,7 @@ interface LoomiMapAttributes {
   "geo-object"?: string;
   "id-key"?: string;
   "label-key"?: string;
+  "max-tile-zoom"?: number;
   "show-legend"?: boolean;
   "show-tooltip"?: boolean;
   "tile-url"?: string;

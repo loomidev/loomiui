@@ -62,6 +62,11 @@ import {
   toInputDate,
   type SpanningEventLayout,
 } from "./calendar-utils.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import bellIcon from "@loomidev/icons/heroicons/outline/bell.js";
+import calendarIcon from "@loomidev/icons/heroicons/outline/calendar.js";
+import pencilSquareIcon from "@loomidev/icons/heroicons/outline/pencil-square.js";
+import trashIcon from "@loomidev/icons/heroicons/outline/trash.js";
 import type {
   CalendarEvent,
   CalendarEventChangeDetail,
@@ -83,6 +88,15 @@ import type {
   CalendarDateChangeDetail,
   CalendarWeekStarts,
 } from "./types.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  bell: bellIcon,
+  calendar: calendarIcon,
+  "pencil-square": pencilSquareIcon,
+  trash: trashIcon,
+});
 
 const PREV = svg`<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />`;
 const NEXT = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />`;

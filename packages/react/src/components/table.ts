@@ -13,15 +13,15 @@ export const Table: ForwardRefExoticComponent<
     | "onLoomiSelectionChange"
     | "onLoomiActionCall"
     | "onLoomiAction"
-    | "onLoomiRowClick"
     | "onLoomiEmptyAction"
+    | "onLoomiRowClick"
   > & {
     onLoomiPageChange?: (e: LoomiTableEventMap["loomi-page-change"]) => void;
     onLoomiSelectionChange?: (e: LoomiTableEventMap["loomi-selection-change"]) => void;
     onLoomiActionCall?: (e: LoomiTableEventMap["loomi-action-call"]) => void;
     onLoomiAction?: (e: LoomiTableEventMap["loomi-action"]) => void;
-    onLoomiRowClick?: (e: LoomiTableEventMap["loomi-row-click"]) => void;
     onLoomiEmptyAction?: (e: LoomiTableEventMap["loomi-empty-action"]) => void;
+    onLoomiRowClick?: (e: LoomiTableEventMap["loomi-row-click"]) => void;
     excludeColumns?: JSX.IntrinsicElements["loomi-table"]["exclude-columns"];
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];
@@ -61,8 +61,8 @@ export const Table: ForwardRefExoticComponent<
     "loomi-selection-change": "onLoomiSelectionChange",
     "loomi-action-call": "onLoomiActionCall",
     "loomi-action": "onLoomiAction",
-    "loomi-row-click": "onLoomiRowClick",
     "loomi-empty-action": "onLoomiEmptyAction",
+    "loomi-row-click": "onLoomiRowClick",
   },
   {
     excludeColumns: "exclude-columns",
@@ -104,15 +104,15 @@ export const Table: ForwardRefExoticComponent<
     | "onLoomiSelectionChange"
     | "onLoomiActionCall"
     | "onLoomiAction"
-    | "onLoomiRowClick"
     | "onLoomiEmptyAction"
+    | "onLoomiRowClick"
   > & {
     onLoomiPageChange?: (e: LoomiTableEventMap["loomi-page-change"]) => void;
     onLoomiSelectionChange?: (e: LoomiTableEventMap["loomi-selection-change"]) => void;
     onLoomiActionCall?: (e: LoomiTableEventMap["loomi-action-call"]) => void;
     onLoomiAction?: (e: LoomiTableEventMap["loomi-action"]) => void;
-    onLoomiRowClick?: (e: LoomiTableEventMap["loomi-row-click"]) => void;
     onLoomiEmptyAction?: (e: LoomiTableEventMap["loomi-empty-action"]) => void;
+    onLoomiRowClick?: (e: LoomiTableEventMap["loomi-row-click"]) => void;
     excludeColumns?: JSX.IntrinsicElements["loomi-table"]["exclude-columns"];
     includeColumns?: JSX.IntrinsicElements["loomi-table"]["include-columns"];
     columnAliases?: JSX.IntrinsicElements["loomi-table"]["column-aliases"];

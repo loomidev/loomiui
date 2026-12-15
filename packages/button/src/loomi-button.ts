@@ -32,7 +32,7 @@ const BUTTON_COLORS = [
 export type LoomiButtonColor = (typeof BUTTON_COLORS)[number];
 
 function isLoomiButtonColor(value: unknown): value is LoomiButtonColor {
-  return typeof value === "string" && (BUTTON_COLORS as readonly string[]).includes(value);
+  return (BUTTON_COLORS as readonly unknown[]).includes(value);
 }
 
 /** Padding + font-size per size. Literal strings so Tailwind's scanner picks them up. */
@@ -48,11 +48,6 @@ const SIZE: Record<(typeof LOOMI_CONTROL_SIZES)[number], string> = {
 // in styles.css (`:host([radius="…"])`) — not by a Tailwind utility class here — so a
 // theme's `:root { --loomi-control-radius }` can restyle the default. See styles.css.
 
-const BORDER_WIDTH: Record<number, string> = {
-  1: "border",
-  2: "border-2",
-};
-
 /**
  * `<loomi-button>` — a themeable button web component.
  *
@@ -65,6 +60,9 @@ const BORDER_WIDTH: Record<number, string> = {
  * @slot prefix - Content rendered before the icon/label.
  * @slot suffix - Content rendered after the label.
  * @csspart button - The underlying `<button>`/`<a>` element.
+ * @cssprop --loomi-button-bg - Fill of a solid button with no `color`. Default primary-600.
+ * @cssprop --loomi-button-fg - Text colour of a solid button with no `color`. Default `--loomi-text-on-primary`.
+ * @cssprop --loomi-button-hover - Hover fill of a solid button with no `color`. Default `--loomi-button-bg` if set, else primary-700.
  * @cssprop --loomi-button-inverse-fg - With `inverse`: outline text/border colour, and a solid button's fill. Default white.
  * @cssprop --loomi-button-inverse-on-fg - With `inverse`: a solid button's text colour. Default primary-700.
  * @cssprop --loomi-button-inverse-hover - With `inverse`: outline hover fill. Default 12% white.
@@ -286,7 +284,7 @@ export class LoomiButton extends LoomiElement {
   }
 
   private get effectiveColor(): LoomiButtonColor {
-    if (this.color && isLoomiButtonColor(this.color)) return this.color;
+    if (isLoomiButtonColor(this.color)) return this.color;
     return this.type === "secondary" ? "secondary" : "primary";
   }
 
@@ -296,7 +294,8 @@ export class LoomiButton extends LoomiElement {
 
   /** `type`/`outline` only switch solid fill vs. outline; `color` is the only thing that picks the hue. */
   private treatmentClasses(c: LoomiButtonColor): string[] {
-    const w = BORDER_WIDTH[this.borderWidth] ?? BORDER_WIDTH[1];
+    // 1 or 2; anything else falls back to 1.
+    const w = this.borderWidth === 2 ? "border-2" : "border";
     // Secondary is already a transparent, neutral-bordered surface treatment (its palette
     // is literally the gray ramp — see palette.json), so outline is a no-op for it: both
     // reuse the same dark-mode-aware --loomi-surface-* tokens instead of secondary's own
@@ -317,6 +316,8 @@ export class LoomiButton extends LoomiElement {
       `bg-${c}-600`,
       `loomi-btn--on-${c}`,
       `hover:bg-${c}-700`,
+      // Without a `color` it's the main button, which --loomi-button-* can recolour.
+      c === this.color ? "" : "loomi-btn--main",
       "border",
       "border-transparent",
     ];
@@ -344,16 +345,13 @@ export class LoomiButton extends LoomiElement {
     if (this.uppercase) classes.push("uppercase", "tracking-wide");
     if (this.isDarkContext) classes.push("is-dark");
 
+    classes.push("focus:outline-none", "focus-visible:outline-none");
     if (this.showFocusRing) {
       classes.push(
-        "focus:outline-none",
-        "focus-visible:outline-none",
         "focus-visible:ring-2",
         "focus-visible:ring-offset-2",
         `focus-visible:ring-${c}-400`,
       );
-    } else {
-      classes.push("focus:outline-none", "focus-visible:outline-none");
     }
 
     return classes.join(" ");
@@ -364,31 +362,13 @@ export class LoomiButton extends LoomiElement {
     // No name check here (that would bundle the whole Heroicons name list): an unknown
     // or still-loading icon leaves the <svg> empty, and `.loomi-icon:empty` hides it.
     // Keep no whitespace around the directive, or the <svg> is never :empty.
-    return html`<svg
-      class="loomi-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      aria-hidden="true"
-    >${loomiIcon(this.icon)}</svg>`;
+    // prettier-ignore
+    return html`<svg class="loomi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${loomiIcon(this.icon)}</svg>`;
   }
 
   private renderSpinner(): TemplateResult {
-    return html`<svg
-      class="loomi-spinner"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle>
-      <path
-        d="M21 12a9 9 0 0 0-9-9"
-        stroke="currentColor"
-        stroke-width="3"
-        stroke-linecap="round"
-      ></path>
-    </svg>`;
+    // prettier-ignore
+    return html`<svg class="loomi-spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>`;
   }
 
   private renderContent(): TemplateResult {
@@ -400,13 +380,8 @@ export class LoomiButton extends LoomiElement {
         : nothing;
     const trailing = !this.spinning && this.iconRight ? this.renderIcon() : nothing;
 
-    return html`
-      <slot name="prefix"></slot>
-      ${leading}
-      <span class="loomi-label"><slot></slot></span>
-      ${trailing}
-      <slot name="suffix"></slot>
-    `;
+    // prettier-ignore
+    return html`<slot name="prefix"></slot>${leading}<span class="loomi-label"><slot></slot></span>${trailing}<slot name="suffix"></slot>`;
   }
 
   private get isLink(): boolean {
@@ -471,30 +446,13 @@ export class LoomiButton extends LoomiElement {
     const cls = this.computeClasses();
     const content = this.renderContent();
 
-    if (this.tag === "a" || this.href) {
-      return html`<a
-        class=${cls}
-        part="button"
-        href=${ifDefined(this.isDisabled ? undefined : this.href || undefined)}
-        role="button"
-        aria-label=${this.adoptedAriaLabel ?? nothing}
-        aria-disabled=${this.isDisabled ? "true" : "false"}
-        tabindex=${this.isDisabled ? "-1" : "0"}
-        @click=${this.onClick}
-        >${content}</a
-      >`;
+    if (this.isLink) {
+      // prettier-ignore
+      return html`<a class=${cls} part="button" href=${ifDefined(this.isDisabled ? undefined : this.href || undefined)} role="button" aria-label=${this.adoptedAriaLabel ?? nothing} aria-disabled=${this.isDisabled ? "true" : "false"} tabindex=${this.isDisabled ? "-1" : "0"} @click=${this.onClick}>${content}</a>`;
     }
 
-    return html`<button
-      class=${cls}
-      part="button"
-      type=${this.canSubmit ? "submit" : "button"}
-      aria-label=${this.adoptedAriaLabel ?? nothing}
-      ?disabled=${this.isDisabled}
-      @click=${this.onClick}
-    >
-      ${content}
-    </button>`;
+    // prettier-ignore
+    return html`<button class=${cls} part="button" type=${this.canSubmit ? "submit" : "button"} aria-label=${this.adoptedAriaLabel ?? nothing} ?disabled=${this.isDisabled} @click=${this.onClick}>${content}</button>`;
   }
 }
 

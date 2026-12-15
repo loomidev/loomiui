@@ -10,11 +10,18 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
 } from "@loomidev/core";
-import type { LoomiIconSource } from "@loomidev/icons";
+import { provideLoomiIcons, type LoomiIconSource } from "@loomidev/icons";
 import "@loomidev/icon/loomi-icon.js";
 import type { LoomiTooltipPlacement } from "@loomidev/tooltip";
 import "@loomidev/tooltip/loomi-tooltip.js";
+import plusIcon from "@loomidev/icons/heroicons/outline/plus.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  plus: plusIcon,
+});
 
 export type LoomiFabPlacement = "bottom-right" | "bottom-left" | "top-right" | "top-left";
 export type LoomiFabResolvedDirection = "up" | "down" | "left" | "right";

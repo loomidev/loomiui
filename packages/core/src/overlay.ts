@@ -44,13 +44,22 @@ export function trapTabFocus(event: KeyboardEvent, focusable: readonly HTMLEleme
  * synchronously. Guard your own teardown logic (releasing a scroll lock, tearing down
  * listeners) in `disconnectedCallback` with `isMovingInDom` so it doesn't fire during
  * this internal move.
+ *
+ * Pass `onOriginGone` to hear when the place the overlay came from leaves the document
+ * while it's moved out (a single-page app swapping views, say), so the overlay can close
+ * instead of sitting over the next page. `restore()` then removes the overlay, since there
+ * is nowhere to put it back.
  */
 export class OverlayReparent {
   isMovingInDom = false;
   private originalParent: Node | null = null;
   private originalNextSibling: ChildNode | null = null;
+  private watcher?: MutationObserver;
 
-  constructor(private readonly el: HTMLElement) {}
+  constructor(
+    private readonly el: HTMLElement,
+    private readonly onOriginGone?: () => void,
+  ) {}
 
   moveToBody(): void {
     if (this.el.parentNode === document.body) return;
@@ -59,21 +68,37 @@ export class OverlayReparent {
     this.isMovingInDom = true;
     document.body.appendChild(this.el);
     this.isMovingInDom = false;
+    if (this.onOriginGone && this.originalParent && typeof MutationObserver === "function") {
+      this.watcher = new MutationObserver(() => {
+        if (this.originalParent?.isConnected) return;
+        this.stopWatching();
+        this.onOriginGone?.();
+      });
+      this.watcher.observe(document, { childList: true, subtree: true });
+    }
   }
 
   restore(): void {
+    this.stopWatching();
     if (!this.originalParent) return;
     const nextSibling =
       this.originalNextSibling?.parentNode === this.originalParent
         ? this.originalNextSibling
         : null;
-    this.isMovingInDom = true;
-    if ((this.originalParent as Node).isConnected) {
+    if (this.originalParent.isConnected) {
+      this.isMovingInDom = true;
       (this.originalParent as ParentNode).insertBefore(this.el, nextSibling);
+      this.isMovingInDom = false;
+    } else if (this.onOriginGone) {
+      this.el.remove();
     }
-    this.isMovingInDom = false;
     this.originalParent = null;
     this.originalNextSibling = null;
+  }
+
+  private stopWatching(): void {
+    this.watcher?.disconnect();
+    this.watcher = undefined;
   }
 }
 

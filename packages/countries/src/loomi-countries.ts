@@ -145,6 +145,8 @@ function resolveCountry(input: string): LoomiCountryRecord | undefined {
  * @fires loomi-select - `detail: { code, name, dialCode }` when a country is chosen.
  * @fires change - Fired when the selection or phone number changes (composed).
  * @fires input - Fired while typing the phone number (composed, `phone` mode only).
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-countries")
 export class LoomiCountries extends LoomiElement {

@@ -452,6 +452,30 @@ For the library-wide baseline, see [Foundations - Accessibility](https://loomiui
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
+## Highlight colour
+
+The item under the pointer, or reached with the arrow keys, is filled with the primary
+colour. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
+
+```css
+loomi-dropmenu {
+  --loomi-option-hover-bg: #f1f5f9;
+  --loomi-option-hover-fg: #0f172a;
+}
+```
+
+Set them on `:root` to change every select, menu and picker list together.
+
+Destructive items have their own pair, `--loomi-option-destructive-hover-bg` and
+`--loomi-option-destructive-hover-fg`, so a soft highlight can keep its red text:
+
+```css
+loomi-dropmenu {
+  --loomi-option-destructive-hover-bg: #fef2f2;
+  --loomi-option-destructive-hover-fg: #b91c1c;
+}
+```
+
 ## Dark mode
 
 For theme activation, token overrides, and contrast guidance, see [Foundations - Dark mode](https://loomiui.com/foundations/#dark-mode).

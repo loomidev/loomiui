@@ -145,6 +145,26 @@
   color: var(--loomi-text-on-gray, var(--loomi-white, #ffffff));
 }
 
+/*
+ * The main button: solid, with no `color`. It can differ from the brand colour without
+ * changing the palette. An explicit `color="primary"` stays on the palette.
+ */
+.loomi-btn--main {
+  background-color: var(
+    --loomi-button-bg,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
+  color: var(--loomi-button-fg, var(--loomi-text-on-primary));
+}
+@media (hover: hover) {
+  .loomi-btn--main:hover {
+    background-color: var(
+      --loomi-button-hover,
+      var(--loomi-button-bg, var(--loomi-primary-700, var(--_loomi-primary-700-default)))
+    );
+  }
+}
+
 .loomi-btn.loomi-btn--secondary,
 .loomi-btn.loomi-btn--outline {
   background: var(--loomi-surface, #fff);

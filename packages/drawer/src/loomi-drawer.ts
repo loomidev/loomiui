@@ -12,7 +12,15 @@ import {
   type LoomiSizeSupport,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import xMarkIcon from "@loomidev/icons/heroicons/outline/x-mark.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "x-mark": xMarkIcon,
+});
 
 export type LoomiDrawerPlacement = "left" | "right" | "top" | "bottom";
 /** The part of the canonical size scale a drawer supports. */

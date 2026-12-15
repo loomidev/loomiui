@@ -42,6 +42,7 @@
     "@loomidev/button": "workspace:^",
     "@loomidev/core": "workspace:^",
     "@loomidev/icon": "workspace:^",
+    "@loomidev/icons": "workspace:^",
     "@loomidev/slider": "workspace:^",
     "@loomidev/spinner": "workspace:^"
   },

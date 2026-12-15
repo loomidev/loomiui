@@ -51,10 +51,23 @@ try {
     })
     .join("\n");
 
+  // A script can change a value after the element is defined but before it hydrates. The
+  // change has to show (@loomidev/ssr/hydrate), not just reach the form.
+  const topics = JSON.stringify([
+    { label: "Sign up", value: "signup" },
+    { label: "Become a donor", value: "donor" },
+  ]);
+  const early = collectResultSync(
+    render(html`<loomi-select data=${topics} selected-value="signup"></loomi-select>`),
+  );
+
   writeFileSync(
     path.join(tmpDir, "index.html"),
     "<!doctype html><html><body>\n" +
       sections +
+      "\n<div data-early>" +
+      early +
+      "</div>" +
       '\n<script type="module" src="./bundle.js"></script>\n</body></html>',
   );
 
@@ -124,6 +137,14 @@ try {
         } else {
           adopted += 1;
         }
+      }
+      const changed = await page.evaluate(() => window.__ssrEarly);
+      if (!changed.changedBeforeHydration) {
+        failures.push(["(early change)", "the select hydrated before its value was changed"]);
+      } else if (!changed.shown.includes("Become a donor")) {
+        failures.push(["(early change)", `the select still shows "${changed.shown}"`]);
+      } else if (!changed.adopted) {
+        failures.push(["(early change)", "hydration replaced the server DOM"]);
       }
     }
   } finally {

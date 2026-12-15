@@ -15,6 +15,7 @@ export const Map: ForwardRefExoticComponent<
     showLegend?: JSX.IntrinsicElements["loomi-map"]["show-legend"];
     showTooltip?: JSX.IntrinsicElements["loomi-map"]["show-tooltip"];
     tileUrl?: JSX.IntrinsicElements["loomi-map"]["tile-url"];
+    maxTileZoom?: JSX.IntrinsicElements["loomi-map"]["max-tile-zoom"];
   }
 > = createComponent(
   "loomi-map",
@@ -27,6 +28,7 @@ export const Map: ForwardRefExoticComponent<
     showLegend: "show-legend",
     showTooltip: "show-tooltip",
     tileUrl: "tile-url",
+    maxTileZoom: "max-tile-zoom",
   },
 ) as unknown as ForwardRefExoticComponent<
   Omit<JSX.IntrinsicElements["loomi-map"], "onLoomiMapSelect"> & {
@@ -38,5 +40,6 @@ export const Map: ForwardRefExoticComponent<
     showLegend?: JSX.IntrinsicElements["loomi-map"]["show-legend"];
     showTooltip?: JSX.IntrinsicElements["loomi-map"]["show-tooltip"];
     tileUrl?: JSX.IntrinsicElements["loomi-map"]["tile-url"];
+    maxTileZoom?: JSX.IntrinsicElements["loomi-map"]["max-tile-zoom"];
   }
 >;

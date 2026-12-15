@@ -40,7 +40,8 @@
   },
   "dependencies": {
     "@loomidev/core": "workspace:^",
-    "@loomidev/icon": "workspace:^"
+    "@loomidev/icon": "workspace:^",
+    "@loomidev/icons": "workspace:^"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

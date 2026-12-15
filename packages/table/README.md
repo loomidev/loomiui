@@ -170,6 +170,22 @@ cell don't trigger it, so icon clicks and row clicks never collide).
 t.addEventListener("loomi-row-click", (e) => goToProfile(e.detail.row.id));
 ```
 
+Add `clickable` so rows can be used from the keyboard too: each row gets a tab stop, a
+pointer cursor and fires `loomi-row-click` on Enter or Space.
+
+When each row opens a page, set `rowHref` instead. Rows become focusable, the first cell
+holds a real link (so screen readers announce it), and a click or Enter goes to it, with
+Ctrl/Cmd opening a new tab. `loomi-row-click` fires first with `detail.href`; call
+`preventDefault()` to route client-side:
+
+```js
+t.rowHref = (row) => `/farmers/${row.id}`;
+t.addEventListener("loomi-row-click", (e) => {
+  e.preventDefault();
+  router.go(e.detail.href);
+});
+```
+
 ## Selectable Rows
 
 Set `selectable` to let row clicks toggle selected state. This uses the same
@@ -344,6 +360,16 @@ always one of the choices, and picking another goes back to page 1:
 If the rows change and the current page no longer exists, for example after a filter outside
 the table, the table moves to the last page that has rows. `loomi-page-change` fires only when
 someone changes the page or the rows per page.
+
+Set `page` to go to a page yourself, for example back to the first one when a filter outside
+the table changes:
+
+```js
+table.data = filteredRows;
+table.page = 1;
+```
+
+`page` follows the page controls too, so you can read it at any time.
 
 Customize the total text with `:a`, `:b`, and `:c` placeholders:
 
@@ -535,57 +561,60 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute                | Default                          | Description                                                                           |
-| ------------------------ | -------------------------------- | ------------------------------------------------------------------------------------- |
-| `name`                   | auto                             | Stable class/name hook, matching Loomi targeting patterns.                            |
-| `data`                   | `[]`                             | Row objects - property (`.data`) or JSON-string attribute.                            |
-| `columns`                | _(auto)_                         | Column keys (defaults to the first row's keys).                                       |
-| `layout`                 | `auto`                           | `auto` \| `custom`; custom uses row/header templates or slotted rows.                 |
-| `row-template`           | _(blank)_                        | Template string for `layout="custom"`; `{key}` placeholders are filled from row data. |
-| `include-columns`        | _(blank)_                        | Comma-separated key allow list.                                                       |
-| `exclude-columns`        | _(blank)_                        | Comma-separated key deny list (`include` wins if both are set).                       |
-| `column-aliases`         | `{}`                             | Map of `key -> display name` (property or JSON).                                      |
-| `searchable`             | `false`                          | Show a search box. _(boolean)_                                                        |
-| `search-container`       | _(blank)_                        | DOM selector where the search input should be rendered.                               |
-| `search-placeholder`     | `Search table below...`          | Search input placeholder.                                                             |
-| `sortable`               | `false`                          | Enable column sorting. _(boolean)_                                                    |
-| `sortable-columns`       | _(all)_                          | Comma-separated sortable keys.                                                        |
-| `paginated`              | `false`                          | Enable pagination. _(boolean)_                                                        |
-| `page-size`              | `25`                             | Rows per page.                                                                        |
-| `page-size-options`      | _(none)_                         | Comma-separated choices for a rows-per-page picker, e.g. `10,25,50`.                  |
-| `pagination-style`       | `arrows`                         | `arrows` \| `numbers` \| `dropdown`                                                   |
-| `show-total`             | `true`                           | Show the pagination total label. _(boolean)_                                          |
-| `show-page-number`       | `true`                           | Show current page between arrow controls. _(boolean)_                                 |
-| `show-total-pages`       | `false`                          | Show `current / total` for arrow pagination. _(boolean)_                              |
-| `default-page`           | `1`                              | Initial selected page.                                                                |
-| `limit`                  | `0`                              | Max total rows to display (`0` = no limit).                                           |
-| `total-label`            | `Showing :a to :b of :c records` | Pagination total label placeholders.                                                  |
-| `selectable`             | `false`                          | Row clicks toggle selection. _(boolean)_                                              |
-| `checkable`              | `false`                          | Add a checkbox column. _(boolean)_                                                    |
-| `id-key`                 | `id`                             | Row key used as the selection id.                                                     |
-| `selected-value`         | _(blank)_                        | Comma-separated ids to pre-check.                                                     |
-| `action-icons`           | `[]`                             | Array of `{ icon, name?, tip?, color?, click?, iconType?, buttonOutline? }`.          |
-| `actions-title`          | `actions`                        | Heading for the action-icons column.                                                  |
-| `show-row-numbers`       | `false`                          | Show a leading `#` column. _(boolean)_                                                |
-| `group-by`               | _(blank)_                        | Key used to render group heading rows.                                                |
-| `striped`                | `false`                          | Alternating row backgrounds. _(boolean)_                                              |
-| `divided`                | `true`                           | Row divider lines. _(boolean)_                                                        |
-| `celled`                 | `false`                          | Borders on every cell, like a spreadsheet. _(boolean)_                                |
-| `compact`                | `false`                          | Tighter row padding. _(boolean)_                                                      |
-| `transparent`            | `false`                          | Lets the page show through; the heading row keeps its tint. _(boolean)_               |
-| `has-hover`              | `false`                          | Highlights rows on hover. _(boolean)_                                                 |
-| `has-shadow`             | `true`                           | Outer drop shadow. _(boolean)_                                                        |
-| `has-border`             | `false`                          | Outer border. _(boolean)_                                                             |
-| `divider-style`          | `regular`                        | `regular` \| `thin`                                                                   |
-| `no-data-message`        | `No records to display`          | Shown when there are no rows.                                                         |
-| `message-as-empty-state` | `false`                          | Render no-data content as an empty state. _(boolean)_                                 |
-| `image`                  | `empty-state.svg`                | Empty-state image URL.                                                                |
-| `heading`                | _(blank)_                        | Empty-state heading.                                                                  |
-| `button-label`           | _(blank)_                        | Empty-state CTA label.                                                                |
-| `show-image`             | `true`                           | Show empty-state image. _(boolean)_                                                   |
-| `empty-action`           | _(blank)_                        | empty-state action string, also emitted in `loomi-empty-action`.                      |
-| `aria-label`             | _(blank)_                        | Names the horizontal scroll region while the table overflows (then `title`).          |
-| `nonce`                  | _(blank)_                        | Accepted as a no-op compatibility attribute.                                          |
+| Attribute                | Default                          | Description                                                                                       |
+| ------------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `name`                   | auto                             | Stable class/name hook, matching Loomi targeting patterns.                                        |
+| `data`                   | `[]`                             | Row objects - property (`.data`) or JSON-string attribute.                                        |
+| `columns`                | _(auto)_                         | Column keys (defaults to the first row's keys).                                                   |
+| `layout`                 | `auto`                           | `auto` \| `custom`; custom uses row/header templates or slotted rows.                             |
+| `row-template`           | _(blank)_                        | Template string for `layout="custom"`; `{key}` placeholders are filled from row data.             |
+| `include-columns`        | _(blank)_                        | Comma-separated key allow list.                                                                   |
+| `exclude-columns`        | _(blank)_                        | Comma-separated key deny list (`include` wins if both are set).                                   |
+| `column-aliases`         | `{}`                             | Map of `key -> display name` (property or JSON).                                                  |
+| `searchable`             | `false`                          | Show a search box. _(boolean)_                                                                    |
+| `search-container`       | _(blank)_                        | DOM selector where the search input should be rendered.                                           |
+| `search-placeholder`     | `Search table below...`          | Search input placeholder.                                                                         |
+| `sortable`               | `false`                          | Enable column sorting. _(boolean)_                                                                |
+| `sortable-columns`       | _(all)_                          | Comma-separated sortable keys.                                                                    |
+| `paginated`              | `false`                          | Enable pagination. _(boolean)_                                                                    |
+| `page-size`              | `25`                             | Rows per page.                                                                                    |
+| `page-size-options`      | _(none)_                         | Comma-separated choices for a rows-per-page picker, e.g. `10,25,50`.                              |
+| `pagination-style`       | `arrows`                         | `arrows` \| `numbers` \| `dropdown`                                                               |
+| `show-total`             | `true`                           | Show the pagination total label. _(boolean)_                                                      |
+| `show-page-number`       | `true`                           | Show current page between arrow controls. _(boolean)_                                             |
+| `show-total-pages`       | `false`                          | Show `current / total` for arrow pagination. _(boolean)_                                          |
+| `page`                   | `1`                              | The page being shown. Set it to go to a page; it follows the page controls.                       |
+| `default-page`           | `1`                              | Initial selected page, when `page` isn't set.                                                     |
+| `limit`                  | `0`                              | Max total rows to display (`0` = no limit).                                                       |
+| `total-label`            | `Showing :a to :b of :c records` | Pagination total label placeholders.                                                              |
+| `selectable`             | `false`                          | Row clicks toggle selection. _(boolean)_                                                          |
+| `clickable`              | `false`                          | Rows get a tab stop and pointer cursor, and fire `loomi-row-click` on Enter or Space. _(boolean)_ |
+| `rowHref` (property)     | —                                | `(row) => string` link for each row; click or Enter follows it.                                   |
+| `checkable`              | `false`                          | Add a checkbox column. _(boolean)_                                                                |
+| `id-key`                 | `id`                             | Row key used as the selection id.                                                                 |
+| `selected-value`         | _(blank)_                        | Comma-separated ids to pre-check.                                                                 |
+| `action-icons`           | `[]`                             | Array of `{ icon, name?, tip?, color?, click?, iconType?, buttonOutline? }`.                      |
+| `actions-title`          | `actions`                        | Heading for the action-icons column.                                                              |
+| `show-row-numbers`       | `false`                          | Show a leading `#` column. _(boolean)_                                                            |
+| `group-by`               | _(blank)_                        | Key used to render group heading rows.                                                            |
+| `striped`                | `false`                          | Alternating row backgrounds. _(boolean)_                                                          |
+| `divided`                | `true`                           | Row divider lines. _(boolean)_                                                                    |
+| `celled`                 | `false`                          | Borders on every cell, like a spreadsheet. _(boolean)_                                            |
+| `compact`                | `false`                          | Tighter row padding. _(boolean)_                                                                  |
+| `transparent`            | `false`                          | Lets the page show through; the heading row keeps its tint. _(boolean)_                           |
+| `has-hover`              | `false`                          | Highlights rows on hover. _(boolean)_                                                             |
+| `has-shadow`             | `true`                           | Outer drop shadow. _(boolean)_                                                                    |
+| `has-border`             | `false`                          | Outer border. _(boolean)_                                                                         |
+| `divider-style`          | `regular`                        | `regular` \| `thin`                                                                               |
+| `no-data-message`        | `No records to display`          | Shown when there are no rows.                                                                     |
+| `message-as-empty-state` | `false`                          | Render no-data content as an empty state. _(boolean)_                                             |
+| `image`                  | `empty-state.svg`                | Empty-state image URL.                                                                            |
+| `heading`                | _(blank)_                        | Empty-state heading.                                                                              |
+| `button-label`           | _(blank)_                        | Empty-state CTA label.                                                                            |
+| `show-image`             | `true`                           | Show empty-state image. _(boolean)_                                                               |
+| `empty-action`           | _(blank)_                        | empty-state action string, also emitted in `loomi-empty-action`.                                  |
+| `aria-label`             | _(blank)_                        | Names the horizontal scroll region while the table overflows (then `title`).                      |
+| `nonce`                  | _(blank)_                        | Accepted as a no-op compatibility attribute.                                                      |
 
 **Properties:** `selectedIds`, `selectedRows` (read-only current selection). **Parts:** `scroll` (the horizontal scroll box), `page-size` (the rows-per-page picker).
 
