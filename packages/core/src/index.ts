@@ -190,6 +190,20 @@ export class LoomiElement extends LitElement {
   }
 
   private inLoomiUpdate = false;
+  override requestUpdate(...args: Parameters<LitElement["requestUpdate"]>): void {
+    super.requestUpdate(...args);
+    // Lit's hydration takes the server's HTML as the first render, so a value the page
+    // changed after connecting but before hydrating would never show. Render afresh instead,
+    // keeping the server's <style> (with hydration, Lit never adopted the component's styles).
+    // Changes made during an update, and internal state, are the component's own.
+    const self = this as { _$needsHydration?: boolean };
+    if (args.length > 1 && !this.inLoomiUpdate && !args[2]?.state && self._$needsHydration) {
+      self._$needsHydration = false;
+      for (const node of [...this.renderRoot.childNodes]) {
+        if (node.nodeName !== "STYLE") node.remove();
+      }
+    }
+  }
 
   protected override performUpdate(): void {
     this.inLoomiUpdate = true;

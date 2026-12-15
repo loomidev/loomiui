@@ -143,8 +143,10 @@ try {
         failures.push(["(early change)", "the select hydrated before its value was changed"]);
       } else if (!changed.shown.includes("Become a donor")) {
         failures.push(["(early change)", `the select still shows "${changed.shown}"`]);
-      } else if (!changed.adopted) {
-        failures.push(["(early change)", "hydration replaced the server DOM"]);
+      } else if (changed.copies !== 1) {
+        failures.push(["(early change)", `${changed.copies} copies of the select were rendered`]);
+      } else if (!changed.styled) {
+        failures.push(["(early change)", "the select lost its styles"]);
       }
     }
   } finally {

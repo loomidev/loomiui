@@ -28,7 +28,7 @@
 
 ### Minor Changes
 
-- ecb0fb6: API additions from the Famakat gap report:
+- ecb0fb6: API additions from gaps found while building an app with LoomiUI:
   
   - `loomi-datepicker`: a `value` attribute sets the initial date, like `<input value>`. `selected-value` still works but is deprecated.
   - `showLoomiNotification()` also accepts an options object: `showLoomiNotification({ title, message, type, dismissIn, name })`.

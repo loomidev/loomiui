@@ -7,7 +7,7 @@
 // at module evaluation, so hydrate-support must evaluate first; and the server-rendered
 // nodes must be marked before the definitions upgrade their hosts. Hence the static import
 // here and the dynamic one below.
-import "../packages/ssr/dist/hydrate.js";
+import "@lit-labs/ssr-client/lit-element-hydrate-support.js";
 
 const hostFor = (wrapper) => {
   // Overlay hosts (loomi-notification, the modal family) move themselves to <body> on
@@ -49,7 +49,10 @@ await earlyChange;
 window.__ssrEarly = {
   changedBeforeHydration,
   shown: early.shadowRoot.querySelector('[part~="trigger"]').textContent.trim(),
-  adopted: early.shadowRoot.querySelector('[part~="trigger"]').__ssrMark !== undefined,
+  // Rendered afresh rather than adopted (see LoomiElement.requestUpdate): one copy, still styled.
+  copies: early.shadowRoot.querySelectorAll('[part~="trigger"]').length,
+  styled:
+    !!early.shadowRoot.querySelector("style") || early.shadowRoot.adoptedStyleSheets.length > 0,
 };
 
 const results = {};

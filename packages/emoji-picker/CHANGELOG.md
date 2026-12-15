@@ -27,7 +27,7 @@
 
 ### Patch Changes
 
-- c2403f9: Fixes for gaps found building Famakat:
+- c2403f9: Fixes for gaps found while building an app with LoomiUI:
   
   - `loomi-data-grid`: the rows-per-page select now shows the actual `page-size`; new `page-size-options` attribute (comma-separated); footer text is translatable (`dataGrid.previous`, `next`, `pageOf`, `rowCount`, `pageSizeOption`).
   - `loomi-tabs`: changing a tab's `active`, `label`, `icon`, `disabled` or `url` after first render now updates the heading bar, so frameworks can patch tabs in place.
@@ -35,7 +35,7 @@
   - `loomi-checkbox`, `loomi-radio`, `loomi-toggle`: the error message sits under the control instead of beside a long label.
   - Theme: `--loomi-font-sans` set on `:root` now reaches every component.
   - `@loomidev/icons`: under the `node` export condition (SSR), every Heroicon is registered up front, so named icons appear in server-rendered HTML.
-- c50fb32: The rest of the Famakat gap report.
+- c50fb32: The rest of the gaps found while building an app with LoomiUI.
   
   New packages:
   
