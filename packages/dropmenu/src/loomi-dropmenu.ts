@@ -57,6 +57,10 @@ const PLACEMENT_ALIASES: Record<string, LoomiPanelPlacement> = {
  * @slot submenu - Nested `<loomi-dropmenu-item>` children.
  * @csspart submenu - The floating submenu panel; `data-side` is the side it opened on.
  * @fires change - Fired when a `checkbox` or `radio` item's `checked` state changes (composed).
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
+ * @cssprop --loomi-option-destructive-hover-bg - Background of a highlighted destructive item. Default `--loomi-error-600`.
+ * @cssprop --loomi-option-destructive-hover-fg - Text colour of a highlighted destructive item. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-dropmenu-item")
 export class LoomiDropmenuItem extends LoomiElement {

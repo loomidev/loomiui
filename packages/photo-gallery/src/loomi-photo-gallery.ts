@@ -10,7 +10,44 @@ import {
   type LoomiColor,
 } from "@loomidev/core";
 import "@loomidev/icon/loomi-icon.js";
+import { provideLoomiIcons } from "@loomidev/icons";
+import arrowUturnLeftIcon from "@loomidev/icons/heroicons/outline/arrow-uturn-left.js";
+import bars3Icon from "@loomidev/icons/heroicons/outline/bars-3.js";
+import chevronLeftIcon from "@loomidev/icons/heroicons/outline/chevron-left.js";
+import chevronRightIcon from "@loomidev/icons/heroicons/outline/chevron-right.js";
+import heartIcon from "@loomidev/icons/heroicons/outline/heart.js";
+import magnifyingGlassMinusIcon from "@loomidev/icons/heroicons/outline/magnifying-glass-minus.js";
+import magnifyingGlassPlusIcon from "@loomidev/icons/heroicons/outline/magnifying-glass-plus.js";
+import pauseIcon from "@loomidev/icons/heroicons/outline/pause.js";
+import playIcon from "@loomidev/icons/heroicons/outline/play.js";
+import shareIcon from "@loomidev/icons/heroicons/outline/share.js";
+import squares2X2Icon from "@loomidev/icons/heroicons/outline/squares-2-x-2.js";
+import xMarkIcon from "@loomidev/icons/heroicons/outline/x-mark.js";
+import heartSolidIcon from "@loomidev/icons/heroicons/solid/heart.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "arrow-uturn-left": arrowUturnLeftIcon,
+  "bars-3": bars3Icon,
+  "chevron-left": chevronLeftIcon,
+  "chevron-right": chevronRightIcon,
+  heart: heartIcon,
+  "magnifying-glass-minus": magnifyingGlassMinusIcon,
+  "magnifying-glass-plus": magnifyingGlassPlusIcon,
+  pause: pauseIcon,
+  play: playIcon,
+  share: shareIcon,
+  "squares-2-x-2": squares2X2Icon,
+  "x-mark": xMarkIcon,
+});
+provideLoomiIcons(
+  {
+    heart: heartSolidIcon,
+  },
+  "solid",
+);
 
 export type LoomiPhotoGalleryAlbumView = "sidebar" | "thumbnails";
 

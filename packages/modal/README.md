@@ -18,6 +18,10 @@ import "@loomidev/modal";
 >   `event.currentTarget`.
 > - Find it with `document.querySelector()`, not `parent.querySelector()`.
 > - Style its content with a class on the content, not `.page loomi-modal …`.
+>
+> If the place it came from leaves the page while it's open (a single-page app changing
+> route, or Back), the modal closes and is removed with it, so it never sits over the next
+> page with scrolling locked.
 
 ## Default Modal
 

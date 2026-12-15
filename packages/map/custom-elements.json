@@ -148,9 +148,13 @@
               "type": {
                 "text": "{ x: number; y: number; width: number; height: number; scale: number }"
               }
+            },
+            {
+              "name": "maxZoom",
+              "default": "19"
             }
           ],
-          "description": "The raster tiles covering `view`, at the zoom level whose pixels best match the screen."
+          "description": "The raster tiles covering `view`, at the zoom level whose pixels best match the screen,\nbut no closer than `maxZoom`: past it, the closest tiles are drawn larger instead."
         }
       ],
       "exports": [
@@ -281,7 +285,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-map>` — regions shaded by value, and boundaries drawn over them.\n\nTakes GeoJSON or TopoJSON, so it needs no map service or API key. `tile-url` adds a street\nor satellite backdrop from a tile server you choose.",
+          "description": "`<loomi-map>` — regions shaded by value, and boundaries drawn over them.\n\nTakes GeoJSON or TopoJSON, so it needs no map service or API key. `tile-url` adds a street\nor satellite backdrop from a tile server you choose.\n\nWith `selectable`, the regions are one tab stop: arrow keys move to the nearest region in\nthat direction, Home and End to the first and last.",
           "name": "LoomiMap",
           "cssProperties": [
             {
@@ -489,6 +493,36 @@
             },
             {
               "kind": "field",
+              "name": "bounds",
+              "type": {
+                "text": "[number, number, number, number] | null"
+              },
+              "default": "null",
+              "description": "An area that must be in view at the start, as `[west, south, east, north]` in the same\ncoordinates as the shapes (longitude and latitude for GeoJSON). The view fits the shapes\nand this area together, so a small farm can be shown with land around it.",
+              "attribute": "bounds"
+            },
+            {
+              "kind": "field",
+              "name": "padding",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "Space kept around the shapes, as a percentage of the map's width. Default about 2.",
+              "attribute": "padding"
+            },
+            {
+              "kind": "field",
+              "name": "maxTileZoom",
+              "type": {
+                "text": "number"
+              },
+              "default": "19",
+              "description": "The closest tile level the tile server has. Zooming in further enlarges those tiles\ninstead of asking for closer ones the server would send back blank.",
+              "attribute": "max-tile-zoom"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -522,6 +556,33 @@
               },
               "privacy": "private",
               "default": "[0, 0]"
+            },
+            {
+              "kind": "field",
+              "name": "box",
+              "type": {
+                "text": "{ width: number; height: number } | undefined"
+              },
+              "privacy": "private",
+              "description": "The drawing's size on screen, to know how much shows beyond the viewBox."
+            },
+            {
+              "kind": "field",
+              "name": "focusIndex",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "-1",
+              "description": "The region that holds the map's one tab stop."
+            },
+            {
+              "kind": "field",
+              "name": "resizer",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -693,6 +754,16 @@
               "readonly": true
             },
             {
+              "kind": "field",
+              "name": "visibleArea",
+              "type": {
+                "text": "{ x: number; y: number; width: number; height: number }"
+              },
+              "privacy": "private",
+              "description": "What the drawing actually shows. When its box on screen is wider or taller than the\nviewBox (a capped height, say), the SVG shows more than the viewBox at the sides, and\ntiles must cover that too.",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "moveTo",
               "privacy": "private",
@@ -849,6 +920,16 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "tabStop",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "description": "The region holding the tab stop: the last one focused, else the chosen one, else the first.",
+              "readonly": true
+            },
+            {
               "kind": "method",
               "name": "onRegionKey",
               "privacy": "private",
@@ -874,6 +955,49 @@
             },
             {
               "kind": "method",
+              "name": "neighbour",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "key",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "The region an arrow key leads to: the nearest one that way, favouring a straight line."
+            },
+            {
+              "kind": "method",
+              "name": "focusRegion",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "renderRegion",
               "privacy": "private",
               "parameters": [
@@ -881,6 +1005,12 @@
                   "name": "region",
                   "type": {
                     "text": "Region"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
                   }
                 }
               ]
@@ -1070,6 +1200,33 @@
               "default": "\"\"",
               "description": "Credit line for the tiles.",
               "fieldName": "attribution"
+            },
+            {
+              "name": "bounds",
+              "type": {
+                "text": "[number, number, number, number] | null"
+              },
+              "default": "null",
+              "description": "An area that must be in view at the start, as `[west, south, east, north]` in the same\ncoordinates as the shapes (longitude and latitude for GeoJSON). The view fits the shapes\nand this area together, so a small farm can be shown with land around it.",
+              "fieldName": "bounds"
+            },
+            {
+              "name": "padding",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null",
+              "description": "Space kept around the shapes, as a percentage of the map's width. Default about 2.",
+              "fieldName": "padding"
+            },
+            {
+              "name": "max-tile-zoom",
+              "type": {
+                "text": "number"
+              },
+              "default": "19",
+              "description": "The closest tile level the tile server has. Zooming in further enlarges those tiles\ninstead of asking for closer ones the server would send back blank.",
+              "fieldName": "maxTileZoom"
             },
             {
               "name": "label",

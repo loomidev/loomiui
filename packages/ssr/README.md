@@ -49,17 +49,28 @@ service for pages rendered per request.
 
 ## Loading components in the browser
 
-To have Lit take over the server-rendered markup instead of rendering it again, install its
+To have Lit take over the server-rendered markup instead of rendering it again, install the
 hydration support first, then load the components with a **dynamic** import:
 
 ```js
-import "@lit-labs/ssr-client/lit-element-hydrate-support.js";
+import "@loomidev/ssr/hydrate";
 
 await import("./components.js"); // imports the LoomiUI components
 ```
 
 With two static imports, a bundler can move `lit` ahead of the hydration support. The components
 then render again from scratch, so nothing breaks, but the work done on the server is lost.
+
+`@loomidev/ssr/hydrate` is Lit's own hydration support
+(`@lit-labs/ssr-client/lit-element-hydrate-support.js`) with one fix, so use it in place of that
+import. With Lit's alone, a value your script changes just after a component loads can be missed:
+a select's form value changes, for example, but the page still shows the old label. If you change
+an attribute before the component has loaded, wait for it first:
+
+```js
+await customElements.whenDefined("loomi-select");
+select.setAttribute("selected-value", "donor");
+```
 
 ## Page size
 

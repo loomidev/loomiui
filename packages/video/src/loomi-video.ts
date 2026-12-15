@@ -15,7 +15,42 @@ import "@loomidev/icon/loomi-icon.js";
 import "@loomidev/slider/loomi-slider.js";
 import "@loomidev/spinner/loomi-spinner.js";
 import type { LoomiSlider } from "@loomidev/slider";
+import { provideLoomiIcons } from "@loomidev/icons";
+import arrowPathIcon from "@loomidev/icons/heroicons/outline/arrow-path.js";
+import arrowsPointingInIcon from "@loomidev/icons/heroicons/outline/arrows-pointing-in.js";
+import arrowsPointingOutIcon from "@loomidev/icons/heroicons/outline/arrows-pointing-out.js";
+import exclamationCircleIcon from "@loomidev/icons/heroicons/outline/exclamation-circle.js";
+import languageIcon from "@loomidev/icons/heroicons/outline/language.js";
+import pauseIcon from "@loomidev/icons/heroicons/outline/pause.js";
+import playIcon from "@loomidev/icons/heroicons/outline/play.js";
+import rectangleGroupIcon from "@loomidev/icons/heroicons/outline/rectangle-group.js";
+import speakerWaveIcon from "@loomidev/icons/heroicons/outline/speaker-wave.js";
+import speakerXMarkIcon from "@loomidev/icons/heroicons/outline/speaker-x-mark.js";
+import arrowPathSolidIcon from "@loomidev/icons/heroicons/solid/arrow-path.js";
+import playSolidIcon from "@loomidev/icons/heroicons/solid/play.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "arrow-path": arrowPathIcon,
+  "arrows-pointing-in": arrowsPointingInIcon,
+  "arrows-pointing-out": arrowsPointingOutIcon,
+  "exclamation-circle": exclamationCircleIcon,
+  language: languageIcon,
+  pause: pauseIcon,
+  play: playIcon,
+  "rectangle-group": rectangleGroupIcon,
+  "speaker-wave": speakerWaveIcon,
+  "speaker-x-mark": speakerXMarkIcon,
+});
+provideLoomiIcons(
+  {
+    "arrow-path": arrowPathSolidIcon,
+    play: playSolidIcon,
+  },
+  "solid",
+);
 
 export type LoomiVideoPreload = "none" | "metadata" | "auto";
 export type LoomiVideoFit = "contain" | "cover" | "fill";

@@ -7,7 +7,7 @@
 // at module evaluation, so hydrate-support must evaluate first; and the server-rendered
 // nodes must be marked before the definitions upgrade their hosts. Hence the static import
 // here and the dynamic one below.
-import "@lit-labs/ssr-client/lit-element-hydrate-support.js";
+import "../packages/ssr/dist/hydrate.js";
 
 const hostFor = (wrapper) => {
   // Overlay hosts (loomi-notification, the modal family) move themselves to <body> on
@@ -33,7 +33,24 @@ for (const wrapper of document.querySelectorAll("[data-case]")) {
   before.set(tag, { shadow: true, nodes: count });
 }
 
+// Change a value as soon as the element is defined, before it hydrates (see check-hydration.mjs).
+const early = document.querySelector("[data-early] loomi-select");
+let changedBeforeHydration = false;
+const earlyChange = customElements.whenDefined("loomi-select").then(() => {
+  changedBeforeHydration = !early.hasUpdated;
+  early.setAttribute("selected-value", "donor");
+  return early.updateComplete;
+});
+
+for (const node of early.shadowRoot.querySelectorAll("*")) node.__ssrMark = true;
+
 await import("../packages/components/dist/index.js");
+await earlyChange;
+window.__ssrEarly = {
+  changedBeforeHydration,
+  shown: early.shadowRoot.querySelector('[part~="trigger"]').textContent.trim(),
+  adopted: early.shadowRoot.querySelector('[part~="trigger"]').__ssrMark !== undefined,
+};
 
 const results = {};
 for (const wrapper of document.querySelectorAll("[data-case]")) {

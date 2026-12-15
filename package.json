@@ -36,6 +36,7 @@
     "check:theme-cli": "node --test packages/theme/test/*.test.mjs",
     "check:locale-split": "node scripts/check-locale-split.mjs",
     "check:bundle-size": "node scripts/check-bundle-size.mjs",
+    "check:own-icons": "node scripts/check-own-icons.mjs",
     "check:icon-bundlers": "node scripts/check-icon-bundlers.mjs",
     "test:visual": "web-test-runner --config web-test-runner.visual.config.mjs",
     "check:cem": "node scripts/generate-cem.mjs && git diff --exit-code -- \"packages/*/custom-elements.json\"",

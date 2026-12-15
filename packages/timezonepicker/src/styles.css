@@ -141,8 +141,8 @@
   text-align: left;
 }
 .loomi-detect:hover {
-  background: var(--loomi-surface-hover-primary);
-  color: var(--loomi-text-on-primary, var(--loomi-white));
+  background: var(--loomi-option-hover-bg, var(--loomi-surface-hover-primary));
+  color: var(--loomi-option-hover-fg, var(--loomi-text-on-primary, var(--loomi-white)));
 }
 .loomi-detect:hover .loomi-detect-zone {
   color: inherit;
@@ -184,8 +184,8 @@
 }
 .loomi-option:hover,
 .loomi-option.active {
-  background: var(--loomi-surface-hover-primary);
-  color: var(--loomi-text-on-primary, var(--loomi-white));
+  background: var(--loomi-option-hover-bg, var(--loomi-surface-hover-primary));
+  color: var(--loomi-option-hover-fg, var(--loomi-text-on-primary, var(--loomi-white)));
 }
 .loomi-option:hover .loomi-option-region,
 .loomi-option:hover .loomi-option-offset,

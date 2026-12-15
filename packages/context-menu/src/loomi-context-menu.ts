@@ -25,6 +25,8 @@ export type LoomiContextMenuPlacement = "auto" | "left" | "right";
  * @slot - Item content.
  * @slot submenu - Nested `<loomi-context-menu-item>` children.
  * @csspart submenu - The floating submenu panel; `data-side` is the side it opened on.
+ * @cssprop --loomi-option-hover-bg - Background of the highlighted row. Default `--loomi-surface-hover-primary`.
+ * @cssprop --loomi-option-hover-fg - Text colour of the highlighted row. Default `--loomi-text-on-primary`.
  */
 @customElement("loomi-context-menu-item")
 export class LoomiContextMenuItem extends LoomiElement {

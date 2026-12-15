@@ -377,7 +377,7 @@
               "kind": "field",
               "name": "reparent",
               "privacy": "private",
-              "default": "new OverlayReparent(this)"
+              "default": "new OverlayReparent(this, () => this.hide())"
             },
             {
               "kind": "method",

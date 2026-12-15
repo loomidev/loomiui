@@ -49,6 +49,24 @@
           "kind": "class",
           "description": "`<loomi-dropmenu-item>` — a single menu line. Put links/handlers inside, or set `icon`.\nSet `checkbox` or `radio` to turn it into a toggle row (see `checked`, `group`).",
           "name": "LoomiDropmenuItem",
+          "cssProperties": [
+            {
+              "description": "Background of the highlighted row. Default `--loomi-surface-hover-primary`.",
+              "name": "--loomi-option-hover-bg"
+            },
+            {
+              "description": "Text colour of the highlighted row. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-option-hover-fg"
+            },
+            {
+              "description": "Background of a highlighted destructive item. Default `--loomi-error-600`.",
+              "name": "--loomi-option-destructive-hover-bg"
+            },
+            {
+              "description": "Text colour of a highlighted destructive item. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-option-destructive-hover-fg"
+            }
+          ],
           "cssParts": [
             {
               "description": "The floating submenu panel; `data-side` is the side it opened on.",

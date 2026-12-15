@@ -735,7 +735,7 @@
               }
             }
           ],
-          "description": "Whether `name` was registered or provided. Shipped Heroicons aren't known to this entry."
+          "description": "Whether `name` was registered or provided. Shipped Heroicons aren't known to this entry.\nComponents ask this before drawing an icon, so a name that's missing is logged once."
         },
         {
           "kind": "function",

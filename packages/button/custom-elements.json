@@ -114,6 +114,18 @@
           "name": "LoomiButton",
           "cssProperties": [
             {
+              "description": "Fill of a solid button with no `color`. Default primary-600.",
+              "name": "--loomi-button-bg"
+            },
+            {
+              "description": "Text colour of a solid button with no `color`. Default `--loomi-text-on-primary`.",
+              "name": "--loomi-button-fg"
+            },
+            {
+              "description": "Hover fill of a solid button with no `color`. Default `--loomi-button-bg` if set, else primary-700.",
+              "name": "--loomi-button-hover"
+            },
+            {
               "description": "With `inverse`: outline text/border colour, and a solid button's fill. Default white.",
               "name": "--loomi-button-inverse-fg"
             },

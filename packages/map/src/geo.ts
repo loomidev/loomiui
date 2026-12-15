@@ -196,13 +196,18 @@ export interface MapTile {
   size: number;
 }
 
-/** The raster tiles covering `view`, at the zoom level whose pixels best match the screen. */
+/**
+ * The raster tiles covering `view`, at the zoom level whose pixels best match the screen,
+ * but no closer than `maxZoom`: past it, the closest tiles are drawn larger instead.
+ */
 export function tilesFor(
   template: string,
   world: NonNullable<Projection["world"]>,
   view: { x: number; y: number; width: number; height: number; scale: number },
+  maxZoom = 19,
 ): MapTile[] {
-  const zoom = Math.max(0, Math.min(19, Math.round(Math.log2((world.size * view.scale) / 256))));
+  const top = Math.max(0, Math.min(19, Math.floor(maxZoom) || 0));
+  const zoom = Math.max(0, Math.min(top, Math.round(Math.log2((world.size * view.scale) / 256))));
   const count = 2 ** zoom;
   const size = world.size / count;
   const first = (start: number, origin: number) => Math.max(0, Math.floor((start - origin) / size));

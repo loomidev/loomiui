@@ -282,11 +282,11 @@ In a Lit codebase you can use `@lit-labs/ssr` directly on your own templates ins
 Browsers parse that `<template shadowrootmode>` into a real shadow root during HTML
 parsing, so the component is visible and styled with no JavaScript at all. To make it
 interactive, load the component modules as usual. To have Lit adopt the server-rendered DOM
-rather than render it again, install Lit's hydration support with a static import, then load
+rather than render it again, install the hydration support with a static import, then load
 the components with a **dynamic** one:
 
 ```js
-import "@lit-labs/ssr-client/lit-element-hydrate-support.js";
+import "@loomidev/ssr/hydrate";
 
 await import("./components.js"); // imports the LoomiUI components
 ```

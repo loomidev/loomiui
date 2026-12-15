@@ -15,12 +15,26 @@ export * from "./heroicons.js";
 export * from "./directive.js";
 export * from "./disk-icons.js";
 
-/** Whether `name` was registered or provided. Shipped Heroicons aren't known to this entry. */
+const warned = new Set<string>();
+
+/**
+ * Whether `name` was registered or provided. Shipped Heroicons aren't known to this entry.
+ * Components ask this before drawing an icon, so a name that's missing is logged once.
+ */
 export function hasLoomiIcon(name: string, variant: LoomiIconVariant = "outline"): boolean {
-  return (
+  if (
     isLoomiIconAvailable(name, variant) ||
     (variant === "solid" && isLoomiIconAvailable(name, "outline"))
-  );
+  ) {
+    return true;
+  }
+  if (name && !warned.has(name)) {
+    warned.add(name);
+    console.warn(
+      `[loomi-icons] Icon "${name}" isn't registered, so it won't show. @loomidev/icons/manual only has the icons you pass to provideLoomiIcons().`,
+    );
+  }
+  return false;
 }
 
 /** Names registered or provided for a variant. */

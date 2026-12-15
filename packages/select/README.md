@@ -278,6 +278,20 @@ For the library-wide baseline, see [Foundations - Accessibility](https://loomiui
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
+## Highlight colour
+
+The option under the pointer, or reached with the arrow keys, is filled with the primary
+colour. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
+
+```css
+loomi-select {
+  --loomi-option-hover-bg: #f1f5f9;
+  --loomi-option-hover-fg: #0f172a;
+}
+```
+
+Set them on `:root` to change every select, menu and picker list together.
+
 ## Dark mode
 
 For theme activation, token overrides, and contrast guidance, see [Foundations - Dark mode](https://loomiui.com/foundations/#dark-mode).

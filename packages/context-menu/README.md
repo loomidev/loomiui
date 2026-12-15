@@ -126,7 +126,8 @@ that keeps visual compatibility useful.
 | ---------------------------------------- | ------------------------------------------------ |
 | `--loomi-context-menu-z-index`           | `var(--loomi-dropmenu-z-index, 1000)`            |
 | `--loomi-context-menu-min-width`         | `var(--loomi-dropmenu-min-width, 13.5rem)`       |
-| `--loomi-context-menu-hover`             | `var(--loomi-dropmenu-hover, ...)`               |
+| `--loomi-option-hover-bg`                | `var(--loomi-surface-hover-primary)`             |
+| `--loomi-option-hover-fg`                | `var(--loomi-text-on-primary)`                   |
 | `--loomi-context-menu-submenu-min-width` | `var(--loomi-dropmenu-submenu-min-width, 12rem)` |
 
 ## Development

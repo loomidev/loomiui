@@ -43,6 +43,7 @@
     "@loomidev/core": "workspace:^",
     "@loomidev/datepicker": "workspace:^",
     "@loomidev/dropmenu": "workspace:^",
+    "@loomidev/icons": "workspace:^",
     "@loomidev/input": "workspace:^",
     "@loomidev/modal": "workspace:^",
     "@loomidev/select": "workspace:^",

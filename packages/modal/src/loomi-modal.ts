@@ -20,7 +20,23 @@ import {
 import "@loomidev/button/loomi-button.js";
 import "@loomidev/icon/loomi-icon.js";
 import type { LoomiIconSource } from "@loomidev/icon";
+import { provideLoomiIcons } from "@loomidev/icons";
+import checkCircleIcon from "@loomidev/icons/heroicons/outline/check-circle.js";
+import exclamationCircleIcon from "@loomidev/icons/heroicons/outline/exclamation-circle.js";
+import exclamationTriangleIcon from "@loomidev/icons/heroicons/outline/exclamation-triangle.js";
+import informationCircleIcon from "@loomidev/icons/heroicons/outline/information-circle.js";
+import xMarkIcon from "@loomidev/icons/heroicons/outline/x-mark.js";
 import { componentStyles } from "./generated/styles.css.js";
+
+// This component's own icons ship inline, so they render on first paint and with
+// `@loomidev/icons/manual`.
+provideLoomiIcons({
+  "check-circle": checkCircleIcon,
+  "exclamation-circle": exclamationCircleIcon,
+  "exclamation-triangle": exclamationTriangleIcon,
+  "information-circle": informationCircleIcon,
+  "x-mark": xMarkIcon,
+});
 
 export type LoomiModalType = "" | "info" | "error" | "warning" | "success";
 /** The parts of the canonical size scale a modal supports, for its width and its backdrop blur. */
@@ -137,7 +153,9 @@ export class LoomiModal extends LoomiElement {
   private previouslyFocused: HTMLElement | null = null;
   private cancelExit?: () => void;
   private hasScrollLock = false;
-  private reparent = new OverlayReparent(this);
+  // Closes when the page that held it goes away (a route change, say): it lives on `<body>`
+  // while open, so it wouldn't leave with that page on its own.
+  private reparent = new OverlayReparent(this, () => this.hide());
 
   override connectedCallback(): void {
     super.connectedCallback();
@@ -369,7 +387,7 @@ export class LoomiModal extends LoomiElement {
                   ? html`<loomi-button
                     class="loomi-action"
                     size="small"
-                    color=${actionColor}
+                    color=${t?.color ?? ""}
                     ?block=${this.stretchActionButtons}
                     @click=${this.onOk}
                     >${okLabel}</loomi-button
