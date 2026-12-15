@@ -1,5 +1,13 @@
 # @loomidev/icons
 
+## 1.3.0
+
+### Patch Changes
+
+- 34b2e1f: Icons that components draw themselves, such as the close button in `<loomi-drawer>` and `<loomi-modal>`, are now built in: they show on first paint, in server-rendered HTML and with `@loomidev/icons/manual`. The manual entry logs each missing icon name once.
+  
+  `@loomidev/ssr/hydrate` replaces `@lit-labs/ssr-client/lit-element-hydrate-support.js`. With it, a value a script changes between a component loading and hydrating is shown, not just sent with the form.
+
 ## 1.2.0
 
 No changes in this release.

@@ -1,5 +1,16 @@
 # @loomidev/button-group
 
+## 1.3.0
+
+### Patch Changes
+
+- Updated dependencies [e276c15]
+- Updated dependencies [34b2e1f]
+  - @loomidev/core@1.3.0
+  - @loomidev/icons@1.3.0
+  - @loomidev/theme@1.3.0
+  - @loomidev/tooltip@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes
