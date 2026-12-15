@@ -118,12 +118,12 @@ Available colors: `primary` `secondary` `info` `success` `error` `warning` `gray
 > Leaving `color` unset derives it from `type`: `primary` → a `primary` fill,
 > `secondary` → the neutral secondary outline. `color` never changes a secondary button's
 > structure, only its hue. On a solid button, `color="secondary"` fills with your
-> secondary brand palette (`--loomi-secondary-*`) like any other colour.
+> secondary brand palette (`--loomi-secondary-*`) like any other color.
 
 ### Text on filled buttons
 
 Filled buttons use white text by default. For a light fill (yellow, lime, a pale brand
-colour), set the matching `--loomi-text-on-<color>` on `:root` or any ancestor:
+color), set the matching `--loomi-text-on-<color>` on `:root` or any ancestor:
 
 ```css
 :root {
@@ -263,7 +263,7 @@ Override any palette slot from your page - no build step, no Tailwind:
 }
 ```
 
-To give the main button its own colour and leave the brand palette alone, set
+To give the main button its own color and leave the brand palette alone, set
 `--loomi-button-bg`, `--loomi-button-fg` (text) and `--loomi-button-hover`:
 
 ```css
@@ -275,7 +275,7 @@ To give the main button its own colour and leave the brand palette alone, set
 
 They apply to solid buttons with no `color`, including the ones inside components such as
 the date range picker and modal. A button with a `color`, `color="primary"` included, keeps its palette
-colour. Without `--loomi-button-hover`, the fill stays the same on hover.
+color. Without `--loomi-button-hover`, the fill stays the same on hover.
 
 Shape and density are themeable the same way, so the `radius`/`size` attributes stay as
 per-instance presets while these set the global default:

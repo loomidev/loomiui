@@ -50,7 +50,7 @@ You can also style the icon from the statistic host with `icon-color` and `icon-
 ```
 
 Give the icon a tinted circle with `icon-background` - pair it with `icon-color` to
-colour-code tiles without wrapping the icon in extra markup.
+color-code tiles without wrapping the icon in extra markup.
 
 ```html
 <loomi-statistic number="1,204" label="Active users" icon-color="#15803d" icon-background="#dcfce7">
@@ -61,7 +61,7 @@ colour-code tiles without wrapping the icon in extra markup.
 ## Description
 
 Add a smaller, muted line of context under the number with `description`. For markup -
-say a coloured trend arrow - use the `description` slot instead; the slot wins when both
+say a colored trend arrow - use the `description` slot instead; the slot wins when both
 are set. The description always sits directly under the number: with
 `label-position="bottom"` the label moves below it.
 

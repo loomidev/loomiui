@@ -452,10 +452,10 @@ For the library-wide baseline, see [Foundations - Accessibility](https://loomiui
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
-## Highlight colour
+## Highlight color
 
 The item under the pointer, or reached with the arrow keys, is filled with the primary
-colour. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
+color. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
 
 ```css
 loomi-dropmenu {

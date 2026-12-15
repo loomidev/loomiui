@@ -124,7 +124,7 @@ dark-mode switch.
 
 ```css
 :root {
-  --loomi-text-on-primary: #1c1917; /* dark text on a light primary colour */
+  --loomi-text-on-primary: #1c1917; /* dark text on a light primary color */
 }
 ```
 
