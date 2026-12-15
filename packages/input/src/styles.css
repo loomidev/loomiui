@@ -147,6 +147,8 @@
 
 /* icon buttons in the suffix (clear / reveal password) */
 .loomi-iconbtn {
+  /* A <button> defaults to the browser's 13.3px; take the field's text size. */
+  font: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
