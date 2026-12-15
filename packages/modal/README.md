@@ -215,6 +215,19 @@ action is asynchronous and you want to close it yourself once it resolves (as ab
 </loomi-modal>
 ```
 
+### Theming the buttons
+
+The OK button follows the button variables (`--loomi-button-bg` and friends). Set them on
+`:root` so they reach buttons inside components too; a rule on `loomi-button` can't reach
+inside the modal. To style the modal's buttons on their own, use the `ok-button` and
+`cancel-button` parts:
+
+```css
+loomi-modal::part(ok-button) {
+  --loomi-button-bg: #1c2321;
+}
+```
+
 ## Non-Dismissible Modal
 
 Set `backdrop-can-close="false"` to stop the backdrop and <kbd>Esc</kbd> from closing
@@ -347,6 +360,13 @@ Boolean attributes can be omitted, present, or set to `"false"` in HTML, for exa
 | Slot        | Description                          |
 | ----------- | ------------------------------------ |
 | _(default)_ | Content placed inside the component. |
+
+## Parts
+
+| Part            | Description                           |
+| --------------- | ------------------------------------- |
+| `ok-button`     | The OK button (a `loomi-button`).     |
+| `cancel-button` | The Cancel button (a `loomi-button`). |
 
 ## Events
 

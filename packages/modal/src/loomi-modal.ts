@@ -107,6 +107,8 @@ if (typeof window !== "undefined") {
  * @fires loomi-ok - Primary button clicked.
  * @fires loomi-cancel - Secondary button clicked.
  * @fires loomi-close - Dismissed.
+ * @csspart ok-button - The OK button (a `loomi-button`).
+ * @csspart cancel-button - The Cancel button (a `loomi-button`).
  * @cssprop --loomi-modal-z-index - Stacking order of the modal and its backdrop.
  */
 @customElement("loomi-modal")
@@ -374,6 +376,7 @@ export class LoomiModal extends LoomiElement {
                 showCancel
                   ? html`<loomi-button
                     class="loomi-action"
+                    part="cancel-button"
                     type="secondary"
                     size="small"
                     ?block=${this.stretchActionButtons}
@@ -386,6 +389,7 @@ export class LoomiModal extends LoomiElement {
                 showOk
                   ? html`<loomi-button
                     class="loomi-action"
+                    part="ok-button"
                     size="small"
                     color=${t?.color ?? ""}
                     ?block=${this.stretchActionButtons}

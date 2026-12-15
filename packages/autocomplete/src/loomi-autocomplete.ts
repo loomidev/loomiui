@@ -142,6 +142,7 @@ export class LoomiAutocomplete extends LoomiElement {
         flex: none;
       }
       .loomi-iconbtn {
+        font: inherit;
         display: inline-flex;
         align-items: center;
         justify-content: center;

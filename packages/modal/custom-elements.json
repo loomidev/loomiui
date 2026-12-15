@@ -156,6 +156,16 @@
               "name": "--loomi-modal-z-index"
             }
           ],
+          "cssParts": [
+            {
+              "description": "The OK button (a `loomi-button`).",
+              "name": "ok-button"
+            },
+            {
+              "description": "The Cancel button (a `loomi-button`).",
+              "name": "cancel-button"
+            }
+          ],
           "slots": [
             {
               "description": "The modal body.",
