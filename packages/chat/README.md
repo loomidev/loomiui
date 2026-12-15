@@ -31,7 +31,7 @@ chat.participants = [
   { id: "alex", name: "Alex", label: "AL", color: "warning" },
 ];
 
-chat.addEventListener("send", (event) => {
+chat.addEventListener("loomi-send", (event) => {
   const sender = chat.participants.find((person) => person.id !== "you");
   if (!sender) return;
 
@@ -276,7 +276,7 @@ Use the CDN version for prototypes, documentation pages, or a quick reproduction
     { id: "you", name: "You", label: "YO", color: "primary" },
     { id: "sara", name: "Sara", label: "SA", color: "success" },
   ];
-  chat.addEventListener("send", (event) => {
+  chat.addEventListener("loomi-send", (event) => {
     chat.appendMessage({
       senderId: "sara",
       text: `Reply to: ${event.detail.message.text}`,
@@ -302,7 +302,7 @@ chat.participants = [
   { id: "you", name: "You", label: "YO", color: "primary" },
   { id: "alex", name: "Alex", label: "AL", color: "warning" },
 ];
-chat.addEventListener("send", (event) => {
+chat.addEventListener("loomi-send", (event) => {
   console.log(event.detail.message);
 });
 ```
@@ -344,7 +344,7 @@ export function LoomiExample() {
       { id: "you", name: "You", label: "YO", color: "primary" },
       { id: "sara", name: "Sara", label: "SA", color: "success" },
     ];
-    chat.current.addEventListener("send", (event) => {
+    chat.current.addEventListener("loomi-send", (event) => {
       chat.current.appendMessage({
         senderId: "sara",
         text: `Reply to: ${event.detail.message.text}`,

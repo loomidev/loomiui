@@ -145,7 +145,7 @@ Heading icons render through [`<loomi-icon>`](../icon), so `icon-source` can pic
 disk-based `iconsax` or `untitledui` sets as well as the default heroicons, and
 `icon-variant` picks `outline`, `solid` or `twotone` (iconsax only). The disk-based sets
 are opt-in: import each one you use once, with `import "@loomidev/icons/iconsax";`. Their
-icons load on first use and match heroicon tabs in size and colour, including the active
+icons load on first use and match heroicon tabs in size and color, including the active
 and hover states.
 
 ```html

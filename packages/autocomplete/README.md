@@ -26,7 +26,7 @@ Assign suggestions as a JavaScript property, then listen for `loomi-select`.
     { label: "Grace Hopper", value: "grace", description: "Platform", image: "/avatars/grace.jpg" },
     { label: "Katherine Johnson", value: "katherine", description: "Analytics" },
   ];
-  field.addEventListener("select", (event) => console.log(event.detail));
+  field.addEventListener("loomi-select", (event) => console.log(event.detail));
 </script>
 ```
 
@@ -94,10 +94,10 @@ one readable line so the panel remains compact in forms, modals, and narrow layo
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).
 
-## Highlight colour
+## Highlight color
 
 The option under the pointer, or reached with the arrow keys, is filled with the primary
-colour. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
+color. Set `--loomi-option-hover-bg` and `--loomi-option-hover-fg` to change only these rows:
 
 ```css
 loomi-autocomplete {

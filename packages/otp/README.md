@@ -81,7 +81,7 @@ The `loomi-verify` event fires once every box is filled. `e.detail.code` is the 
 <loomi-otp></loomi-otp>
 
 <script type="module">
-  document.querySelector("loomi-otp").addEventListener("verify", (e) => {
+  document.querySelector("loomi-otp").addEventListener("loomi-verify", (e) => {
     console.log(e.detail.code); // "1234"
   });
 </script>
@@ -97,7 +97,7 @@ call `clear()` to empty them so the user can try again.
 
 <script type="module">
   const el = document.querySelector("loomi-otp");
-  el.addEventListener("verify", (e) => {
+  el.addEventListener("loomi-verify", (e) => {
     if (e.detail.code !== "1234") {
       el.showError();
       el.clear();
@@ -126,7 +126,7 @@ a success/error clears all three states back to idle.
 
 <script type="module">
   const el = document.querySelector("loomi-otp");
-  el.addEventListener("verify", async (e) => {
+  el.addEventListener("loomi-verify", async (e) => {
     el.startValidating();
     const ok = await verifyPin(e.detail.code);
     if (ok) {
@@ -268,7 +268,7 @@ Read or set the code with `value` (setting it drops characters `type` doesn't ac
 
 <script type="module">
   const el = document.querySelector("loomi-otp");
-  el.addEventListener("verify", async (e) => {
+  el.addEventListener("loomi-verify", async (e) => {
     el.startValidating();
     const ok = await verifyPin(e.detail.code);
     if (ok) {
