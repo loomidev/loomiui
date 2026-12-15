@@ -1,5 +1,15 @@
 # @loomidev/avatar
 
+## 1.3.1
+
+### Patch Changes
+
+- Updated dependencies [0e28b80]
+  - @loomidev/core@1.3.1
+  - @loomidev/filepicker@1.3.1
+  - @loomidev/icon@1.3.1
+  - @loomidev/icons@1.3.1
+
 ## 1.3.0
 
 ### Patch Changes

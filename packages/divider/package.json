@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/divider",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "<loomi-divider> — a horizontal or vertical content divider web component.",
   "repository": {
     "type": "git",

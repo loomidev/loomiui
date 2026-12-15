@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/countries",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "<loomi-countries> — a searchable country dropdown with flag icons, plus a phone-number mode (flag + dial code + number input).",
   "repository": {
     "type": "git",
