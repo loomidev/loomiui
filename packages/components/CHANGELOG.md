@@ -1,5 +1,98 @@
 # @loomidev/components
 
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [db66329]
+- Updated dependencies [3dc2104]
+- Updated dependencies [3dc2104]
+  - @loomidev/core@1.3.2
+  - @loomidev/input@1.3.2
+  - @loomidev/password@1.3.2
+  - @loomidev/autocomplete@1.3.2
+  - @loomidev/modal@1.3.2
+  - @loomidev/accordion@1.3.2
+  - @loomidev/alert@1.3.2
+  - @loomidev/arc-meter@1.3.2
+  - @loomidev/avatar@1.3.2
+  - @loomidev/bell@1.3.2
+  - @loomidev/bottom-nav@1.3.2
+  - @loomidev/breadcrumb@1.3.2
+  - @loomidev/button@1.3.2
+  - @loomidev/button-group@1.3.2
+  - @loomidev/calendar@1.3.2
+  - @loomidev/card@1.3.2
+  - @loomidev/centered-content@1.3.2
+  - @loomidev/chart@1.3.2
+  - @loomidev/chat@1.3.2
+  - @loomidev/checkbox@1.3.2
+  - @loomidev/checkcards@1.3.2
+  - @loomidev/clipboard@1.3.2
+  - @loomidev/colorpicker@1.3.2
+  - @loomidev/command-palette@1.3.2
+  - @loomidev/contact-card@1.3.2
+  - @loomidev/context-menu@1.3.2
+  - @loomidev/countries@1.3.2
+  - @loomidev/creditcard@1.3.2
+  - @loomidev/data-grid@1.3.2
+  - @loomidev/date-range-picker@1.3.2
+  - @loomidev/datepicker@1.3.2
+  - @loomidev/divider@1.3.2
+  - @loomidev/drawer@1.3.2
+  - @loomidev/dropmenu@1.3.2
+  - @loomidev/emoji-picker@1.3.2
+  - @loomidev/empty-state@1.3.2
+  - @loomidev/fab@1.3.2
+  - @loomidev/filepicker@1.3.2
+  - @loomidev/filter-builder@1.3.2
+  - @loomidev/floating-panel@1.3.2
+  - @loomidev/horizontal-line-graph@1.3.2
+  - @loomidev/icon@1.3.2
+  - @loomidev/icons@1.3.2
+  - @loomidev/lightbox@1.3.2
+  - @loomidev/listview@1.3.2
+  - @loomidev/map@1.3.2
+  - @loomidev/navbar@1.3.2
+  - @loomidev/notification@1.3.2
+  - @loomidev/number@1.3.2
+  - @loomidev/otp@1.3.2
+  - @loomidev/pagination@1.3.2
+  - @loomidev/photo-gallery@1.3.2
+  - @loomidev/popover@1.3.2
+  - @loomidev/processing@1.3.2
+  - @loomidev/profile-menu@1.3.2
+  - @loomidev/progress@1.3.2
+  - @loomidev/progress-steps@1.3.2
+  - @loomidev/qrcode@1.3.2
+  - @loomidev/radio@1.3.2
+  - @loomidev/rating@1.3.2
+  - @loomidev/resizable@1.3.2
+  - @loomidev/scroller@1.3.2
+  - @loomidev/select@1.3.2
+  - @loomidev/side-nav@1.3.2
+  - @loomidev/skeleton@1.3.2
+  - @loomidev/slider@1.3.2
+  - @loomidev/sortable@1.3.2
+  - @loomidev/spinner@1.3.2
+  - @loomidev/split-button@1.3.2
+  - @loomidev/statistic@1.3.2
+  - @loomidev/tab@1.3.2
+  - @loomidev/table@1.3.2
+  - @loomidev/tag@1.3.2
+  - @loomidev/tag-input@1.3.2
+  - @loomidev/text-editor@1.3.2
+  - @loomidev/textarea@1.3.2
+  - @loomidev/theme@1.3.2
+  - @loomidev/theme-switcher@1.3.2
+  - @loomidev/timeline@1.3.2
+  - @loomidev/timepicker@1.3.2
+  - @loomidev/timer@1.3.2
+  - @loomidev/timezonepicker@1.3.2
+  - @loomidev/toggle@1.3.2
+  - @loomidev/tooltip@1.3.2
+  - @loomidev/video@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

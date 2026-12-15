@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/creditcard",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "<loomi-creditcard> — a flippable, themeable credit card input with live network-logo detection.",
   "repository": {
     "type": "git",

@@ -1,5 +1,14 @@
 # @loomidev/autocomplete
 
+## 1.3.2
+
+### Patch Changes
+
+- 3dc2104: The clear button, the password field's show button and the autocomplete's icon buttons now take the field's text size, so their icons grow with `size="big"` instead of staying at the browser's default button size.
+- Updated dependencies [db66329]
+  - @loomidev/core@1.3.2
+  - @loomidev/icons@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

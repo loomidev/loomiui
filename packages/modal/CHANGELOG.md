@@ -1,5 +1,16 @@
 # @loomidev/modal
 
+## 1.3.2
+
+### Patch Changes
+
+- 3dc2104: The modal's footer buttons are now exposed as the `ok-button` and `cancel-button` parts, so `loomi-modal::part(ok-button)` can style or theme them on their own. The README also explains that button variables set on `:root` reach the modal's buttons, and a rule on `loomi-button` doesn't.
+- Updated dependencies [db66329]
+  - @loomidev/core@1.3.2
+  - @loomidev/button@1.3.2
+  - @loomidev/icon@1.3.2
+  - @loomidev/icons@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes
