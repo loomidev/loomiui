@@ -131,7 +131,7 @@ order of ids.
     { id: "docs", label: "Publish docs" },
   ];
 
-  priorityList.addEventListener("reorder", (e) => {
+  priorityList.addEventListener("loomi-reorder", (e) => {
     priorityOrder.value = e.detail.order.join(" -> ");
   });
 </script>
@@ -181,7 +181,7 @@ resulting `order`. Listen on whichever lists you care about to persist the new c
 
 ```js
 for (const id of ["todo", "in-progress", "done"]) {
-  document.getElementById(id).addEventListener("transfer", (e) => {
+  document.getElementById(id).addEventListener("loomi-transfer", (e) => {
     console.log(id, e.detail.order, e.detail.items);
   });
 }
@@ -292,7 +292,7 @@ locked rows do not start drags and emit a `loomi-filter` event when clicked or d
     { id: "send", label: "Send to client" },
   ];
 
-  approvalSteps.addEventListener("filter", (e) => {
+  approvalSteps.addEventListener("loomi-filter", (e) => {
     approvalMessage.value = `${e.detail.item.label} cannot be moved`;
   });
 </script>
@@ -315,7 +315,7 @@ the selected set together.
     { id: "retro", label: "Retrospective" },
   ];
 
-  batchList.addEventListener("reorder", (e) => {
+  batchList.addEventListener("loomi-reorder", (e) => {
     console.log("New batch order:", e.detail.order);
   });
 </script>
@@ -380,7 +380,7 @@ backend.
     { id: "publish", label: "Publish" },
   ];
 
-  savedList.addEventListener("reorder", async (e) => {
+  savedList.addEventListener("loomi-reorder", async (e) => {
     await fetch("/tasks/reorder", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -464,7 +464,7 @@ mode).
   document.getElementById("done").items = [];
 
   for (const id of ["todo", "in-progress", "done"]) {
-    document.getElementById(id).addEventListener("transfer", (e) => saveBoard());
+    document.getElementById(id).addEventListener("loomi-transfer", (e) => saveBoard());
   }
 </script>
 ```

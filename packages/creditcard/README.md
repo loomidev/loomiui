@@ -35,7 +35,7 @@ CVC field (Amex shows 4 digits, every other network shows 3). The same button fl
 ```
 
 ```js
-document.querySelector("loomi-creditcard").addEventListener("flip", (e) => {
+document.querySelector("loomi-creditcard").addEventListener("loomi-flip", (e) => {
   console.log(e.detail.flipped);
 });
 ```

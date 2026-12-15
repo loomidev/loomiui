@@ -34,8 +34,8 @@ The selected position is controlled by `active-marker`.
 
 ## Marker Colors
 
-Use `marker-color` to set the colour of the filled arc and active marker. Loomi
-color names, HEX values, CSS named colours, and other valid CSS colour values all
+Use `marker-color` to set the color of the filled arc and active marker. Loomi
+color names, HEX values, CSS named colors, and other valid CSS color values all
 work.
 
 ```html
@@ -61,7 +61,7 @@ work.
 </script>
 ```
 
-When no colour is passed, the component uses `error`.
+When no color is passed, the component uses `error`.
 
 ## In Cards
 
@@ -105,13 +105,13 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute       | Default            | Description                                                                      |
-| --------------- | ------------------ | -------------------------------------------------------------------------------- |
-| `markers`       | `4`                | Number of marker positions distributed inside the semi-circle.                   |
-| `active-marker` | `1`                | Selected marker position, clamped from `1` to `markers`.                         |
-| `marker-color`  | `error`            | Colour of the filled arc and active marker. Use a Loomi color name or CSS color. |
-| `title`         | `Low`              | Main label shown inside the meter.                                               |
-| `description`   | `Protection level` | Supporting label shown under the title.                                          |
+| Attribute       | Default            | Description                                                                     |
+| --------------- | ------------------ | ------------------------------------------------------------------------------- |
+| `markers`       | `4`                | Number of marker positions distributed inside the semi-circle.                  |
+| `active-marker` | `1`                | Selected marker position, clamped from `1` to `markers`.                        |
+| `marker-color`  | `error`            | Color of the filled arc and active marker. Use a Loomi color name or CSS color. |
+| `title`         | `Low`              | Main label shown inside the meter.                                              |
+| `description`   | `Protection level` | Supporting label shown under the title.                                         |
 
 ## Full Example
 
