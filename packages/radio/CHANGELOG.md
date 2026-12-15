@@ -1,5 +1,13 @@
 # @loomidev/radio
 
+## 1.3.0
+
+### Patch Changes
+
+- Updated dependencies [e276c15]
+  - @loomidev/core@1.3.0
+  - @loomidev/theme@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # @loomidev/button
 
+## 1.3.0
+
+### Minor Changes
+
+- 34b2e1f: `<loomi-table>` has a public `page` property and attribute, so an app can go to a page, for example back to 1 when a filter outside the table changes. `--loomi-option-hover-bg` and `--loomi-option-hover-fg` set the colours of the highlighted row in selects, menus and picker lists without changing the theme's primary colours, with `--loomi-option-destructive-hover-bg` and `--loomi-option-destructive-hover-fg` for destructive menu items. `--loomi-button-bg`, `--loomi-button-fg` and `--loomi-button-hover` set the colours of solid buttons that have no `color`, including the OK button in a plain `<loomi-modal>`.
+
+### Patch Changes
+
+- Updated dependencies [e276c15]
+- Updated dependencies [34b2e1f]
+  - @loomidev/core@1.3.0
+  - @loomidev/icons@1.3.0
+  - @loomidev/theme@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes

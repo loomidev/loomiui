@@ -1,5 +1,35 @@
 # @loomidev/forms
 
+## 1.3.0
+
+### Patch Changes
+
+- Updated dependencies [34b2e1f]
+  - @loomidev/autocomplete@1.3.0
+  - @loomidev/countries@1.3.0
+  - @loomidev/select@1.3.0
+  - @loomidev/timezonepicker@1.3.0
+  - @loomidev/checkbox@1.3.0
+  - @loomidev/checkcards@1.3.0
+  - @loomidev/colorpicker@1.3.0
+  - @loomidev/creditcard@1.3.0
+  - @loomidev/date-range-picker@1.3.0
+  - @loomidev/datepicker@1.3.0
+  - @loomidev/emoji-picker@1.3.0
+  - @loomidev/filepicker@1.3.0
+  - @loomidev/filter-builder@1.3.0
+  - @loomidev/input@1.3.0
+  - @loomidev/number@1.3.0
+  - @loomidev/otp@1.3.0
+  - @loomidev/password@1.3.0
+  - @loomidev/radio@1.3.0
+  - @loomidev/slider@1.3.0
+  - @loomidev/tag-input@1.3.0
+  - @loomidev/text-editor@1.3.0
+  - @loomidev/textarea@1.3.0
+  - @loomidev/timepicker@1.3.0
+  - @loomidev/toggle@1.3.0
+
 ## 1.2.0
 
 ### Patch Changes
