@@ -153,7 +153,9 @@ export class LoomiModal extends LoomiElement {
   private previouslyFocused: HTMLElement | null = null;
   private cancelExit?: () => void;
   private hasScrollLock = false;
-  private reparent = new OverlayReparent(this);
+  // Closes when the page that held it goes away (a route change, say): it lives on `<body>`
+  // while open, so it wouldn't leave with that page on its own.
+  private reparent = new OverlayReparent(this, () => this.hide());
 
   override connectedCallback(): void {
     super.connectedCallback();

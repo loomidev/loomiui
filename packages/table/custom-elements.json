@@ -109,6 +109,10 @@
               "name": "row"
             },
             {
+              "description": "The link `rowHref` puts in each row's first cell.",
+              "name": "row-link"
+            },
+            {
               "description": "Every `<th>` in the header.",
               "name": "header-cell"
             },
@@ -616,7 +620,16 @@
                 "text": "boolean"
               },
               "default": "false",
+              "description": "Makes rows act like buttons: a pointer cursor, a tab stop each, and `loomi-row-click` on Enter or Space as well as a click.",
               "attribute": "clickable"
+            },
+            {
+              "kind": "field",
+              "name": "rowHref",
+              "type": {
+                "text": "(row: Record<string, unknown>) => string | undefined | undefined"
+              },
+              "description": "A link for each row, like `<loomi-data-grid>`'s. Rows become focusable and open the link\non click or Enter (a new tab with Ctrl/Cmd). `loomi-row-click` carries the `href` first;\ncall `preventDefault()` on it to route client-side instead."
             },
             {
               "kind": "field",
@@ -1211,8 +1224,54 @@
                   "type": {
                     "text": "string"
                   }
+                },
+                {
+                  "name": "e",
+                  "optional": true,
+                  "type": {
+                    "text": "MouseEvent | KeyboardEvent"
+                  }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "onRowKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "row",
+                  "type": {
+                    "text": "Row"
+                  }
+                },
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "rowsActivate",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -1427,18 +1486,15 @@
               "description": "`detail: { name, row, action, click }` when an action icon is clicked."
             },
             {
-              "name": "loomi-row-click",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "`detail: { row, id }` when a row is clicked."
-            },
-            {
               "name": "loomi-empty-action",
               "type": {
                 "text": "CustomEvent"
               },
               "description": "`detail: { action }` when the empty-state button is clicked."
+            },
+            {
+              "description": "`detail: { row, id, href? }` when a row is clicked, or activated with Enter or Space while `clickable` or `rowHref` is set. Cancelable: stops `rowHref` navigation.",
+              "name": "loomi-row-click"
             }
           ],
           "attributes": [
@@ -1851,6 +1907,7 @@
                 "text": "boolean"
               },
               "default": "false",
+              "description": "Makes rows act like buttons: a pointer cursor, a tab stop each, and `loomi-row-click` on Enter or Space as well as a click.",
               "fieldName": "clickable"
             },
             {

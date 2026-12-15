@@ -130,6 +130,7 @@ const cssLength = (value: string | undefined): string =>
  *   hand-written rows that page CSS can't reach. Authored `part` attributes also pass
  *   through, so `loomi-table::part(status)` styles `<span part="status">` from the page.
  * @csspart row - Every `<tr>` (header, body and footer).
+ * @csspart row-link - The link `rowHref` puts in each row's first cell.
  * @csspart header-cell - Every `<th>` in the header.
  * @csspart cell - Every body `<td>`/`<th>`.
  * @csspart footer-cell - Every cell in the footer.
@@ -138,7 +139,7 @@ const cssLength = (value: string | undefined): string =>
  * @csspart scroll - The horizontal scroll box around the `<table>`; a focusable,
  *   labelled `role="region"` while the table overflows it.
  * @csspart page-size - The rows-per-page picker shown with `page-size-options`.
- * @fires loomi-row-click - `detail: { row, id }` when a row is clicked.
+ * @fires loomi-row-click - `detail: { row, id, href? }` when a row is clicked, or activated with Enter or Space while `clickable` or `rowHref` is set. Cancelable: stops `rowHref` navigation.
  * @fires loomi-action - `detail: { name, row, action, click }` when an action icon is clicked.
  * @fires loomi-action-call - `detail: { name, row, action, click, resolvedClick }` for Bladewind-style click strings.
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
@@ -231,7 +232,14 @@ export class LoomiTable extends LoomiElement {
   @property({ converter: booleanConverter, attribute: "show-image" }) showImage = true;
   @property({ attribute: "empty-action" }) emptyAction = "";
   @property({ attribute: "group-by" }) groupBy = "";
+  /** Makes rows act like buttons: a pointer cursor, a tab stop each, and `loomi-row-click` on Enter or Space as well as a click. */
   @property({ converter: booleanConverter }) clickable = false;
+  /**
+   * A link for each row, like `<loomi-data-grid>`'s. Rows become focusable and open the link
+   * on click or Enter (a new tab with Ctrl/Cmd). `loomi-row-click` carries the `href` first;
+   * call `preventDefault()` on it to route client-side instead.
+   */
+  @property({ attribute: false }) rowHref?: (row: Record<string, unknown>) => string | undefined;
   @property() nonce = "";
   /**
    * Accessible name for the horizontal scroll region, used while the table is wider
@@ -632,11 +640,30 @@ export class LoomiTable extends LoomiElement {
     </button>`;
   }
 
-  private onRowClick(row: Row, id: string): void {
+  private onRowClick(row: Row, id: string, e?: MouseEvent | KeyboardEvent): void {
     if (this.selectable) this.toggleRow(id, !this.checked.has(id));
-    this.dispatchEvent(
-      new CustomEvent("loomi-row-click", { bubbles: true, composed: true, detail: { row, id } }),
-    );
+    const href = this.rowHref?.(row) || undefined;
+    if (href && e) e.preventDefault();
+    const event = new CustomEvent("loomi-row-click", {
+      bubbles: true,
+      composed: true,
+      cancelable: true,
+      detail: { row, id, ...(href ? { href } : {}) },
+    });
+    if (!this.dispatchEvent(event) || !href) return;
+    if (e && (e.ctrlKey || e.metaKey)) window.open(href, "_blank", "noopener");
+    else window.location.assign(href);
+  }
+
+  private onRowKey(e: KeyboardEvent, row: Row, id: string): void {
+    if (e.target !== e.currentTarget) return;
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    this.onRowClick(row, id, e);
+  }
+
+  private get rowsActivate(): boolean {
+    return this.clickable || !!this.rowHref;
   }
 
   override updated(changed: PropertyValues<this>): void {
@@ -790,14 +817,29 @@ export class LoomiTable extends LoomiElement {
   private renderAutoRow(row: Row, id: string, index: number, selected: boolean): TemplateResult {
     const cols = this.effectiveColumns;
     const offset = this.paginated ? (this.page - 1) * this.effectivePageSize : 0;
-    return html`<tr class=${selected ? "selected" : ""} data-id=${id} @click=${() => this.onRowClick(row, id)}>
+    const href = this.rowHref?.(row) || undefined;
+    const active = this.rowsActivate;
+    return html`<tr
+      class=${selected ? "selected" : ""}
+      data-id=${id}
+      tabindex=${active ? "0" : nothing}
+      @click=${(e: MouseEvent) => this.onRowClick(row, id, e)}
+      @keydown=${active ? (e: KeyboardEvent) => this.onRowKey(e, row, id) : nothing}
+    >
       ${
         this.checkable
           ? html`<td class="loomi-check-col"><loomi-checkbox no-clearing .checked=${selected} @click=${(e: Event) => e.stopPropagation()} @change=${(e: Event) => this.toggleRow(id, (e.target as HTMLInputElement & { checked: boolean }).checked)}></loomi-checkbox></td>`
           : nothing
       }
       ${this.showRowNumbers ? html`<td class="loomi-num-col">${offset + index + 1}</td>` : nothing}
-      ${cols.map((c) => html`<td data-row-id=${id} data-column=${c} style=${this.columnStyle(c)}>${this.renderCellValue(c, row, offset + index)}</td>`)}
+      ${cols.map((c, ci) => {
+        const value = this.renderCellValue(c, row, offset + index);
+        return html`<td data-row-id=${id} data-column=${c} style=${this.columnStyle(c)}>${
+          href && ci === 0
+            ? html`<a class="loomi-row-link" part="row-link" href=${href} tabindex="-1">${value}</a>`
+            : value
+        }</td>`;
+      })}
       ${
         this.effectiveActions.length
           ? html`<td class="loomi-actions-col"><span class="loomi-actions" @click=${(e: Event) => e.stopPropagation()}>${this.effectiveActions.map((a) => this.renderActionIcon(a, row))}</span></td>`
@@ -884,7 +926,7 @@ export class LoomiTable extends LoomiElement {
       this.hasHover ? "hoverable" : "",
       this.compact ? "compact" : "",
       this.celled ? "celled" : "",
-      this.selectable || this.clickable ? "clickable" : "",
+      this.selectable || this.rowsActivate ? "clickable" : "",
       this.transparent ? "transparent" : "",
     ].join(" ");
     const hasData = this.data.length > 0;
@@ -980,6 +1022,8 @@ export interface LoomiTableActionDetail {
 export interface LoomiTableRowClickDetail {
   row: Record<string, unknown>;
   id: string;
+  /** The row's link when `rowHref` is set. */
+  href?: string;
 }
 
 export interface LoomiTableSelectionChangeDetail {

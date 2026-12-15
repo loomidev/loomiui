@@ -26,6 +26,8 @@ const paletteColor = (color: string, shade: number): string =>
 
 interface Region {
   id: string;
+  /** Middle of its drawn extent, in viewBox units: where arrow keys measure from. */
+  center: [number, number];
   label: string;
   datum?: LoomiMapDatum;
   feature: LoomiMapFeature;
@@ -40,6 +42,9 @@ interface Region {
  *
  * Takes GeoJSON or TopoJSON, so it needs no map service or API key. `tile-url` adds a street
  * or satellite backdrop from a tile server you choose.
+ *
+ * With `selectable`, the regions are one tab stop: arrow keys move to the nearest region in
+ * that direction, Home and End to the first and last.
  *
  * @fires loomi-map-select - A region was activated while `selectable`: `{ id, label, value, feature }`.
  * @csspart svg - The map drawing.
@@ -236,12 +241,30 @@ export class LoomiMap extends LoomiElement {
   @property({ attribute: "tile-url" }) tileUrl = "";
   /** Credit line for the tiles. */
   @property() attribution = "";
+  /**
+   * An area that must be in view at the start, as `[west, south, east, north]` in the same
+   * coordinates as the shapes (longitude and latitude for GeoJSON). The view fits the shapes
+   * and this area together, so a small farm can be shown with land around it.
+   */
+  @property({ type: Array }) bounds: [number, number, number, number] | null = null;
+  /** Space kept around the shapes, as a percentage of the map's width. Default about 2. */
+  @property({ type: Number }) padding: number | null = null;
+  /**
+   * The closest tile level the tile server has. Zooming in further enlarges those tiles
+   * instead of asking for closer ones the server would send back blank.
+   */
+  @property({ attribute: "max-tile-zoom", type: Number }) maxTileZoom = 19;
   /** Names the map for assistive technology. */
   @property() label: string = DEFAULT_LABEL;
 
   @state() private active?: { region: Region; left: number; top: number };
   @state() private zoom = 1;
   @state() private center: [number, number] = [0, 0];
+  /** The drawing's size on screen, to know how much shows beyond the viewBox. */
+  @state() private box?: { width: number; height: number };
+  /** The region that holds the map's one tab stop. */
+  @state() private focusIndex = -1;
+  private resizer?: ResizeObserver;
   @query("svg.map") private svgEl?: SVGSVGElement;
 
   private regions: Region[] = [];
@@ -251,12 +274,34 @@ export class LoomiMap extends LoomiElement {
 
   protected override willUpdate(changed: PropertyValues<this>): void {
     if (
-      ["geo", "geoObject", "features", "data", "idKey", "labelKey"].some((key) =>
-        changed.has(key as keyof LoomiMap),
+      ["geo", "geoObject", "features", "data", "idKey", "labelKey", "bounds", "padding"].some(
+        (key) => changed.has(key as keyof LoomiMap),
       )
     ) {
-      this.layoutRegions(changed.has("geo") || changed.has("geoObject") || changed.has("features"));
+      this.layoutRegions(
+        ["geo", "geoObject", "features", "bounds", "padding"].some((key) =>
+          changed.has(key as keyof LoomiMap),
+        ),
+      );
     }
+  }
+
+  protected override updated(): void {
+    const svgEl = this.svgEl;
+    if (!svgEl || typeof ResizeObserver !== "function" || this.resizer) return;
+    this.resizer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (width && height && (width !== this.box?.width || height !== this.box?.height)) {
+        this.box = { width, height };
+      }
+    });
+    this.resizer.observe(svgEl);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.resizer?.disconnect();
+    this.resizer = undefined;
   }
 
   private layoutRegions(refit: boolean): void {
@@ -266,18 +311,44 @@ export class LoomiMap extends LoomiElement {
       ...featuresOf(this.features).map((feature) => ({ feature, boundary: true })),
     ].map((source) => ({ ...source, shapes: shapesOf(source.feature.geometry) }));
 
+    const extra: ReturnType<typeof shapesOf>[] = [];
+    const b = this.bounds;
+    if (Array.isArray(b) && b.length === 4 && b.every((n) => Number.isFinite(Number(n)))) {
+      const [west, south, east, north] = b.map(Number);
+      extra.push({
+        rings: [],
+        lines: [],
+        points: [
+          [west, south],
+          [east, north],
+        ] as [number, number][],
+      });
+    }
+    const padding =
+      this.padding === null || !Number.isFinite(Number(this.padding))
+        ? PADDING
+        : Math.max(0, Math.min(40, Number(this.padding))) * (WIDTH / 100);
     this.projection = fitProjection(
-      sources.map((source) => source.shapes),
+      [...sources.map((source) => source.shapes), ...extra],
       WIDTH,
-      PADDING,
+      padding,
     );
     this.regions = sources.map(({ feature, boundary, shapes }, index) => {
       const properties = feature.properties ?? {};
       const key = (this.idKey && properties[this.idKey]) || (feature.id ?? properties.id);
       const id = String(key ?? index);
       const datum = byId.get(id);
+      const drawn = [...shapes.rings.flat(), ...shapes.lines.flat(), ...shapes.points].map((p) =>
+        this.projection.project(p),
+      );
+      const xs = drawn.map((p) => p[0]);
+      const ys = drawn.map((p) => p[1]);
+      const center: [number, number] = drawn.length
+        ? [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]
+        : [0, 0];
       return {
         id,
+        center,
         label: datum?.label ?? String(properties[this.labelKey] ?? id),
         datum,
         feature,
@@ -290,6 +361,7 @@ export class LoomiMap extends LoomiElement {
     const values = this.regions.flatMap((r) => (r.datum ? [r.datum.value] : []));
     this.range = values.length ? [Math.min(...values), Math.max(...values)] : [0, 0];
     this.active = undefined;
+    if (this.focusIndex >= this.regions.length) this.focusIndex = -1;
     if (refit) this.resetView();
   }
 
@@ -336,6 +408,26 @@ export class LoomiMap extends LoomiElement {
     const width = this.projection.width / this.zoom;
     const height = this.projection.height / this.zoom;
     return { x: this.center[0] - width / 2, y: this.center[1] - height / 2, width, height };
+  }
+
+  /**
+   * What the drawing actually shows. When its box on screen is wider or taller than the
+   * viewBox (a capped height, say), the SVG shows more than the viewBox at the sides, and
+   * tiles must cover that too.
+   */
+  private get visibleArea(): { x: number; y: number; width: number; height: number } {
+    const view = this.view;
+    const box = this.box;
+    if (!box) return view;
+    const scale = Math.min(box.width / view.width, box.height / view.height);
+    const width = box.width / scale;
+    const height = box.height / scale;
+    return {
+      x: view.x - (width - view.width) / 2,
+      y: view.y - (height - view.height) / 2,
+      width,
+      height,
+    };
   }
 
   private moveTo([x, y]: [number, number]): void {
@@ -429,13 +521,69 @@ export class LoomiMap extends LoomiElement {
     );
   }
 
-  private onRegionKey(region: Region, event: KeyboardEvent): void {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    event.preventDefault();
-    this.select(region);
+  /** The region holding the tab stop: the last one focused, else the chosen one, else the first. */
+  private get tabStop(): number {
+    if (this.focusIndex >= 0) return this.focusIndex;
+    const chosen = this.regions.findIndex((r) => r.id === this.selected);
+    return chosen >= 0 ? chosen : 0;
   }
 
-  private renderRegion(region: Region) {
+  private onRegionKey(region: Region, event: KeyboardEvent): void {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      this.select(region);
+      return;
+    }
+    const index = this.regions.indexOf(region);
+    const next = this.neighbour(index, event.key);
+    if (next === undefined) return;
+    event.preventDefault();
+    this.focusRegion(next);
+  }
+
+  /** The region an arrow key leads to: the nearest one that way, favouring a straight line. */
+  private neighbour(index: number, key: string): number | undefined {
+    if (key === "Home") return 0;
+    if (key === "End") return this.regions.length - 1;
+    const direction = {
+      ArrowRight: [1, 0],
+      ArrowLeft: [-1, 0],
+      ArrowDown: [0, 1],
+      ArrowUp: [0, -1],
+    }[key];
+    if (!direction) return undefined;
+    const [cx, cy] = this.regions[index].center;
+    let best: number | undefined;
+    let bestScore = Infinity;
+    this.regions.forEach((other, i) => {
+      if (i === index) return;
+      const dx = other.center[0] - cx;
+      const dy = other.center[1] - cy;
+      const along = dx * direction[0] + dy * direction[1];
+      if (along <= 0.001) return;
+      const across = Math.abs(dx * direction[1] - dy * direction[0]);
+      const score = along + across * 2;
+      if (score < bestScore) {
+        bestScore = score;
+        best = i;
+      }
+    });
+    return best ?? index;
+  }
+
+  private async focusRegion(index: number): Promise<void> {
+    this.focusIndex = index;
+    // Zoomed in, bring it into view first: focusing it off-screen would leave nothing to see.
+    if (this.zoom > 1) {
+      const { x, y, width, height } = this.view;
+      const [rx, ry] = this.regions[index].center;
+      if (rx < x || rx > x + width || ry < y || ry > y + height) this.moveTo([rx, ry]);
+    }
+    await this.updateComplete;
+    this.renderRoot.querySelectorAll<SVGGElement>("g[data-index]")[index]?.focus();
+  }
+
+  private renderRegion(region: Region, index: number) {
     const isSelected = this.selectable && this.selected !== "" && this.selected === region.id;
     const fill = this.fillFor(region);
     const classes = [
@@ -448,7 +596,8 @@ export class LoomiMap extends LoomiElement {
       class=${classes}
       part=${region.boundary ? "boundary" : "region"}
       role=${this.selectable ? "button" : "img"}
-      tabindex=${this.selectable ? "0" : nothing}
+      data-index=${index}
+      tabindex=${this.selectable ? (index === this.tabStop ? "0" : "-1") : nothing}
       aria-label=${value ? `${region.label}: ${value}` : region.label}
       aria-pressed=${this.selectable ? String(isSelected) : nothing}
       fill=${fill}
@@ -456,7 +605,10 @@ export class LoomiMap extends LoomiElement {
       stroke=${region.boundary ? fill : nothing}
       @pointermove=${(e: PointerEvent) => this.showTip(region, e.clientX, e.clientY)}
       @pointerleave=${this.hideTip}
-      @focus=${(e: FocusEvent) => this.onRegionFocus(region, e)}
+      @focus=${(e: FocusEvent) => {
+        this.focusIndex = index;
+        this.onRegionFocus(region, e);
+      }}
       @blur=${this.hideTip}
       @click=${() => this.select(region)}
       @keydown=${(e: KeyboardEvent) => this.onRegionKey(region, e)}
@@ -472,7 +624,12 @@ export class LoomiMap extends LoomiElement {
   private renderTiles() {
     const { world } = this.projection;
     if (!this.tileUrl || !world || !this.regions.length) return nothing;
-    return tilesFor(this.tileUrl, world, { ...this.view, scale: this.zoom }).map(
+    return tilesFor(
+      this.tileUrl,
+      world,
+      { ...this.visibleArea, scale: this.zoom },
+      this.maxTileZoom,
+    ).map(
       (tile) =>
         // The sliver of overlap hides hairline seams between tiles.
         svg`<image href=${tile.url} x=${tile.x} y=${tile.y} width=${tile.size * 1.002} height=${tile.size * 1.002} preserveAspectRatio="none"></image>`,
@@ -549,7 +706,7 @@ export class LoomiMap extends LoomiElement {
           @pointerup=${this.onPointerUp}
           @pointercancel=${this.onPointerUp}
         >
-          ${this.renderTiles()} ${this.regions.map((region) => this.renderRegion(region))}
+          ${this.renderTiles()} ${this.regions.map((region, index) => this.renderRegion(region, index))}
         </svg>
         ${this.renderZoom()}
         ${this.attribution ? html`<div class="attribution">${this.attribution}</div>` : nothing}
