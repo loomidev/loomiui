@@ -23,7 +23,7 @@ and API details for every component.**
 - **Ship no Tailwind runtime.** LoomiUI compiles Tailwind while building each package and
   includes the resulting CSS inside the component. Applications that use LoomiUI do not
   load or run Tailwind in the browser.
-- **Install only what your application uses.** LoomiUI provides 78 components as separate
+- **Install only what your application uses.** LoomiUI provides 82 components as separate
   npm packages. You can install one component, a category of components, or the complete
   library.
 - **Submit values with native forms.** LoomiUI form controls use `ElementInternals` to
@@ -308,10 +308,18 @@ trigger showing the selected label, where the `<option>` form renders the placeh
 until hydration. Note that this affects the _closed_ control only - a select's option
 list is not in the server HTML either way, since the panel is rendered only while open.
 
-CI runs two checks over this. `pnpm check:ssr` renders all 103 components in Node and
+CI runs two checks over this. `pnpm check:ssr` renders every custom element in Node and
 fails if any throws or emits no shadow root; `pnpm check:hydration` then loads that markup
 in a browser and fails if the client replaces the server-rendered DOM instead of adopting
 it - which is what would show up to a user as a flash of re-rendered content.
+
+## Accessibility
+
+Every custom element is checked with axe in CI, colour contrast included, and components
+with their own keyboard model have keyboard tests. Each package README lists the keys it
+supports and anything you need to supply, such as a label for an icon-only button.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what is tested and what has not been verified
+yet, including screen readers.
 
 ## Browser support
 
