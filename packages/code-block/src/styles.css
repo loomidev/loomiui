@@ -127,10 +127,12 @@ slot {
 .loomi-code-line.is-deleted {
   background: color-mix(in oklab, var(--loomi-error-500) 12%, transparent);
 }
+/* The focus ring token is a pale primary in light mode and a translucent one in dark mode, so
+   this is about 30% primary on a dark background, where a paler tint would hardly show. */
 .loomi-code-line.is-highlighted {
   background: var(
     --loomi-code-highlight-bg,
-    color-mix(in oklab, var(--loomi-primary-500) 12%, transparent)
+    color-mix(in srgb, var(--loomi-focus-ring) 75%, transparent)
   );
   border-inline-start-color: var(--loomi-focus-ring-color);
 }

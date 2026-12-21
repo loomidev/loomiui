@@ -420,6 +420,82 @@ describe("loomi-code-block", () => {
       expect(texts(el)[11]).to.equal("line 12");
     });
 
+    describe("highlight background", () => {
+      type Rgb = number[];
+      const canvas = document.createElement("canvas").getContext("2d", {
+        willReadFrequently: true,
+      })!;
+      /** The color that comes out of painting `colors` over each other. */
+      const paint = (...colors: string[]): Rgb => {
+        canvas.clearRect(0, 0, 1, 1);
+        for (const color of colors) {
+          canvas.fillStyle = color;
+          canvas.fillRect(0, 0, 1, 1);
+        }
+        return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+      };
+      const luminance = (rgb: Rgb): number => {
+        const [red, green, blue] = rgb.map((value) => {
+          const channel = value / 255;
+          return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      };
+      const contrast = (a: Rgb, b: Rgb): number => {
+        const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+        return (high + 0.05) / (low + 0.05);
+      };
+      const distance = (a: Rgb, b: Rgb): number =>
+        Math.hypot(...a.map((value, index) => value - b[index]));
+      const types =
+        "comment keyword string number function class-name tag property punctuation".split(" ");
+
+      for (const mode of ["light", "dark"]) {
+        it(`stands out and stays readable in a ${mode} section`, async function () {
+          const section = await fixture<HTMLElement>(html`<section class=${mode}></section>`);
+          const el = document.createElement("loomi-code-block");
+          Object.assign(el, {
+            code: "a\nb",
+            lineNumbers: true,
+            highlightLines: "2",
+            highlighter: () => [{ text: "a\n" }, ...types.map((type) => ({ text: type, type }))],
+          });
+          section.append(el);
+          await el.updateComplete;
+
+          const base = getComputedStyle(el).backgroundColor;
+          // Without page-level dark tokens, only Chromium has a dark mode to test.
+          if (mode === "dark" && luminance(paint(base)) > 0.5) this.skip();
+          const [plain, marked] = lines(el);
+          const background = getComputedStyle(marked).backgroundColor;
+          const row = paint(base, background);
+          expect(distance(row, paint(base))).to.be.greaterThan(mode === "dark" ? 50 : 20);
+
+          const colors = [...marked.querySelectorAll(".tok")].map((token) => [
+            token.textContent!,
+            getComputedStyle(token).color,
+          ]);
+          colors.push(["code", getComputedStyle(plain).color]);
+          colors.push(["line number", getComputedStyle(marked, "::before").color]);
+          for (const [name, color] of colors) {
+            expect(contrast(row, paint(base, background, color)), name).to.be.at.least(4.5);
+          }
+
+          el.language = "diff";
+          el.highlighter = undefined;
+          el.code = "+a\n+b\n-c";
+          await el.updateComplete;
+          for (const line of [lines(el)[0], lines(el)[2]]) {
+            const changed = paint(base, getComputedStyle(line).backgroundColor);
+            expect(distance(row, changed)).to.be.greaterThan(20);
+          }
+
+          el.style.setProperty("--loomi-code-highlight-bg", "rgb(1, 2, 3)");
+          expect(getComputedStyle(lines(el)[1]).backgroundColor).to.equal("rgb(1, 2, 3)");
+        });
+      }
+    });
+
     it("dims the numbers, and takes their color from --loomi-code-line-number", async () => {
       const el = await block("a\nb", { lineNumbers: true, highlightLines: "2" });
       const colors = () => lines(el).map((line) => getComputedStyle(line, "::before").color);
