@@ -1,5 +1,18 @@
 # @loomidev/react
 
+## 1.4.0
+
+### Minor Changes
+
+- 579f4b3: Add `<loomi-code-block>` for displaying source code. It highlights HTML, Astro, CSS, JavaScript, TypeScript, JSON, PHP, Bash, SQL, Python, YAML and diffs without a third-party highlighter, and takes a `highlighter` function if you'd rather use Prism or Shiki. It has a header with the filename, language and a copy button, plus `line-numbers`, `highlight-lines="2,4-6"` and `wrap`. Colors come from the theme, so they follow dark mode.
+
+### Patch Changes
+
+- 2c5db29: React components now show their children. Anything other than plain text was dropped, so a `<Modal>` with a form in it, or a `<Dropmenu>` with items, came out empty. Options that are on by default can also be turned off: `<Modal showActionButtons={false}>` used to do nothing. A page can also change around an open modal, drawer or lightbox, or remove it, without crashing.
+- Updated dependencies [579f4b3]
+  - @loomidev/components@1.4.0
+  - @loomidev/react-types@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

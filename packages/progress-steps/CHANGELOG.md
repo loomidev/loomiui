@@ -1,5 +1,13 @@
 # @loomidev/progress-steps
 
+## 1.4.0
+
+### Patch Changes
+
+- Updated dependencies [10d9d17]
+- Updated dependencies [591516f]
+  - @loomidev/progress@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

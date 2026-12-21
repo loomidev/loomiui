@@ -1,5 +1,21 @@
 # @loomidev/select
 
+## 1.4.0
+
+### Patch Changes
+
+- 10d9d17: Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.
+- 591516f: A `multiple` select keeps its width as items are selected, instead of growing with the names and pushing out the layout around it. Names that don't fit are cut off with an ellipsis, followed by a count of the selected items.
+  
+  A horizontal progress step with only a label no longer has extra space under it.
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+- Updated dependencies [2c5db29]
+  - @loomidev/core@1.4.0
+  - @loomidev/theme@1.4.0
+  - @loomidev/icons@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

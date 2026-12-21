@@ -1,5 +1,9 @@
 # @loomidev/mcp-server
 
+## 1.4.0
+
+No changes in this release.
+
 ## 1.3.2
 
 No changes in this release.

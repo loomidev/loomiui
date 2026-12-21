@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/select",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-select> — a themeable custom select web component (searchable, multiple, form-ready).",
   "repository": {
     "type": "git",

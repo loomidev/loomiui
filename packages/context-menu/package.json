@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/context-menu",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-context-menu> — a right-click action menu.",
   "repository": {
     "type": "git",

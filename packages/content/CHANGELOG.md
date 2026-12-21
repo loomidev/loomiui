@@ -1,5 +1,49 @@
 # @loomidev/content
 
+## 1.4.0
+
+### Minor Changes
+
+- 579f4b3: Add `<loomi-code-block>` for displaying source code. It highlights HTML, Astro, CSS, JavaScript, TypeScript, JSON, PHP, Bash, SQL, Python, YAML and diffs without a third-party highlighter, and takes a `highlighter` function if you'd rather use Prism or Shiki. It has a header with the filename, language and a copy button, plus `line-numbers`, `highlight-lines="2,4-6"` and `wrap`. Colors come from the theme, so they follow dark mode.
+
+### Patch Changes
+
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [591516f]
+- Updated dependencies [10d9d17]
+  - @loomidev/code-block@1.4.0
+  - @loomidev/accordion@1.4.0
+  - @loomidev/calendar@1.4.0
+  - @loomidev/data-grid@1.4.0
+  - @loomidev/photo-gallery@1.4.0
+  - @loomidev/processing@1.4.0
+  - @loomidev/progress@1.4.0
+  - @loomidev/sortable@1.4.0
+  - @loomidev/tag@1.4.0
+  - @loomidev/timeline@1.4.0
+  - @loomidev/qrcode@1.4.0
+  - @loomidev/arc-meter@1.4.0
+  - @loomidev/avatar@1.4.0
+  - @loomidev/card@1.4.0
+  - @loomidev/centered-content@1.4.0
+  - @loomidev/chart@1.4.0
+  - @loomidev/chat@1.4.0
+  - @loomidev/contact-card@1.4.0
+  - @loomidev/divider@1.4.0
+  - @loomidev/empty-state@1.4.0
+  - @loomidev/horizontal-line-graph@1.4.0
+  - @loomidev/lightbox@1.4.0
+  - @loomidev/listview@1.4.0
+  - @loomidev/map@1.4.0
+  - @loomidev/popover@1.4.0
+  - @loomidev/rating@1.4.0
+  - @loomidev/scroller@1.4.0
+  - @loomidev/statistic@1.4.0
+  - @loomidev/timer@1.4.0
+  - @loomidev/tooltip@1.4.0
+  - @loomidev/video@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

@@ -1,5 +1,26 @@
 # @loomidev/text-editor
 
+## 1.4.0
+
+### Patch Changes
+
+- 10d9d17: Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+- Updated dependencies [2c5db29]
+- Updated dependencies [591516f]
+  - @loomidev/core@1.4.0
+  - @loomidev/theme@1.4.0
+  - @loomidev/filepicker@1.4.0
+  - @loomidev/input@1.4.0
+  - @loomidev/notification@1.4.0
+  - @loomidev/select@1.4.0
+  - @loomidev/icons@1.4.0
+  - @loomidev/icon@1.4.0
+  - @loomidev/modal@1.4.0
+  - @loomidev/tooltip@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

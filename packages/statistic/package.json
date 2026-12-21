@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/statistic",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-statistic> — a dashboard stat with label, number, currency and icon.",
   "repository": {
     "type": "git",
