@@ -121,6 +121,12 @@ slot {
   display: block;
   padding-inline: calc(var(--_loomi-code-pad) - 3px) var(--_loomi-code-pad);
 }
+.loomi-code-line.is-inserted {
+  background: color-mix(in oklab, var(--loomi-success-500) 12%, transparent);
+}
+.loomi-code-line.is-deleted {
+  background: color-mix(in oklab, var(--loomi-error-500) 12%, transparent);
+}
 .loomi-code-line.is-highlighted {
   background: var(
     --loomi-code-highlight-bg,

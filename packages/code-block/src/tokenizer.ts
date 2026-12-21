@@ -158,7 +158,8 @@ function scriptRules(typed: boolean): Rule[] {
         if (soft.has(word) && /^\s+[\p{L}_$#{*"'[]/u.test(code.slice(end, end + 40))) {
           return "keyword";
         }
-        if (typed && TS_TYPES.has(word) && next !== "=" && next !== "(") return "builtin";
+        if (typed && TS_TYPES.has(word) && (/[:|&]$/.test(prev) || !/[=(]/.test(next)))
+          return "builtin";
         if (looksLikeClass(word)) return "class-name";
         return next === "(" ? "function" : undefined;
       },
@@ -180,9 +181,9 @@ const JSX_TAG =
 const JSX_ATTRIBUTE_RULES: Rule[] = [
   SPACE,
   BLOCK_COMMENT,
-  [/"[^"]*"?|'[^']*'?/y, "attr-value"],
+  [/"[^"]*"?|'[^']*'?|`[^`]*`?/y, "attr-value"],
   [/[=/]/y, "punctuation"],
-  [/[^\s=>"'/{}]+/y, "attr-name"],
+  [/[^\s=>"'`/{}]+/y, "attr-name"],
 ];
 
 /** Whether the `<` at `pos` starts JSX, rather than a comparison or type arguments. */
@@ -205,7 +206,7 @@ const MAX_NESTING = 20;
  * Template literals and JSX hold code of their own, which can hold more of either, so they
  * are split out here and everything between them goes through the ordinary rules.
  */
-function script(typed: boolean, withJsx: boolean): Grammar {
+function script(typed: boolean, withJsx: boolean, astro = false): Grammar {
   const rules = scriptRules(typed);
 
   const run = (code: string, start: number, level: number) => {
@@ -272,8 +273,17 @@ function script(typed: boolean, withJsx: boolean): Grammar {
     return inner.end + 1;
   };
 
-  /** Reads a whole element at `start`, so that the text inside it isn't taken for code. */
-  const jsx = (code: string, start: number, tokens: LoomiCodeToken[], level: number): number => {
+  /**
+   * Reads a whole element at `start`, so that the text inside it isn't taken for code. With
+   * `toEnd`, reads everything from `start` on as elements and text.
+   */
+  const jsx = (
+    code: string,
+    start: number,
+    tokens: LoomiCodeToken[],
+    level: number,
+    toEnd = false,
+  ): number => {
     const lastClose = new Map<string, number>();
     const isClosedAfter = (name: string, from: number): boolean => {
       if (!lastClose.has(name)) lastClose.set(name, code.lastIndexOf(`</${name || ">"}`));
@@ -283,11 +293,26 @@ function script(typed: boolean, withJsx: boolean): Grammar {
     let pos = start;
 
     while (pos < code.length) {
-      const [bracket, name] = matchAt(JSX_TAG, code, pos)!.slice(1);
+      const tag = matchAt(JSX_TAG, code, pos);
+      if (!tag) {
+        const comment = matchAt(/<!--[\s\S]*?(?:-->|$)|<![a-zA-Z][^>]*>?/y, code, pos);
+        if (comment) {
+          tokens.push({ text: comment[0], type: "comment" });
+          pos += comment[0].length;
+        } else if (code[pos] === "{" && level < MAX_NESTING) {
+          pos = expression(code, pos, tokens, level);
+        } else {
+          const text = matchAt(/[^][^<{]*/y, code, pos)![0];
+          tokens.push({ text });
+          pos += text.length;
+        }
+        continue;
+      }
+
+      const [, bracket, name = ""] = tag;
       tokens.push({ text: bracket, type: "punctuation" });
       if (name) tokens.push({ text: name, type: "tag" });
-      pos += bracket.length + (name?.length ?? 0);
-
+      const attributesFrom = (pos += bracket.length + name.length);
       while (pos < code.length && code[pos] !== ">") {
         if (code[pos] === "{" && level < MAX_NESTING) {
           pos = expression(code, pos, tokens, level);
@@ -299,30 +324,38 @@ function script(typed: boolean, withJsx: boolean): Grammar {
         tokens.push(...part.tokens);
         pos = part.end;
       }
-      const selfClosing = code[pos - 1] === "/";
+      const attributes = code.slice(attributesFrom, pos);
       if (code[pos] === ">") {
         tokens.push({ text: ">", type: "punctuation" });
         pos++;
       }
 
       // An element nothing closes is part of a longer example: only its tag is JSX.
-      if (bracket === "</") open--;
-      else if (!selfClosing && isClosedAfter(name ?? "", pos)) open++;
-      if (open <= 0) break;
-
-      while (pos < code.length && !matchAt(JSX_TAG, code, pos)) {
-        if (code[pos] === "{" && level < MAX_NESTING) {
-          pos = expression(code, pos, tokens, level);
-        } else {
-          const text = matchAt(/[^][^<{]*/y, code, pos)![0];
-          tokens.push({ text });
-          pos += text.length;
-        }
+      if (bracket === "</") {
+        open--;
+      } else if (!attributes.endsWith("/")) {
+        if (astro) pos = embedded(code, pos, name, attributes, tokens);
+        if (isClosedAfter(name, pos)) open++;
       }
+      if (open <= 0 && !toEnd) break;
     }
     return pos;
   };
 
+  if (astro) {
+    return (code) => {
+      const tokens: LoomiCodeToken[] = [];
+      const fence = /^(\s*)(---)([ \t]*\n(?:[^]*?\n)??)(?:(---)(?=[ \t]*(?:\n|$))|$)/.exec(code);
+      if (fence) {
+        const [, before, opening, source, closing] = fence;
+        if (before) tokens.push({ text: before });
+        tokens.push({ text: opening, type: "punctuation" }, ...typescript(source));
+        if (closing) tokens.push({ text: closing, type: "punctuation" });
+      }
+      jsx(code, fence?.[0].length ?? 0, tokens, 0, true);
+      return tokens;
+    };
+  }
   return (code) => run(code, 0, 0).tokens;
 }
 
@@ -544,6 +577,27 @@ const TAG_RULES: Rule[] = [
 const MARKUP =
   /<!--[\s\S]*?(?:-->|$)|<\?[\s\S]*?(?:\?>|$)|<!(?:\[CDATA\[[\s\S]*?(?:\]\]>|$)|[^>]*>?)|(<\/?)([a-zA-Z][\w:.-]*)|&#?\w+;/g;
 
+/**
+ * What's inside <script> and <style> is another language, up to the closing tag. Reads it if
+ * `name` is one of those, and gives the position after it.
+ */
+function embedded(
+  code: string,
+  pos: number,
+  name: string,
+  attributes: string,
+  tokens: LoomiCodeToken[],
+): number {
+  const element = name.toLowerCase();
+  if (element !== "script" && element !== "style") return pos;
+  const rest = code.slice(pos);
+  const close = rest.search(element === "script" ? /<\/script/i : /<\/style/i);
+  const body = close < 0 ? rest : rest.slice(0, close);
+  const inner = element === "style" ? css : /json|importmap/.test(attributes) ? json : javascript;
+  tokens.push(...inner(body));
+  return pos + body.length;
+}
+
 function markup(code: string): LoomiCodeToken[] {
   const tokens: LoomiCodeToken[] = [];
   const push = (text: string, type?: string): void => {
@@ -573,16 +627,9 @@ function markup(code: string): LoomiCodeToken[] {
       pos++;
     }
 
-    // What's inside <script> and <style> is another language, up to the closing tag.
-    const element = name.toLowerCase();
-    if (bracket === "<" && (element === "script" || element === "style")) {
-      const rest = code.slice(pos);
-      const close = rest.search(element === "script" ? /<\/script/i : /<\/style/i);
-      const body = close < 0 ? rest : rest.slice(0, close);
+    if (bracket === "<") {
       const source = attributes.tokens.map((token) => token.text).join("");
-      const inner = element === "style" ? css : /json|importmap/.test(source) ? json : javascript;
-      tokens.push(...inner(body));
-      pos += body.length;
+      pos = embedded(code, pos, name, source, tokens);
     }
     pattern.lastIndex = pos;
   }
@@ -590,11 +637,59 @@ function markup(code: string): LoomiCodeToken[] {
   return tokens;
 }
 
+// ---- Diff ----
+
+function diff(code: string): LoomiCodeToken[] {
+  const lines = code.split("\n");
+  // Lines the current hunk still has, which settles whether `--- a` is a header or a removed
+  // line that starts with `--`.
+  let removed = 0;
+  let added = 0;
+  let isHeader = false;
+
+  return lines.flatMap((line, index) => {
+    const hunk = /^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@/.exec(line);
+    const inHunk = removed > 0 || added > 0;
+    const wasHeader = isHeader;
+    isHeader = !inHunk && /^--- /.test(line) && /^\+\+\+ /.test(lines[index + 1] ?? "");
+    let type: string | undefined;
+
+    if (hunk) {
+      removed = Number(hunk[1] ?? 1);
+      added = Number(hunk[2] ?? 1);
+      type = "keyword";
+    } else if (line.startsWith("@@")) {
+      type = "keyword";
+    } else if (isHeader || (wasHeader && !inHunk)) {
+      type = "comment";
+    } else if (line[0] === "+") {
+      type = "inserted";
+      added--;
+    } else if (line[0] === "-") {
+      type = "deleted";
+      removed--;
+    } else if (line[0] === " " || !line) {
+      removed--;
+      added--;
+    } else if (line[0] === "\\") {
+      type = "comment";
+    } else if (
+      /^(?:diff|index|new|old|deleted|similarity|dissimilarity|rename|copy|Binary) /.test(line)
+    ) {
+      type = "comment";
+      removed = added = 0;
+    }
+    const token: LoomiCodeToken = type ? { text: line, type } : { text: line };
+    return index < lines.length - 1 ? [token, { text: "\n" }] : [token];
+  });
+}
+
 const css = grammar(CSS_RULES);
 const json = grammar(JSON_RULES);
 const javascript = script(false, true);
 const typescript = script(true, false);
 const tsx = script(true, true);
+const astro = script(true, true, true);
 const bash = grammar(BASH_RULES);
 const sql = grammar(SQL_RULES);
 const python = grammar(PYTHON_RULES);
@@ -613,6 +708,7 @@ const LANGUAGES: Record<string, [label: string, grammar?: Grammar]> = {
   vue: ["Vue", markup],
   svelte: ["Svelte", markup],
   blade: ["Blade", markup],
+  astro: ["Astro", astro],
   css: ["CSS", css],
   scss: ["SCSS", css],
   less: ["Less", css],
@@ -636,6 +732,8 @@ const LANGUAGES: Record<string, [label: string, grammar?: Grammar]> = {
   py: ["Python", python],
   yaml: ["YAML", yaml],
   yml: ["YAML", yaml],
+  diff: ["Diff", diff],
+  patch: ["Diff", diff],
   text: [""],
   txt: [""],
   plaintext: [""],

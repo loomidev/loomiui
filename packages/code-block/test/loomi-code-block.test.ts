@@ -117,12 +117,132 @@ describe("loomi-code-block", () => {
       });
     }
 
+    /** Every colored token as `type:text`, leaving out punctuation and operators. */
+    const colored = (el: LoomiCodeBlock) =>
+      [...root(el).querySelectorAll(".tok:not(.punctuation, .operator)")].map(
+        (token) => `${token.className.replace("tok ", "")}:${token.textContent}`,
+      );
+
+    describe("Astro", () => {
+      const cases: [name: string, code: string, expected: string[]][] = [
+        [
+          "reads the frontmatter as TypeScript and the rest as HTML",
+          '---\nimport "@loomidev/button";\nconst n: number = 1;\n---\n\n<loomi-button icon="check">Save if new</loomi-button>',
+          [
+            "keyword:import",
+            'string:"@loomidev/button"',
+            "keyword:const",
+            "builtin:number",
+            "number:1",
+            "tag:loomi-button",
+            "attr-name:icon",
+            'attr-value:"check"',
+            "tag:loomi-button",
+          ],
+        ],
+        [
+          "needs no frontmatter, and doesn't take a later --- for it",
+          "<p>Don't</p>\n---\nconst a\n---\n<img src={logo}> for {list.map((i) => <b>if {i}</b>)}",
+          ["tag:p", "tag:p", "tag:img", "attr-name:src", "function:map", "tag:b", "tag:b"],
+        ],
+        [
+          "ends an empty frontmatter at its own fence",
+          "---\n---\n<p>const</p>\n---",
+          ["tag:p", "tag:p"],
+        ],
+        [
+          "highlights comments, scripts and styles",
+          "<!doctype html>\n<!-- {a} -->\n<style>a { color: red }</style>\n<script>let a = '<b>';</script>\nfor",
+          [
+            "comment:<!doctype html>",
+            "comment:<!-- {a} -->",
+            "tag:style",
+            "tag:a",
+            "property:color",
+            "tag:style",
+            "tag:script",
+            "keyword:let",
+            "string:'<b>'",
+            "tag:script",
+          ],
+        ],
+      ];
+      for (const [name, code, expected] of cases) {
+        it(name, async () => {
+          const el = await block(code, { language: "astro" });
+          expect(colored(el)).to.deep.equal(expected);
+          expect(texts(el).join("\n")).to.equal(code);
+          expect(root(el).querySelector(".loomi-code-language")!.textContent).to.equal("Astro");
+        });
+      }
+    });
+
+    describe("diff", () => {
+      const lineTypes = (el: LoomiCodeBlock) =>
+        lines(el).map((line) => line.querySelector(".tok")?.className.replace("tok ", "") ?? "");
+
+      it("tells headers, hunks and changes apart", async () => {
+        const code = [
+          "diff --git a/q.sql b/q.sql",
+          "index 1f2e..3d4c 100644",
+          "--- a/q.sql",
+          "+++ b/q.sql",
+          "@@ -1,3 +1,3 @@ select",
+          " select 1;",
+          "--- old comment",
+          "+++ new comment",
+          " select 2;",
+          "--- a/b.txt",
+          "+++ b/b.txt",
+          "@@ -1 +1 @@",
+          "-a",
+          "+b",
+          "\\ No newline at end of file",
+        ].join("\n");
+        for (const language of ["diff", "patch"]) {
+          const el = await block(code, { language });
+          expect(lineTypes(el)).to.deep.equal([
+            "comment",
+            "comment",
+            "comment",
+            "comment",
+            "keyword",
+            "",
+            "deleted",
+            "inserted",
+            "",
+            "comment",
+            "comment",
+            "keyword",
+            "deleted",
+            "inserted",
+            "comment",
+          ]);
+          expect(texts(el).join("\n")).to.equal(code);
+        }
+      });
+
+      it("works without headers, and gives changed lines a background", async () => {
+        const el = await block("-old\n+new\n same", { language: "diff" });
+        expect(lineTypes(el)).to.deep.equal(["deleted", "inserted", ""]);
+        const colors = lines(el).map((line) => getComputedStyle(line).backgroundColor);
+        expect(new Set(colors).size).to.equal(3);
+      });
+
+      for (const mode of ["light", "dark"]) {
+        it(`is readable in ${mode} mode`, async () => {
+          document.documentElement.classList.toggle("dark", mode === "dark");
+          try {
+            const el = await block("--- a\n+++ b\n@@ -1 +1 @@\n-old\n+new", { language: "diff" });
+            await expect(el).to.be.accessible();
+          } finally {
+            document.documentElement.classList.remove("dark");
+          }
+        });
+      }
+    });
+
     describe("JSX", () => {
-      /** Every colored token as `type:text`, leaving out punctuation and operators. */
-      const colored = (el: LoomiCodeBlock) =>
-        [...root(el).querySelectorAll(".tok:not(.punctuation, .operator)")].map(
-          (token) => `${token.className.replace("tok ", "")}:${token.textContent}`,
-        );
       const cases: [name: string, language: string, code: string, expected: string[]][] = [
         [
           "leaves text alone and colors attributes",

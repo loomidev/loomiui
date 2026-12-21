@@ -247,7 +247,8 @@ export class LoomiCodeBlock extends LoomiElement {
 
   // On one line: whitespace inside <pre> would show.
   private renderLine(tokens: LoomiCodeToken[], number: number, marked: boolean): TemplateResult {
-    return html`<span class="loomi-code-line ${marked ? "is-highlighted" : ""}" data-line=${number}>${tokens.map(
+    const change = /^(?:inserted|deleted)$/.exec(tokens[0]?.type ?? "");
+    return html`<span class="loomi-code-line ${change ? `is-${change[0]}` : ""} ${marked ? "is-highlighted" : ""}" data-line=${number}>${tokens.map(
       ({ text, type, color }) =>
         type || color
           ? html`<span class="tok ${type ?? ""}" style=${color ? styleMap({ color }) : nothing}>${text}</span>`

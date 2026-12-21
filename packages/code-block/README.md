@@ -50,6 +50,7 @@ Code is always shown as text. It is never run or added to the page as HTML.
 | Language   | `language` values                                  |
 | ---------- | -------------------------------------------------- |
 | HTML, XML  | `html` `markup` `xml` `svg` `vue` `svelte` `blade` |
+| Astro      | `astro`                                            |
 | CSS        | `css` `scss` `less`                                |
 | JavaScript | `js` `javascript` `mjs` `cjs` `jsx`                |
 | TypeScript | `ts` `typescript` `tsx`                            |
@@ -59,7 +60,11 @@ Code is always shown as text. It is never run or added to the page as HTML.
 | SQL        | `sql`                                              |
 | Python     | `py` `python`                                      |
 | YAML       | `yaml` `yml`                                       |
+| Diff       | `diff` `patch`                                     |
 | Plain text | `text` `txt` `plaintext`, or leave `language` off  |
+
+In a diff, added and removed lines get a background as well as a color, and keep their `+` and
+`-` when copied. In an Astro file, the part between the `---` lines is highlighted as TypeScript.
 
 Any other name is shown in the header as you wrote it, and the code is left uncolored. HTML
 also highlights the contents of `<script>` and `<style>`, and PHP files can mix HTML with
@@ -443,7 +448,7 @@ Frameworks such as Next.js, Nuxt, SvelteKit, and Astro sometimes render HTML on 
 
 ## Bundle size
 
-About **19.0 KB** minified and gzipped, including its styles and the shared `@loomidev/core` and `@loomidev/theme` code, and excluding `lit`. Icons load one at a time, on first use, and aren't included. Importing `@loomidev/icons/all` to load every Heroicon up front makes it 91.9 KB. Measured by `pnpm check:bundle-size`.
+About **19.6 KB** minified and gzipped, including its styles and the shared `@loomidev/core` and `@loomidev/theme` code, and excluding `lit`. Icons load one at a time, on first use, and aren't included. Importing `@loomidev/icons/all` to load every Heroicon up front makes it 92.4 KB. Measured by `pnpm check:bundle-size`.
 
 <!-- bundle-size:end -->
 
