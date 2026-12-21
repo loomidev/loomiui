@@ -117,6 +117,92 @@ describe("loomi-code-block", () => {
       });
     }
 
+    describe("JSX", () => {
+      /** Every colored token as `type:text`, leaving out punctuation and operators. */
+      const colored = (el: LoomiCodeBlock) =>
+        [...root(el).querySelectorAll(".tok:not(.punctuation, .operator)")].map(
+          (token) => `${token.className.replace("tok ", "")}:${token.textContent}`,
+        );
+      const cases: [name: string, language: string, code: string, expected: string[]][] = [
+        [
+          "leaves text alone and colors attributes",
+          "tsx",
+          '<Button color="primary" onClick={save}>\n  Save changes\n</Button>',
+          [
+            "tag:Button",
+            "attr-name:color",
+            'attr-value:"primary"',
+            "attr-name:onClick",
+            "tag:Button",
+          ],
+        ],
+        [
+          "doesn't find keywords, classes or numbers in text",
+          "jsx",
+          "<Button>\n  Return to New York if 3 items\n</Button>",
+          ["tag:Button", "tag:Button"],
+        ],
+        [
+          "doesn't start a string at an apostrophe, and carries on after the element",
+          "jsx",
+          "<p>Don't stop</p>\nconst a = 1;",
+          ["tag:p", "tag:p", "keyword:const", "number:1"],
+        ],
+        [
+          "highlights expressions, and elements inside them",
+          "jsx",
+          "return <ul {...rest}>All {items.map((i) => <li key={i.id}>If {`n ${1}`}</li>)} for</ul>;",
+          [
+            "keyword:return",
+            "tag:ul",
+            "function:map",
+            "tag:li",
+            "attr-name:key",
+            "property:id",
+            "string:`n ",
+            "number:1",
+            "string:`",
+            "tag:li",
+            "tag:ul",
+          ],
+        ],
+        [
+          "handles fragments, void elements and components with dots",
+          "jsx",
+          "const a = <><br />It's<Menu.Item open>if</Menu.Item></>;",
+          ["keyword:const", "tag:br", "tag:Menu.Item", "attr-name:open", "tag:Menu.Item"],
+        ],
+        [
+          "goes back to code after a tag that is never closed",
+          "jsx",
+          "const a = <Page>;\nconst b = 1;",
+          ["keyword:const", "tag:Page", "keyword:const", "number:1"],
+        ],
+      ];
+      for (const [name, language, code, expected] of cases) {
+        it(name, async () => {
+          const el = await block(code, { language });
+          expect(colored(el)).to.deep.equal(expected);
+          expect(texts(el).join("\n")).to.equal(code);
+        });
+      }
+
+      it("isn't confused by generics and comparisons", async () => {
+        const code = [
+          "const list: Array<string> = new Map<string, Item>();",
+          "if (a < b && c > d || a <b) run<Item>(x);",
+          "const same = <T,>(value: T) => value;",
+          "const pick = <T extends object>(value: T): T => value;",
+        ].join("\n");
+        for (const language of ["ts", "tsx"]) {
+          const el = await block(code, { language });
+          expect(tokens(el, "tag")).to.deep.equal([]);
+          expect(tokens(el, "keyword").length).to.equal(6);
+          expect(texts(el).join("\n")).to.equal(code);
+        }
+      });
+    });
+
     it("splits a token that spans lines", async () => {
       const el = await block("/* a\n b */", { language: "css" });
       expect(tokens(el, "comment")).to.deep.equal(["/* a", " b */"]);

@@ -139,14 +139,6 @@ function scriptRules(typed: boolean): Rule[] {
       "regex",
       ({ prev }) => /^$|=>$|[=(,:;!&|?{[+\-*%~^]$/.test(prev) || BEFORE_REGEX.has(prev),
     ],
-    // JSX. After a name, `<` is a comparison or a type argument, unless it closes a tag.
-    [/<\/[\p{L}][\p{L}\p{N}_.:-]*>?|<\/?>/uy, "tag"],
-    [
-      /<[\p{L}][\p{L}\p{N}_.:-]*(?=[\s/>])/uy,
-      "tag",
-      ({ prev, prevType }) =>
-        prevType === "keyword" || prevType === "tag" || /^$|[>({[}=?:&|,;]$/.test(prev),
-    ],
     NUMBER,
     [
       /[#@]?[\p{L}_$][\p{L}\p{N}_$]*/uy,
@@ -176,14 +168,44 @@ function scriptRules(typed: boolean): Rule[] {
   ];
 }
 
-/** Template literals nested deeper than this are left as plain strings. */
+const matchAt = (pattern: RegExp, code: string, pos: number): RegExpExecArray | null => {
+  pattern.lastIndex = pos;
+  return pattern.exec(code);
+};
+
+/** The start of a JSX tag or fragment. `<T extends …>` and `<T,>` are type parameters. */
+const JSX_TAG =
+  /(<\/?)(?:([\p{L}_$][\p{L}\p{N}_$.:-]*)(?=[\s/>]|$)(?!\s+extends\s+[^\s=>/])|(?=>))/uy;
+
+const JSX_ATTRIBUTE_RULES: Rule[] = [
+  SPACE,
+  BLOCK_COMMENT,
+  [/"[^"]*"?|'[^']*'?/y, "attr-value"],
+  [/[=/]/y, "punctuation"],
+  [/[^\s=>"'/{}]+/y, "attr-name"],
+];
+
+/** Whether the `<` at `pos` starts JSX, rather than a comparison or type arguments. */
+function startsJsx(context: Context): boolean {
+  const { code, pos, prev, prevType } = context;
+  if (!matchAt(JSX_TAG, code, pos)) return false;
+  return (
+    code[pos + 1] === "/" ||
+    /^$|=>$|[=({[?:&|,;]$/.test(prev) ||
+    prev === "default" ||
+    BEFORE_REGEX.has(prev) ||
+    (atLineStart(context) && (prevType === "string" || prev === "}" || prev === ")"))
+  );
+}
+
+/** Template literals and JSX expressions nested deeper than this are left as plain strings. */
 const MAX_NESTING = 20;
 
 /**
- * Template literals hold code of their own, which can hold more template literals, so they
+ * Template literals and JSX hold code of their own, which can hold more of either, so they
  * are split out here and everything between them goes through the ordinary rules.
  */
-function script(typed: boolean): Grammar {
+function script(typed: boolean, withJsx: boolean): Grammar {
   const rules = scriptRules(typed);
 
   const run = (code: string, start: number, level: number) => {
@@ -191,16 +213,18 @@ function script(typed: boolean): Grammar {
     let pos = start;
     let depth = 0;
     while (pos < code.length) {
-      const part = scan(code, rules, pos, ({ code: text, pos: at }) => {
-        const char = text[at];
+      const part = scan(code, rules, pos, (context) => {
+        const char = code[context.pos];
         if (char === "`") return true;
+        if (withJsx && char === "<" && startsJsx(context)) return true;
         if (level && char === "{") depth++;
         return level > 0 && char === "}" && depth-- === 0;
       });
       tokens.push(...part.tokens);
       pos = part.end;
-      if (code[pos] !== "`") break;
-      pos = template(code, pos, tokens, level);
+      if (code[pos] === "`") pos = template(code, pos, tokens, level);
+      else if (code[pos] === "<") pos = jsx(code, pos, tokens, level);
+      else break;
     }
     return { tokens, end: pos };
   };
@@ -235,6 +259,67 @@ function script(typed: boolean): Grammar {
     }
     pos = Math.min(pos, code.length);
     if (pos > from) tokens.push({ text: code.slice(from, pos), type: "string" });
+    return pos;
+  };
+
+  /** Reads `{…}` at `start` as code. */
+  const expression = (code: string, start: number, tokens: LoomiCodeToken[], level: number) => {
+    tokens.push({ text: "{", type: "punctuation" });
+    const inner = run(code, start + 1, level + 1);
+    tokens.push(...inner.tokens);
+    if (code[inner.end] !== "}") return inner.end;
+    tokens.push({ text: "}", type: "punctuation" });
+    return inner.end + 1;
+  };
+
+  /** Reads a whole element at `start`, so that the text inside it isn't taken for code. */
+  const jsx = (code: string, start: number, tokens: LoomiCodeToken[], level: number): number => {
+    const lastClose = new Map<string, number>();
+    const isClosedAfter = (name: string, from: number): boolean => {
+      if (!lastClose.has(name)) lastClose.set(name, code.lastIndexOf(`</${name || ">"}`));
+      return lastClose.get(name)! >= from;
+    };
+    let open = 0;
+    let pos = start;
+
+    while (pos < code.length) {
+      const [bracket, name] = matchAt(JSX_TAG, code, pos)!.slice(1);
+      tokens.push({ text: bracket, type: "punctuation" });
+      if (name) tokens.push({ text: name, type: "tag" });
+      pos += bracket.length + (name?.length ?? 0);
+
+      while (pos < code.length && code[pos] !== ">") {
+        if (code[pos] === "{" && level < MAX_NESTING) {
+          pos = expression(code, pos, tokens, level);
+          continue;
+        }
+        const part = scan(code, JSX_ATTRIBUTE_RULES, pos, ({ pos: at }) =>
+          at > pos ? code[at] === "{" || code[at] === ">" : false,
+        );
+        tokens.push(...part.tokens);
+        pos = part.end;
+      }
+      const selfClosing = code[pos - 1] === "/";
+      if (code[pos] === ">") {
+        tokens.push({ text: ">", type: "punctuation" });
+        pos++;
+      }
+
+      // An element nothing closes is part of a longer example: only its tag is JSX.
+      if (bracket === "</") open--;
+      else if (!selfClosing && isClosedAfter(name ?? "", pos)) open++;
+      if (open <= 0) break;
+
+      while (pos < code.length && !matchAt(JSX_TAG, code, pos)) {
+        if (code[pos] === "{" && level < MAX_NESTING) {
+          pos = expression(code, pos, tokens, level);
+        } else {
+          const text = matchAt(/[^][^<{]*/y, code, pos)![0];
+          tokens.push({ text });
+          pos += text.length;
+        }
+      }
+    }
     return pos;
   };
 
@@ -507,8 +592,9 @@ function markup(code: string): LoomiCodeToken[] {
 
 const css = grammar(CSS_RULES);
 const json = grammar(JSON_RULES);
-const javascript = script(false);
-const typescript = script(true);
+const javascript = script(false, true);
+const typescript = script(true, false);
+const tsx = script(true, true);
 const bash = grammar(BASH_RULES);
 const sql = grammar(SQL_RULES);
 const python = grammar(PYTHON_RULES);
@@ -537,7 +623,7 @@ const LANGUAGES: Record<string, [label: string, grammar?: Grammar]> = {
   jsx: ["JSX", javascript],
   typescript: ["TypeScript", typescript],
   ts: ["TypeScript", typescript],
-  tsx: ["TSX", typescript],
+  tsx: ["TSX", tsx],
   json: ["JSON", json],
   jsonc: ["JSON", json],
   php: ["PHP", php],
