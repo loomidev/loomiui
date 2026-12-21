@@ -83,6 +83,7 @@ function dedent(text: string): string {
  * @cssprop --loomi-code-bg - Background behind the code.
  * @cssprop --loomi-code-text - Color of code with no token color of its own.
  * @cssprop --loomi-code-highlight-bg - Background of the lines in `highlight-lines`.
+ * @cssprop --loomi-code-line-number - Color of the line numbers.
  * @cssprop --loomi-code-comment - Color of comments.
  * @cssprop --loomi-code-keyword - Color of keywords.
  * @cssprop --loomi-code-string - Color of strings.

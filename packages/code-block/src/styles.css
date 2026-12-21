@@ -141,13 +141,18 @@ slot {
   position: relative;
 }
 :host([line-numbers]) .loomi-code-line::before {
-  color: var(--loomi-text-muted);
+  color: var(--loomi-code-line-number, var(--loomi-text-faint));
   content: attr(data-line);
   content: attr(data-line) / "";
   inset-inline-start: calc(var(--_loomi-code-pad) - 3px);
   position: absolute;
   text-align: end;
   width: calc(var(--_loomi-code-digits) * 1ch);
+}
+
+/* The faint color is too faint on a highlighted line's background. */
+:host([line-numbers]) .loomi-code-line.is-highlighted::before {
+  color: var(--loomi-code-line-number, var(--loomi-text-muted));
 }
 
 :host([wrap]) pre {

@@ -71,6 +71,10 @@
               "name": "--loomi-code-highlight-bg"
             },
             {
+              "description": "Color of the line numbers.",
+              "name": "--loomi-code-line-number"
+            },
+            {
               "description": "Color of comments.",
               "name": "--loomi-code-comment"
             },

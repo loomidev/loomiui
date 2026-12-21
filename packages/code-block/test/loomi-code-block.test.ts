@@ -420,6 +420,17 @@ describe("loomi-code-block", () => {
       expect(texts(el)[11]).to.equal("line 12");
     });
 
+    it("dims the numbers, and takes their color from --loomi-code-line-number", async () => {
+      const el = await block("a\nb", { lineNumbers: true, highlightLines: "2" });
+      const colors = () => lines(el).map((line) => getComputedStyle(line, "::before").color);
+      const text = getComputedStyle(lines(el)[0]).color;
+      expect(colors()).to.not.include(text);
+      el.style.setProperty("--loomi-text-faint", "rgb(4, 5, 6)");
+      expect(colors()[0]).to.equal("rgb(4, 5, 6)");
+      el.style.setProperty("--loomi-code-line-number", "rgb(1, 2, 3)");
+      expect(colors()).to.deep.equal(["rgb(1, 2, 3)", "rgb(1, 2, 3)"]);
+    });
+
     it("gives empty lines the same height as the others", async () => {
       const el = await block("a\n\nb");
       const [a, empty] = lines(el).map((line) => line.offsetHeight);

@@ -193,6 +193,7 @@ Each kind of token has a variable. Set them on the element, or on `:root` for ev
 | `--loomi-code-font`         | Font family                     |
 | `--loomi-code-font-size`    | Text size (`0.875rem`)          |
 | `--loomi-code-highlight-bg` | Background of highlighted lines |
+| `--loomi-code-line-number`  | Line numbers                    |
 | `--loomi-code-comment`      | Comments                        |
 | `--loomi-code-keyword`      | Keywords                        |
 | `--loomi-code-string`       | Strings and attribute values    |
@@ -448,7 +449,7 @@ Frameworks such as Next.js, Nuxt, SvelteKit, and Astro sometimes render HTML on 
 
 ## Bundle size
 
-About **19.6 KB** minified and gzipped, including its styles and the shared `@loomidev/core` and `@loomidev/theme` code, and excluding `lit`. Icons load one at a time, on first use, and aren't included. Importing `@loomidev/icons/all` to load every Heroicon up front makes it 92.4 KB. Measured by `pnpm check:bundle-size`.
+About **19.6 KB** minified and gzipped, including its styles and the shared `@loomidev/core` and `@loomidev/theme` code, and excluding `lit`. Icons load one at a time, on first use, and aren't included. Importing `@loomidev/icons/all` to load every Heroicon up front makes it 92.5 KB. Measured by `pnpm check:bundle-size`.
 
 <!-- bundle-size:end -->
 
