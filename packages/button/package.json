@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/button",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-button> — a themeable, framework-agnostic button web component built with Lit.",
   "repository": {
     "type": "git",

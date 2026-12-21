@@ -1,5 +1,12 @@
 # @loomidev/theme
 
+## 1.4.0
+
+### Patch Changes
+
+- 10d9d17: Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.
+- 10d9d17: Dark mode now works in Safari and Firefox. Components used to switch their dark colours with `:host-context(.dark)`, which only Chromium supports, so on a dark page in those browsers inputs, selects, buttons and other surfaces stayed white. Core now adds the dark values to the page once, and every component, including ones nested inside other components, picks them up in all browsers. A section with its own `--loomi-primary-*` colours keeps them in dark mode too.
+
 ## 1.3.2
 
 No changes in this release.

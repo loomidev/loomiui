@@ -1,5 +1,109 @@
 # @loomidev/components
 
+## 1.4.0
+
+### Minor Changes
+
+- 579f4b3: Add `<loomi-code-block>` for displaying source code. It highlights HTML, Astro, CSS, JavaScript, TypeScript, JSON, PHP, Bash, SQL, Python, YAML and diffs without a third-party highlighter, and takes a `highlighter` function if you'd rather use Prism or Shiki. It has a header with the filename, language and a copy button, plus `line-numbers`, `highlight-lines="2,4-6"` and `wrap`. Colors come from the theme, so they follow dark mode.
+
+### Patch Changes
+
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+- Updated dependencies [61dc54e]
+- Updated dependencies [2c5db29]
+- Updated dependencies [591516f]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+  - @loomidev/code-block@1.4.0
+  - @loomidev/core@1.4.0
+  - @loomidev/theme@1.4.0
+  - @loomidev/accordion@1.4.0
+  - @loomidev/alert@1.4.0
+  - @loomidev/autocomplete@1.4.0
+  - @loomidev/bottom-nav@1.4.0
+  - @loomidev/breadcrumb@1.4.0
+  - @loomidev/button@1.4.0
+  - @loomidev/button-group@1.4.0
+  - @loomidev/calendar@1.4.0
+  - @loomidev/checkbox@1.4.0
+  - @loomidev/checkcards@1.4.0
+  - @loomidev/clipboard@1.4.0
+  - @loomidev/command-palette@1.4.0
+  - @loomidev/countries@1.4.0
+  - @loomidev/creditcard@1.4.0
+  - @loomidev/data-grid@1.4.0
+  - @loomidev/date-range-picker@1.4.0
+  - @loomidev/datepicker@1.4.0
+  - @loomidev/dropmenu@1.4.0
+  - @loomidev/emoji-picker@1.4.0
+  - @loomidev/filepicker@1.4.0
+  - @loomidev/filter-builder@1.4.0
+  - @loomidev/input@1.4.0
+  - @loomidev/navbar@1.4.0
+  - @loomidev/notification@1.4.0
+  - @loomidev/number@1.4.0
+  - @loomidev/otp@1.4.0
+  - @loomidev/password@1.4.0
+  - @loomidev/photo-gallery@1.4.0
+  - @loomidev/processing@1.4.0
+  - @loomidev/progress@1.4.0
+  - @loomidev/select@1.4.0
+  - @loomidev/side-nav@1.4.0
+  - @loomidev/sortable@1.4.0
+  - @loomidev/spinner@1.4.0
+  - @loomidev/table@1.4.0
+  - @loomidev/tag@1.4.0
+  - @loomidev/tag-input@1.4.0
+  - @loomidev/text-editor@1.4.0
+  - @loomidev/textarea@1.4.0
+  - @loomidev/theme-switcher@1.4.0
+  - @loomidev/timeline@1.4.0
+  - @loomidev/timepicker@1.4.0
+  - @loomidev/timezonepicker@1.4.0
+  - @loomidev/icons@1.4.0
+  - @loomidev/qrcode@1.4.0
+  - @loomidev/tab@1.4.0
+  - @loomidev/arc-meter@1.4.0
+  - @loomidev/avatar@1.4.0
+  - @loomidev/bell@1.4.0
+  - @loomidev/card@1.4.0
+  - @loomidev/centered-content@1.4.0
+  - @loomidev/chart@1.4.0
+  - @loomidev/chat@1.4.0
+  - @loomidev/colorpicker@1.4.0
+  - @loomidev/contact-card@1.4.0
+  - @loomidev/context-menu@1.4.0
+  - @loomidev/divider@1.4.0
+  - @loomidev/drawer@1.4.0
+  - @loomidev/empty-state@1.4.0
+  - @loomidev/fab@1.4.0
+  - @loomidev/floating-panel@1.4.0
+  - @loomidev/horizontal-line-graph@1.4.0
+  - @loomidev/icon@1.4.0
+  - @loomidev/lightbox@1.4.0
+  - @loomidev/listview@1.4.0
+  - @loomidev/map@1.4.0
+  - @loomidev/modal@1.4.0
+  - @loomidev/pagination@1.4.0
+  - @loomidev/popover@1.4.0
+  - @loomidev/profile-menu@1.4.0
+  - @loomidev/progress-steps@1.4.0
+  - @loomidev/radio@1.4.0
+  - @loomidev/rating@1.4.0
+  - @loomidev/resizable@1.4.0
+  - @loomidev/scroller@1.4.0
+  - @loomidev/skeleton@1.4.0
+  - @loomidev/slider@1.4.0
+  - @loomidev/split-button@1.4.0
+  - @loomidev/statistic@1.4.0
+  - @loomidev/timer@1.4.0
+  - @loomidev/toggle@1.4.0
+  - @loomidev/tooltip@1.4.0
+  - @loomidev/video@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

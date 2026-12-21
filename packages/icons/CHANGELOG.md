@@ -1,5 +1,11 @@
 # @loomidev/icons
 
+## 1.4.0
+
+### Patch Changes
+
+- 2c5db29: Apps built with Next.js or Webpack no longer fail with "Can't resolve './svg/'". No extra configuration is needed.
+
 ## 1.3.2
 
 No changes in this release.

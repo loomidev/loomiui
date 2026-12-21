@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/navbar",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-navbar> — a site header with brand, links and actions that collapses into a drawer.",
   "repository": {
     "type": "git",
