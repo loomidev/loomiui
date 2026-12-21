@@ -150,6 +150,10 @@
       "types": "./dist/tooltip.d.ts",
       "import": "./dist/tooltip.js"
     },
+    "./code-block": {
+      "types": "./dist/code-block.d.ts",
+      "import": "./dist/code-block.js"
+    },
     "./clipboard": {
       "types": "./dist/clipboard.d.ts",
       "import": "./dist/clipboard.js"
@@ -423,6 +427,7 @@
     "@loomidev/checkbox": "workspace:^",
     "@loomidev/checkcards": "workspace:^",
     "@loomidev/clipboard": "workspace:^",
+    "@loomidev/code-block": "workspace:^",
     "@loomidev/colorpicker": "workspace:^",
     "@loomidev/command-palette": "workspace:^",
     "@loomidev/contact-card": "workspace:^",

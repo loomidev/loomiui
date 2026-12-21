@@ -33,6 +33,7 @@ export { Checkbox } from "./components/checkbox.js";
 export { Checkcard } from "./components/checkcard.js";
 export { Checkcards } from "./components/checkcards.js";
 export { Clipboard } from "./components/clipboard.js";
+export { CodeBlock } from "./components/code-block.js";
 export { Colorpicker } from "./components/colorpicker.js";
 export { CommandPalette } from "./components/command-palette.js";
 export { ContactCard } from "./components/contact-card.js";

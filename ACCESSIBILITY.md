@@ -8,7 +8,7 @@ what has not been verified yet. For the design rules behind the components, see
 
 These run in CI. A failure blocks the change.
 
-- **axe on every element.** All 110 custom elements are rendered with realistic markup and
+- **axe on every element.** All 111 custom elements are rendered with realistic markup and
   checked with [axe-core](https://github.com/dequelabs/axe-core) using its default rule
   set, colour contrast included. The fixtures live in
   [`packages/components/test/component-cases.js`](packages/components/test/component-cases.js)

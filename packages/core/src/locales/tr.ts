@@ -99,6 +99,12 @@ export const tr: LoomiTranslations = {
     validating: "Kod doğrulanıyor…",
     valid: "Kod doğrulandı",
   },
+  codeBlock: {
+    copy: "Kodu kopyala",
+    copied: "Kopyalandı",
+    label: "Kod",
+    labelFor: "Kod: :name",
+  },
   colorpicker: { pickColor: "Renk seç" },
   input: { togglePassword: "Parola görünürlüğünü değiştir" },
   number: { increment: "Artır", decrement: "Azalt" },

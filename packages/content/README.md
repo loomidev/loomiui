@@ -14,6 +14,7 @@ import "@loomidev/content"; // registers all content elements
 | ------------------------------------------------------------- |
 | [`@loomidev/card`](../card)                                   |
 | [`@loomidev/divider`](../divider)                             |
+| [`@loomidev/code-block`](../code-block)                       |
 | [`@loomidev/scroller`](../scroller)                           |
 | [`@loomidev/qrcode`](../qrcode)                               |
 | [`@loomidev/avatar`](../avatar)                               |
@@ -212,6 +213,7 @@ In Next.js, Nuxt, SvelteKit, and other SSR frameworks, put the bundle import in 
 - `@loomidev/contact-card`
 - `@loomidev/data-grid`
 - `@loomidev/divider`
+- `@loomidev/code-block`
 - `@loomidev/empty-state`
 - `@loomidev/horizontal-line-graph`
 - `@loomidev/listview`

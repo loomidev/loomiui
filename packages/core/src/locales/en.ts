@@ -126,6 +126,12 @@ export const en: LoomiTranslations = {
     validating: "Verifying code…",
     valid: "Code verified",
   },
+  codeBlock: {
+    copy: "Copy code",
+    copied: "Copied",
+    label: "Code",
+    labelFor: "Code: :name",
+  },
   colorpicker: {
     pickColor: "Pick color",
   },
