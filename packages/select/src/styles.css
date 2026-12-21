@@ -56,6 +56,43 @@
   color: var(--loomi-text-faint);
 }
 
+/* A multiple select is as wide as it is when empty: the hidden sizer sets the width and the
+   names sit on top of it. Otherwise each pick would widen the field, and push out a grid
+   or flex layout around it. */
+.loomi-values {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+.loomi-values::before {
+  content: attr(data-sizer) "\200b";
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+}
+.loomi-values-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.loomi-count {
+  flex: none;
+  min-width: 1.6em;
+  padding: 0.15em 0.45em;
+  border-radius: 9999px;
+  background: var(--loomi-surface-hover);
+  color: var(--loomi-text-secondary);
+  font-size: 0.85em;
+  line-height: 1.3;
+  text-align: center;
+}
+.loomi-count[hidden] {
+  display: none;
+}
+
 .loomi-chevron {
   flex: none;
   width: 1.1rem;
