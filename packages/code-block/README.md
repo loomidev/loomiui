@@ -1,8 +1,9 @@
 # @loomidev/code-block
 
 `<loomi-code-block>` displays source code with syntax highlighting, a header showing the
-filename and language, and a copy button. The highlighting is built in and has no
-third-party dependency; you can plug in Prism or Shiki when you need more.
+filename and language, and a copy button. It can number lines, draw attention to some of
+them, show changes as a diff, and wrap or scroll long lines. The highlighting is built in
+and has no third-party dependency; you can plug in Prism or Shiki when you need more.
 
 ```bash
 npm install @loomidev/code-block lit
@@ -12,6 +13,10 @@ npm install @loomidev/code-block lit
 import "@loomidev/code-block";
 ```
 
+**Code block or clipboard?** `<loomi-code-block>` is for code people read. To put a copy
+button next to a short value such as an API key or an invoice number, use
+[`<loomi-clipboard>`](../clipboard).
+
 ## Basic Usage
 
 Write the code between the tags and name its `language`. The blank lines around the code and
@@ -20,30 +25,71 @@ the indentation it shares are removed, so you can indent it to match the page.
 ```html
 <loomi-code-block language="js">
   const total = items.reduce((sum, item) => sum + item.price, 0);
-  console.log(total);
+  console.log(`You owe ${total.toFixed(2)}`);
 </loomi-code-block>
 ```
 
-The browser still reads that text as HTML, so `<` and `&` have to be written as `&lt;` and
-`&amp;`, as in any `<pre>`. To show markup without escaping it, put it in a
-`<script type="text/plain">`, which the browser leaves alone:
+Code is always shown as text. It is never run or added to the page as HTML.
+
+## Ways to Provide the Code
+
+There are three, depending on where the code comes from.
+
+| Way                                   | Best for                                    | Escaping                            |
+| ------------------------------------- | ------------------------------------------- | ----------------------------------- |
+| Text between the tags                 | Short snippets with no markup in them       | Write `<` as `&lt;`, `&` as `&amp;` |
+| A `<script type="text/plain">` inside | HTML, or anything else full of `<`          | None                                |
+| The `code` property or attribute      | Code from JavaScript, an API or a framework | None from JavaScript                |
+
+### Text Between the Tags
+
+The browser reads this text as HTML first, so `<` and `&` have to be escaped, as in any
+`<pre>`.
+
+```html
+<loomi-code-block language="ts">
+  const names: Array&lt;string&gt; = [];
+  if (names.length &lt; 3 &amp;&amp; isReady) load();
+</loomi-code-block>
+```
+
+### Showing HTML
+
+The browser leaves the contents of a `<script type="text/plain">` alone, so markup inside it
+needs no escaping:
 
 ```html
 <loomi-code-block language="html">
   <script type="text/plain">
-    <loomi-button type="primary">Save changes</loomi-button>
+    <loomi-button type="primary" icon="check">Save changes</loomi-button>
+    <p>Terms &amp; conditions apply.</p>
   </script>
 </loomi-code-block>
 ```
 
-From JavaScript or a framework, set the `code` property instead. It needs no escaping, is
-shown exactly as given, and wins over any text between the tags.
+The one thing it can't hold is a closing `</script>` tag, which would end it early. Use the
+`code` property for code that has one.
 
-```js
-document.querySelector("loomi-code-block").code = await response.text();
+### From JavaScript
+
+Set the `code` property. It is shown exactly as given, apart from a line break at the very
+end, and wins over any text between the tags. Set it again at any time to show something else.
+
+```html
+<loomi-code-block id="from-js" language="json" filename="order.json"></loomi-code-block>
+
+<script type="module">
+  const order = { id: "ord_2048", status: "paid", items: [{ sku: "TEE-M", quantity: 2 }] };
+  document.getElementById("from-js").code = JSON.stringify(order, null, 2);
+</script>
 ```
 
-Code is always shown as text. It is never run or added to the page as HTML.
+To show a file, fetch it first:
+
+```js
+const response = await fetch("/examples/checkout.js");
+document.querySelector("loomi-code-block").code = await response.text();
+```
 
 ## Languages
 
@@ -63,20 +109,111 @@ Code is always shown as text. It is never run or added to the page as HTML.
 | Diff       | `diff` `patch`                                     |
 | Plain text | `text` `txt` `plaintext`, or leave `language` off  |
 
-In a diff, added and removed lines get a background as well as a color, and keep their `+` and
-`-` when copied. In an Astro file, the part between the `---` lines is highlighted as TypeScript.
+Any other name is shown in the header as you wrote it, and the code is left uncolored. Leave
+`language` off for plain text with no name in the header.
 
-Any other name is shown in the header as you wrote it, and the code is left uncolored. HTML
-also highlights the contents of `<script>` and `<style>`, and PHP files can mix HTML with
-`<?php ... ?>`.
+### HTML and CSS
+
+HTML also highlights the contents of `<script>` and `<style>`.
+
+```html
+<loomi-code-block language="html">
+  <script type="text/plain">
+    <!-- Shown until the cart loads -->
+    <section class="cart" aria-busy="true">
+      <h2>Your cart</h2>
+      <style>.cart { padding: 1rem; }</style>
+    </section>
+  </script>
+</loomi-code-block>
+
+<loomi-code-block language="css" style="margin-top: 1rem">
+  @media (min-width: 40rem) {
+    .cart > .item:hover {
+      background: var(--loomi-surface-hover, #f3f4f6);
+      padding: 0.75rem 1rem;
+    }
+  }
+</loomi-code-block>
+```
+
+### TypeScript, JSX and Astro
+
+In JSX, the text between tags stays uncolored while `{expressions}` are highlighted. In an
+Astro file, the part between the `---` lines is highlighted as TypeScript.
+
+```html
+<loomi-code-block language="tsx" filename="SaveButton.tsx">
+  <script type="text/plain">
+    interface Props { label?: string; onSave: () => Promise<void>; }
+    export function SaveButton({ label = "Save", onSave }: Props) {
+      const [saving, setSaving] = useState<boolean>(false);
+      return <Button disabled={saving} onClick={onSave}>Don't lose it: {label}</Button>;
+    }
+  </script>
+</loomi-code-block>
+
+<loomi-code-block language="astro" filename="index.astro" style="margin-top: 1rem">
+  <script type="text/plain">
+    ---
+    import "@loomidev/button";
+    const plans: string[] = ["Starter", "Team"];
+    ---
+    <ul>
+      {plans.map((plan) => <li>{plan} plan</li>)}
+    </ul>
+  </script>
+</loomi-code-block>
+```
+
+### Server and Data Languages
+
+PHP files can mix HTML with `<?php ... ?>`.
+
+```html
+<loomi-code-block language="php">
+  Route::get('/orders/{order}', function (Order $order) {
+      return view('orders.show', ['order' => $order->load('items')]);
+  });
+</loomi-code-block>
+
+<loomi-code-block language="python" style="margin-top: 1rem">
+  @app.route("/orders")
+  def list_orders(limit: int = 20):
+      """Newest orders first."""
+      return [order.to_dict() for order in Order.recent(limit)]
+</loomi-code-block>
+
+<loomi-code-block language="sql" style="margin-top: 1rem">
+  SELECT customer_id, COUNT(*) AS orders, SUM(total) AS spent
+  FROM orders
+  WHERE status = 'paid' -- ignore drafts
+  GROUP BY customer_id;
+</loomi-code-block>
+
+<loomi-code-block language="yaml" style="margin-top: 1rem">
+  name: Deploy
+  on:
+    push: { branches: [main] }
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+</loomi-code-block>
+```
+
+### How Accurate Is It?
 
 The built-in highlighting recognizes tokens by pattern rather than parsing the language, which
 keeps it small. Unusual syntax can be colored wrongly, but the code shown and copied is never
-altered. Template syntax in `vue`, `svelte` and `blade` files is shown as plain text.
+altered. Template syntax in `vue`, `svelte` and `blade` files, such as `{{ total }}` or
+`@if`, is shown as plain text. When you need more, bring
+[your own highlighter](#using-your-own-highlighter).
 
 ## Filename
 
-Set `filename` to show a filename, or any short title, in the header.
+Set `filename` to show a filename, or any short title, in the header. A name too long for the
+header is cut off with an ellipsis. It also becomes the accessible name of the code.
 
 ```html
 <loomi-code-block language="php" filename="routes/web.php">
@@ -86,7 +223,8 @@ Set `filename` to show a filename, or any short title, in the header.
 
 ## Line Numbers
 
-Line numbers are never selected or copied along with the code.
+Add `line-numbers` when the text around the code refers to lines. The numbers are never
+selected or copied along with the code.
 
 ```html
 <loomi-code-block language="css" line-numbers>
@@ -99,10 +237,11 @@ Line numbers are never selected or copied along with the code.
 
 ## Highlighting Lines
 
-`highlight-lines` takes line numbers, ranges, or a comma-separated mix of both.
+`highlight-lines` gives lines a tinted background and a marker at the start. It works with or
+without line numbers.
 
 ```html
-<loomi-code-block language="json" line-numbers highlight-lines="2,4-5">
+<loomi-code-block language="json" line-numbers highlight-lines="2,4-6">
   {
     "name": "storefront",
     "private": true,
@@ -113,34 +252,206 @@ Line numbers are never selected or copied along with the code.
 </loomi-code-block>
 ```
 
-## Wrapping Long Lines
+| Value     | Highlights             |
+| --------- | ---------------------- |
+| `3`       | Line 3                 |
+| `2,5`     | Lines 2 and 5          |
+| `4-6`     | Lines 4 to 6           |
+| `1,4-6,9` | Lines 1, 4 to 6, and 9 |
 
-Long lines scroll sideways. Set `wrap` to continue them on the next line instead.
+Lines are counted from 1, after the blank lines around the code are removed. Numbers past the
+end, and anything that isn't a number or a range, are ignored.
+
+### Walking Through Code
+
+Change `highlightLines` from JavaScript to move the reader's attention along:
 
 ```html
-<loomi-code-block language="bash" wrap>
-  curl -X POST https://api.example.com/v1/orders -H "Content-Type: application/json" -d @order.json
+<loomi-code-block id="walkthrough" language="js" line-numbers highlight-lines="1">
+  const cart = await loadCart(userId);
+  const total = cart.items.reduce((sum, item) => sum + item.price, 0);
+  await charge(cart.card, total);
+</loomi-code-block>
+<div style="display: flex; gap: 0.5rem; margin-top: 1rem">
+  <loomi-button size="small" type="secondary" data-lines="1">1. Load the cart</loomi-button>
+  <loomi-button size="small" type="secondary" data-lines="2">2. Add it up</loomi-button>
+  <loomi-button size="small" type="secondary" data-lines="3">3. Take payment</loomi-button>
+</div>
+
+<script type="module">
+  const walkthrough = document.getElementById("walkthrough");
+  for (const button of document.querySelectorAll("[data-lines]")) {
+    button.addEventListener("click", () => {
+      walkthrough.highlightLines = button.dataset.lines;
+    });
+  }
+</script>
+```
+
+## Showing Changes
+
+Set `language="diff"` to show what changed. Lines starting with `+` and `-` get a color and a
+background, and the file headers and `@@` lines are set apart from them.
+
+```html
+<loomi-code-block language="diff" filename="cart.js">
+  --- a/cart.js
+  +++ b/cart.js
+  @@ -1,3 +1,4 @@
+   const items = await loadCart();
+  -const total = items.length * 10;
+  +const total = items.reduce((sum, item) => sum + item.price, 0);
+  +if (!total) return;
+   await charge(total);
+</loomi-code-block>
+```
+
+The output of `git diff` works as it is. The headers are optional, so a few `+` and `-` lines
+are enough for a short example. The `+` and `-` are part of the text, so they are copied too,
+and the meaning never depends on color alone.
+
+## Long Code
+
+### Long Lines
+
+Lines that don't fit scroll sideways inside the block. Set `wrap` to continue them on the next
+line instead, which suits commands and prose. Wrapping only changes how the code looks: no line
+breaks are added when it is copied.
+
+```html
+<loomi-code-block language="bash">
+  curl -X POST https://api.example.com/v1/orders -H "Content-Type: application/json" -H "Accept: application/json" -d @order.json
+</loomi-code-block>
+
+<loomi-code-block language="bash" wrap style="margin-top: 1rem">
+  curl -X POST https://api.example.com/v1/orders -H "Content-Type: application/json" -H "Accept: application/json" -d @order.json
+</loomi-code-block>
+```
+
+### Many Lines
+
+The block grows to fit its code. To limit it, set a height on the `code` part, and the code
+scrolls while the header stays in place:
+
+```html
+<style>
+  .short-code::part(code) {
+    max-height: 8rem;
+  }
+</style>
+
+<loomi-code-block class="short-code" language="js" filename="statuses.js" line-numbers>
+  export const statuses = {
+    draft: "Draft",
+    pending: "Waiting for payment",
+    paid: "Paid",
+    packed: "Packed",
+    shipped: "On its way",
+    delivered: "Delivered",
+    returned: "Returned",
+    refunded: "Refunded",
+  };
 </loomi-code-block>
 ```
 
 ## Copy Button and Header
 
-The copy button is shown by default, and copies the code as written. Turn off the button or
-the language name with `"false"`. With no filename either, the header goes away too.
+The copy button is shown by default. It copies the code as written, without line numbers, and
+then says "Copied". Hide the button or the language name by setting it to `"false"`. With
+neither of those and no filename, the header goes away too.
 
 ```html
-<loomi-code-block language="bash" show-copy="false" show-language="false">
+<loomi-code-block language="bash" show-language="false">
+  npm install @loomidev/code-block lit
+</loomi-code-block>
+
+<loomi-code-block language="bash" show-copy="false" show-language="false" style="margin-top: 1rem">
   npm install @loomidev/code-block lit
 </loomi-code-block>
 ```
 
-## Using Prism, Shiki or Another Highlighter
+### Reacting to a Copy
+
+`loomi-copied` fires after the code is copied, and `loomi-copy-error` if the browser refuses.
+Both bubble, so one listener can cover a whole page:
+
+```js
+document.addEventListener("loomi-copied", (event) => {
+  if (!event.target.matches("loomi-code-block")) return;
+  analytics.track("Code copied", { filename: event.target.filename });
+});
+```
+
+## Switching Between Versions
+
+Put one code block in each tab of [`<loomi-tabs>`](../tab) to offer the same thing in several
+languages or package managers:
+
+```html
+<loomi-tabs>
+  <loomi-tab label="npm" active>
+    <loomi-code-block language="bash">npm install @loomidev/code-block lit</loomi-code-block>
+  </loomi-tab>
+  <loomi-tab label="pnpm">
+    <loomi-code-block language="bash">pnpm add @loomidev/code-block lit</loomi-code-block>
+  </loomi-tab>
+  <loomi-tab label="Yarn">
+    <loomi-code-block language="bash">yarn add @loomidev/code-block lit</loomi-code-block>
+  </loomi-tab>
+</loomi-tabs>
+```
+
+## Code Blocks from Markdown
+
+Most Markdown tools produce `<pre><code class="language-js">`. This swaps each of those for a
+code block:
+
+```js
+for (const code of document.querySelectorAll("pre > code")) {
+  const block = document.createElement("loomi-code-block");
+  block.language = /language-(\S+)/.exec(code.className)?.[1] ?? "";
+  block.code = code.textContent;
+  code.parentElement.replaceWith(block);
+}
+```
+
+## Using Your Own Highlighter
 
 Set the `highlighter` property to a function that receives the code and the `language`, and
-returns a list of tokens. Each token has a `text`, and either a `type` or a CSS `color`.
+returns a list of tokens. This one colors log files, which aren't built in:
 
-It can return a promise: the built-in highlighting is shown until it resolves. Return nothing
-to use the built-in highlighting for that language, which is also what happens if it fails.
+```html
+<loomi-code-block id="log" language="log" filename="server.log">
+  09:14:02 INFO Listening on port 3000
+  09:14:31 WARN Slow query on orders
+  09:15:10 ERROR Payment provider timed out
+</loomi-code-block>
+
+<script type="module">
+  const levels = { INFO: "string", WARN: "number", ERROR: "tag" };
+  document.getElementById("log").highlighter = (code) =>
+    code.split(/(\b(?:INFO|WARN|ERROR)\b|\d\d:\d\d:\d\d)/).map((text) => ({
+      text,
+      type: levels[text] ?? (/^\d\d:/.test(text) ? "comment" : undefined),
+    }));
+</script>
+```
+
+| Token field | Description                                                                     |
+| ----------- | ------------------------------------------------------------------------------- |
+| `text`      | The piece of code. Joined together, the tokens should give back the whole code. |
+| `type`      | What it is, from the list below. Leave it out for plain text.                   |
+| `color`     | Any CSS color, used instead of the one `type` gives.                            |
+
+The types with a color are `comment`, `keyword`, `string`, `regex`, `attr-value`, `number`,
+`boolean`, `constant`, `function`, `class-name`, `builtin`, `tag`, `selector`, `variable`,
+`property`, `attr-name`, `punctuation`, `operator`, `inserted` and `deleted`.
+
+The function can also return a promise: the built-in highlighting is shown until it resolves.
+Return nothing to use the built-in highlighting for that language, which is also what happens
+if the function fails. The copy button always copies the original code.
+
+### Prism and Shiki
 
 With [Prism](https://prismjs.com), whose token names are the ones `type` uses:
 
@@ -177,7 +488,7 @@ Shiki's colors belong to its theme, so set `--loomi-code-bg` and `--loomi-code-t
 
 ## Styling
 
-Each kind of token has a variable. Set them on the element, or on `:root` for every code block:
+Each kind of token has a variable. Set them on `:root` for every code block, or on one element:
 
 ```css
 :root {
@@ -204,12 +515,30 @@ Each kind of token has a variable. Set them on the element, or on `:root` for ev
 | `--loomi-code-property`     | Properties and attribute names  |
 | `--loomi-code-punctuation`  | Punctuation and operators       |
 
-The `header` and `code` parts can be styled directly, for example to limit the height:
+### A Block That Is Always Dark
 
-```css
-loomi-code-block::part(code) {
-  max-height: 20rem;
-}
+The colors are mixed from the theme's tokens, so changing those on one block gives it a whole
+new look without setting each token color:
+
+```html
+<style>
+  .always-dark {
+    --loomi-surface: #1e293b;
+    --loomi-surface-muted: #0f172a;
+    --loomi-surface-border: #334155;
+    --loomi-surface-hover: #334155;
+    --loomi-text: #f1f5f9;
+    --loomi-text-secondary: #e2e8f0;
+    --loomi-text-muted: #cbd5e1;
+    --loomi-text-faint: #94a3b8;
+    --loomi-code-highlight-bg: rgb(99 102 241 / 0.3);
+  }
+</style>
+
+<loomi-code-block class="always-dark" language="js" filename="theme.js" line-numbers highlight-lines="2">
+  import { applyLoomiTheme } from "@loomidev/theme-switcher";
+  applyLoomiTheme("dark"); // or "light"
+</loomi-code-block>
 ```
 
 ## Accessibility
@@ -224,6 +553,18 @@ loomi-code-block::part(code) {
   code too.
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
+
+## Translation
+
+The copy button's labels and the default accessible name are translated with the rest of
+LoomiUI. Use `setLoomiLocale()` from `@loomidev/core` for the whole page, or `locale` for one
+block. The code itself is marked as not to be translated, so browser translation leaves it alone.
+
+```html
+<loomi-code-block locale="fr" language="js" filename="panier.js">
+  const total = prix * quantite;
+</loomi-code-block>
+```
 
 ## Responsive behavior
 
@@ -254,14 +595,24 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `label`           | _(blank)_ | Accessible name of the code. Defaults to the filename or language. |
 | `locale`          | _(blank)_ | Locale for the built-in text. Defaults to the page-wide locale.    |
 
-`highlighter` is a property only. See
-[Using Prism, Shiki or Another Highlighter](#using-prism-shiki-or-another-highlighter).
+### Properties (JS)
+
+| Property      | Type                                            | Description                                                                   |
+| ------------- | ----------------------------------------------- | ----------------------------------------------------------------------------- |
+| `highlighter` | `(code, language) => tokens \| Promise<tokens>` | Replaces the built-in highlighting. See [above](#using-your-own-highlighter). |
 
 ## Slots
 
 | Slot        | Description                                    |
 | ----------- | ---------------------------------------------- |
 | _(default)_ | The code, as text. Ignored when `code` is set. |
+
+## CSS Parts
+
+| Part     | Description                                             |
+| -------- | ------------------------------------------------------- |
+| `header` | The bar holding the filename, language and copy button. |
+| `code`   | The scrolling `<pre>` around the code.                  |
 
 ## Events
 
@@ -274,6 +625,27 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 document.querySelector("loomi-code-block").addEventListener("loomi-copied", (event) => {
   console.log(event.detail.value);
 });
+```
+
+## Full Example
+
+```html
+<loomi-code-block
+  language="js"
+  filename="checkout.js"
+  label="Example checkout function"
+  line-numbers
+  highlight-lines="2,4-5"
+>
+  import { formatMoney } from "./money.js";
+  const VAT = 0.15; // Standard rate
+  export async function checkout(cart, currency = "USD") {
+    const net = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const total = net * (1 + VAT);
+    const response = await fetch(`/api/orders/${cart.id}`, { method: "POST" });
+    return response.ok ? formatMoney(total, currency) : null;
+  }
+</loomi-code-block>
 ```
 
 <!-- BEGIN loomi-framework-guide -->
@@ -438,6 +810,21 @@ import "@loomidev/code-block";
 
 </loomi-tab>
 </loomi-tabs>
+
+### Code with braces in a template
+
+Most frameworks give `{`, `{{` or `@` a meaning of their own in templates, including in the
+text between the tags. For anything beyond a simple line, pass the code as a string, or tell
+the framework to leave it alone:
+
+| Framework | Pass a string                             | Or leave the text alone                       |
+| --------- | ----------------------------------------- | --------------------------------------------- |
+| React     | `<loomi-code-block code={source} />`      | –                                             |
+| Vue       | `<loomi-code-block :code="source" />`     | `v-pre` on the tag                            |
+| Angular   | `<loomi-code-block [code]="source">`      | `ngNonBindable` on the tag, for `{{ }}`       |
+| Svelte    | `<loomi-code-block code={source} />`      | –                                             |
+| Astro     | `<loomi-code-block code={source} />`      | `is:raw` on the tag                           |
+| Blade     | `<loomi-code-block code="{{ $source }}">` | `@verbatim` … `@endverbatim` around the block |
 
 ### Server-side rendering notes
 
