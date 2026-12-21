@@ -3,6 +3,7 @@ import {
   forwardRef,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   type ForwardRefExoticComponent,
   type MutableRefObject,
@@ -11,6 +12,25 @@ import {
 
 type EventsMap = Record<string, string>;
 type AnyProps = Record<string, unknown>;
+
+// React warns about layout effects on the server, where neither kind runs anyway.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Elements that move themselves to <body> while open. React adds a new sibling by inserting it
+ * before the next element it rendered, and throws if that element has gone, so these get a
+ * wrapper that stays put. `display: contents` keeps it out of the layout.
+ */
+const MOVES_WHILE_OPEN = new Set([
+  "loomi-modal",
+  "loomi-drawer",
+  "loomi-lightbox-image",
+  "loomi-photo-gallery",
+  "loomi-floating-panel",
+]);
+
+const camelCase = (name: string) =>
+  name.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 
 export function createComponent<T extends HTMLElement = HTMLElement>(
   tagName: string,
@@ -77,6 +97,33 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
       }
     });
 
+    // An open overlay lives on <body>. React removes an element from the parent it rendered it
+    // into and throws when it isn't there, so put it back first. This cleanup runs before that.
+    useIsomorphicLayoutEffect(() => {
+      const el = elementRef.current;
+      const parent = el?.parentNode;
+      return () => {
+        if (el && parent && el.parentNode !== parent) parent.appendChild(el);
+      };
+    }, []);
+
+    // Set boolean props as properties. React drops an attribute whose value is `false`, which
+    // would leave an option that is on by default (`showActionButtons`, say) switched on.
+    // Only a changed value is written, so a re-render doesn't undo what the element did
+    // itself, such as a modal opened with `show()`.
+    const booleansRef = useRef<Record<string, boolean>>({});
+    useIsomorphicLayoutEffect(() => {
+      const el = elementRef.current as unknown as Record<string, unknown> | null;
+      if (!el) return;
+      for (const [key, value] of Object.entries(props)) {
+        if (typeof value !== "boolean" || key === "children") continue;
+        const property = camelCase(key);
+        if (booleansRef.current[property] === value || !(property in el)) continue;
+        booleansRef.current[property] = value;
+        if (el[property] !== value) el[property] = value;
+      }
+    });
+
     // Build the props to pass to React's createElement:
     // - translate camelCase aliases to their hyphenated attribute names
     // - keep scalars (string/number/boolean), style, className, children
@@ -84,12 +131,19 @@ export function createComponent<T extends HTMLElement = HTMLElement>(
     const htmlProps: AnyProps = { ref: setRef };
     for (const [key, value] of Object.entries(props)) {
       if (eventPropNames.has(key)) continue;
-      if (key !== "style" && value !== null && typeof value === "object") continue;
+      const isReactProp = key === "style" || key === "children";
+      if (!isReactProp && value !== null && typeof value === "object") continue;
       const attrName = attrAliases[key] ?? key;
       htmlProps[attrName] = value;
     }
 
-    return createElement(tagName, htmlProps);
+    const element = createElement(tagName, htmlProps);
+    if (!MOVES_WHILE_OPEN.has(tagName)) return element;
+    return createElement(
+      "span",
+      { style: { display: "contents" }, slot: props.slot as string | undefined },
+      element,
+    );
   });
 
   Component.displayName = tagName;

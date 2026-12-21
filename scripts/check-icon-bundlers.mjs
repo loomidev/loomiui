@@ -10,7 +10,15 @@
 // (Vite skips its dynamic-import-vars transform there by default).
 //
 // Reads compiled output — run `pnpm build` first.
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { rollup } from "rollup";
@@ -26,6 +34,16 @@ const entry = path.join(appDir, "main.js");
 
 if (!existsSync(path.join(iconsDir, "dist", "heroicons", "loaders.js"))) {
   console.error("packages/icons/dist is missing — run `pnpm build` first.");
+  process.exit(1);
+}
+
+// Webpack and Turbopack (so every Next.js app) treat new URL("<path>", import.meta.url) as a
+// file to bundle, and the build fails when the path is a folder.
+const folderUrl = /new URL\(\s*["'`][^"'`]*\/["'`]\s*,\s*import\.meta\.url/;
+if (folderUrl.test(readFileSync(path.join(iconsDir, "dist", "disk-icons.js"), "utf8"))) {
+  console.error(
+    'dist/disk-icons.js has new URL("folder/", import.meta.url), which breaks Next.js.',
+  );
   process.exit(1);
 }
 
