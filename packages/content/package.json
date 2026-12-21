@@ -43,6 +43,7 @@
     "@loomidev/chat": "workspace:^",
     "@loomidev/contact-card": "workspace:^",
     "@loomidev/data-grid": "workspace:^",
+    "@loomidev/code-block": "workspace:^",
     "@loomidev/divider": "workspace:^",
     "@loomidev/empty-state": "workspace:^",
     "@loomidev/horizontal-line-graph": "workspace:^",

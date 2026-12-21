@@ -578,6 +578,31 @@ importers:
         specifier: ^5.6.3
         version: 5.9.3
 
+  packages/code-block:
+    dependencies:
+      '@loomidev/clipboard':
+        specifier: workspace:^
+        version: link:../clipboard
+      '@loomidev/core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      '@loomidev/theme':
+        specifier: workspace:^
+        version: link:../theme
+      '@tailwindcss/cli':
+        specifier: ^4.3.5
+        version: 4.3.5
+      lit:
+        specifier: ^3.3.3
+        version: 3.3.3
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
   packages/colorpicker:
     dependencies:
       '@loomidev/core':
@@ -669,6 +694,9 @@ importers:
       '@loomidev/clipboard':
         specifier: workspace:^
         version: link:../clipboard
+      '@loomidev/code-block':
+        specifier: workspace:^
+        version: link:../code-block
       '@loomidev/colorpicker':
         specifier: workspace:^
         version: link:../colorpicker
@@ -932,6 +960,9 @@ importers:
       '@loomidev/chat':
         specifier: workspace:^
         version: link:../chat
+      '@loomidev/code-block':
+        specifier: workspace:^
+        version: link:../code-block
       '@loomidev/contact-card':
         specifier: workspace:^
         version: link:../contact-card
@@ -1245,8 +1276,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       emojibase-data:
-        specifier: ^17.0.0
-        version: 17.0.0(emojibase@17.0.0)
+        specifier: ^18.0.0
+        version: 18.0.0(emojibase@17.0.0)
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -4469,8 +4500,8 @@ packages:
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
 
-  emojibase-data@17.0.0:
-    resolution: {integrity: sha512-Yvgb5AWoHViHV/gq1qr5ZAarcBip+B27/ZLRsUJkbgAEaLlZ/fof9g882LTpmEpyhBNEC0m2SEmItljHsTygjA==}
+  emojibase-data@18.0.0:
+    resolution: {integrity: sha512-TPPRRYv2zPd0jKI+pTpMquwWNZXYAsC3IVsCMeg2X8y8fEzKwOks4/5bz0YavF5r6d71aGPpb6oDnUEwSLLMoA==}
     peerDependencies:
       emojibase: '*'
 
@@ -7558,7 +7589,7 @@ snapshots:
 
   emoji-regex@8.0.0: {}
 
-  emojibase-data@17.0.0(emojibase@17.0.0):
+  emojibase-data@18.0.0(emojibase@17.0.0):
     dependencies:
       emojibase: 17.0.0
 

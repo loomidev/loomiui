@@ -1,0 +1,641 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/index.ts",
+      "declarations": [],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiCodeBlock",
+          "declaration": {
+            "name": "LoomiCodeBlock",
+            "module": "./loomi-code-block.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiCodeBlockEventMap",
+          "declaration": {
+            "name": "LoomiCodeBlockEventMap",
+            "module": "./loomi-code-block.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiCodeHighlighter",
+          "declaration": {
+            "name": "LoomiCodeHighlighter",
+            "module": "./loomi-code-block.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LoomiCodeToken",
+          "declaration": {
+            "name": "LoomiCodeToken",
+            "module": "./tokenizer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/loomi-code-block.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`<loomi-code-block>` — displays source code with syntax highlighting.",
+          "name": "LoomiCodeBlock",
+          "cssProperties": [
+            {
+              "description": "Font of the code.",
+              "name": "--loomi-code-font"
+            },
+            {
+              "description": "Text size of the code.",
+              "name": "--loomi-code-font-size"
+            },
+            {
+              "description": "Background behind the code.",
+              "name": "--loomi-code-bg"
+            },
+            {
+              "description": "Color of code with no token color of its own.",
+              "name": "--loomi-code-text"
+            },
+            {
+              "description": "Background of the lines in `highlight-lines`.",
+              "name": "--loomi-code-highlight-bg"
+            },
+            {
+              "description": "Color of the line numbers.",
+              "name": "--loomi-code-line-number"
+            },
+            {
+              "description": "Color of comments.",
+              "name": "--loomi-code-comment"
+            },
+            {
+              "description": "Color of keywords.",
+              "name": "--loomi-code-keyword"
+            },
+            {
+              "description": "Color of strings.",
+              "name": "--loomi-code-string"
+            },
+            {
+              "description": "Color of numbers and booleans.",
+              "name": "--loomi-code-number"
+            },
+            {
+              "description": "Color of function names.",
+              "name": "--loomi-code-function"
+            },
+            {
+              "description": "Color of class and type names.",
+              "name": "--loomi-code-type"
+            },
+            {
+              "description": "Color of tags and variables.",
+              "name": "--loomi-code-tag"
+            },
+            {
+              "description": "Color of properties and attribute names.",
+              "name": "--loomi-code-property"
+            },
+            {
+              "description": "Color of punctuation and operators.",
+              "name": "--loomi-code-punctuation"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The bar holding the filename, language and copy button.",
+              "name": "header"
+            },
+            {
+              "description": "The scrolling `<pre>` around the code.",
+              "name": "code"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The code to show, as text. `<` and `&` have to be escaped, as in any HTML, or put the code in a `<script type=\"text/plain\">`. Ignored when `code` is set.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "code",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The code to show. Falls back to the text between the tags.",
+              "attribute": "code"
+            },
+            {
+              "kind": "field",
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Language to highlight, such as `js` or `html`. Any other name is shown as plain text.",
+              "attribute": "language"
+            },
+            {
+              "kind": "field",
+              "name": "filename",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Filename or short title shown in the header.",
+              "attribute": "filename"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Accessible name of the code. Defaults to the filename or language.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "lineNumbers",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Number every line.",
+              "attribute": "line-numbers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "highlightLines",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Lines to draw attention to, such as `2,4-6`.",
+              "attribute": "highlight-lines"
+            },
+            {
+              "kind": "field",
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Wrap long lines instead of scrolling sideways.",
+              "attribute": "wrap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showCopy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Show the copy button.",
+              "attribute": "show-copy"
+            },
+            {
+              "kind": "field",
+              "name": "showLanguage",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Show the language name in the header.",
+              "attribute": "show-language"
+            },
+            {
+              "kind": "field",
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for the built-in text.",
+              "attribute": "locale"
+            },
+            {
+              "kind": "field",
+              "name": "highlighter",
+              "type": {
+                "text": "LoomiCodeHighlighter | undefined"
+              },
+              "description": "Replaces the built-in highlighting, for example with Prism or Shiki."
+            },
+            {
+              "kind": "field",
+              "name": "slottedCode",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "scrolls",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedTokens",
+              "type": {
+                "text": "readonly LoomiCodeToken[] | undefined"
+              },
+              "privacy": "private",
+              "description": "What an asynchronous `highlighter` came back with."
+            },
+            {
+              "kind": "field",
+              "name": "pre",
+              "type": {
+                "text": "HTMLPreElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "lines",
+              "type": {
+                "text": "LoomiCodeToken[][]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "highlightRun",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "contentObserver",
+              "type": {
+                "text": "MutationObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "resizeObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "description": "The code being shown, which is also what the copy button copies.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "readSlottedCode",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "runHighlighter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "readonly LoomiCodeToken[] | null | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "source",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Calls `highlighter`. Tokens that come later replace the built-in ones when they arrive."
+            },
+            {
+              "kind": "method",
+              "name": "observeSize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "measure",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Keyboard users need to reach the code only when there is something to scroll to."
+            },
+            {
+              "kind": "method",
+              "name": "renderHeader",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "language",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderLine",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tokens",
+                  "type": {
+                    "text": "LoomiCodeToken[]"
+                  }
+                },
+                {
+                  "name": "number",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "marked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "description": "`detail: { value }` after the code is copied.",
+              "name": "loomi-copied"
+            },
+            {
+              "description": "`detail: { value, error }` when copying fails.",
+              "name": "loomi-copy-error"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The code to show. Falls back to the text between the tags.",
+              "fieldName": "code"
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Language to highlight, such as `js` or `html`. Any other name is shown as plain text.",
+              "fieldName": "language"
+            },
+            {
+              "name": "filename",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Filename or short title shown in the header.",
+              "fieldName": "filename"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Accessible name of the code. Defaults to the filename or language.",
+              "fieldName": "label"
+            },
+            {
+              "name": "line-numbers",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Number every line.",
+              "fieldName": "lineNumbers"
+            },
+            {
+              "name": "highlight-lines",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Lines to draw attention to, such as `2,4-6`.",
+              "fieldName": "highlightLines"
+            },
+            {
+              "name": "wrap",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Wrap long lines instead of scrolling sideways.",
+              "fieldName": "wrap"
+            },
+            {
+              "name": "show-copy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Show the copy button.",
+              "fieldName": "showCopy"
+            },
+            {
+              "name": "show-language",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Show the language name in the header.",
+              "fieldName": "showLanguage"
+            },
+            {
+              "name": "locale",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Locale for the built-in text.",
+              "fieldName": "locale"
+            }
+          ],
+          "superclass": {
+            "name": "LoomiElement",
+            "package": "@loomidev/core"
+          },
+          "tagName": "loomi-code-block",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LoomiCodeBlock",
+          "declaration": {
+            "name": "LoomiCodeBlock",
+            "module": "src/loomi-code-block.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "loomi-code-block",
+          "declaration": {
+            "name": "LoomiCodeBlock",
+            "module": "src/loomi-code-block.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tokenizer.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "codeLanguageLabel",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "The name to show for a language: `js` is \"JavaScript\". Unknown ones are shown as given."
+        },
+        {
+          "kind": "function",
+          "name": "tokenizeCode",
+          "return": {
+            "type": {
+              "text": "LoomiCodeToken[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "code",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "language",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Splits `code` into tokens. A language that isn't built in gives one plain token."
+        },
+        {
+          "kind": "function",
+          "name": "splitTokenLines",
+          "return": {
+            "type": {
+              "text": "LoomiCodeToken[][]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "tokens",
+              "type": {
+                "text": "readonly LoomiCodeToken[]"
+              }
+            }
+          ],
+          "description": "Splits tokens at their line breaks, giving one list of tokens per line."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "codeLanguageLabel",
+          "declaration": {
+            "name": "codeLanguageLabel",
+            "module": "src/tokenizer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "tokenizeCode",
+          "declaration": {
+            "name": "tokenizeCode",
+            "module": "src/tokenizer.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "splitTokenLines",
+          "declaration": {
+            "name": "splitTokenLines",
+            "module": "src/tokenizer.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -89,6 +89,12 @@ export const zh_CN: LoomiTranslations = {
     validating: "正在验证代码…",
     valid: "验证码已通过",
   },
+  codeBlock: {
+    copy: "复制代码",
+    copied: "已复制",
+    label: "代码",
+    labelFor: "代码：:name",
+  },
   colorpicker: { pickColor: "选择颜色" },
   input: { togglePassword: "切换密码可见性" },
   number: { increment: "增加", decrement: "减少" },
