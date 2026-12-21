@@ -99,6 +99,12 @@ export const es: LoomiTranslations = {
     validating: "Verificando código…",
     valid: "Código verificado",
   },
+  codeBlock: {
+    copy: "Copiar código",
+    copied: "Copiado",
+    label: "Código",
+    labelFor: "Código: :name",
+  },
   colorpicker: { pickColor: "Elegir color" },
   input: { togglePassword: "Alternar visibilidad de la contraseña" },
   number: { increment: "Incrementar", decrement: "Disminuir" },

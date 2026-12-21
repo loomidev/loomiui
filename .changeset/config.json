@@ -22,6 +22,7 @@
       "@loomidev/checkbox",
       "@loomidev/checkcards",
       "@loomidev/clipboard",
+      "@loomidev/code-block",
       "@loomidev/colorpicker",
       "@loomidev/command-palette",
       "@loomidev/components",

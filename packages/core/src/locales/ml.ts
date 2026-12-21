@@ -99,6 +99,12 @@ export const ml: LoomiTranslations = {
     validating: "കോഡ് പരിശോധിക്കുന്നു…",
     valid: "കോഡ് സ്ഥിരീകരിച്ചു",
   },
+  codeBlock: {
+    copy: "കോഡ് പകർത്തുക",
+    copied: "പകർത്തി",
+    label: "കോഡ്",
+    labelFor: "കോഡ്: :name",
+  },
   colorpicker: { pickColor: "നിറം തിരഞ്ഞെടുക്കുക" },
   input: { togglePassword: "പാസ്‌വേഡ് ദൃശ്യമാക്കൽ മാറ്റുക" },
   number: { increment: "കൂട്ടുക", decrement: "കുറയ്ക്കുക" },
