@@ -137,8 +137,8 @@ export class LoomiNavbar extends LoomiElement {
         outline-offset: 2px;
       }
       .links ::slotted(a[aria-current]:not([aria-current="false"])) {
-        background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
-        color: var(--loomi-primary-700, var(--_loomi-primary-700-default));
+        background: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default)));
+        color: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default)));
       }
       .icon-button {
         display: inline-flex;

@@ -13,9 +13,9 @@ export const calendarStyles = css`
     --loomi-calendar-text-muted: var(--loomi-text-muted, var(--_loomi-text-muted-default, #62717d));
     --loomi-calendar-text-faint: var(--loomi-text-faint, var(--_loomi-text-faint-default, #8a97a3));
     --loomi-calendar-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb));
-    --loomi-calendar-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6));
-    --loomi-calendar-accent-soft: var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe));
-    --loomi-calendar-accent-softer: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
+    --loomi-calendar-accent-strong: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)));
+    --loomi-calendar-accent-soft: var(--_loomi-dark-selected, var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe)));
+    --loomi-calendar-accent-softer: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
     --loomi-calendar-now: var(--loomi-error-500, var(--_loomi-error-500-default, #ef4444));
     --loomi-calendar-radius: 12px;
     --loomi-calendar-radius-sm: 8px;
@@ -964,7 +964,7 @@ export const calendarStyles = css`
   }
 
   .weekday-btn.is-today .weekday-label {
-    color: var(--loomi-calendar-accent);
+    color: var(--_loomi-dark-text-primary, var(--loomi-calendar-accent));
   }
 
   .weekday-btn.is-today .weekday-date {

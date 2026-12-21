@@ -13,7 +13,10 @@
   transition: background-color 0.12s ease;
 }
 .loomi-sortable.drag-over {
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
 }
 .loomi-row {
   display: flex;
@@ -37,7 +40,10 @@
 }
 .loomi-row.selected {
   border-color: var(--loomi-primary-400, var(--_loomi-primary-400-default));
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
 }
 .loomi-row.highlight {
   box-shadow: 0 0 0 2px var(--loomi-primary-400, var(--_loomi-primary-400-default));

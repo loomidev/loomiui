@@ -96,8 +96,8 @@ export class LoomiSideNavItem extends LoomiElement {
         outline-offset: 2px;
       }
       :host([active]) .item {
-        background: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
-        color: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6));
+        background: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
+        color: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)));
       }
       svg {
         width: var(--loomi-side-nav-item-icon-size, 1.15rem);

@@ -166,19 +166,19 @@
 /* ---- pill / background / border style directly the link surface ---- */
 
 :host([active][active-style="pill"]) .loomi-bnavi-link {
-  background: var(--loomi-bottom-nav-active-bg, var(--_loomi-accent-soft));
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  background: var(--loomi-bottom-nav-active-bg, var(--_loomi-accent-selected));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
   border-radius: var(--loomi-bottom-nav-active-radius, 999px);
 }
 
 :host([active][active-style="background"]) .loomi-bnavi-link {
-  background: var(--loomi-bottom-nav-active-bg, var(--_loomi-accent-soft));
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  background: var(--loomi-bottom-nav-active-bg, var(--_loomi-accent-selected));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
   border-radius: 0.75rem;
 }
 
 :host([active][active-style="border"]) .loomi-bnavi-link {
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
   border: 1.5px solid var(--loomi-bottom-nav-active-border, var(--_loomi-accent));
   border-radius: var(--loomi-bottom-nav-active-radius, 999px);
 }
@@ -186,13 +186,13 @@
 /* ---- icon-only recolors just the icon, label stays muted ---- */
 
 :host([active][active-style="icon-only"]) .loomi-bnavi-icon {
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
 }
 
 /* ---- minimal recolors icon + label, no decoration ---- */
 
 :host([active][active-style="minimal"]) .loomi-bnavi-link {
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
 }
 
 /* ---- underline / top-line / dot share the indicator element ---- */
@@ -200,7 +200,7 @@
 :host([active][active-style="underline"]) .loomi-bnavi-link,
 :host([active][active-style="top-line"]) .loomi-bnavi-link,
 :host([active][active-style="dot"]) .loomi-bnavi-link {
-  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-fg));
+  color: var(--loomi-bottom-nav-active-color, var(--_loomi-accent-text-strong));
 }
 
 :host([active][active-style="underline"]) .loomi-bnavi-indicator {

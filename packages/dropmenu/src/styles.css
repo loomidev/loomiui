@@ -217,10 +217,10 @@ a.loomi-item {
   opacity: 0.5;
 }
 .loomi-item.destructive {
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
 }
 .loomi-item.destructive svg {
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
 }
 .loomi-item.destructive.hoverable:hover,
 .loomi-item.destructive.hoverable:focus-visible {

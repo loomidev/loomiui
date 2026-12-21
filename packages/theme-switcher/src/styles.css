@@ -34,7 +34,10 @@
 }
 .loomi-opt.active {
   background: var(--loomi-surface);
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 .loomi-opt svg {
@@ -83,7 +86,10 @@
   display: inline-block;
 }
 loomi-dropmenu-item.selected {
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
 }
 .loomi-menu-check {
   margin-inline-start: 0.75rem;

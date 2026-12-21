@@ -81,9 +81,8 @@ function loadImageElement(file: File): Promise<HTMLImageElement> {
 /**
  * `<loomi-filepicker>` — a drag-and-drop file picker with previews. Keeps a real
  * `<input type="file">` in sync (set `name` and submit inside a `<form>` with
- * `enctype="multipart/form-data"`). A lightweight take on BladewindUI's Filepond
- * wrapper — the crop dialog is a `<loomi-modal>` and oversized-file errors surface
- * through `<loomi-notification>`.
+ * `enctype="multipart/form-data"`). The crop dialog is a `<loomi-modal>` and
+ * oversized-file errors surface through `<loomi-notification>`.
  *
  * Set `stealth` to hide the drop-zone and file list entirely — the native input and
  * crop dialog still work, driven imperatively via `open()`/`clear()` from your own

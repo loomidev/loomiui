@@ -82,10 +82,10 @@
 .loomi-timezonepicker.float .loomi-label {
   top: var(--loomi-control-border-width, 2px);
   transform: translateY(-50%) scale(0.85);
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }
 
@@ -136,7 +136,7 @@
   border: 0;
   border-bottom: 1px solid var(--loomi-surface-border-subtle);
   font: inherit;
-  color: var(--loomi-primary-700);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-700));
   cursor: pointer;
   text-align: left;
 }
@@ -196,8 +196,8 @@
   color: inherit;
 }
 .loomi-option.selected {
-  background: var(--loomi-primary-50);
-  color: var(--loomi-primary-700);
+  background: var(--_loomi-dark-selected, var(--loomi-primary-50));
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-700));
 }
 .loomi-option-text {
   flex: 1 1 auto;
@@ -240,7 +240,7 @@
   margin-inline-start: 0.2rem;
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 .loomi-empty {
   padding: 1rem;

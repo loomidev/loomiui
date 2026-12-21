@@ -4,7 +4,7 @@ import "../dist/loomi-table.js";
 import type { LoomiTable } from "../dist/index.js";
 
 describe("loomi-table", () => {
-  it("honors Bladewind-style underscore aliases and false string booleans", async () => {
+  it("honors underscore aliases and false string booleans", async () => {
     const el = await fixture<LoomiTable>(
       html`<loomi-table has-shadow="false" has-border="true" include-columns="name,team"></loomi-table>`,
     );

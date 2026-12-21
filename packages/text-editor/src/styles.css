@@ -38,14 +38,14 @@
   padding-top: 1.6rem;
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }
 
 .loomi-error {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 
 .loomi-toolbar {
@@ -97,7 +97,7 @@
 .loomi-tool-button.active {
   background: var(--loomi-surface);
   border-color: var(--loomi-primary-300);
-  color: var(--loomi-primary-700);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-700));
 }
 
 .loomi-tool-button:focus-visible,
@@ -194,7 +194,7 @@
 }
 
 .loomi-editor a {
-  color: var(--loomi-primary-700);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-700));
   text-decoration: underline;
 }
 

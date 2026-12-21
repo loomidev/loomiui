@@ -7,7 +7,7 @@
 .loomi-spinner-wrap {
   --loomi-spinner-size: 1rem;
   align-items: center;
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
   display: inline-flex;
   gap: var(--loomi-spinner-label-gap, 0.5rem);
   line-height: 1;

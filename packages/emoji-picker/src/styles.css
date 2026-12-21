@@ -41,7 +41,7 @@
 }
 
 .loomi-req {
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
 }
 
 .loomi-emoji-trigger {
@@ -184,7 +184,7 @@
 }
 
 .loomi-tone-option.active {
-  background: var(--loomi-primary-100);
+  background: var(--_loomi-dark-selected, var(--loomi-primary-100));
   box-shadow: inset 0 0 0 1px var(--loomi-primary-300);
 }
 
@@ -244,7 +244,7 @@
 }
 
 .loomi-option.selected {
-  background: var(--loomi-primary-100);
+  background: var(--_loomi-dark-selected, var(--loomi-primary-100));
   box-shadow: inset 0 0 0 1px var(--loomi-primary-300);
 }
 
@@ -257,7 +257,7 @@
 }
 
 .loomi-error {
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
   padding: 0.15rem 0.05rem 0;
   text-align: left;
 }

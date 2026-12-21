@@ -142,7 +142,7 @@ thead th.sortable:hover {
 }
 .loomi-sort-ico.active {
   opacity: 1;
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 
 tbody td {
@@ -184,10 +184,10 @@ tbody tr[tabindex]:focus-visible {
   text-decoration: none;
 }
 tbody tr.selected {
-  background: var(--loomi-primary-50, var(--loomi-surface-hover));
+  background: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--loomi-surface-hover)));
 }
 .hoverable tbody tr.selected:hover {
-  background: var(--loomi-primary-100, var(--loomi-surface-hover));
+  background: var(--_loomi-dark-selected, var(--loomi-primary-100, var(--loomi-surface-hover)));
 }
 tfoot td,
 tfoot th {
@@ -205,7 +205,10 @@ tfoot th {
 /* Helpers for hand-authored template cells: page CSS can't reach this shadow root. */
 td a,
 th a {
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
   text-decoration: none;
 }
 td a:hover,
@@ -336,7 +339,7 @@ th a:hover {
   cursor: pointer;
   padding: 0.35rem;
   border-radius: 9999px;
-  color: var(--_loomi-accent, var(--loomi-text-muted));
+  color: var(--_loomi-accent-text, var(--loomi-text-muted));
   transition:
     background-color 0.12s ease,
     border-color 0.12s ease,

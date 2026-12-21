@@ -1,5 +1,6 @@
 import { LitElement, isServer, type CSSResultGroup, type PropertyValues } from "lit";
 import { themeStyles, type LoomiColor } from "@loomidev/theme";
+import { installDarkTokens } from "./dark-mode.js";
 import { elevationStyles } from "./elevation.js";
 import { focusStyles } from "./focus.js";
 import { onLoomiTranslationsChange } from "./translation-events.js";
@@ -55,6 +56,9 @@ export {
  * ```
  */
 export function loomiStyles(...styles: CSSResultGroup[]): CSSResultGroup[] {
+  // Every component calls this while defining itself, so it's where the page-level
+  // dark-mode tokens get installed (see installDarkTokens()).
+  installDarkTokens();
   return [themeStyles, motionStyles, elevationStyles, focusStyles, ...styles];
 }
 
@@ -296,12 +300,21 @@ export function cssColor(color: LoomiColor | string, shade: number): string {
  * | `--_loomi-accent-ring` | 200 |
  * | `--_loomi-accent-fg` | 700 |
  * | `--_loomi-accent-border` | 200 |
+ * | `--_loomi-accent-text` | 600, lightened in dark mode: coloured text on a surface |
+ * | `--_loomi-accent-text-strong` | 700, likewise |
+ * | `--_loomi-accent-selected` | 100, a dark tint in dark mode: background of the chosen item |
+ * | `--_loomi-accent-wash` | 50, likewise |
  *
  * Defaults flow from the global `--loomi-<color>-*` theme slots, so a single `:root`
  * override re-skins every component that uses an accent.
  */
 export function accentVars(color: LoomiColor | string): string {
   const c = color || "primary";
+  // The two --_loomi-dark-* amounts are only set in dark mode, so light keeps the plain shade.
+  const lift = (shade: number) =>
+    `color-mix(in oklab, ${token(c, shade)}, white var(--_loomi-dark-accent-lift, 0%))`;
+  const tint = (shade: number) =>
+    `color-mix(in oklab, ${token(c, shade)}, color-mix(in oklab, ${token(c, 600)} 35%, ${token("gray", 800)}) var(--_loomi-dark-accent-tint, 0%))`;
   return [
     `--_loomi-accent:${token(c, 600)}`,
     `--_loomi-accent-strong:${token(c, 700)}`,
@@ -310,6 +323,10 @@ export function accentVars(color: LoomiColor | string): string {
     `--_loomi-accent-ring:${token(c, 200)}`,
     `--_loomi-accent-fg:${token(c, 700)}`,
     `--_loomi-accent-border:${token(c, 200)}`,
+    `--_loomi-accent-text:${lift(600)}`,
+    `--_loomi-accent-text-strong:${lift(700)}`,
+    `--_loomi-accent-selected:${tint(100)}`,
+    `--_loomi-accent-wash:${tint(50)}`,
     "",
   ].join(";");
 }

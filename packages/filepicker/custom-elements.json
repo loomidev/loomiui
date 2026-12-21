@@ -47,7 +47,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-filepicker>` — a drag-and-drop file picker with previews. Keeps a real\n`<input type=\"file\">` in sync (set `name` and submit inside a `<form>` with\n`enctype=\"multipart/form-data\"`). A lightweight take on BladewindUI's Filepond\nwrapper — the crop dialog is a `<loomi-modal>` and oversized-file errors surface\nthrough `<loomi-notification>`.\n\nSet `stealth` to hide the drop-zone and file list entirely — the native input and\ncrop dialog still work, driven imperatively via `open()`/`clear()` from your own\ntrigger element (e.g. `<loomi-avatar editable>` uses this to launch a crop dialog\nstraight from an avatar click).",
+          "description": "`<loomi-filepicker>` — a drag-and-drop file picker with previews. Keeps a real\n`<input type=\"file\">` in sync (set `name` and submit inside a `<form>` with\n`enctype=\"multipart/form-data\"`). The crop dialog is a `<loomi-modal>` and\noversized-file errors surface through `<loomi-notification>`.\n\nSet `stealth` to hide the drop-zone and file list entirely — the native input and\ncrop dialog still work, driven imperatively via `open()`/`clear()` from your own\ntrigger element (e.g. `<loomi-avatar editable>` uses this to launch a crop dialog\nstraight from an avatar click).",
           "name": "LoomiFilepicker",
           "members": [
             {

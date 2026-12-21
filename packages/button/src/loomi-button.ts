@@ -372,7 +372,7 @@ export class LoomiButton extends LoomiElement {
   }
 
   private renderContent(): TemplateResult {
-    // Spinner takes the leading slot; per BladewindUI, icon-right is ignored while spinning.
+    // Spinner takes the leading slot; icon-right is ignored while spinning.
     const leading = this.spinning
       ? this.renderSpinner()
       : !this.iconRight

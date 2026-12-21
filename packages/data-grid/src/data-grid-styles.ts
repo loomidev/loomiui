@@ -12,9 +12,9 @@ export const dataGridStyles = css`
     --loomi-data-grid-text: var(--loomi-text, var(--_loomi-text-default, #172026));
     --loomi-data-grid-text-secondary: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, #33424f));
     --loomi-data-grid-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb));
-    --loomi-data-grid-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6));
-    --loomi-data-grid-accent-soft: var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe));
-    --loomi-data-grid-accent-softer: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
+    --loomi-data-grid-accent-strong: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)));
+    --loomi-data-grid-accent-soft: var(--_loomi-dark-selected, var(--loomi-primary-100, var(--_loomi-primary-100-default, #dbeafe)));
+    --loomi-data-grid-accent-softer: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
     --loomi-data-grid-heading-bg: var(--loomi-surface-muted, var(--_loomi-surface-muted-default, #f8f7f4));
     --loomi-data-grid-divider: var(--loomi-surface-border-subtle, var(--_loomi-surface-border-subtle-default, #f3f0ec));
     display: block;
@@ -153,7 +153,7 @@ export const dataGridStyles = css`
   }
 
   td a {
-    color: var(--loomi-data-grid-link-color, var(--loomi-primary-600, var(--_loomi-primary-600-default)));
+    color: var(--loomi-data-grid-link-color, var(--_loomi-dark-text-primary, var(--loomi-primary-600, var(--_loomi-primary-600-default))));
   }
   td a.row-link {
     color: inherit;

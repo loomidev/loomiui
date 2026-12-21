@@ -31,10 +31,10 @@ accordingly and fix the architecture doc.
 ### 2. snake_case attribute aliases (table, pagination, calendar)
 
 `loomi-table` has 26 snake_case duplicates (`page_size`, `show_total`, `has_shadow`, …),
-`loomi-pagination` 5, `loomi-calendar` `show_weekends`. They're BladewindUI-compat aliases
+`loomi-pagination` 5, `loomi-calendar` `show_weekends`. They're compatibility aliases
 of kebab-case attributes. After 1.0 they're permanent API.
 
-**Proposal:** drop them (or keep only behind a documented "BladewindUI migration" note and
+**Proposal:** drop them (or keep only behind a documented migration note and
 mark deprecated so they can go in 2.0).
 
 ### 3. `onclick` attribute on `loomi-table`
