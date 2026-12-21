@@ -127,13 +127,13 @@ export class LoomiAutocomplete extends LoomiElement {
       .open .loomi-label {
         top: 0;
         transform: translateY(-50%) scale(0.85);
-        color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+        color: var(--_loomi-dark-text-primary, var(--loomi-primary-600, var(--_loomi-primary-600-default)));
       }
       :host([invalid]) input:focus + .loomi-label,
       :host([invalid]) input:not(:placeholder-shown) + .loomi-label {
-        color: var(--loomi-error-500, var(--_loomi-error-500-default));
+        color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default)));
       }
-      .loomi-req { color: var(--loomi-error-500, var(--_loomi-error-500-default)); margin-left: 0.15rem; }
+      .loomi-req { color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default))); margin-left: 0.15rem; }
       .loomi-suffix {
         display: inline-flex;
         align-items: center;

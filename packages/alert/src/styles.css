@@ -23,9 +23,9 @@
   align-items: flex-start;
 }
 .loomi-alert.faint {
-  background: var(--_loomi-accent-softer);
-  border-color: var(--_loomi-accent-soft);
-  color: var(--_loomi-accent-strong);
+  background: var(--_loomi-accent-wash);
+  border-color: var(--_loomi-accent-selected);
+  color: var(--_loomi-accent-text-strong);
 }
 .loomi-alert.dark {
   background: var(--_loomi-accent);

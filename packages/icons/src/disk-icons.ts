@@ -76,8 +76,11 @@ function sourceRecord(source: LoomiDiskIconSource): SourceRecord {
  * this module into a chunk and never copies `dist/svg/`, which is why bundled
  * apps resolve icons through the generated modules instead (see
  * `loadLoomiDiskIcon`), or point this somewhere real via
- * {@link setLoomiIconBasePath}. */
-const PACKAGE_ASSET_BASE_URL = new URL("./svg/", import.meta.url);
+ * {@link setLoomiIconBasePath}.
+ *
+ * Not the usual `new URL(path, import.meta.url)`: Webpack and Turbopack read that as a file to
+ * bundle and fail the build, because it is a folder. */
+const PACKAGE_ASSET_BASE_URL = new URL(import.meta.url.replace(/[^/]*$/, "svg/"));
 
 let assetBaseUrl: URL | undefined;
 

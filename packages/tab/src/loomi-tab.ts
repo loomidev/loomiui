@@ -97,6 +97,12 @@ export class LoomiTabs extends LoomiElement {
   @property({ attribute: "tab-style" }) tabStyle: LoomiTabStyle = "simple";
   /** `wrap` (default) wraps headings; `scroll` keeps one line that scrolls, with edge buttons. */
   @property({ reflect: true }) overflow: "wrap" | "scroll" = "wrap";
+  /**
+   * Where the headings sit in the row: `start` (default), `center`, `end`, or `stretch` to
+   * share the full width. With `system` and `pills`, the bar shrinks to fit its headings
+   * unless `stretch` is set.
+   */
+  @property({ reflect: true }) align: "start" | "center" | "end" | "stretch" = "start";
 
   @state() private canScrollStart = false;
   @state() private canScrollEnd = false;
@@ -351,6 +357,7 @@ export class LoomiTabs extends LoomiElement {
     const rovingIndex = active >= 0 ? active : tabs.findIndex((t) => !t.disabled);
     const headings = html`<div
       class="loomi-headings ${this.tabStyle} ${scroll ? "scroll" : ""}"
+      part="tablist"
       role="tablist"
       style=${accentVars(this.color)}
       @keydown=${this.onKeydown}

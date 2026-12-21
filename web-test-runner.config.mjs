@@ -1,5 +1,6 @@
 import { playwrightLauncher } from "@web/test-runner-playwright";
 import { esbuildPlugin } from "@web/dev-server-esbuild";
+import { build } from "esbuild";
 
 // Runs each package's smoke tests (packages/<name>/test/*.test.ts) against the real,
 // built `dist/` output in real headless browsers — these test the same artifact a
@@ -59,6 +60,37 @@ const coarsePointerPlugin = {
   },
 };
 
+/** React ships as CommonJS, which browsers can't import, so bundle it for the wrapper tests. */
+const REACT_BUNDLE = "/__loomi-react-test-bundle.js";
+let reactBundle;
+const reactPlugin = {
+  name: "bundle-react",
+  resolveImport({ source }) {
+    return /^react(-dom(\/client)?)?$/.test(source) ? REACT_BUNDLE : undefined;
+  },
+  async serve({ path }) {
+    if (path !== REACT_BUNDLE) return;
+    reactBundle ??= build({
+      stdin: {
+        resolveDir: "packages/react",
+        contents: `
+          import React from "react";
+          import DOM from "react-dom";
+          import Client from "react-dom/client";
+          export const { createElement, forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } = React;
+          export const { flushSync } = DOM;
+          export const { createRoot } = Client;
+        `,
+      },
+      bundle: true,
+      format: "esm",
+      write: false,
+      define: { "process.env.NODE_ENV": '"development"' },
+    }).then((result) => result.outputFiles[0].text);
+    return { body: await reactBundle, type: "js" };
+  },
+};
+
 export default {
   rootDir: ".",
   files: "packages/*/test/**/*.test.ts",
@@ -89,7 +121,7 @@ export default {
         <script type="module" src="${testFramework}"></script>
       </body>
     </html>`,
-  plugins: [esbuildPlugin({ ts: true, target: "es2022" }), coarsePointerPlugin],
+  plugins: [reactPlugin, esbuildPlugin({ ts: true, target: "es2022" }), coarsePointerPlugin],
   testFramework: {
     config: { ui: "bdd", timeout: "10000" },
   },

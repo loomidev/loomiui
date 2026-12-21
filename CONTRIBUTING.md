@@ -1131,9 +1131,8 @@ what lets someone land on `@loomidev/button`'s npm listing and get back to
 
 **No — keep one monorepo, single git repository.**
 
-This question likely comes from seeing BladewindUI's `monorepo-builder.php` and
-per-package `composer.json` files — on Packagist (PHP's registry), each Composer package
-conventionally maps to its own dedicated git repo, and BladewindUI's script does a **git
+This question often comes from the PHP world. On Packagist (PHP's registry), each Composer
+package conventionally maps to its own dedicated git repo, so PHP monorepos often do a **git
 subtree split**: mirroring each `packages/<x>/` subfolder out into its own read-only
 GitHub repo, purely because Packagist needs something per-package to point at.
 

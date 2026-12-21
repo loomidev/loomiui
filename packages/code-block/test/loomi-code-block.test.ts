@@ -451,7 +451,7 @@ describe("loomi-code-block", () => {
         "comment keyword string number function class-name tag property punctuation".split(" ");
 
       for (const mode of ["light", "dark"]) {
-        it(`stands out and stays readable in a ${mode} section`, async function () {
+        it(`stands out and stays readable in a ${mode} section`, async () => {
           const section = await fixture<HTMLElement>(html`<section class=${mode}></section>`);
           const el = document.createElement("loomi-code-block");
           Object.assign(el, {
@@ -464,8 +464,6 @@ describe("loomi-code-block", () => {
           await el.updateComplete;
 
           const base = getComputedStyle(el).backgroundColor;
-          // Without page-level dark tokens, only Chromium has a dark mode to test.
-          if (mode === "dark" && luminance(paint(base)) > 0.5) this.skip();
           const [plain, marked] = lines(el);
           const background = getComputedStyle(marked).backgroundColor;
           const row = paint(base, background);

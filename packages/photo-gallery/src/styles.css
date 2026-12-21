@@ -53,8 +53,14 @@
   outline-offset: 2px;
 }
 .loomi-toolbar-btn.is-active {
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
 }
 .loomi-toolbar-btn:disabled {
   opacity: 0.4;
@@ -125,8 +131,14 @@
   outline-offset: 1px;
 }
 .loomi-album-btn.is-active {
-  color: var(--loomi-primary-700, var(--_loomi-primary-700-default));
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-700, var(--_loomi-primary-700-default))
+  );
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
   font-weight: 600;
 }
 .loomi-album-thumb {

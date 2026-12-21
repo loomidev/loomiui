@@ -102,7 +102,7 @@
 .mode-inside:focus-within > .loomi-label {
   top: 0;
   transform: translateY(-50%) scale(0.85);
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 .mode-inside.has-tags .loomi-label {
   inset-inline-start: var(--loomi-control-pad-x);
@@ -110,10 +110,10 @@
 :host([invalid]) .loomi-input:focus ~ .loomi-label,
 :host([invalid]) .loomi-input:not(:placeholder-shown) ~ .loomi-label,
 :host([invalid]) .has-tags .loomi-label {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }
 
@@ -202,7 +202,7 @@
 .loomi-error {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 
 /* Top layer (`popover`), placed by core's anchorFloatingPanel(): an ancestor's

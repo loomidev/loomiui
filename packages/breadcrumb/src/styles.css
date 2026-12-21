@@ -33,7 +33,7 @@ a.loomi-crumb-control {
   cursor: pointer;
 }
 a.loomi-crumb-control:hover .loomi-crumb-label {
-  color: var(--_loomi-accent-strong);
+  color: var(--_loomi-accent-text-strong);
   text-decoration: underline;
 }
 

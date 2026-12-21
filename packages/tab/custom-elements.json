@@ -241,6 +241,17 @@
             },
             {
               "kind": "field",
+              "name": "align",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\" | \"stretch\""
+              },
+              "default": "\"start\"",
+              "description": "Where the headings sit in the row: `start` (default), `center`, `end`, or `stretch` to\nshare the full width. With `system` and `pills`, the bar shrinks to fit its headings\nunless `stretch` is set.",
+              "attribute": "align",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "canScrollStart",
               "type": {
                 "text": "boolean"
@@ -521,6 +532,15 @@
               "default": "\"wrap\"",
               "description": "`wrap` (default) wraps headings; `scroll` keeps one line that scrolls, with edge buttons.",
               "fieldName": "overflow"
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\" | \"stretch\""
+              },
+              "default": "\"start\"",
+              "description": "Where the headings sit in the row: `start` (default), `center`, `end`, or `stretch` to\nshare the full width. With `system` and `pills`, the bar shrinks to fit its headings\nunless `stretch` is set.",
+              "fieldName": "align"
             }
           ],
           "superclass": {

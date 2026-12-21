@@ -110,16 +110,16 @@
   inset-inline-start: var(--loomi-control-pad-x);
   max-width: calc((100% - 2 * var(--loomi-control-pad-x)) / 0.85);
   transform: translateY(-50%) scale(0.85);
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 :host(:dir(rtl)) .loomi-label {
   transform-origin: right center;
 }
 :host([invalid]) .loomi-input:focus ~ .loomi-label,
 :host([invalid]) .loomi-input:not(:placeholder-shown) ~ .loomi-label {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }

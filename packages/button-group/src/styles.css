@@ -165,7 +165,7 @@
 
 .loomi-bg-btn.selected {
   background: var(--loomi-bg-selected-bg);
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
   box-shadow: var(--loomi-bg-selected-shadow);
 }
 

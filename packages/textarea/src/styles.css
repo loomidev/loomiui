@@ -62,21 +62,21 @@
 .loomi-textarea:not(:placeholder-shown) ~ .loomi-label {
   top: 0;
   transform: translateY(-50%) scale(0.85);
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 :host([invalid]) .loomi-textarea:focus ~ .loomi-label,
 :host([invalid]) .loomi-textarea:not(:placeholder-shown) ~ .loomi-label {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }
 
 .loomi-error {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 
 /* mirrors `.loomi-textarea`'s box (same class) so a marker span placed at the caret

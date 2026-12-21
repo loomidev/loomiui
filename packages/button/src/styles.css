@@ -249,30 +249,47 @@
 }
 
 .loomi-btn.loomi-btn--outline-primary.is-dark {
+  color: color-mix(
+    in oklab,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default)) 45%,
+    white
+  );
   border-color: var(--loomi-primary-700, var(--_loomi-primary-700-default));
 }
 .loomi-btn.loomi-btn--outline-primary.is-dark:hover {
   background: var(--loomi-primary-800, var(--_loomi-primary-800-default));
 }
 .loomi-btn.loomi-btn--outline-success.is-dark {
+  color: color-mix(
+    in oklab,
+    var(--loomi-success-600, var(--_loomi-success-600-default)) 45%,
+    white
+  );
   border-color: var(--loomi-success-700, var(--_loomi-success-700-default));
 }
 .loomi-btn.loomi-btn--outline-success.is-dark:hover {
   background: var(--loomi-success-800, var(--_loomi-success-800-default));
 }
 .loomi-btn.loomi-btn--outline-error.is-dark {
+  color: color-mix(in oklab, var(--loomi-error-600, var(--_loomi-error-600-default)) 45%, white);
   border-color: var(--loomi-error-700, var(--_loomi-error-700-default));
 }
 .loomi-btn.loomi-btn--outline-error.is-dark:hover {
   background: var(--loomi-error-800, var(--_loomi-error-800-default));
 }
 .loomi-btn.loomi-btn--outline-warning.is-dark {
+  color: color-mix(
+    in oklab,
+    var(--loomi-warning-600, var(--_loomi-warning-600-default)) 45%,
+    white
+  );
   border-color: var(--loomi-warning-700, var(--_loomi-warning-700-default));
 }
 .loomi-btn.loomi-btn--outline-warning.is-dark:hover {
   background: var(--loomi-warning-800, var(--_loomi-warning-800-default));
 }
 .loomi-btn.loomi-btn--outline-info.is-dark {
+  color: color-mix(in oklab, var(--loomi-info-600, var(--_loomi-info-600-default)) 45%, white);
   border-color: var(--loomi-info-700, var(--_loomi-info-700-default));
 }
 .loomi-btn.loomi-btn--outline-info.is-dark:hover {
@@ -281,6 +298,7 @@
 /* Gray is one step lighter than the other hues in dark mode: its 800 is the dark
    surface itself, so an 800 hover fill would be invisible. */
 .loomi-btn.loomi-btn--outline-gray.is-dark {
+  color: var(--loomi-text);
   /* loomi-audit-allow-token: the `gray` palette color itself, not a surface */
   border-color: var(--loomi-gray-600, var(--_loomi-gray-600-default));
 }

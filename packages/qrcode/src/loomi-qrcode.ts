@@ -7,6 +7,14 @@ import { generateQrCode, type LoomiQrErrorCorrection } from "./qrcode-generator.
 export type LoomiQrRadius = "none" | "small" | "medium" | "large" | "full";
 export type { LoomiQrErrorCorrection };
 
+/**
+ * Palette colours have no value outside a `:root` override, so a bare
+ * `var(--loomi-primary-600)` would be invalid and draw black. Add the theme's default.
+ */
+function withDefault(color: string): string {
+  return color.replace(/var\(\s*--(loomi-[\w-]+)\s*\)/g, "var(--$1, var(--_$1-default))");
+}
+
 let nextGradientId = 0;
 
 const RADIUS_CLASS: Record<LoomiQrRadius, string> = {
@@ -37,12 +45,13 @@ export class LoomiQrCode extends LoomiElement {
    */
   @property({ attribute: "error-correction" }) errorCorrection: LoomiQrErrorCorrection = "M";
   @property({ type: Number, attribute: "quiet-zone" }) quietZone = 4;
-  @property() foreground = "var(--loomi-text, var(--_loomi-text-default))";
-  @property() background = "var(--loomi-surface, var(--_loomi-surface-default))";
+  /** Scanners expect dark modules on a light background, so neither follows dark mode. */
+  @property() foreground = "var(--loomi-gray-900)";
+  @property() background = "var(--loomi-white, #ffffff)";
   @property() radius: LoomiQrRadius = "medium";
   @property({ converter: booleanAttribute }) gradient = false;
   @property({ attribute: "gradient-from" }) gradientFrom = "var(--loomi-primary-600)";
-  @property({ attribute: "gradient-to" }) gradientTo = "var(--loomi-cyan-500)";
+  @property({ attribute: "gradient-to" }) gradientTo = "var(--loomi-info-600)";
   @property({ type: Number, attribute: "module-radius" }) moduleRadius = 0;
   @property({ converter: booleanAttribute, attribute: "corner-borders" }) cornerBorders = false;
   @property({ attribute: "corner-border-color" }) cornerBorderColor = "var(--loomi-primary-600)";
@@ -85,11 +94,11 @@ export class LoomiQrCode extends LoomiElement {
   private get wrapperStyle(): string {
     return [
       `--_loomi-qrcode-size:${Math.max(96, this.size)}px`,
-      `--_loomi-qrcode-background:${this.background}`,
-      `--_loomi-qrcode-corner-color:${this.cornerBorderColor}`,
+      `--_loomi-qrcode-background:${withDefault(this.background)}`,
+      `--_loomi-qrcode-corner-color:${withDefault(this.cornerBorderColor)}`,
       `--_loomi-qrcode-corner-width:${this.cornerBorderWidth}`,
       `--_loomi-qrcode-corner-length:${this.cornerBorderLength}`,
-      `--_loomi-qrcode-scan-color:${this.scanColor}`,
+      `--_loomi-qrcode-scan-color:${withDefault(this.scanColor)}`,
       `--_loomi-qrcode-scan-duration:${this.scanDuration}`,
       `--_loomi-qrcode-scan-count:${this.normalizedScanCount}`,
     ].join(";");
@@ -109,7 +118,7 @@ export class LoomiQrCode extends LoomiElement {
       const qr = generateQrCode(value, this.normalizedErrorCorrection);
       const quietZone = Math.max(0, Math.floor(this.quietZone));
       const viewBoxSize = qr.size + quietZone * 2;
-      const moduleFill = this.gradient ? `url(#${this.gradientId})` : this.foreground;
+      const moduleFill = this.gradient ? `url(#${this.gradientId})` : withDefault(this.foreground);
       const label = this.accessibilityLabel || loomiT("qrcode.labelFor", { value });
 
       return html`<div
@@ -123,7 +132,7 @@ export class LoomiQrCode extends LoomiElement {
           aria-label=${label}
           shape-rendering=${this.moduleRadius > 0 ? "geometricPrecision" : "crispEdges"}
         >
-          <rect class="loomi-qrcode-bg" width=${viewBoxSize} height=${viewBoxSize} fill=${this.background}></rect>
+          <rect class="loomi-qrcode-bg" width=${viewBoxSize} height=${viewBoxSize} fill=${withDefault(this.background)}></rect>
           ${this.renderGradient()}
           ${this.renderModules(qr.modules, quietZone, moduleFill)}
         </svg>
@@ -146,8 +155,8 @@ export class LoomiQrCode extends LoomiElement {
     if (!this.gradient) return nothing;
     return svg`<defs>
       <linearGradient id=${this.gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color=${this.gradientFrom}></stop>
-        <stop offset="100%" stop-color=${this.gradientTo}></stop>
+        <stop offset="0%" stop-color=${withDefault(this.gradientFrom)}></stop>
+        <stop offset="100%" stop-color=${withDefault(this.gradientTo)}></stop>
       </linearGradient>
     </defs>`;
   }

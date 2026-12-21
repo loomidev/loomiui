@@ -260,7 +260,7 @@ a.loomi-step-control {
 }
 .loomi-step.interactive .loomi-step-control:not(:disabled):hover .loomi-step-label,
 .loomi-step.interactive .loomi-step-control:not([aria-disabled="true"]):hover .loomi-step-label {
-  color: var(--_loomi-accent-strong);
+  color: var(--_loomi-accent-text-strong);
 }
 .loomi-step-control:disabled,
 .loomi-step-control[aria-disabled="true"] {
@@ -304,7 +304,7 @@ a.loomi-step-control {
 }
 .loomi-step-marker.current {
   border-color: var(--_loomi-accent);
-  color: var(--_loomi-accent-fg);
+  color: var(--_loomi-accent-text-strong);
   box-shadow: 0 0 0 4px var(--_loomi-accent-ring);
 }
 .loomi-step-marker.error {
@@ -331,7 +331,7 @@ a.loomi-step-control {
   color: var(--loomi-text);
 }
 .loomi-step.error .loomi-step-label {
-  color: var(--loomi-error-700, #b91c1c);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-700, #b91c1c));
 }
 .loomi-step-description {
   color: var(--loomi-text-faint);
@@ -357,6 +357,10 @@ a.loomi-step-control {
   line-height: 1.45;
   margin-top: 0.5rem;
   padding-inline-end: 1rem;
+}
+/* Labels only: no gap under the header, so it stays centred. */
+.loomi-step-body.empty {
+  margin-top: 0;
 }
 :host([last]) .loomi-step-line {
   display: none;
@@ -481,10 +485,10 @@ a.loomi-step-control {
 }
 .loomi-step-eyebrow.current,
 .loomi-step-eyebrow.complete {
-  color: var(--_loomi-accent-strong);
+  color: var(--_loomi-accent-text-strong);
 }
 .loomi-step-eyebrow.error {
-  color: var(--loomi-error-700, #b91c1c);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-700, #b91c1c));
 }
 
 .loomi-step-body[hidden] {

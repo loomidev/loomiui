@@ -37,7 +37,11 @@
   --loomi-tab-indicator-opacity: 0;
 }
 .loomi-tab-indicator {
+  /* Pinned to the corner its offsets are measured from. Left to its static position it
+     would start inside the padding, or mid-row when the headings are centred. */
   position: absolute;
+  top: 0;
+  left: 0;
   pointer-events: none;
   opacity: var(--loomi-tab-indicator-opacity);
   transform: translate3d(var(--loomi-tab-indicator-x), var(--loomi-tab-indicator-y), 0);
@@ -102,7 +106,7 @@ a.loomi-head {
   transform: translate3d(var(--loomi-tab-indicator-x), var(--loomi-tab-indicator-line-y), 0);
 }
 .simple .loomi-head.active {
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
 }
 
 /* system */
@@ -126,7 +130,7 @@ a.loomi-head {
 }
 .system .loomi-head.active,
 .pills .loomi-head.active {
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
 }
 
 /* pills */
@@ -135,6 +139,31 @@ a.loomi-head {
 }
 .pills .loomi-tab-indicator {
   border-radius: var(--loomi-pill-radius, 9999px);
+}
+
+/* align */
+:host([align="center"]) .loomi-headings {
+  justify-content: center;
+}
+:host([align="end"]) .loomi-headings {
+  justify-content: flex-end;
+}
+:host([align="stretch"]) .loomi-head {
+  flex: 1 1 0;
+  justify-content: center;
+}
+/* A filled bar (system, pills) hugs its headings when they're centred or at the end,
+   instead of running the full width with the headings bunched inside it. */
+:host([align="center"]) .loomi-headings:is(.system, .pills),
+:host([align="end"]) .loomi-headings:is(.system, .pills) {
+  width: fit-content;
+  max-width: 100%;
+}
+:host([align="center"]) .loomi-headings:is(.system, .pills) {
+  margin-inline: auto;
+}
+:host([align="end"]) .loomi-headings:is(.system, .pills) {
+  margin-inline-start: auto;
 }
 
 .loomi-body {
@@ -173,7 +202,7 @@ a.loomi-head {
   cursor: pointer;
 }
 .loomi-scroll-btn:hover {
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
 }
 .loomi-scroll-btn svg {
   width: 1.1rem;

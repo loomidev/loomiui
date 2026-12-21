@@ -84,7 +84,7 @@ except inside `theme-switcher`.
 | Text on primary buttons | `var(--loomi-text-on-primary)` or `var(--loomi-white)` |
 
 **Avoid** `--loomi-gray-*`, `#ffffff`, and `#fff` for surfaces or body text — they do not
-flip under `:host-context(.dark)`.
+flip in dark mode.
 
 Brand accents (`--loomi-primary-*`, `--loomi-success-*`, chart series colors) may stay on
 palette tokens.
