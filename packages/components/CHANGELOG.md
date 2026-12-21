@@ -1,5 +1,98 @@
 # @loomidev/components
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [45959a5]
+- Updated dependencies [5ad187a]
+  - @loomidev/core@1.4.1
+  - @loomidev/accordion@1.4.1
+  - @loomidev/alert@1.4.1
+  - @loomidev/arc-meter@1.4.1
+  - @loomidev/autocomplete@1.4.1
+  - @loomidev/avatar@1.4.1
+  - @loomidev/bell@1.4.1
+  - @loomidev/bottom-nav@1.4.1
+  - @loomidev/breadcrumb@1.4.1
+  - @loomidev/button@1.4.1
+  - @loomidev/button-group@1.4.1
+  - @loomidev/calendar@1.4.1
+  - @loomidev/card@1.4.1
+  - @loomidev/centered-content@1.4.1
+  - @loomidev/chart@1.4.1
+  - @loomidev/chat@1.4.1
+  - @loomidev/checkbox@1.4.1
+  - @loomidev/checkcards@1.4.1
+  - @loomidev/clipboard@1.4.1
+  - @loomidev/code-block@1.4.1
+  - @loomidev/colorpicker@1.4.1
+  - @loomidev/command-palette@1.4.1
+  - @loomidev/contact-card@1.4.1
+  - @loomidev/context-menu@1.4.1
+  - @loomidev/countries@1.4.1
+  - @loomidev/creditcard@1.4.1
+  - @loomidev/data-grid@1.4.1
+  - @loomidev/date-range-picker@1.4.1
+  - @loomidev/datepicker@1.4.1
+  - @loomidev/divider@1.4.1
+  - @loomidev/drawer@1.4.1
+  - @loomidev/dropmenu@1.4.1
+  - @loomidev/emoji-picker@1.4.1
+  - @loomidev/empty-state@1.4.1
+  - @loomidev/fab@1.4.1
+  - @loomidev/filepicker@1.4.1
+  - @loomidev/filter-builder@1.4.1
+  - @loomidev/floating-panel@1.4.1
+  - @loomidev/horizontal-line-graph@1.4.1
+  - @loomidev/icon@1.4.1
+  - @loomidev/icons@1.4.1
+  - @loomidev/input@1.4.1
+  - @loomidev/lightbox@1.4.1
+  - @loomidev/listview@1.4.1
+  - @loomidev/map@1.4.1
+  - @loomidev/modal@1.4.1
+  - @loomidev/navbar@1.4.1
+  - @loomidev/notification@1.4.1
+  - @loomidev/number@1.4.1
+  - @loomidev/otp@1.4.1
+  - @loomidev/pagination@1.4.1
+  - @loomidev/password@1.4.1
+  - @loomidev/photo-gallery@1.4.1
+  - @loomidev/popover@1.4.1
+  - @loomidev/processing@1.4.1
+  - @loomidev/profile-menu@1.4.1
+  - @loomidev/progress@1.4.1
+  - @loomidev/progress-steps@1.4.1
+  - @loomidev/qrcode@1.4.1
+  - @loomidev/radio@1.4.1
+  - @loomidev/rating@1.4.1
+  - @loomidev/resizable@1.4.1
+  - @loomidev/scroller@1.4.1
+  - @loomidev/select@1.4.1
+  - @loomidev/side-nav@1.4.1
+  - @loomidev/skeleton@1.4.1
+  - @loomidev/slider@1.4.1
+  - @loomidev/sortable@1.4.1
+  - @loomidev/spinner@1.4.1
+  - @loomidev/split-button@1.4.1
+  - @loomidev/statistic@1.4.1
+  - @loomidev/tab@1.4.1
+  - @loomidev/table@1.4.1
+  - @loomidev/tag@1.4.1
+  - @loomidev/tag-input@1.4.1
+  - @loomidev/text-editor@1.4.1
+  - @loomidev/textarea@1.4.1
+  - @loomidev/theme@1.4.1
+  - @loomidev/theme-switcher@1.4.1
+  - @loomidev/timeline@1.4.1
+  - @loomidev/timepicker@1.4.1
+  - @loomidev/timer@1.4.1
+  - @loomidev/timezonepicker@1.4.1
+  - @loomidev/toggle@1.4.1
+  - @loomidev/tooltip@1.4.1
+  - @loomidev/video@1.4.1
+
 ## 1.4.0
 
 ### Minor Changes

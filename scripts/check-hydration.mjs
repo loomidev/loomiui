@@ -61,33 +61,40 @@ try {
     render(html`<loomi-select data=${topics} selected-value="signup"></loomi-select>`),
   );
 
-  writeFileSync(
-    path.join(tmpDir, "index.html"),
+  const pageFor = (mode) =>
     "<!doctype html><html><body>\n" +
-      sections +
-      '\n<div data-early="defined">' +
-      early +
-      '</div>\n<div data-early="parse">' +
-      early +
-      "</div>" +
-      '\n<script type="module" src="./bundle.js"></script>\n</body></html>',
-  );
+    sections +
+    '\n<div data-early="defined">' +
+    early +
+    '</div>\n<div data-early="parse">' +
+    early +
+    "</div>" +
+    '\n<script type="module" src="./' +
+    mode +
+    '.js"></script>\n</body></html>';
 
-  // "development" matches the condition @lit-labs/ssr-client resolves under; mixing the
-  // two builds reintroduces the duplicate-Lit problem inside the bundle itself.
-  await build({
-    entryPoints: [path.join(scriptDir, "hydration-entry.js")],
-    outfile: path.join(tmpDir, "bundle.js"),
-    bundle: true,
-    format: "esm",
-    conditions: ["development"],
-    logLevel: "silent",
-  });
+  // Lit ships a development and a production build, and the production one renames its private
+  // fields, so check both. Each bundle sticks to one: mixing them reintroduces the
+  // duplicate-Lit problem inside the bundle itself.
+  const modes = ["development", "production"];
+  await Promise.all(
+    modes.map((mode) => {
+      writeFileSync(path.join(tmpDir, mode + ".html"), pageFor(mode));
+      return build({
+        entryPoints: [path.join(scriptDir, "hydration-entry.js")],
+        outfile: path.join(tmpDir, mode + ".js"),
+        bundle: true,
+        format: "esm",
+        conditions: [mode],
+        logLevel: "silent",
+      });
+    }),
+  );
 
   // Chromium refuses ES modules over file:// (opaque origin). A plain static server is
   // enough here: the bundle has no bare specifiers left to resolve.
   const server = createServer((req, res) => {
-    const name = req.url === "/" ? "/index.html" : req.url.split("?")[0];
+    const name = req.url.split("?")[0];
     try {
       const body = readFileSync(path.join(tmpDir, name));
       res.writeHead(200, {
@@ -102,59 +109,61 @@ try {
 
   const browser = await chromium.launch();
   const failures = [];
-  let adopted = 0;
 
   try {
-    const page = await browser.newPage();
-    const pageErrors = [];
-    page.on("pageerror", (error) => pageErrors.push(String(error.message).split("\n")[0]));
+    for (const mode of modes) {
+      const page = await browser.newPage();
+      const pageErrors = [];
+      page.on("pageerror", (error) => pageErrors.push(String(error.message).split("\n")[0]));
 
-    await page.goto("http://127.0.0.1:8140/index.html", { waitUntil: "load" });
-    await page
-      .waitForFunction("window.__ssrDone === true", null, { timeout: 120000 })
-      .catch(() => {});
+      await page.goto("http://127.0.0.1:8140/" + mode + ".html", { waitUntil: "load" });
+      await page
+        .waitForFunction("window.__ssrDone === true", null, { timeout: 120000 })
+        .catch(() => {});
 
-    const results = await page.evaluate(() => window.__ssrResults);
-    if (!results) {
-      failures.push([
-        "(page)",
-        "the hydration bundle never finished: " + (pageErrors[0] ?? "no error reported"),
-      ]);
-    } else {
-      for (const tag of tags) {
-        const result = results[tag];
-        if (!result || result.missing) {
-          failures.push([tag, "element was not present in the server markup"]);
-        } else if (result.relocated) {
-          failures.push([tag, "element could not be found after definitions loaded"]);
-        } else if (result.error) {
-          failures.push([tag, "hydration threw: " + result.error]);
-        } else if (!result.hadShadowRoot) {
-          failures.push([tag, "browser did not parse a declarative shadow root"]);
-        } else if (result.nodes > 0 && result.adopted === 0) {
-          failures.push([
-            tag,
-            "hydration replaced the server DOM (" + result.nodes + " server nodes, none adopted)",
-          ]);
-        } else {
-          adopted += 1;
+      const results = await page.evaluate(() => window.__ssrResults);
+      if (!results) {
+        failures.push([
+          mode,
+          "(page)",
+          "the hydration bundle never finished: " + (pageErrors[0] ?? "no error reported"),
+        ]);
+      } else {
+        for (const tag of tags) {
+          const result = results[tag];
+          if (!result || result.missing) {
+            failures.push([mode, tag, "element was not present in the server markup"]);
+          } else if (result.relocated) {
+            failures.push([mode, tag, "element could not be found after definitions loaded"]);
+          } else if (result.error) {
+            failures.push([mode, tag, "hydration threw: " + result.error]);
+          } else if (!result.hadShadowRoot) {
+            failures.push([mode, tag, "browser did not parse a declarative shadow root"]);
+          } else if (result.nodes > 0 && result.adopted === 0) {
+            failures.push([
+              mode,
+              tag,
+              "hydration replaced the server DOM (" + result.nodes + " server nodes, none adopted)",
+            ]);
+          }
+        }
+        // "defined": changed once the element is defined, before it hydrates.
+        // "parse": changed before the definitions load, as a page's inline script would.
+        const changes = await page.evaluate(() => window.__ssrEarly);
+        for (const [when, changed] of Object.entries(changes)) {
+          const label = `(early change, ${when})`;
+          if (!changed.changedBeforeHydration) {
+            failures.push([mode, label, "the select hydrated before its value was changed"]);
+          } else if (!changed.shown.includes("Become a donor")) {
+            failures.push([mode, label, `the select still shows "${changed.shown}"`]);
+          } else if (changed.copies !== 1) {
+            failures.push([mode, label, `${changed.copies} copies of the select were rendered`]);
+          } else if (!changed.styled) {
+            failures.push([mode, label, "the select lost its styles"]);
+          }
         }
       }
-      // "defined": changed once the element is defined, before it hydrates.
-      // "parse": changed before the definitions load, as a page's inline script would.
-      const changes = await page.evaluate(() => window.__ssrEarly);
-      for (const [when, changed] of Object.entries(changes)) {
-        const label = `(early change, ${when})`;
-        if (!changed.changedBeforeHydration) {
-          failures.push([label, "the select hydrated before its value was changed"]);
-        } else if (!changed.shown.includes("Become a donor")) {
-          failures.push([label, `the select still shows "${changed.shown}"`]);
-        } else if (changed.copies !== 1) {
-          failures.push([label, `${changed.copies} copies of the select were rendered`]);
-        } else if (!changed.styled) {
-          failures.push([label, "the select lost its styles"]);
-        }
-      }
+      await page.close();
     }
   } finally {
     await browser.close();
@@ -162,8 +171,10 @@ try {
   }
 
   if (failures.length > 0) {
-    console.error(failures.length + " of " + tags.length + " components failed to hydrate:");
-    for (const [tag, reason] of failures) console.error("  " + tag + ": " + reason);
+    console.error(failures.length + " hydration failures:");
+    for (const [mode, tag, reason] of failures) {
+      console.error("  " + tag + " (Lit's " + mode + " build): " + reason);
+    }
     console.error(
       "\nA hydration mismatch means the client rendered a different template shape than the\n" +
         "server did — usually an isServer guard that flips a conditional. Render the same\n" +
@@ -172,7 +183,11 @@ try {
     process.exit(1);
   }
 
-  console.log("All " + adopted + " components hydrate their server-rendered DOM in place.");
+  console.log(
+    "All " +
+      tags.length +
+      " components hydrate their server-rendered DOM in place, with both of Lit's builds.",
+  );
 } finally {
   rmSync(tmpDir, { recursive: true, force: true });
 }

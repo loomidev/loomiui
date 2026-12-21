@@ -1,5 +1,14 @@
 # @loomidev/code-block
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [45959a5]
+- Updated dependencies [5ad187a]
+  - @loomidev/core@1.4.1
+  - @loomidev/clipboard@1.4.1
+
 ## 1.4.0
 
 ### Minor Changes

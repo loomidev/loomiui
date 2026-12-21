@@ -80,6 +80,19 @@ export function randomSuffix(): string {
   return Math.random().toString(36).slice(2, 7) || String(Date.now()).slice(-5);
 }
 
+/** Whether a `<fieldset disabled>` disables `el`. Controls in its first `<legend>` stay enabled. */
+function isInDisabledFieldset(el: Element): boolean {
+  let fieldset = el.parentElement?.closest("fieldset");
+  while (fieldset) {
+    if (fieldset.disabled) {
+      const legend = Array.from(fieldset.children).find((child) => child.localName === "legend");
+      if (!legend?.contains(el)) return true;
+    }
+    fieldset = fieldset.parentElement?.closest("fieldset");
+  }
+  return false;
+}
+
 /**
  * Shared base for loomi web components. Each host element receives a stable target
  * class using its explicit `name` when present, or `loomi-<component>-<suffix>`, and
@@ -103,7 +116,10 @@ export class LoomiElement extends LitElement {
    */
   get isDisabled(): boolean {
     return (
-      (this as unknown as { disabled?: boolean }).disabled === true || this.formDisabled === true
+      (this as unknown as { disabled?: boolean }).disabled === true ||
+      // `formDisabled` is also true for the control's own `disabled` attribute, which is only
+      // removed after rendering. So check that a fieldset is really what disables it.
+      (this.formDisabled === true && isInDisabledFieldset(this))
     );
   }
 
@@ -126,6 +142,7 @@ export class LoomiElement extends LitElement {
   private generatedLoomiName = "";
   private appliedLoomiNameClass = "";
   private releaseTranslations?: () => void;
+  private hydrationFlag?: string;
 
   private loomiLinkClickRoot?: ShadowRoot;
   private onLoomiLinkClick = (event: Event): void =>
@@ -136,6 +153,9 @@ export class LoomiElement extends LitElement {
    * hydration support was installed before `lit-element` loaded. Bundlers can quietly break
    * that order, and Lit would then render a second copy beside the server's. Start from an
    * empty root instead: the component re-renders, but never twice.
+   *
+   * When Lit does adopt it, it sets a private flag on the element until it has hydrated. Its
+   * production build renames that flag, so find it by what appears here, not by name.
    */
   protected override createRenderRoot(): HTMLElement | DocumentFragment {
     const root = this.shadowRoot;
@@ -143,7 +163,13 @@ export class LoomiElement extends LitElement {
     if (root?.firstChild && !ctor.observedAttributes.includes("defer-hydration")) {
       root.replaceChildren();
     }
-    return super.createRenderRoot();
+    const self = this as unknown as Record<string, unknown>;
+    const before = new Set(Object.keys(this));
+    const renderRoot = super.createRenderRoot();
+    if (root?.firstChild) {
+      this.hydrationFlag = Object.keys(this).find((key) => !before.has(key) && self[key] === true);
+    }
+    return renderRoot;
   }
 
   override connectedCallback(): void {
@@ -215,9 +241,9 @@ export class LoomiElement extends LitElement {
   }
 
   private dropServedRender(): void {
-    const self = this as { _$needsHydration?: boolean };
-    if (!self._$needsHydration) return;
-    self._$needsHydration = false;
+    const self = this as unknown as Record<string, unknown>;
+    if (!this.hydrationFlag || !self[this.hydrationFlag]) return;
+    self[this.hydrationFlag] = false;
     for (const node of [...this.renderRoot.childNodes]) {
       if (node.nodeName !== "STYLE") node.remove();
     }
