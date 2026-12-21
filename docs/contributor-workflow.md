@@ -58,6 +58,6 @@ or external verification still outstanding.
 - Component CEM files are committed; regenerate them after public API changes.
 - Shared event names with different detail shapes cannot all augment
   `HTMLElementEventMap`.
-- `:host-context(.dark)` is unsupported in Firefox; use semantic tokens or the shared
+- `:host-context(.dark)` works only in Chromium (not Safari or Firefox); use semantic tokens or the shared
   dark-mode watcher pattern.
 - Preserve existing uncommitted work and never stage unrelated files silently.

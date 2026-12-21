@@ -52,7 +52,7 @@
   color: var(--loomi-text-muted);
 }
 :host([variant="outline"]) .loomi-cc-expiry.expired {
-  color: var(--loomi-error-600, #dc2626);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600, #dc2626));
 }
 :host([variant="outline"]) .loomi-cc-brand {
   filter: none;
@@ -471,7 +471,7 @@
 
 .loomi-error {
   margin: 0.5rem 0 0;
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
   font-size: 0.8rem;
 }
 

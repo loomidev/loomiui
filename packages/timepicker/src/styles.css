@@ -35,7 +35,7 @@
   color: var(--loomi-text-faint);
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 
 .loomi-selects {

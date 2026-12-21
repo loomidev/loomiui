@@ -83,6 +83,6 @@
 }
 .loomi-label ::slotted(a),
 .loomi-label a {
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
   text-decoration: underline;
 }

@@ -255,7 +255,7 @@ export const fieldStyles: CSSResultGroup = css`
   .loomi-field-error {
     margin: 0.35rem 0 0;
     font-size: 0.8rem;
-    color: var(--loomi-error-500, var(--_loomi-error-500-default));
+    color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default)));
   }
 `;
 
@@ -297,13 +297,13 @@ export const fieldLabelStyles: CSSResultGroup = css`
   .float .loomi-label {
     top: var(--loomi-control-border-width, 2px);
     transform: translateY(-50%) scale(0.85);
-    color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+    color: var(--_loomi-dark-text-primary, var(--loomi-primary-600, var(--_loomi-primary-600-default)));
   }
   :host([invalid]) .float .loomi-label {
-    color: var(--loomi-error-500, var(--_loomi-error-500-default));
+    color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default)));
   }
   .loomi-req {
-    color: var(--loomi-error-500, var(--_loomi-error-500-default));
+    color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default)));
     margin-inline-start: 0.15rem;
   }
 `;

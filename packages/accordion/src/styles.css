@@ -23,7 +23,7 @@
   @apply border-t border-t-(--loomi-surface-border);
 }
 :host([standalone]) .loomi-shell {
-  @apply border-[var(--_loomi-accent-border,var(--loomi-surface-border))] bg-[var(--_loomi-accent-softer,var(--loomi-surface))];
+  @apply border-[var(--_loomi-accent-selected,var(--loomi-surface-border))] bg-[var(--_loomi-accent-wash,var(--loomi-surface))];
 }
 
 .loomi-head {

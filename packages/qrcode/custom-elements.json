@@ -94,7 +94,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-text, var(--_loomi-text-default))\"",
+              "default": "\"var(--loomi-gray-900)\"",
+              "description": "Scanners expect dark modules on a light background, so neither follows dark mode.",
               "attribute": "foreground"
             },
             {
@@ -103,7 +104,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-surface, var(--_loomi-surface-default))\"",
+              "default": "\"var(--loomi-white, #ffffff)\"",
               "attribute": "background"
             },
             {
@@ -139,7 +140,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-cyan-500)\"",
+              "default": "\"var(--loomi-info-600)\"",
               "attribute": "gradient-to"
             },
             {
@@ -383,7 +384,8 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-text, var(--_loomi-text-default))\"",
+              "default": "\"var(--loomi-gray-900)\"",
+              "description": "Scanners expect dark modules on a light background, so neither follows dark mode.",
               "fieldName": "foreground"
             },
             {
@@ -391,7 +393,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-surface, var(--_loomi-surface-default))\"",
+              "default": "\"var(--loomi-white, #ffffff)\"",
               "fieldName": "background"
             },
             {
@@ -423,7 +425,7 @@
               "type": {
                 "text": "string"
               },
-              "default": "\"var(--loomi-cyan-500)\"",
+              "default": "\"var(--loomi-info-600)\"",
               "fieldName": "gradientTo"
             },
             {

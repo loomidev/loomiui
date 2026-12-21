@@ -52,8 +52,8 @@ const CLOCK_STYLE = `
     color: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, oklch(37.3% 0.034 259.733))); cursor: pointer; font: inherit;
   }
   .loomi-clock button:hover, .loomi-clock button.active {
-    background: var(--loomi-primary-100, oklch(93% 0.034 272.788));
-    color: var(--loomi-primary-700, oklch(45.7% 0.24 277.023));
+    background: var(--_loomi-dark-selected, var(--loomi-primary-100, oklch(93% 0.034 272.788)));
+    color: var(--_loomi-dark-text-primary, var(--loomi-primary-700, oklch(45.7% 0.24 277.023)));
   }
   .loomi-clock button:focus-visible {
     outline: 2px solid var(--loomi-primary-600, oklch(51.1% 0.262 276.966));
@@ -75,10 +75,10 @@ const CLOCK_STYLE = `
     position: absolute; left: 50%; top: 50%; width: 3.2rem; height: 3.2rem; margin: -1.6rem;
     z-index: 2; border: 1px solid var(--loomi-surface-border, var(--_loomi-surface-border-default, oklch(92.8% 0.006 264.531)));
     border-radius: 9999px;
-    background: var(--loomi-surface, var(--_loomi-surface-default, var(--loomi-white))); color: var(--loomi-primary-700, oklch(45.7% 0.24 277.023));
+    background: var(--loomi-surface, var(--_loomi-surface-default, var(--loomi-white))); color: var(--_loomi-dark-text-primary, var(--loomi-primary-700, oklch(45.7% 0.24 277.023)));
     font: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
   }
-  .loomi-clock-center:hover { background: var(--loomi-primary-100, oklch(93% 0.034 272.788)); }
+  .loomi-clock-center:hover { background: var(--_loomi-dark-selected, var(--loomi-primary-100, oklch(93% 0.034 272.788))); }
   .loomi-clock-ampm { display: flex; justify-content: center; gap: 0.4rem; }
   .loomi-clock-ampm button { min-width: 3rem; padding: 0.4rem 0.65rem; }
 `;

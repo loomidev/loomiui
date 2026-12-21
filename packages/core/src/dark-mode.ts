@@ -1,3 +1,5 @@
+import { darkDocumentCss } from "@loomidev/theme";
+
 type DarkModeListener = (isDark: boolean) => void;
 
 let sharedObserver: MutationObserver | undefined;
@@ -45,4 +47,30 @@ export function watchDarkMode(listener: DarkModeListener): () => void {
       sharedObserver = undefined;
     }
   };
+}
+
+const DARK_TOKENS_KEY = Symbol.for("loomi.darkTokens");
+
+/**
+ * Adds the theme's dark-mode token values (`darkDocumentCss` from `@loomidev/theme`) to the
+ * page, once. They have to live in page CSS: the in-component alternative,
+ * `:host-context(.dark)`, works only in Chromium, so Safari and Firefox kept every component
+ * light on a dark page. `loomiStyles()` calls this, so components need nothing else.
+ * Safe to call more than once and from several copies of core; does nothing on the server.
+ */
+export function installDarkTokens(): void {
+  if (typeof document === "undefined") return;
+  const registry = globalThis as { [DARK_TOKENS_KEY]?: boolean };
+  if (registry[DARK_TOKENS_KEY]) return;
+  registry[DARK_TOKENS_KEY] = true;
+  if ("adoptedStyleSheets" in Document.prototype && "replaceSync" in CSSStyleSheet.prototype) {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(darkDocumentCss);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    return;
+  }
+  const style = document.createElement("style");
+  style.dataset.loomiDarkTokens = "";
+  style.textContent = darkDocumentCss;
+  document.head.append(style);
 }

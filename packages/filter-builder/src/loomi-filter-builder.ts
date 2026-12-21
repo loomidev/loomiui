@@ -80,7 +80,7 @@ export class LoomiFilterBuilder extends LoomiElement {
       --loomi-filter-text: var(--loomi-text, var(--_loomi-text-default, #172026));
       --loomi-filter-text-secondary: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, #33424f));
       --loomi-filter-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb));
-      --loomi-filter-accent-soft: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
+      --loomi-filter-accent-soft: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
       display: block;
       color: var(--loomi-filter-text);
       font-family: Inter, ui-sans-serif, system-ui, sans-serif;
@@ -131,7 +131,7 @@ export class LoomiFilterBuilder extends LoomiElement {
 
     .logic button[aria-pressed="true"] {
       background: var(--loomi-filter-accent-soft);
-      color: var(--loomi-filter-accent);
+      color: var(--_loomi-dark-text-primary, var(--loomi-filter-accent));
       font-weight: 700;
     }
 

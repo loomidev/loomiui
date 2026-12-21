@@ -103,7 +103,10 @@
   line-height: 1.5;
 }
 .loomi-content a {
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
 }
 
 /* alternate: a centered spine with items alternating to its left and right, resolved

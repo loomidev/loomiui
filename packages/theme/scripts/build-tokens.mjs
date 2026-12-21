@@ -72,7 +72,7 @@ for (const color of colors) {
 // same handful of roles: a surface background, a couple of border weights, a hover/muted
 // background, and a few text-emphasis levels. Rather than hand-editing dark-mode
 // overrides into every component's plain CSS, those roles are named once here and
-// re-pointed at different `gray` shades under `:host-context(.dark)`. Components should
+// re-pointed at different `gray` shades in dark mode (see darkDocumentCss). Components should
 // reference `var(--loomi-surface)` / `var(--loomi-text)` etc., never raw gray shades, for
 // anything that should flip with the consumer's dark-mode toggle.
 //
@@ -131,6 +131,25 @@ const surfaceLines = (map, surfaceValue) =>
     )
     .join("\n");
 
+// Dark mode. `:host-context(.dark)` would be the obvious tool, but only Chromium has it:
+// Safari and Firefox drop the rule, so their components stayed light on a dark page.
+// Instead each component's :host takes a semantic default from an inherited
+// `--_loomi-dark-<name>` slot when one is set, and falls back to the light value:
+//
+//   --_loomi-surface-default: var(--_loomi-dark-surface, var(--loomi-white));
+//
+// The dark slots are set by darkDocumentCss below, which @loomidev/core adds to the page
+// once. Custom properties inherit through every shadow boundary, so a component nested in
+// another component's shadow root gets them too, in every browser.
+const darkSlot = (name) => `--_${prefix}-dark-${name}`;
+const hostSurfaceLines = (lightMap, surfaceValue) =>
+  Object.entries(lightMap)
+    .map(([name, value]) => {
+      const light = name === "surface" ? surfaceValue : value;
+      return `  --_${prefix}-${name}-default: var(${darkSlot(name)}, ${light});`;
+    })
+    .join("\n");
+
 // --- dimension tokens (corner radius) ---
 //
 // Semantic radius scale — NOT one value for everything. Same public/private pattern as
@@ -171,19 +190,11 @@ const tokensCss = expandSemanticRefs(
 ${tokenLines.join("\n")}
 
   /* Semantic surface/text tokens (light mode defaults) — see comment above. */
-${surfaceLines(SEMANTIC_LIGHT, `var(--${prefix}-white)`)}
+${hostSurfaceLines(SEMANTIC_LIGHT, `var(--${prefix}-white)`)}
 
   /* Dimension tokens (corner radius + field spacing). Private defaults only — the public
      --${prefix}-* slots stay undeclared so :root overrides inherit in. */
 ${dimensionLines}
-}
-
-/* Dark mode: flips when any ancestor (typically <html>) has class="dark" — exactly what
-   @loomidev/theme-switcher's applyLoomiTheme() toggles. Only the semantic aliases change;
-   the underlying --loomi-gray-* tokens (and any other color) are untouched, so a
-   per-instance accentVars() color still renders the same in both modes. */
-:host-context(.dark) {
-${surfaceLines(SEMANTIC_DARK, gray(800))}
 }
 
 /* Minimal, Shadow-DOM-scoped reset so components render predictably. */
@@ -196,6 +207,66 @@ ${surfaceLines(SEMANTIC_DARK, gray(800))}
   prefix,
 );
 
+// Set on `.dark` and every light-DOM element under it, not on `.dark` alone, so each
+// value resolves on the element that uses it. A component under a section with its own
+// --loomi-primary-* still gets that primary in its dark focus ring. Only the semantic
+// aliases change; the --loomi-gray-* tokens (and any other color) are untouched, so a
+// per-instance accentVars() color renders the same in both modes. The literal fallback
+// covers elements with no private default in scope (anything that isn't a component).
+const grayDoc = (shade) =>
+  `var(${pub("gray", shade)}, var(${priv("gray", shade)}, ${defaultFor("gray", shade)}))`;
+const primaryDoc = (shade) =>
+  `var(${pub("primary", shade)}, var(${priv("primary", shade)}, ${defaultFor("primary", shade)}))`;
+const SEMANTIC_DARK_DOC = {
+  surface: grayDoc(800),
+  "surface-border": grayDoc(700),
+  "surface-border-subtle": grayDoc(700),
+  "surface-hover": grayDoc(700),
+  "surface-hover-primary": primaryDoc(600),
+  "surface-muted": grayDoc(900),
+  "focus-ring": `color-mix(in srgb, ${primaryDoc(500)} 40%, transparent)`,
+  "focus-ring-color": primaryDoc(500),
+  text: grayDoc(100),
+  "text-on-primary": `var(--${prefix}-white, #ffffff)`,
+  "text-secondary": grayDoc(200),
+  "text-muted": grayDoc(300),
+  "text-faint": grayDoc(400),
+};
+for (const name of Object.keys(SEMANTIC_DARK)) {
+  if (!(name in SEMANTIC_DARK_DOC)) throw new Error(`SEMANTIC_DARK_DOC is missing "${name}"`);
+}
+// Dark-only slots, with no light value or public name: a component writes its light colour as
+// the fallback, `var(--_loomi-dark-text-primary, var(--loomi-primary-600))`, so light mode
+// never changes. A 600 shade is too dark to read as text on a dark surface, and a 50 shade
+// glares as a background.
+//   text-primary, text-error  coloured text and icons on a surface
+//   selected                  background of the current or chosen item
+//   accent-lift, accent-tint  the same two for a per-instance `color` (see accentVars in core)
+const errorDoc = `var(${pub("error", 600)}, var(${priv("error", 600)}, ${defaultFor("error", 600)}))`;
+const DARK_ONLY = {
+  "text-primary": `color-mix(in oklab, ${primaryDoc(600)} 45%, white)`,
+  "text-error": `color-mix(in oklab, ${errorDoc} 45%, white)`,
+  selected: `color-mix(in oklab, ${primaryDoc(600)} 35%, ${grayDoc(800)})`,
+  "accent-lift": "55%",
+  "accent-tint": "100%",
+};
+const darkDocumentCss = `/* @loomidev/theme dark mode (see darkDocumentCss in build-tokens.mjs). */
+:where(.dark, .dark *) {
+${Object.entries({ ...SEMANTIC_DARK_DOC, ...DARK_ONLY })
+  .map(([name, value]) => `  ${darkSlot(name)}: ${value};`)
+  .join("\n")}
+}
+`;
+
+// Both sheets ship inside every component's bundle, so drop comments and spare whitespace.
+const minify = (css) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{};,])\s*/g, "$1")
+    .replace(/: /g, ":")
+    .trim();
+
 const tokensTs = `// Generated by @loomidev/theme — do not edit by hand. Run \`pnpm build\` to regenerate.
 import { unsafeCSS } from "lit";
 
@@ -207,7 +278,16 @@ import { unsafeCSS } from "lit";
  * their own page CSS (e.g. \`:root { --loomi-primary-600: #16a34a; }\`); custom
  * properties inherit through the shadow boundary, so no rebuild is needed.
  */
-export const themeStyles = unsafeCSS(${JSON.stringify(tokensCss)});
+export const themeStyles = unsafeCSS(${JSON.stringify(minify(tokensCss))});
+
+/**
+ * Page-level dark-mode values for the semantic tokens. @loomidev/core adds this to the
+ * document once; you only need it yourself if you render components without core.
+ *
+ * Flips when any ancestor (typically <html>) has class="dark", which is what
+ * @loomidev/theme-switcher's applyLoomiTheme() toggles.
+ */
+export const darkDocumentCss = ${JSON.stringify(minify(darkDocumentCss))};
 `;
 
 mkdirSync(resolve(pkgRoot, "src/generated"), { recursive: true });

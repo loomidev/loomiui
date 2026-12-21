@@ -139,7 +139,7 @@
 }
 .loomi-error {
   margin: 0.5rem 0 0;
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   font-size: 0.85rem;
 }
 .loomi-status {

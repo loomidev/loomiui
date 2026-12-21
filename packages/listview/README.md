@@ -44,7 +44,7 @@ By default the list sits on a white background. Remove it to drop the list onto
 whatever background color you set on a parent element instead.
 
 ```html
-<loomi-listview transparent style="background:#fefce8">
+<loomi-listview transparent style="background:#fefce8;--loomi-text-secondary:#374151">
   <loomi-listview-item>Item one</loomi-listview-item>
   <loomi-listview-item>Item two</loomi-listview-item>
 </loomi-listview>
@@ -92,7 +92,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 ## Full Example
 
 ```html
-<loomi-listview compact transparent style="background:#fefce8">
+<loomi-listview compact transparent style="background:#fefce8;--loomi-text-secondary:#374151">
   <loomi-listview-item>
     <loomi-avatar size="small" image="/me.jpg"></loomi-avatar>
     <div>

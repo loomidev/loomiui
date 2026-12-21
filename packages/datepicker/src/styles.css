@@ -25,7 +25,7 @@
   visibility: hidden;
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 
 /* Field chrome + .size-* presets come from @loomidev/core's fieldStyles/controlSizeStyles
@@ -171,10 +171,16 @@
 }
 .loomi-day.today {
   font-weight: 700;
-  color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
+  color: var(
+    --_loomi-dark-text-primary,
+    var(--loomi-primary-600, var(--_loomi-primary-600-default))
+  );
 }
 .loomi-day.in-range {
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
   border-radius: 0;
 }
 .loomi-day.selected {
