@@ -1,5 +1,16 @@
 # @loomidev/data-grid
 
+## 1.4.0
+
+### Patch Changes
+
+- 10d9d17: Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+  - @loomidev/core@1.4.0
+  - @loomidev/chart@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

@@ -1,5 +1,22 @@
 # @loomidev/tab
 
+## 1.4.0
+
+### Minor Changes
+
+- 10d9d17: Tabs can now centre their headings, put them at the end, or stretch them across the row with the new `align` attribute. A `pills` or `system` bar shrinks to fit its headings when it's centred or at the end. The heading row is also exposed as the `tablist` part for your own styling.
+
+### Patch Changes
+
+- 10d9d17: The highlight behind the active tab now lines up exactly with its heading in the `pills` and `system` styles; it used to sit a few pixels off. The active label is also lighter in dark mode, so it's easier to read.
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+- Updated dependencies [2c5db29]
+  - @loomidev/core@1.4.0
+  - @loomidev/icons@1.4.0
+  - @loomidev/icon@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

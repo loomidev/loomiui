@@ -1,5 +1,19 @@
 # @loomidev/core
 
+## 1.4.0
+
+### Minor Changes
+
+- 579f4b3: Add `<loomi-code-block>` for displaying source code. It highlights HTML, Astro, CSS, JavaScript, TypeScript, JSON, PHP, Bash, SQL, Python, YAML and diffs without a third-party highlighter, and takes a `highlighter` function if you'd rather use Prism or Shiki. It has a header with the filename, language and a copy button, plus `line-numbers`, `highlight-lines="2,4-6"` and `wrap`. Colors come from the theme, so they follow dark mode.
+
+### Patch Changes
+
+- 10d9d17: Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.
+- 10d9d17: Dark mode now works in Safari and Firefox. Components used to switch their dark colours with `:host-context(.dark)`, which only Chromium supports, so on a dark page in those browsers inputs, selects, buttons and other surfaces stayed white. Core now adds the dark values to the page once, and every component, including ones nested inside other components, picks them up in all browsers. A section with its own `--loomi-primary-*` colours keeps them in dark mode too.
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+  - @loomidev/theme@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

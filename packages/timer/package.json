@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/timer",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-timer> - animated count up/down timer.",
   "repository": {
     "type": "git",

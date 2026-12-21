@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/radio",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-radio> — a themeable radio-button web component with name-based grouping.",
   "repository": {
     "type": "git",

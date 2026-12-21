@@ -1,5 +1,15 @@
 # @loomidev/chart
 
+## 1.4.0
+
+### Patch Changes
+
+- Updated dependencies [579f4b3]
+- Updated dependencies [10d9d17]
+- Updated dependencies [10d9d17]
+  - @loomidev/core@1.4.0
+  - @loomidev/tooltip@1.4.0
+
 ## 1.3.2
 
 ### Patch Changes

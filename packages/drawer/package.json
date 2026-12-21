@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/drawer",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-drawer> — a sliding edge panel with optional backdrop, focus trap, and customizable animations.",
   "repository": {
     "type": "git",

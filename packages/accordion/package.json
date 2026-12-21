@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/accordion",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "description": "<loomi-accordion>/<loomi-accordion-item> — collapsible content sections.",
   "repository": {
     "type": "git",
