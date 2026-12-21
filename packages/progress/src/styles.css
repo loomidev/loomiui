@@ -358,6 +358,10 @@ a.loomi-step-control {
   margin-top: 0.5rem;
   padding-inline-end: 1rem;
 }
+/* Labels only: no gap under the header, so it stays centred. */
+.loomi-step-body.empty {
+  margin-top: 0;
+}
 :host([last]) .loomi-step-line {
   display: none;
 }
