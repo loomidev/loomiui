@@ -1,5 +1,13 @@
 # @loomidev/core
 
+## 1.4.1
+
+### Patch Changes
+
+- 45959a5: Fix controls that stayed disabled after `disabled` was set back to `false`. A button disabled while a form was being sent, for example, couldn't be pressed again. This affected buttons and every form control when `disabled` is set as a property, which is how React, Vue and Angular set it.
+- 5ad187a: Server-rendered components now show a value changed before they hydrate in production builds too. The earlier fix only worked with Lit's development build, so in production a `<loomi-select>` could submit the new value while still showing the old one.
+- @loomidev/theme@1.4.1
+
 ## 1.4.0
 
 ### Minor Changes

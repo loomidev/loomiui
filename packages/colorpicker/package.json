@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/colorpicker",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "<loomi-colorpicker> — a color picker (native or swatch palette).",
   "repository": {
     "type": "git",

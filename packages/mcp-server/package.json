@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/mcp-server",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "MCP server exposing loomi component documentation to AI coding tools (Claude Code, Cursor, etc.) through list_components, get_component_docs and search_components.",
   "repository": {
     "type": "git",

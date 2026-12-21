@@ -1,5 +1,11 @@
 # @loomidev/progress-steps
 
+## 1.4.1
+
+### Patch Changes
+
+- @loomidev/progress@1.4.1
+
 ## 1.4.0
 
 ### Patch Changes

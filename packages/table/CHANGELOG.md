@@ -1,5 +1,17 @@
 # @loomidev/table
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [45959a5]
+- Updated dependencies [5ad187a]
+  - @loomidev/core@1.4.1
+  - @loomidev/checkbox@1.4.1
+  - @loomidev/icons@1.4.1
+  - @loomidev/input@1.4.1
+  - @loomidev/pagination@1.4.1
+
 ## 1.4.0
 
 ### Patch Changes

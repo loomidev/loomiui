@@ -1,5 +1,34 @@
 # @loomidev/forms
 
+## 1.4.1
+
+### Patch Changes
+
+- @loomidev/autocomplete@1.4.1
+  - @loomidev/checkbox@1.4.1
+  - @loomidev/checkcards@1.4.1
+  - @loomidev/colorpicker@1.4.1
+  - @loomidev/countries@1.4.1
+  - @loomidev/creditcard@1.4.1
+  - @loomidev/date-range-picker@1.4.1
+  - @loomidev/datepicker@1.4.1
+  - @loomidev/emoji-picker@1.4.1
+  - @loomidev/filepicker@1.4.1
+  - @loomidev/filter-builder@1.4.1
+  - @loomidev/input@1.4.1
+  - @loomidev/number@1.4.1
+  - @loomidev/otp@1.4.1
+  - @loomidev/password@1.4.1
+  - @loomidev/radio@1.4.1
+  - @loomidev/select@1.4.1
+  - @loomidev/slider@1.4.1
+  - @loomidev/tag-input@1.4.1
+  - @loomidev/text-editor@1.4.1
+  - @loomidev/textarea@1.4.1
+  - @loomidev/timepicker@1.4.1
+  - @loomidev/timezonepicker@1.4.1
+  - @loomidev/toggle@1.4.1
+
 ## 1.4.0
 
 ### Patch Changes
