@@ -80,6 +80,19 @@ export function randomSuffix(): string {
   return Math.random().toString(36).slice(2, 7) || String(Date.now()).slice(-5);
 }
 
+/** Whether a `<fieldset disabled>` disables `el`. Controls in its first `<legend>` stay enabled. */
+function isInDisabledFieldset(el: Element): boolean {
+  let fieldset = el.parentElement?.closest("fieldset");
+  while (fieldset) {
+    if (fieldset.disabled) {
+      const legend = Array.from(fieldset.children).find((child) => child.localName === "legend");
+      if (!legend?.contains(el)) return true;
+    }
+    fieldset = fieldset.parentElement?.closest("fieldset");
+  }
+  return false;
+}
+
 /**
  * Shared base for loomi web components. Each host element receives a stable target
  * class using its explicit `name` when present, or `loomi-<component>-<suffix>`, and
@@ -103,7 +116,10 @@ export class LoomiElement extends LitElement {
    */
   get isDisabled(): boolean {
     return (
-      (this as unknown as { disabled?: boolean }).disabled === true || this.formDisabled === true
+      (this as unknown as { disabled?: boolean }).disabled === true ||
+      // `formDisabled` is also true for the control's own `disabled` attribute, which is only
+      // removed after rendering. So check that a fieldset is really what disables it.
+      (this.formDisabled === true && isInDisabledFieldset(this))
     );
   }
 

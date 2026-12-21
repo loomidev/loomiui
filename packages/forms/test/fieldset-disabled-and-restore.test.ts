@@ -3,6 +3,7 @@ import "../../input/dist/loomi-input.js";
 import "../../select/dist/loomi-select.js";
 import "../../checkbox/dist/loomi-checkbox.js";
 import "../../textarea/dist/loomi-textarea.js";
+import "../../button/dist/loomi-button.js";
 
 type Ctl = HTMLElement & { updateComplete: Promise<boolean>; isDisabled: boolean };
 
@@ -40,6 +41,52 @@ describe("<fieldset disabled>", () => {
     form.querySelector("fieldset")!.disabled = false;
     await input.updateComplete;
     expect(input.isDisabled).to.equal(true);
+  });
+});
+
+describe("the disabled property", () => {
+  const control = (el: Ctl) =>
+    el.shadowRoot!.querySelector<HTMLInputElement | HTMLButtonElement>(
+      "input, textarea, button, [aria-disabled]",
+    )!;
+  const isOff = (el: Ctl) =>
+    control(el).disabled === true || control(el).getAttribute("aria-disabled") === "true";
+
+  for (const tag of [
+    "loomi-button",
+    "loomi-input",
+    "loomi-textarea",
+    "loomi-checkbox",
+    "loomi-select",
+  ]) {
+    it(`enables a <${tag}> again, however it was disabled`, async () => {
+      const el = document.createElement(tag) as Ctl & { disabled: boolean };
+      (await fixture(html`<form></form>`)).append(el);
+      await el.updateComplete;
+      for (let i = 0; i < 2; i++) {
+        el.disabled = true;
+        await el.updateComplete;
+        expect(isOff(el), "disabled").to.equal(true);
+        el.disabled = false;
+        await el.updateComplete;
+        expect(isOff(el), "enabled").to.equal(false);
+      }
+    });
+  }
+
+  it("stays disabled by its fieldset, except in the fieldset's legend", async () => {
+    const form = await fixture<HTMLFormElement>(html`<form>
+      <fieldset disabled>
+        <legend><loomi-input name="legend"></loomi-input></legend>
+        <loomi-input name="body" disabled></loomi-input>
+      </fieldset>
+    </form>`);
+    const legend = form.querySelector<Ctl>('[name="legend"]')!;
+    const body = form.querySelector<Ctl & { disabled: boolean }>('[name="body"]')!;
+    body.disabled = false;
+    await body.updateComplete;
+    expect(isOff(body)).to.equal(true);
+    expect(isOff(legend)).to.equal(false);
   });
 });
 
