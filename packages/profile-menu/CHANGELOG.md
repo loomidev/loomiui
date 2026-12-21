@@ -1,5 +1,18 @@
 # @loomidev/profile-menu
 
+## 1.4.1
+
+### Patch Changes
+
+- Updated dependencies [45959a5]
+- Updated dependencies [5ad187a]
+  - @loomidev/core@1.4.1
+  - @loomidev/avatar@1.4.1
+  - @loomidev/card@1.4.1
+  - @loomidev/dropmenu@1.4.1
+  - @loomidev/icons@1.4.1
+  - @loomidev/theme@1.4.1
+
 ## 1.4.0
 
 ### Patch Changes

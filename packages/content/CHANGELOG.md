@@ -1,5 +1,41 @@
 # @loomidev/content
 
+## 1.4.1
+
+### Patch Changes
+
+- @loomidev/accordion@1.4.1
+  - @loomidev/arc-meter@1.4.1
+  - @loomidev/avatar@1.4.1
+  - @loomidev/calendar@1.4.1
+  - @loomidev/card@1.4.1
+  - @loomidev/centered-content@1.4.1
+  - @loomidev/chart@1.4.1
+  - @loomidev/chat@1.4.1
+  - @loomidev/code-block@1.4.1
+  - @loomidev/contact-card@1.4.1
+  - @loomidev/data-grid@1.4.1
+  - @loomidev/divider@1.4.1
+  - @loomidev/empty-state@1.4.1
+  - @loomidev/horizontal-line-graph@1.4.1
+  - @loomidev/lightbox@1.4.1
+  - @loomidev/listview@1.4.1
+  - @loomidev/map@1.4.1
+  - @loomidev/photo-gallery@1.4.1
+  - @loomidev/popover@1.4.1
+  - @loomidev/processing@1.4.1
+  - @loomidev/progress@1.4.1
+  - @loomidev/qrcode@1.4.1
+  - @loomidev/rating@1.4.1
+  - @loomidev/scroller@1.4.1
+  - @loomidev/sortable@1.4.1
+  - @loomidev/statistic@1.4.1
+  - @loomidev/tag@1.4.1
+  - @loomidev/timeline@1.4.1
+  - @loomidev/timer@1.4.1
+  - @loomidev/tooltip@1.4.1
+  - @loomidev/video@1.4.1
+
 ## 1.4.0
 
 ### Minor Changes
