@@ -183,6 +183,27 @@ plain link - clicking it navigates via `location.href` rather than showing a pan
 </loomi-tabs>
 ```
 
+## Aligning the Headings
+
+Headings start at the left by default. Set `align` to `center`, `end`, or `stretch` to share
+the full width between them. A `pills` or `system` bar shrinks to fit its headings when it's
+centred or at the end:
+
+```html
+<loomi-tabs tab-style="pills" align="center">
+  <loomi-tab label="Overview">Overview content</loomi-tab>
+  <loomi-tab label="Activity">Activity content</loomi-tab>
+</loomi-tabs>
+```
+
+To style the heading row yourself, use the `tablist` part:
+
+```css
+loomi-tabs::part(tablist) {
+  margin-block-end: 1.5rem;
+}
+```
+
 ## Many Tabs: Scrolling Instead of Wrapping
 
 By default headings wrap onto more lines. For a bar that may hold more headings than
@@ -229,11 +250,12 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ### `<loomi-tabs>`
 
-| Attribute   | Default | Description                                                                                                     |
-| ----------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `color`     | primary | Active-tab color. Any loomi color.                                                                              |
-| `tab-style` | simple  | `simple` \| `system` \| `pills`                                                                                 |
-| `overflow`  | wrap    | `wrap` wraps headings onto more lines; `scroll` keeps one line that scrolls, with edge fades and scroll buttons |
+| Attribute   | Default | Description                                                                                                                                                                                           |
+| ----------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `color`     | primary | Active-tab color. Any loomi color.                                                                                                                                                                    |
+| `tab-style` | simple  | `simple` \| `system` \| `pills`                                                                                                                                                                       |
+| `overflow`  | wrap    | `wrap` wraps headings onto more lines; `scroll` keeps one line that scrolls, with edge fades and scroll buttons                                                                                       |
+| `align`     | start   | `start` \| `center` \| `end` \| `stretch`. Where the headings sit in the row; `stretch` shares the width between them. A `system` or `pills` bar shrinks to fit its headings unless `stretch` is set. |
 
 ### `<loomi-tab>`
 

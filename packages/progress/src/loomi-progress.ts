@@ -334,6 +334,22 @@ export class LoomiProgressStep extends LoomiElement {
     );
   }
 
+  protected override firstUpdated(): void {
+    // `slotchange` never fires for a slot that starts out empty.
+    this.markEmptyBody();
+  }
+
+  /** With nothing slotted, the content area gives up its margin (see styles.css). */
+  private markEmptyBody(): void {
+    const slot = this.renderRoot.querySelector<HTMLSlotElement>(".loomi-step-body > slot");
+    slot?.parentElement?.classList.toggle(
+      "empty",
+      !slot
+        .assignedNodes()
+        .some((node) => node.nodeType === Node.ELEMENT_NODE || node.textContent?.trim()),
+    );
+  }
+
   private renderMarker(state: LoomiProgressStepState): TemplateResult {
     if (state === "complete") {
       return html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">${STEP_CHECK}</svg>`;
@@ -403,7 +419,7 @@ export class LoomiProgressStep extends LoomiElement {
               }</span>`
         }
       </div>
-      <div class="loomi-step-body" ?hidden=${this.contentHidden}><slot></slot></div>
+      <div class="loomi-step-body" ?hidden=${this.contentHidden}><slot @slotchange=${this.markEmptyBody}></slot></div>
     </div>`;
   }
 }

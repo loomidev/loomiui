@@ -87,7 +87,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-table>` — a BladewindUI-inspired data table with manual slots, dynamic\nrows, search, sorting, grouping, selection, checkboxes, pagination, empty states,\ncustom row templates and action icons.",
+          "description": "`<loomi-table>` — a data table with manual slots, dynamic\nrows, search, sorting, grouping, selection, checkboxes, pagination, empty states,\ncustom row templates and action icons.",
           "name": "LoomiTable",
           "cssProperties": [
             {
@@ -1476,7 +1476,7 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "`detail: { name, row, action, click, resolvedClick }` for Bladewind-style click strings."
+              "description": "`detail: { name, row, action, click, resolvedClick }` for actions whose `click` is a string."
             },
             {
               "name": "loomi-action",

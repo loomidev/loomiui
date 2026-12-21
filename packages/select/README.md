@@ -129,6 +129,9 @@ select stays open after each pick - click outside it to close.
 
 Trying to select past `max-selectable` blocks the extra selection.
 
+The field keeps the same width however many items are selected. When the names don't fit,
+they are cut off with an ellipsis and a count of the selected items appears after them.
+
 A multiple select submits one form entry per selected value, exactly like a native
 `<select multiple>`. For PHP and Laravel, end the name with `[]` so the server reads an
 array:

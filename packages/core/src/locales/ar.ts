@@ -99,6 +99,12 @@ export const ar: LoomiTranslations = {
     validating: "جارٍ التحقق من الرمز…",
     valid: "تم التحقق من الرمز",
   },
+  codeBlock: {
+    copy: "نسخ الكود",
+    copied: "تم النسخ",
+    label: "الكود",
+    labelFor: "الكود: :name",
+  },
   colorpicker: { pickColor: "اختر لونا" },
   input: { togglePassword: "تبديل إظهار كلمة المرور" },
   number: { increment: "زيادة", decrement: "إنقاص" },

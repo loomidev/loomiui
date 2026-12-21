@@ -97,7 +97,7 @@
   flex: none;
   --loomi-icon-size: 1.3rem;
   margin-top: 0.125rem;
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
 }
 .loomi-content {
   flex: 1 1 auto;

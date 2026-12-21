@@ -25,6 +25,21 @@ describe("loomi-emoji-picker", () => {
     expect(trigger.getAttribute("aria-label")).to.equal("Rocket");
   });
 
+  it("matches selected-value with or without the emoji variation selector", async () => {
+    // Emoji data releases disagree on U+FE0F: emojibase 17 wrote the neutral face with it,
+    // 18 writes it without. A value saved under either must still select the emoji.
+    for (const [value, name] of [
+      ["\u{1F610}\uFE0F", "Neutral face"],
+      ["\u2763", "Heart exclamation"],
+    ]) {
+      const el = await fixture<LoomiEmojiPicker>(
+        html`<loomi-emoji-picker selected-value=${value}></loomi-emoji-picker>`,
+      );
+      const trigger = el.shadowRoot!.querySelector<HTMLElement>(".loomi-emoji-trigger")!;
+      expect(trigger.getAttribute("aria-label")).to.equal(name);
+    }
+  });
+
   it("shows the name text next to the trigger emoji when show-text is set", async () => {
     const el = await fixture<LoomiEmojiPicker>(
       html`<loomi-emoji-picker .showText=${true} selected-value="🚀"></loomi-emoji-picker>`,

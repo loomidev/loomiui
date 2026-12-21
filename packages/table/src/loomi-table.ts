@@ -119,7 +119,7 @@ const cssLength = (value: string | undefined): string =>
   value && /^[\d.]+(px|rem|em|%|ch|vw)$/.test(value.trim()) ? value.trim() : "";
 
 /**
- * `<loomi-table>` — a BladewindUI-inspired data table with manual slots, dynamic
+ * `<loomi-table>` — a data table with manual slots, dynamic
  * rows, search, sorting, grouping, selection, checkboxes, pagination, empty states,
  * custom row templates and action icons.
  *
@@ -141,7 +141,7 @@ const cssLength = (value: string | undefined): string =>
  * @csspart page-size - The rows-per-page picker shown with `page-size-options`.
  * @fires loomi-row-click - `detail: { row, id, href? }` when a row is clicked, or activated with Enter or Space while `clickable` or `rowHref` is set. Cancelable: stops `rowHref` navigation.
  * @fires loomi-action - `detail: { name, row, action, click }` when an action icon is clicked.
- * @fires loomi-action-call - `detail: { name, row, action, click, resolvedClick }` for Bladewind-style click strings.
+ * @fires loomi-action-call - `detail: { name, row, action, click, resolvedClick }` for actions whose `click` is a string.
  * @fires loomi-selection-change - `detail: { ids, rows, selectedValue }` when selected rows change.
  * @fires loomi-empty-action - `detail: { action }` when the empty-state button is clicked.
  * @fires loomi-page-change - `detail: { page, pageSize }` when someone changes the page or the rows per page.

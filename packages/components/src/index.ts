@@ -33,6 +33,7 @@ export * from "@loomidev/accordion";
 export * from "@loomidev/tab";
 export * from "@loomidev/tooltip";
 export * from "@loomidev/clipboard";
+export * from "@loomidev/code-block";
 export * from "@loomidev/pagination";
 export * from "@loomidev/table";
 export * from "@loomidev/data-grid";

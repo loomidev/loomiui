@@ -148,6 +148,15 @@ const literalFalseBooleanConverter = {
   },
 };
 
+/**
+ * Compares two emoji ignoring U+FE0F (variation selector-16). Emoji data releases differ
+ * on whether to include it ("😐️" vs "😐"), so a value saved from an older release must
+ * still select the same emoji.
+ */
+function sameEmoji(a: string | undefined, b: string): boolean {
+  return a !== undefined && a.replace(/\uFE0F/g, "") === b.replace(/\uFE0F/g, "");
+}
+
 function normalizeDataItem(row: Record<string, unknown>): LoomiEmojiItem | null {
   const emoji = String(row.emoji ?? row.icon ?? row.value ?? "").trim();
   if (!emoji) return null;
@@ -319,18 +328,19 @@ export class LoomiEmojiPicker extends LoomiElement {
 
   private get selectedItem(): LoomiEmojiItem | null {
     if (!this.selectedValue) return null;
+    const selected = this.selectedValue;
     const match = this.allItems.find(
       (item) =>
-        item.value === this.selectedValue ||
-        item.emoji === this.selectedValue ||
-        item.skins?.includes(this.selectedValue),
+        sameEmoji(item.value, selected) ||
+        sameEmoji(item.emoji, selected) ||
+        item.skins?.some((skin) => sameEmoji(skin, selected)),
     );
     if (match) {
       // A toned variant isn't `match`'s own emoji/value - keep its name but show the
       // exact glyph the user picked.
-      return match.emoji === this.selectedValue || match.value === this.selectedValue
+      return sameEmoji(match.emoji, selected) || sameEmoji(match.value, selected)
         ? match
-        : { ...match, emoji: this.selectedValue, value: this.selectedValue };
+        : { ...match, emoji: selected, value: selected };
     }
     return {
       emoji: this.selectedValue,

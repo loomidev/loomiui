@@ -63,6 +63,10 @@ export const CASES = [
   ],
   ["loomi-checkcards", null],
   ["loomi-clipboard", null],
+  [
+    "loomi-code-block",
+    '<loomi-code-block filename="cart.js" language="js" line-numbers highlight-lines="2" code="// Add up the cart\nconst total = items.reduce((sum, item) => sum + item.price, 0);"></loomi-code-block>',
+  ],
   ["loomi-colorpicker", null],
   ["loomi-command-palette", null],
   ["loomi-contact-card", null],

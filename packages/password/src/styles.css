@@ -117,14 +117,14 @@
   background: var(--loomi-surface-hover);
 }
 .loomi-affix-option.selected {
-  background: var(--loomi-primary-50);
-  color: var(--loomi-primary-700);
+  background: var(--_loomi-dark-selected, var(--loomi-primary-50));
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-700));
   font-weight: 500;
 }
 .loomi-affix-check {
   width: 0.95em;
   height: 0.95em;
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
   flex: none;
 }
 
@@ -179,14 +179,14 @@
 .force-float .loomi-label {
   top: 0;
   transform: translateY(-50%) scale(0.85);
-  color: var(--loomi-primary-600);
+  color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
 :host([invalid]) .loomi-input:focus ~ .loomi-label,
 :host([invalid]) .loomi-input:not(:placeholder-shown) ~ .loomi-label {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
 }
 
@@ -245,5 +245,5 @@
 .loomi-error {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }

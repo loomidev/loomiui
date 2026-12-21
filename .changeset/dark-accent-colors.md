@@ -1,0 +1,49 @@
+---
+"@loomidev/theme": patch
+"@loomidev/core": patch
+"@loomidev/accordion": patch
+"@loomidev/alert": patch
+"@loomidev/autocomplete": patch
+"@loomidev/bottom-nav": patch
+"@loomidev/breadcrumb": patch
+"@loomidev/button": patch
+"@loomidev/button-group": patch
+"@loomidev/calendar": patch
+"@loomidev/checkbox": patch
+"@loomidev/checkcards": patch
+"@loomidev/clipboard": patch
+"@loomidev/command-palette": patch
+"@loomidev/countries": patch
+"@loomidev/creditcard": patch
+"@loomidev/data-grid": patch
+"@loomidev/date-range-picker": patch
+"@loomidev/datepicker": patch
+"@loomidev/dropmenu": patch
+"@loomidev/emoji-picker": patch
+"@loomidev/filepicker": patch
+"@loomidev/filter-builder": patch
+"@loomidev/input": patch
+"@loomidev/navbar": patch
+"@loomidev/notification": patch
+"@loomidev/number": patch
+"@loomidev/otp": patch
+"@loomidev/password": patch
+"@loomidev/photo-gallery": patch
+"@loomidev/processing": patch
+"@loomidev/progress": patch
+"@loomidev/select": patch
+"@loomidev/side-nav": patch
+"@loomidev/sortable": patch
+"@loomidev/spinner": patch
+"@loomidev/table": patch
+"@loomidev/tag": patch
+"@loomidev/tag-input": patch
+"@loomidev/text-editor": patch
+"@loomidev/textarea": patch
+"@loomidev/theme-switcher": patch
+"@loomidev/timeline": patch
+"@loomidev/timepicker": patch
+"@loomidev/timezonepicker": patch
+---
+
+Coloured text, selected items and faint alerts are now readable in dark mode. Text in the primary or error colour is lighter on dark surfaces, and selected items get a dark tint instead of a near-white one. Light mode looks the same.

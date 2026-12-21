@@ -57,7 +57,7 @@
 }
 
 .loomi-copy-button.error {
-  color: var(--loomi-error-600);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-600));
 }
 
 .loomi-copy-icon {

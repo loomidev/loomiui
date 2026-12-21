@@ -69,7 +69,7 @@ are set. The description always sits directly under the number: with
 <loomi-statistic number="34,500" label="Total payments" description="Since 1 January"></loomi-statistic>
 
 <loomi-statistic number="1,204" label="Active users">
-  <span slot="description" style="color: #15803d">▲ 12% vs last month</span>
+  <span slot="description" style="color: #16a34a">▲ 12% vs last month</span>
 </loomi-statistic>
 ```
 
@@ -79,12 +79,12 @@ are set. The description always sits directly under the number: with
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem">
   <loomi-statistic label="Revenue" number="48,200" currency="$" icon-color="#15803d" icon-background="#dcfce7">
     <loomi-icon slot="icon" name="banknotes"></loomi-icon>
-    <span slot="description" style="color: #15803d">▲ 8.2% vs last month</span>
+    <span slot="description" style="color: #16a34a">▲ 8.2% vs last month</span>
   </loomi-statistic>
 
   <loomi-statistic label="New customers" number="312" icon-color="#2563eb" icon-background="#dbeafe">
     <loomi-icon slot="icon" name="user-plus"></loomi-icon>
-    <span slot="description" style="color: #2563eb">▲ 24 this week</span>
+    <span slot="description" style="color: #3b82f6">▲ 24 this week</span>
   </loomi-statistic>
 
   <loomi-statistic label="Refunds" number="1,940" currency="$" icon-color="#dc2626" icon-background="#fee2e2">

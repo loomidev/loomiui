@@ -60,9 +60,8 @@ exactly as before; the component only adds drag behaviour, an optional handle an
     align-items: center;
     gap: 0.75rem;
     padding: 0.65rem 0.85rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid rgb(107 114 128 / 0.3);
     border-radius: 0.5rem;
-    background: #fff;
   }
   .record .title {
     flex: 1;
@@ -145,15 +144,15 @@ board needs. Lists with no `group` (or a different one) stay independent.
 
 ```html
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem">
-  <section style="display: grid; gap: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; padding: 1rem">
+  <section style="display: grid; gap: 0.75rem; background: rgb(107 114 128 / 0.12); border-radius: 0.5rem; padding: 1rem">
     <h3>To Do</h3>
     <loomi-sortable id="todo" group="board"></loomi-sortable>
   </section>
-  <section style="display: grid; gap: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; padding: 1rem">
+  <section style="display: grid; gap: 0.75rem; background: rgb(107 114 128 / 0.12); border-radius: 0.5rem; padding: 1rem">
     <h3>In Progress</h3>
     <loomi-sortable id="in-progress" group="board"></loomi-sortable>
   </section>
-  <section style="display: grid; gap: 0.75rem; background: #f3f4f6; border-radius: 0.5rem; padding: 1rem">
+  <section style="display: grid; gap: 0.75rem; background: rgb(107 114 128 / 0.12); border-radius: 0.5rem; padding: 1rem">
     <h3>Done</h3>
     <loomi-sortable id="done" group="board"></loomi-sortable>
   </section>

@@ -1131,9 +1131,8 @@ what lets someone land on `@loomidev/button`'s npm listing and get back to
 
 **No — keep one monorepo, single git repository.**
 
-This question likely comes from seeing BladewindUI's `monorepo-builder.php` and
-per-package `composer.json` files — on Packagist (PHP's registry), each Composer package
-conventionally maps to its own dedicated git repo, and BladewindUI's script does a **git
+This question often comes from the PHP world. On Packagist (PHP's registry), each Composer
+package conventionally maps to its own dedicated git repo, so PHP monorepos often do a **git
 subtree split**: mirroring each `packages/<x>/` subfolder out into its own read-only
 GitHub repo, purely because Packagist needs something per-package to point at.
 
@@ -1181,8 +1180,8 @@ publish time, not by splitting the source into many git repos.
 - **Explicit browser support matrix**, a **React/Vue/Angular interop note**, a
   **zero-install CDN quick start**, and the **`@loomidev/mcp-server`** highlight — all now
   in the user-facing `README.md` rather than buried here.
-- **Server-side rendering, verified both directions.** `check:ssr` renders all 103
-  components to Declarative Shadow DOM in Node; `check:hydration` loads that markup in a
+- **Server-side rendering, verified both directions.** `check:ssr` renders every
+  custom element to Declarative Shadow DOM in Node; `check:hydration` loads that markup in a
   browser and fails if the client replaces the server DOM instead of adopting it. Both run
   in CI. See [§8](#8-adding-a-new-component-step-by-step) step 6 for the guard rules.
 - **A library-wide accessibility sweep** — every component checked with axe against

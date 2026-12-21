@@ -1044,6 +1044,17 @@
             },
             {
               "kind": "method",
+              "name": "markEmptyBody",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "With nothing slotted, the content area gives up its margin (see styles.css)."
+            },
+            {
+              "kind": "method",
               "name": "renderMarker",
               "privacy": "private",
               "return": {

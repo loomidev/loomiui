@@ -479,6 +479,22 @@
             },
             {
               "kind": "field",
+              "name": "valuesEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "countEl",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
               "name": "cleanupClickOutside",
               "type": {
                 "text": "() => void | undefined"
@@ -504,6 +520,22 @@
             {
               "kind": "field",
               "name": "observedPrefix",
+              "type": {
+                "text": "HTMLElement | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "valuesObserver",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "observedValues",
               "type": {
                 "text": "HTMLElement | undefined"
               },
@@ -538,6 +570,28 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "trackValues",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Keeps the selected count in step with the room there is for the names."
+            },
+            {
+              "kind": "method",
+              "name": "measureValues",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Shows the count only when the names are cut off; the title then lists them all."
             },
             {
               "kind": "method",

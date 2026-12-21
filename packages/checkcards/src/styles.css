@@ -75,7 +75,7 @@
 .loomi-media {
   flex: none;
   --loomi-icon-size: 1.75rem;
-  color: var(--_loomi-accent);
+  color: var(--_loomi-accent-text);
 }
 .loomi-avatar {
   width: 2.25rem;

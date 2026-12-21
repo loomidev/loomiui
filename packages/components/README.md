@@ -69,6 +69,7 @@ import "@loomidev/components/select";
 | `<loomi-scroller>`     | [`@loomidev/scroller`](../scroller)         |
 | `<loomi-qrcode>`       | [`@loomidev/qrcode`](../qrcode)             |
 | `<loomi-clipboard>`    | [`@loomidev/clipboard`](../clipboard)       |
+| `<loomi-code-block>`   | [`@loomidev/code-block`](../code-block)     |
 | `<loomi-context-menu>` | [`@loomidev/context-menu`](../context-menu) |
 | `<loomi-profile-menu>` | [`@loomidev/profile-menu`](../profile-menu) |
 | `<loomi-side-nav>`     | [`@loomidev/side-nav`](../side-nav)         |
@@ -237,6 +238,7 @@ In Next.js, Nuxt, SvelteKit, and other SSR frameworks, put the bundle import in 
 - `@loomidev/checkbox`
 - `@loomidev/checkcards`
 - `@loomidev/clipboard`
+- `@loomidev/code-block`
 - `@loomidev/colorpicker`
 - `@loomidev/command-palette`
 - `@loomidev/contact-card`

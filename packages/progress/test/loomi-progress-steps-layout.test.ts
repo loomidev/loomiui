@@ -102,3 +102,32 @@ describe("loomi-progress-steps: padding", () => {
     expect(stepBox(panels, ".loomi-step-body").padding).to.equal("8px 24px");
   });
 });
+
+describe("loomi-progress-steps: steps with no content", () => {
+  const space = (el: LoomiProgressSteps) => {
+    const box = el.shadowRoot!.querySelector(".loomi-steps")!.getBoundingClientRect();
+    const control = el
+      .querySelector("loomi-progress-step")!
+      .shadowRoot!.querySelector(".loomi-step-control")!
+      .getBoundingClientRect();
+    return { above: control.top - box.top, below: box.bottom - control.bottom };
+  };
+
+  it("centres the header, and makes room once content is added", async () => {
+    const box = await fixture<HTMLElement>(html`<div style="width: 760px">
+      <loomi-progress-steps>
+        <loomi-progress-step label="One"></loomi-progress-step>
+        <loomi-progress-step label="Two"></loomi-progress-step>
+      </loomi-progress-steps>
+    </div>`);
+    const el = group(box);
+    await el.updateComplete;
+    const { above, below } = space(el);
+    expect(below).to.be.closeTo(above, 1);
+
+    const step = el.querySelector("loomi-progress-step")!;
+    const body = step.shadowRoot!.querySelector(".loomi-step-body")!;
+    step.append("Details");
+    await waitUntil(() => getComputedStyle(body).marginTop === "8px", "should get its gap back");
+  });
+});

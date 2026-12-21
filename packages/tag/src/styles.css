@@ -53,14 +53,14 @@
 .loomi-tag.outline {
   background: transparent;
   border-color: var(--_loomi-accent);
-  color: var(--_loomi-accent-strong);
+  color: var(--_loomi-accent-text-strong);
 }
 .loomi-tag.outline.faint {
   border-color: var(--_loomi-accent-ring);
 }
 .loomi-tag.outline.dark {
   border-color: var(--_loomi-accent-strong);
-  color: var(--_loomi-accent-strong);
+  color: var(--_loomi-accent-text-strong);
 }
 
 /* selected state (set by loomi-tags) */

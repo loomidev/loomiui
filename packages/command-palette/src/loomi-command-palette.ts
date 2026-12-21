@@ -50,10 +50,10 @@ export class LoomiCommandPalette extends LoomiElement {
       --loomi-command-border: var(--loomi-surface-border, var(--_loomi-surface-border-default, #d9dee3));
       --loomi-command-muted: var(--loomi-text-muted, var(--_loomi-text-muted-default, #62717d));
       --loomi-command-surface: var(--loomi-surface, var(--_loomi-surface-default));
-      --loomi-command-surface-active: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
+      --loomi-command-surface-active: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
       --loomi-command-text: var(--loomi-text, var(--_loomi-text-default, #172026));
       --loomi-command-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb));
-      --loomi-command-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6));
+      --loomi-command-accent-strong: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)));
       color: var(--loomi-command-text);
       font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     }

@@ -210,6 +210,13 @@ interface LoomiClipboardAttributes {
   "copy-label"?: string;
 }
 
+interface LoomiCodeBlockAttributes {
+  "highlight-lines"?: string;
+  "line-numbers"?: boolean;
+  "show-copy"?: boolean;
+  "show-language"?: boolean;
+}
+
 interface LoomiColorpickerAttributes {
   "selected-value"?: string;
   "show-value"?: boolean;
@@ -900,6 +907,10 @@ declare module "react" {
         HTMLElementTagNameMap["loomi-clipboard"],
         LoomiClipboardAttributes
       >;
+      "loomi-code-block": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-code-block"],
+        LoomiCodeBlockAttributes
+      >;
       "loomi-colorpicker": LoomiReactProps<
         HTMLElementTagNameMap["loomi-colorpicker"],
         LoomiColorpickerAttributes
@@ -1262,6 +1273,10 @@ declare global {
       "loomi-clipboard": LoomiReactProps<
         HTMLElementTagNameMap["loomi-clipboard"],
         LoomiClipboardAttributes
+      >;
+      "loomi-code-block": LoomiReactProps<
+        HTMLElementTagNameMap["loomi-code-block"],
+        LoomiCodeBlockAttributes
       >;
       "loomi-colorpicker": LoomiReactProps<
         HTMLElementTagNameMap["loomi-colorpicker"],

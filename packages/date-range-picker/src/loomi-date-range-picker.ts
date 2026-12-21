@@ -155,12 +155,12 @@ export class LoomiDateRangePicker extends LoomiElement {
       --loomi-date-border: var(--loomi-surface-border, var(--_loomi-surface-border-default, #d9dee3));
       --loomi-date-muted: var(--loomi-text-muted, var(--_loomi-text-muted-default, #62717d));
       --loomi-date-surface: var(--loomi-surface, var(--_loomi-surface-default));
-      --loomi-date-surface-active: var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff));
+      --loomi-date-surface-active: var(--_loomi-dark-selected, var(--loomi-primary-50, var(--_loomi-primary-50-default, #eff6ff)));
       --loomi-date-surface-hover: var(--loomi-surface-hover, var(--_loomi-surface-hover-default, #f9fbfc));
       --loomi-date-text: var(--loomi-text, var(--_loomi-text-default, #172026));
       --loomi-date-text-secondary: var(--loomi-text-secondary, var(--_loomi-text-secondary-default, #33424f));
       --loomi-date-accent: var(--loomi-primary-600, var(--_loomi-primary-600-default, #2563eb));
-      --loomi-date-accent-strong: var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6));
+      --loomi-date-accent-strong: var(--_loomi-dark-text-primary, var(--loomi-primary-700, var(--_loomi-primary-700-default, #174ea6)));
       display: inline-block;
       color: var(--loomi-date-text);
       font-family: Inter, ui-sans-serif, system-ui, sans-serif;

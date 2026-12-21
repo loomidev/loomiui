@@ -131,11 +131,15 @@ export class LoomiSelect extends LoomiElement {
   @query(".loomi-panel") private panelEl?: HTMLElement;
   @query(".loomi-prefix") private prefixEl?: HTMLElement;
   @query(".loomi-value") private valueEl?: HTMLElement;
+  @query(".loomi-values") private valuesEl?: HTMLElement;
+  @query(".loomi-count") private countEl?: HTMLElement;
 
   private cleanupClickOutside?: () => void;
   private floating?: LoomiFloatingPanelHandle;
   private prefixObserver?: ResizeObserver;
   private observedPrefix?: HTMLElement;
+  private valuesObserver?: ResizeObserver;
+  private observedValues?: HTMLElement;
 
   override connectedCallback(): void {
     if (!this.hasUpdated) this.initialSelectedValue = this.selectedValue;
@@ -162,11 +166,15 @@ export class LoomiSelect extends LoomiElement {
     this.prefixObserver?.disconnect();
     this.prefixObserver = undefined;
     this.observedPrefix = undefined;
+    this.valuesObserver?.disconnect();
+    this.valuesObserver = undefined;
+    this.observedValues = undefined;
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     super.updated(changed);
     this.trackPrefix();
+    this.trackValues();
     if (!this.open) {
       if (changed.has("open")) this.stopRepositioning();
       return;
@@ -218,6 +226,32 @@ export class LoomiSelect extends LoomiElement {
     const rtl = getComputedStyle(trigger).direction === "rtl";
     const offset = rtl ? t.right - v.right : v.left - t.left;
     this.style.setProperty("--_loomi-label-offset", `${Math.max(0, offset)}px`);
+  }
+
+  /** Keeps the selected count in step with the room there is for the names. */
+  private trackValues(): void {
+    const values = this.valuesEl;
+    if (values !== this.observedValues) {
+      this.valuesObserver?.disconnect();
+      this.observedValues = values;
+      if (values && typeof ResizeObserver !== "undefined") {
+        this.valuesObserver ??= new ResizeObserver(() => this.measureValues());
+        this.valuesObserver.observe(values);
+      }
+    }
+    this.measureValues();
+  }
+
+  /** Shows the count only when the names are cut off; the title then lists them all. */
+  private measureValues(): void {
+    const values = this.valuesEl;
+    const value = this.valueEl;
+    const count = this.countEl;
+    if (!values || !value || !count) return;
+    // Against the whole area, count included, so showing the count can't toggle it back.
+    const cut = this.selected.length > 1 && value.scrollWidth > values.clientWidth;
+    count.hidden = !cut;
+    values.title = cut ? (value.textContent ?? "") : "";
   }
 
   private renderPrefix(): TemplateResult {
@@ -506,9 +540,8 @@ export class LoomiSelect extends LoomiElement {
     const hasSelection = this.selected.length > 0;
     const float = hasLabel && (this.open || hasSelection);
     const reserveLabelSpace = hasLabel && !hasSelection && !this.open;
-    const displayText = hasSelection
-      ? this.selected.map((v) => this.labelFor(v)).join(", ")
-      : reserveLabelSpace
+    const emptyText =
+      hasLabel && !this.open
         ? `${this.label}${this.required ? " *" : ""}`
         : loomiDefaultText(
             this.placeholder,
@@ -516,6 +549,9 @@ export class LoomiSelect extends LoomiElement {
             "select.placeholder",
             this.locale,
           );
+    const displayText = hasSelection
+      ? this.selected.map((v) => this.labelFor(v)).join(", ")
+      : emptyText;
     const opts = this.filtered;
 
     // The trigger is an APG select-only combobox: its content (the value span) is read as
@@ -544,6 +580,8 @@ export class LoomiSelect extends LoomiElement {
         ? `loomi-opt-${this.activeIndex}`
         : nothing;
 
+    const value = html`<span id="loomi-value" class="loomi-value ${hasSelection ? "" : "placeholder"} ${reserveLabelSpace ? "sizer" : ""}">${displayText}</span>`;
+
     return html`
       ${topLabel ? loomiTopLabel(this.label, this.required, "loomi-control") : nothing}
       <div
@@ -569,7 +607,7 @@ export class LoomiSelect extends LoomiElement {
           @blur=${this.showValidation}
         >
           ${this.renderPrefix()}
-          <span id="loomi-value" class="loomi-value ${hasSelection ? "" : "placeholder"} ${reserveLabelSpace ? "sizer" : ""}">${displayText}</span>
+          ${this.multiple ? html`<span class="loomi-values" data-sizer=${emptyText}><span class="loomi-values-row">${value}<span class="loomi-count" aria-hidden="true" hidden>${this.selected.length}</span></span></span>` : value}
           <svg class="loomi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${CHEVRON}</svg>
         </button>
         ${

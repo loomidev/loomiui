@@ -26,7 +26,10 @@
 }
 .loomi-drop.over {
   border-color: var(--loomi-primary-600, var(--_loomi-primary-600-default));
-  background: var(--loomi-primary-50, var(--_loomi-primary-50-default));
+  background: var(
+    --_loomi-dark-selected,
+    var(--loomi-primary-50, var(--_loomi-primary-50-default))
+  );
 }
 :host([invalid]) .loomi-drop {
   border-color: var(--loomi-error-400);
@@ -65,7 +68,7 @@
   font-size: 0.85rem;
 }
 .loomi-req {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-native {
   position: absolute;
@@ -130,7 +133,7 @@
   line-height: 0;
 }
 .loomi-remove:hover {
-  color: var(--loomi-error-500);
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 .loomi-remove svg {
   width: 1.1rem;
@@ -171,5 +174,5 @@
 .loomi-field-error {
   margin: 0.35rem 0 0;
   font-size: 0.8rem;
-  color: var(--loomi-error-500, var(--_loomi-error-500-default));
+  color: var(--_loomi-dark-text-error, var(--loomi-error-500, var(--_loomi-error-500-default)));
 }
