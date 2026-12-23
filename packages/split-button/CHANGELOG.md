@@ -1,5 +1,13 @@
 # @loomidev/split-button
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/button@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/dropmenu@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

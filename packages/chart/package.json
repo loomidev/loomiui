@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/chart",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-chart> — bar / line / area / pie / donut / radar / radial / scatter / heatmap charts (SVG).",
   "repository": {
     "type": "git",

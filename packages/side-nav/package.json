@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/side-nav",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-side-nav> — a sliding in-container side navigation.",
   "repository": {
     "type": "git",

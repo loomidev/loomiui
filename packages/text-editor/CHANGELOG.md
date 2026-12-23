@@ -1,5 +1,21 @@
 # @loomidev/text-editor
 
+## 1.4.2
+
+### Patch Changes
+
+- Updated dependencies [37cf31e]
+  - @loomidev/modal@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/filepicker@1.4.2
+  - @loomidev/icon@1.4.2
+  - @loomidev/icons@1.4.2
+  - @loomidev/input@1.4.2
+  - @loomidev/notification@1.4.2
+  - @loomidev/select@1.4.2
+  - @loomidev/theme@1.4.2
+  - @loomidev/tooltip@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

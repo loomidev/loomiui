@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/code-block",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-code-block> — displays source code with syntax highlighting, line numbers and a copy button.",
   "repository": {
     "type": "git",

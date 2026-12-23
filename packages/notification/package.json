@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/notification",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-notification> — stacked, auto-dismissing toast notifications.",
   "repository": {
     "type": "git",

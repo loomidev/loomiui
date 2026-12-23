@@ -1,5 +1,24 @@
 # @loomidev/calendar
 
+## 1.4.2
+
+### Patch Changes
+
+- Updated dependencies [37cf31e]
+  - @loomidev/modal@1.4.2
+  - @loomidev/context-menu@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/datepicker@1.4.2
+  - @loomidev/dropmenu@1.4.2
+  - @loomidev/icons@1.4.2
+  - @loomidev/input@1.4.2
+  - @loomidev/select@1.4.2
+  - @loomidev/tag-input@1.4.2
+  - @loomidev/textarea@1.4.2
+  - @loomidev/timepicker@1.4.2
+  - @loomidev/toggle@1.4.2
+  - @loomidev/tooltip@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

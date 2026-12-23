@@ -1,5 +1,15 @@
 # @loomidev/filepicker
 
+## 1.4.2
+
+### Patch Changes
+
+- Updated dependencies [37cf31e]
+  - @loomidev/modal@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/icons@1.4.2
+  - @loomidev/notification@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes
