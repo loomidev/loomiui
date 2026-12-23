@@ -259,6 +259,14 @@ confirms an IME composition doesn't submit. Add `no-implicit-submit` to turn it 
 </form>
 ```
 
+`autocomplete` is passed to the inner `<input>`, so browsers fill the right saved value, or
+none with `autocomplete="off"`:
+
+```html
+<loomi-input name="full_name" autocomplete="off"></loomi-input>
+<loomi-input name="email" type="email" autocomplete="email"></loomi-input>
+```
+
 ## Field appearance
 
 Use `variant="minimal"` for a bottom-border-only input:
@@ -311,6 +319,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `label-position`          | `default` | `default` keeps the floating label; `inside` keeps a compact label inside the top of the field; `top` renders the label above the field, outside its border.                                                                                                        |
 | `accessible-label`        | `""`      | Accessible name for a field with no visible `label`, used as the inner control's `aria-label`. Ignored when `label` is set.                                                                                                                                         |
 | `placeholder`             | _(blank)_ | Placeholder text.                                                                                                                                                                                                                                                   |
+| `autocomplete`            | _(blank)_ | Passed to the inner `<input>`: `off`, `name`, `email`, `one-time-code` and so on.                                                                                                                                                                                   |
 | `value`                   | _(blank)_ | Current value (also a property).                                                                                                                                                                                                                                    |
 | `required`                | `false`   | Marks the field required (red asterisk on the label). _(boolean)_                                                                                                                                                                                                   |
 | `error`                   | _(blank)_ | An error supplied from outside (a server-side rejection, a failed async check). Shows the field invalid with this message below it immediately, wires `aria-invalid`/`aria-describedby`, sets a `customError` validity, and clears when the user changes the value. |

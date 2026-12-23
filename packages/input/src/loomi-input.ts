@@ -100,6 +100,8 @@ export class LoomiInput extends LoomiElement {
   @property({ attribute: "aria-label" }) private hostAriaLabel = "";
   @property() locale = "";
   @property() placeholder = "";
+  /** Passed to the inner `<input>`, e.g. `off`, `name`, `email`, `one-time-code`. Unset leaves it to the browser. */
+  @property() autocomplete = "";
   private _value = "";
   /** Current value. Like a native input's, anything assigned is coerced to a string (`null`/`undefined` become `""`). */
   @property()
@@ -612,6 +614,7 @@ export class LoomiInput extends LoomiElement {
             name=${this.name || nothing}
             placeholder=${placeholderAttr}
             inputmode=${this.numeric ? "decimal" : nothing}
+            autocomplete=${this.autocomplete || nothing}
             ?disabled=${this.isDisabled}
             ?readonly=${this.readonly}
             ?required=${this.required}
