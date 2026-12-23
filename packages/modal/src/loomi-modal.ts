@@ -138,6 +138,7 @@ export class LoomiModal extends LoomiElement {
   showCloseIcon = false;
   @property({ type: Boolean, attribute: "backdrop-can-close", converter: booleanAttribute })
   backdropCanClose = true;
+  /** Close after OK is clicked. Set to `false` to close it yourself, e.g. once a save succeeds. Cancel always closes. */
   @property({ type: Boolean, attribute: "close-after-action", converter: booleanAttribute })
   closeAfterAction = true;
   @property({ type: Boolean, attribute: "prevent-scroll", converter: booleanAttribute })
@@ -308,7 +309,8 @@ export class LoomiModal extends LoomiElement {
   };
   private onCancel = (): void => {
     this.dispatchEvent(new Event("loomi-cancel", { bubbles: true, composed: true }));
-    if (this.closeAfterAction) this.hide();
+    // `close-after-action` only keeps the modal open after OK. Cancel always closes.
+    this.hide();
   };
 
   override render(): TemplateResult | typeof nothing {

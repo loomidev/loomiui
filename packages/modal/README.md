@@ -200,8 +200,9 @@ Loomi modals fire real DOM events - listen for `ok`/`cancel` on the modal elemen
 </script>
 ```
 
-`close-after-action="false"` keeps the modal open after a button click - useful when the
-action is asynchronous and you want to close it yourself once it resolves (as above).
+`close-after-action="false"` keeps the modal open after OK - useful when the action is
+asynchronous and you want to close it yourself once it resolves (as above). Cancel, Escape
+and the close button still close it.
 
 ### Alignment & Stretching
 
@@ -344,7 +345,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `show-action-buttons`    | `true`      | Show the footer buttons. _(boolean)_                                                                                                                    |
 | `show-close-icon`        | `false`     | Show the top-right close icon. _(boolean)_                                                                                                              |
 | `backdrop-can-close`     | `true`      | Backdrop click / Escape closes. _(boolean)_                                                                                                             |
-| `close-after-action`     | `true`      | Close after an action button is clicked. _(boolean)_                                                                                                    |
+| `close-after-action`     | `true`      | Close after OK is clicked. Cancel always closes. _(boolean)_                                                                                            |
 | `prevent-scroll`         | `true`      | Prevent document scrolling while open. _(boolean)_                                                                                                      |
 | `blur-size`              | `regular`   | `none` \| `small` \| `regular` \| `big` \| `huge` \| `omg`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
 | `align-buttons`          | `right`     | `left` \| `center` \| `right`                                                                                                                           |
