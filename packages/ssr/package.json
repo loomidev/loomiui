@@ -50,7 +50,7 @@
     "@lit-labs/ssr": "^4.1.0",
     "@lit-labs/ssr-client": "^1.1.8",
     "@loomidev/theme": "workspace:^",
-    "parse5": "^7.3.0"
+    "parse5": "^8.1.1"
   },
   "peerDependencies": {
     "lit": "^3.0.0"

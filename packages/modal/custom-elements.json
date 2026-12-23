@@ -307,6 +307,7 @@
                 "text": "boolean"
               },
               "default": "true",
+              "description": "Close after OK is clicked. Set to `false` to close it yourself, e.g. once a save succeeds. Cancel always closes.",
               "attribute": "close-after-action"
             },
             {
@@ -634,6 +635,7 @@
                 "text": "boolean"
               },
               "default": "true",
+              "description": "Close after OK is clicked. Set to `false` to close it yourself, e.g. once a save succeeds. Cancel always closes.",
               "fieldName": "closeAfterAction"
             },
             {
