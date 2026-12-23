@@ -51,6 +51,10 @@
           "name": "LoomiSelect",
           "cssProperties": [
             {
+              "description": "Colour of the lines between options.",
+              "name": "--loomi-select-divider-color"
+            },
+            {
               "description": "Stacking order of the options panel.",
               "name": "--loomi-select-panel-z-index"
             },
@@ -71,6 +75,10 @@
             {
               "description": "The dropdown panel.",
               "name": "panel"
+            },
+            {
+              "description": "A line between options: an `<hr>` among manual options, or a `data` row with `divider: true`.",
+              "name": "divider"
             }
           ],
           "slots": [
@@ -724,6 +732,27 @@
                   "text": "void"
                 }
               }
+            },
+            {
+              "kind": "method",
+              "name": "firstChoosable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "default": "0"
+                },
+                {
+                  "name": "step",
+                  "default": "1"
+                }
+              ],
+              "description": "The index of the first choosable row from `from`, stepping by `step`; -1 if none."
             },
             {
               "kind": "method",

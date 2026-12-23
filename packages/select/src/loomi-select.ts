@@ -28,7 +28,14 @@ interface LoomiOption {
   label: string;
   value: string;
   image?: string;
+  /** Shown, but can't be chosen. */
+  disabled?: boolean;
+  /** A line between options, not an option. */
+  divider?: boolean;
 }
+
+/** Whether keyboard, mouse and Enter can pick this row. */
+const choosable = (o: LoomiOption | undefined): boolean => !!o && !o.divider && !o.disabled;
 
 const CHEVRON = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />`;
 const CHECK = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />`;
@@ -52,6 +59,8 @@ const booleanAttribute = {
  * @slot prefix - Custom prefix content (overrides the `prefix`/`prefix-icon` attributes).
  * @csspart trigger - The clickable trigger.
  * @csspart panel - The dropdown panel.
+ * @csspart divider - A line between options: an `<hr>` among manual options, or a `data` row with `divider: true`.
+ * @cssprop --loomi-select-divider-color - Colour of the lines between options.
  * @fires loomi-select - `detail: { value, label, values }` when an item is chosen.
  * @fires input - Fired when the user changes the selection, after `value` has updated (composed).
  * @fires change - Fired when the user changes the selection (composed).
@@ -350,7 +359,7 @@ export class LoomiSelect extends LoomiElement {
    */
   private parseSelectedValue(): string[] {
     if (this.selectedValue === "") {
-      return this.options.some((option) => option.value === "") ? [""] : [];
+      return this.options.some((option) => !option.divider && option.value === "") ? [""] : [];
     }
 
     return this.selectedValue
@@ -361,29 +370,41 @@ export class LoomiSelect extends LoomiElement {
 
   private get options(): LoomiOption[] {
     if (Array.isArray(this.data) && this.data.length) {
-      return this.data.map((row) => ({
-        label: String(row[this.labelKey] ?? ""),
-        value: String(row[this.valueKey] ?? ""),
-        image: this.imageKey ? (row[this.imageKey] as string) : undefined,
-      }));
+      return this.data.map((row) =>
+        row.divider
+          ? { label: "", value: "", divider: true }
+          : {
+              label: String(row[this.labelKey] ?? ""),
+              value: String(row[this.valueKey] ?? ""),
+              image: this.imageKey ? (row[this.imageKey] as string) : undefined,
+              disabled: !!row.disabled,
+            },
+      );
     }
     // Light DOM is not readable during server rendering; hydration fills this in.
     if (isServer) return [];
-    return Array.from(this.querySelectorAll("option")).map((o) => ({
-      label: (o.textContent ?? "").trim(),
-      value: o.getAttribute("value") ?? (o.textContent ?? "").trim(),
-      image: o.dataset.image,
-    }));
+    return Array.from(this.querySelectorAll<HTMLOptionElement | HTMLHRElement>("option, hr")).map(
+      (o) =>
+        o instanceof HTMLHRElement
+          ? { label: "", value: "", divider: true }
+          : {
+              label: (o.textContent ?? "").trim(),
+              value: o.getAttribute("value") ?? (o.textContent ?? "").trim(),
+              image: o.dataset.image,
+              disabled: o.disabled,
+            },
+    );
   }
 
   private get filtered(): LoomiOption[] {
     if (!this.search) return this.options;
     const q = this.search.toLowerCase();
-    return this.options.filter((o) => o.label.toLowerCase().includes(q));
+    // Dividers separate groups of the full list; between search matches they'd only add noise.
+    return this.options.filter((o) => !o.divider && o.label.toLowerCase().includes(q));
   }
 
   private labelFor(value: string): string {
-    return this.options.find((o) => o.value === value)?.label ?? value;
+    return this.options.find((o) => !o.divider && o.value === value)?.label ?? value;
   }
 
   private toggleOpen(): void {
@@ -394,10 +415,19 @@ export class LoomiSelect extends LoomiElement {
     }
     this.open = !this.open;
     if (this.open) {
-      const firstSelected = this.filtered.findIndex((o) => this.selected.includes(o.value));
-      this.activeIndex = firstSelected >= 0 ? firstSelected : this.filtered.length ? 0 : -1;
+      const firstSelected = this.filtered.findIndex(
+        (o) => choosable(o) && this.selected.includes(o.value),
+      );
+      this.activeIndex = firstSelected >= 0 ? firstSelected : this.firstChoosable();
       if (this.searchable) this.updateComplete.then(() => this.searchEl?.focus());
     }
+  }
+
+  /** The index of the first choosable row from `from`, stepping by `step`; -1 if none. */
+  private firstChoosable(from = 0, step = 1): number {
+    const opts = this.filtered;
+    for (let i = from; i >= 0 && i < opts.length; i += step) if (choosable(opts[i])) return i;
+    return -1;
   }
 
   private close(showValidation = false): void {
@@ -423,6 +453,7 @@ export class LoomiSelect extends LoomiElement {
   }
 
   private choose(opt: LoomiOption): void {
+    if (!choosable(opt)) return;
     if (this.multiple) {
       const has = this.selected.includes(opt.value);
       if (!has && this.maxSelectable > 0 && this.selected.length >= this.maxSelectable) {
@@ -508,25 +539,30 @@ export class LoomiSelect extends LoomiElement {
     }
     const opts = this.filtered;
     switch (e.key) {
-      case "ArrowDown":
+      // Dividers and disabled rows are skipped; at either end the highlight stays put.
+      case "ArrowDown": {
         e.preventDefault();
-        this.activeIndex = Math.min(this.activeIndex + 1, opts.length - 1);
+        const next = this.firstChoosable(this.activeIndex + 1);
+        if (next >= 0) this.activeIndex = next;
         break;
-      case "ArrowUp":
+      }
+      case "ArrowUp": {
         e.preventDefault();
-        this.activeIndex = Math.max(this.activeIndex - 1, 0);
+        const prev = this.firstChoosable(this.activeIndex - 1, -1);
+        if (prev >= 0) this.activeIndex = prev;
         break;
+      }
       case "Home":
         e.preventDefault();
-        this.activeIndex = 0;
+        this.activeIndex = this.firstChoosable();
         break;
       case "End":
         e.preventDefault();
-        this.activeIndex = opts.length - 1;
+        this.activeIndex = this.firstChoosable(opts.length - 1, -1);
         break;
       case "Enter":
       case " ":
-        if (this.activeIndex >= 0 && opts[this.activeIndex]) {
+        if (choosable(opts[this.activeIndex])) {
           e.preventDefault();
           this.choose(opts[this.activeIndex]);
         }
@@ -634,7 +670,7 @@ export class LoomiSelect extends LoomiElement {
                         // event from reaching listeners on the host.
                         e.stopPropagation();
                         this.search = (e.target as HTMLInputElement).value;
-                        this.activeIndex = this.filtered.length ? 0 : -1;
+                        this.activeIndex = this.firstChoosable();
                       }}
                     />
                   </div>`
@@ -651,13 +687,21 @@ export class LoomiSelect extends LoomiElement {
                 ${
                   opts.length
                     ? opts.map((o, i) => {
+                        if (o.divider) {
+                          // Not a listbox child: hidden from assistive tech, which reads
+                          // the options either side of it as one list.
+                          return html`<div class="loomi-divider" part="divider" aria-hidden="true"></div>`;
+                        }
                         const sel = this.selected.includes(o.value);
                         return html`<div
                         id="loomi-opt-${i}"
-                        class="loomi-option ${sel ? "selected" : ""} ${i === this.activeIndex ? "active" : ""}"
+                        class="loomi-option ${sel ? "selected" : ""} ${i === this.activeIndex ? "active" : ""} ${o.disabled ? "disabled" : ""}"
                         role="option"
                         aria-selected=${sel ? "true" : "false"}
-                        @mouseenter=${() => (this.activeIndex = i)}
+                        aria-disabled=${o.disabled ? "true" : nothing}
+                        @mouseenter=${() => {
+                          if (!o.disabled) this.activeIndex = i;
+                        }}
                         @click=${() => this.choose(o)}
                       >
                         ${o.image ? html`<img src=${o.image} alt="" />` : nothing}
