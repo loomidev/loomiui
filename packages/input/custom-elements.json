@@ -262,6 +262,16 @@
             },
             {
               "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Passed to the inner `<input>`, e.g. `off`, `name`, `email`, `one-time-code`. Unset leaves it to the browser.",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
               "name": "_value",
               "type": {
                 "text": "string"
@@ -1196,6 +1206,15 @@
               },
               "default": "\"\"",
               "fieldName": "placeholder"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Passed to the inner `<input>`, e.g. `off`, `name`, `email`, `one-time-code`. Unset leaves it to the browser.",
+              "fieldName": "autocomplete"
             },
             {
               "name": "value",

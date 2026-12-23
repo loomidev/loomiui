@@ -163,6 +163,36 @@ When your data isn't coming from an array, use plain `<option>` children instead
 </loomi-select>
 ```
 
+## Dividers & Options That Can't Be Chosen
+
+Separate groups of options with a line: a row with `divider: true` in `data`, or an `<hr>`
+among manual options. Add `disabled: true` to a row, or `disabled` to an `<option>`, to show
+it without letting anyone choose it. The keyboard skips both, and dividers are hidden while
+searching.
+
+```html
+<loomi-select
+  name="crop"
+  placeholder="Crop"
+  data='[
+    { "label": "All grains", "value": "grains" },
+    { "label": "All vegetables", "value": "vegetables" },
+    { "divider": true },
+    { "label": "Maize", "value": "maize" },
+    { "label": "Rice", "value": "rice", "disabled": true }
+  ]'
+></loomi-select>
+
+<loomi-select name="size" placeholder="Size">
+  <option value="s">Small</option>
+  <option value="m">Medium</option>
+  <hr />
+  <option value="xl" disabled>Extra large (sold out)</option>
+</loomi-select>
+```
+
+Style the line with `--loomi-select-divider-color` or `::part(divider)`.
+
 ## Reacting to Selection
 
 `input` and `change` fire on every user pick, with `value` already updated, so you can
