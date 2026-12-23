@@ -1,5 +1,13 @@
 # @loomidev/tag-input
 
+## 1.5.0
+
+### Patch Changes
+
+- @loomidev/core@1.5.0
+  - @loomidev/icons@1.5.0
+  - @loomidev/theme@1.5.0
+
 ## 1.4.2
 
 ### Patch Changes

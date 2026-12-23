@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/tab",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-tabs>/<loomi-tab> — tabbed content (simple/system/pills styles).",
   "repository": {
     "type": "git",

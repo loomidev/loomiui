@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/clipboard",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-clipboard> — wraps text or content with a copy button and copied feedback.",
   "repository": {
     "type": "git",

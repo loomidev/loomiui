@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/resizable",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-resizable-panel-group> — resizable split-pane layouts with draggable handles.",
   "repository": {
     "type": "git",
