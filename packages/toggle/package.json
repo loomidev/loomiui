@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/toggle",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-toggle> — a themeable toggle/switch web component (thin/thick/thicker bars).",
   "repository": {
     "type": "git",

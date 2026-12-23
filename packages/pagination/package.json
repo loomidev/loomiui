@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/pagination",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-pagination> — page controls (arrows/numbers/dropdown).",
   "repository": {
     "type": "git",

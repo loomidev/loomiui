@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/map",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-map> — a choropleth and boundary map drawn from GeoJSON or TopoJSON.",
   "repository": {
     "type": "git",

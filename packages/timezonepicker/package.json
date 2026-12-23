@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/timezonepicker",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-timezonepicker> — a searchable IANA timezone dropdown with live UTC offsets and local time.",
   "repository": {
     "type": "git",

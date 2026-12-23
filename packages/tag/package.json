@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/tag",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-tag>/<loomi-tags> — themeable labels/badges, faint or dark, closable, selectable.",
   "repository": {
     "type": "git",
