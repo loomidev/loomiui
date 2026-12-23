@@ -1,5 +1,41 @@
 # @loomidev/content
 
+## 1.5.0
+
+### Patch Changes
+
+- @loomidev/accordion@1.5.0
+  - @loomidev/arc-meter@1.5.0
+  - @loomidev/avatar@1.5.0
+  - @loomidev/calendar@1.5.0
+  - @loomidev/card@1.5.0
+  - @loomidev/centered-content@1.5.0
+  - @loomidev/chart@1.5.0
+  - @loomidev/chat@1.5.0
+  - @loomidev/code-block@1.5.0
+  - @loomidev/contact-card@1.5.0
+  - @loomidev/data-grid@1.5.0
+  - @loomidev/divider@1.5.0
+  - @loomidev/empty-state@1.5.0
+  - @loomidev/horizontal-line-graph@1.5.0
+  - @loomidev/lightbox@1.5.0
+  - @loomidev/listview@1.5.0
+  - @loomidev/map@1.5.0
+  - @loomidev/photo-gallery@1.5.0
+  - @loomidev/popover@1.5.0
+  - @loomidev/processing@1.5.0
+  - @loomidev/progress@1.5.0
+  - @loomidev/qrcode@1.5.0
+  - @loomidev/rating@1.5.0
+  - @loomidev/scroller@1.5.0
+  - @loomidev/sortable@1.5.0
+  - @loomidev/statistic@1.5.0
+  - @loomidev/tag@1.5.0
+  - @loomidev/timeline@1.5.0
+  - @loomidev/timer@1.5.0
+  - @loomidev/tooltip@1.5.0
+  - @loomidev/video@1.5.0
+
 ## 1.4.2
 
 ### Patch Changes

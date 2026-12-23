@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/filepicker",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-filepicker> — a drag-and-drop file picker with previews.",
   "repository": {
     "type": "git",

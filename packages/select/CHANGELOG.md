@@ -1,5 +1,19 @@
 # @loomidev/select
 
+## 1.5.0
+
+### Minor Changes
+
+- 87e9358: Select options can be split into groups with a line: a `data` row with `divider: true`, or an `<hr>` among manual options. A row with `disabled: true`, or an `<option disabled>`, is shown but can't be chosen. The keyboard skips both.
+  
+  `loomi-input` takes `autocomplete` and passes it to its inner `<input>`, so `autocomplete="off"` stops browsers offering saved values such as bank cards in a name field.
+
+### Patch Changes
+
+- @loomidev/core@1.5.0
+  - @loomidev/icons@1.5.0
+  - @loomidev/theme@1.5.0
+
 ## 1.4.2
 
 ### Patch Changes

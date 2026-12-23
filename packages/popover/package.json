@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/popover",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-popover> — a floating rich-content panel on click/hover.",
   "repository": {
     "type": "git",

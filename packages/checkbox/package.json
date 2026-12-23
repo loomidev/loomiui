@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/checkbox",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-checkbox> — a themeable checkbox web component in the full loomi palette.",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/checkcards",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "<loomi-checkcards>/<loomi-checkcard> — selectable cards (prettier checkboxes).",
   "repository": {
     "type": "git",
