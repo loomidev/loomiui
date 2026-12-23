@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/video",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-video> — a themeable wrapper around the native <video> element with custom controls.",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/slider",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-slider> — a value slider (form-associated).",
   "repository": {
     "type": "git",

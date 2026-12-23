@@ -1,5 +1,11 @@
 # @loomidev/scroller
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/core@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

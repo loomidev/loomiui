@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/skeleton",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-skeleton> — a shimmering loading placeholder web component.",
   "repository": {
     "type": "git",

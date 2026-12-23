@@ -1,5 +1,15 @@
 # @loomidev/table
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/checkbox@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/icons@1.4.2
+  - @loomidev/input@1.4.2
+  - @loomidev/pagination@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes
