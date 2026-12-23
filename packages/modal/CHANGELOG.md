@@ -1,5 +1,15 @@
 # @loomidev/modal
 
+## 1.4.2
+
+### Patch Changes
+
+- 37cf31e: Cancel now closes a modal that has `close-after-action="false"`. The setting only keeps the modal open after OK, so you no longer need a `loomi-cancel` handler just to close it.
+- @loomidev/button@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/icon@1.4.2
+  - @loomidev/icons@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/avatar",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "<loomi-avatar>/<loomi-avatars> — image/initials avatars with stacking and status dots.",
   "repository": {
     "type": "git",

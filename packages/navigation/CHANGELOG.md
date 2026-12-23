@@ -1,5 +1,22 @@
 # @loomidev/navigation
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/bottom-nav@1.4.2
+  - @loomidev/breadcrumb@1.4.2
+  - @loomidev/command-palette@1.4.2
+  - @loomidev/context-menu@1.4.2
+  - @loomidev/dropmenu@1.4.2
+  - @loomidev/navbar@1.4.2
+  - @loomidev/pagination@1.4.2
+  - @loomidev/profile-menu@1.4.2
+  - @loomidev/progress-steps@1.4.2
+  - @loomidev/side-nav@1.4.2
+  - @loomidev/tab@1.4.2
+  - @loomidev/theme-switcher@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

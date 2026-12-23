@@ -1,5 +1,13 @@
 # @loomidev/contact-card
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/card@1.4.2
+  - @loomidev/core@1.4.2
+  - @loomidev/icons@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

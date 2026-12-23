@@ -1,5 +1,15 @@
 # @loomidev/input
 
+## 1.4.2
+
+### Patch Changes
+
+- @loomidev/core@1.4.2
+  - @loomidev/icons@1.4.2
+  - @loomidev/notification@1.4.2
+  - @loomidev/popover@1.4.2
+  - @loomidev/theme@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

@@ -1,5 +1,12 @@
 # @loomidev/ssr
 
+## 1.4.2
+
+### Patch Changes
+
+- 914199f: Server rendering now uses parse5 8.1.1, which fixes a denial-of-service bug in how earlier versions read malformed text.
+- @loomidev/theme@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes
