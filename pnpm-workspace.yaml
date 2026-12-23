@@ -20,7 +20,12 @@ overrides:
   # launcher — the test runner uses Playwright — and the full suite passes on v3.
   "@puppeteer/browsers": ^3.2.1
   esbuild: ^0.28.1
-  hono: ^4.13.5
+  hono: ^4.13.26
+  # 8.1.1 fixes a denial of service on bad surrogate pairs (GHSA-wp8c-jm64-5g84).
+  # @lit-labs/ssr still asks for ^7; its render and hydration checks pass on 8. Scoped to
+  # the SSR path: the test runner's @web/parse5-utils needs parse5 6's internal paths.
+  "@lit-labs/ssr>parse5": ^8.1.1
+  "@parse5/tools>parse5": ^8.1.1
   fast-uri: ^3.1.8
   js-yaml@3: ^3.15.1
   js-yaml@4: ^4.3.1
