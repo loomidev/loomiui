@@ -29,6 +29,7 @@ import {
   TIME_AXIS_WIDTH,
   addDays,
   addMinutes,
+  addMonths,
   buildAgendaGroups,
   canDragEvent,
   canEditEvent,
@@ -1944,7 +1945,7 @@ export class LoomiCalendar extends LoomiElement {
       } else if (this._dragState.resourceId) {
         const deltaMinutes =
           Math.round(
-            this._dragState.currentDeltaX / this._dragState.columnWidth / this.slotMinutes,
+            ((this._dragState.currentDeltaX / this._dragState.columnWidth) * 60) / this.slotMinutes,
           ) * this.slotMinutes;
         const durationMs =
           this._dragState.originalEnd.getTime() - this._dragState.originalStart.getTime();
@@ -2276,6 +2277,10 @@ export class LoomiCalendar extends LoomiElement {
     if (this.isTypingTarget(event.composedPath()[0])) {
       return;
     }
+    // Leave browser and OS shortcuts (Cmd+R, Ctrl+A, Alt+Left...) alone.
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
     if ((event.key === "Backspace" || event.key === "Delete") && this.editable) {
       const selected = this.selectedEvent;
       if (selected && canEditEvent(selected, this.editable)) {
@@ -2348,9 +2353,9 @@ export class LoomiCalendar extends LoomiElement {
   }
 
   private goPrev() {
-    const next = cloneDate(this.date);
+    let next = cloneDate(this.date);
     if (this.view === "month" || this.view === "agenda") {
-      next.setMonth(next.getMonth() - 1);
+      next = addMonths(next, -1);
     } else if (this.view === "week") {
       next.setDate(next.getDate() - 7);
     } else {
@@ -2360,9 +2365,9 @@ export class LoomiCalendar extends LoomiElement {
   }
 
   private goNext() {
-    const next = cloneDate(this.date);
+    let next = cloneDate(this.date);
     if (this.view === "month" || this.view === "agenda") {
-      next.setMonth(next.getMonth() + 1);
+      next = addMonths(next, 1);
     } else if (this.view === "week") {
       next.setDate(next.getDate() + 7);
     } else {
@@ -2458,9 +2463,7 @@ export class LoomiCalendar extends LoomiElement {
   }
 
   private shiftMiniCalendar(deltaMonths: number) {
-    const next = cloneDate(this._miniCalendarDate ?? this.date);
-    next.setMonth(next.getMonth() + deltaMonths);
-    this._miniCalendarDate = next;
+    this._miniCalendarDate = addMonths(this._miniCalendarDate ?? this.date, deltaMonths);
   }
 
   private openCreateEventModal(start?: Date, end?: Date, allDay = false) {
@@ -2770,15 +2773,19 @@ export class LoomiCalendar extends LoomiElement {
             label: this.getReminderLabel(draft.reminderMinutes),
           }
         : undefined,
+      // Guests who were already invited keep their id, status and avatar.
       invitees: draft.invitees
         .split(",")
         .map((name) => name.trim())
         .filter(Boolean)
-        .map((name, index) => ({
-          id: `inv_${Date.now()}_${index}`,
-          name,
-          status: "awaiting" as const,
-        })),
+        .map(
+          (name, index) =>
+            baseEvent?.invitees?.find((invitee) => invitee.name === name) ?? {
+              id: `inv_${Date.now()}_${index}`,
+              name,
+              status: "awaiting" as const,
+            },
+        ),
     };
 
     if (draft.eventId && baseEvent) {

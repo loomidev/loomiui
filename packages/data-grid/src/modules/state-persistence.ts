@@ -22,6 +22,15 @@ export interface StatePersistenceModuleOptions {
 
 const DEFAULT_FIELDS: StatePersistenceField[] = ["sort", "columnWidths", "page", "pageSize"];
 
+/** `localStorage` where it can be used. In a sandboxed iframe even reading it throws. */
+function defaultStorage(): Storage | undefined {
+  try {
+    return typeof localStorage === "undefined" ? undefined : localStorage;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Persists sort, column widths, page, and page size (and optionally
  * selection) to `localStorage`/`sessionStorage`, restoring them the next
@@ -34,8 +43,7 @@ const DEFAULT_FIELDS: StatePersistenceField[] = ["sort", "columnWidths", "page",
 export function statePersistenceModule<TRecord extends DataGridRecord = DataGridRecord>(
   options: StatePersistenceModuleOptions,
 ): GridModule<TRecord> {
-  const storage =
-    options.storage ?? (typeof localStorage === "undefined" ? undefined : localStorage);
+  const storage = options.storage ?? defaultStorage();
   const fields = new Set(options.fields ?? DEFAULT_FIELDS);
 
   function load(): PersistedGridState | null {

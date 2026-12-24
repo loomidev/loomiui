@@ -165,6 +165,16 @@ export class LoomiVideo extends LoomiElement {
     if (!this.hasAttribute("tabindex")) this.tabIndex = 0;
     this.addEventListener("keydown", this.onKeyDown);
     document.addEventListener("fullscreenchange", this.onFullscreenChange);
+    // Moved in the DOM (disconnect then connect): disconnecting released the media, and
+    // Lit won't re-render an unchanged `src`, so put the source and listeners back here.
+    const video = this.hasUpdated ? this.videoEl : null;
+    if (video) {
+      this.attachMedia(video);
+      if (this.src) video.setAttribute("src", this.src);
+      video.load();
+      this.watchTracks();
+      this.mutationObserver?.observe(this, { childList: true });
+    }
   }
 
   override disconnectedCallback(): void {
@@ -207,9 +217,8 @@ export class LoomiVideo extends LoomiElement {
     list.removeEventListener("change", this.onTracksChange);
   }
 
-  protected override firstUpdated(): void {
-    const video = this.videoEl;
-    if (!video) return;
+  /** Wires the media listeners; the inverse of `releaseMedia`. */
+  private attachMedia(video: HTMLVideoElement): void {
     video.addEventListener("play", this.onPlay);
     video.addEventListener("pause", this.onPause);
     video.addEventListener("ended", this.onEnded);
@@ -223,6 +232,12 @@ export class LoomiVideo extends LoomiElement {
     video.addEventListener("error", this.onMediaError);
     video.addEventListener("enterpictureinpicture", this.onEnterPiP);
     video.addEventListener("leavepictureinpicture", this.onLeavePiP);
+  }
+
+  protected override firstUpdated(): void {
+    const video = this.videoEl;
+    if (!video) return;
+    this.attachMedia(video);
 
     // The <track> children only live inside the <video> once this first render has
     // committed, so whatever is derived from them necessarily belongs to a second

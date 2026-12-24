@@ -239,8 +239,10 @@ export class LoomiFloatingPanel extends LoomiElement {
 
   private loadPersistedRect(): Rect | null {
     const key = this.storageKey();
-    if (!key || typeof localStorage === "undefined") return null;
+    if (!key) return null;
     try {
+      // Inside the try: in a sandboxed iframe even reading `localStorage` throws.
+      if (typeof localStorage === "undefined") return null;
       const raw = localStorage.getItem(key);
       if (!raw) return null;
       const parsed = JSON.parse(raw) as Partial<Rect>;
@@ -260,8 +262,9 @@ export class LoomiFloatingPanel extends LoomiElement {
 
   private persistRect(): void {
     const key = this.storageKey();
-    if (!key || !this.rect || typeof localStorage === "undefined") return;
+    if (!key || !this.rect) return;
     try {
+      if (typeof localStorage === "undefined") return;
       localStorage.setItem(key, JSON.stringify(this.rect));
     } catch {
       // Storage unavailable/full — persistence is a nicety, not required for the panel to work.

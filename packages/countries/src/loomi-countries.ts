@@ -411,6 +411,8 @@ export class LoomiCountries extends LoomiElement {
         break;
       case "Enter":
       case " ":
+        // In the search box a space is text, not "choose this option".
+        if (e.key === " " && e.composedPath()[0] instanceof HTMLInputElement) break;
         if (this.activeIndex >= 0 && opts[this.activeIndex]) {
           e.preventDefault();
           this.choose(opts[this.activeIndex]);
