@@ -94,7 +94,12 @@ describe("loomi-calendar audit fixes", () => {
   });
 
   it("keeps existing guests' status and avatar when an event is edited", async () => {
-    const guest = { id: "u1", name: "Ama", status: "yes", avatarUrl: "x.png" };
+    const guest = {
+      id: "u1",
+      name: "Ama",
+      status: "yes",
+      avatarUrl: "data:image/gif;base64,R0lGODlhAQABAAAAACw=",
+    };
     const ev0 = {
       id: "e1",
       title: "A",
