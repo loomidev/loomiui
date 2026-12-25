@@ -321,10 +321,10 @@ export function cssColor(color: LoomiColor | string, shade: number): string {
  * | --- | --- |
  * | `--_loomi-accent` | 600 |
  * | `--_loomi-accent-strong` | 700 |
- * | `--_loomi-accent-soft` | 100 |
- * | `--_loomi-accent-softer` | 50 |
+ * | `--_loomi-accent-soft` | 100, a dark tint in dark mode |
+ * | `--_loomi-accent-softer` | 50, likewise |
  * | `--_loomi-accent-ring` | 200 |
- * | `--_loomi-accent-fg` | 700 |
+ * | `--_loomi-accent-fg` | 700, lightened in dark mode: text on a soft background |
  * | `--_loomi-accent-border` | 200 |
  * | `--_loomi-accent-text` | 600, lightened in dark mode: coloured text on a surface |
  * | `--_loomi-accent-text-strong` | 700, likewise |
@@ -344,10 +344,10 @@ export function accentVars(color: LoomiColor | string): string {
   return [
     `--_loomi-accent:${token(c, 600)}`,
     `--_loomi-accent-strong:${token(c, 700)}`,
-    `--_loomi-accent-soft:${token(c, 100)}`,
-    `--_loomi-accent-softer:${token(c, 50)}`,
+    `--_loomi-accent-soft:${tint(100)}`,
+    `--_loomi-accent-softer:${tint(50)}`,
     `--_loomi-accent-ring:${token(c, 200)}`,
-    `--_loomi-accent-fg:${token(c, 700)}`,
+    `--_loomi-accent-fg:${lift(700)}`,
     `--_loomi-accent-border:${token(c, 200)}`,
     `--_loomi-accent-text:${lift(600)}`,
     `--_loomi-accent-text-strong:${lift(700)}`,
