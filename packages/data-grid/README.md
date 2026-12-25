@@ -203,6 +203,10 @@ import { exportModule } from "@loomidev/data-grid/modules/export.js";
 grid.modules = [exportModule({ filename: "members", formats: ["csv", "json"] })];
 ```
 
+A CSV cell that starts with `=`, `+`, `-` or `@` gets a `'` in front, so a spreadsheet
+opening the file shows it as text instead of running it as a formula. Plain numbers such
+as `-5` are left as they are.
+
 ### Inline editing (`modules/inline-editing.js`)
 
 Double-click (or press Enter on) a cell whose column is `editable: true` to

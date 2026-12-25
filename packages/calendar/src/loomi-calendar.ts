@@ -208,6 +208,16 @@ interface SlotDragState {
   container: HTMLElement;
 }
 
+/** Pointer capture throws for a pointer that is no longer active (Firefox); dragging still
+ * works without it through the window listeners, so don't let that break the gesture. */
+function capturePointer(el: Element, pointerId: number) {
+  try {
+    el.setPointerCapture(pointerId);
+  } catch {
+    // The window-level pointermove/pointerup listeners carry the drag either way.
+  }
+}
+
 /**
  * `<loomi-calendar>` — month, week, day, and agenda views with events and reminders.
  *
@@ -1656,7 +1666,7 @@ export class LoomiCalendar extends LoomiElement {
     };
 
     this.attachPointerListeners();
-    grid.setPointerCapture(pointerEvent.pointerId);
+    capturePointer(grid, pointerEvent.pointerId);
   }
 
   private handleSpanningPointerDown(
@@ -1698,7 +1708,7 @@ export class LoomiCalendar extends LoomiElement {
     };
 
     this.attachPointerListeners();
-    track.setPointerCapture(pointerEvent.pointerId);
+    capturePointer(track, pointerEvent.pointerId);
   }
 
   private handleSpanningResizePointerDown(
@@ -1741,7 +1751,7 @@ export class LoomiCalendar extends LoomiElement {
     };
 
     this.attachPointerListeners();
-    handle.setPointerCapture(pointerEvent.pointerId);
+    capturePointer(handle, pointerEvent.pointerId);
   }
 
   private handleResizePointerDown(
@@ -1776,7 +1786,7 @@ export class LoomiCalendar extends LoomiElement {
     };
 
     this.attachPointerListeners();
-    handle.setPointerCapture(pointerEvent.pointerId);
+    capturePointer(handle, pointerEvent.pointerId);
   }
 
   private handlePointerMove(pointerEvent: PointerEvent) {
@@ -2427,7 +2437,7 @@ export class LoomiCalendar extends LoomiElement {
     };
 
     this.attachPointerListeners();
-    track.setPointerCapture(pointerEvent.pointerId);
+    capturePointer(track, pointerEvent.pointerId);
   }
 
   private toggleSidebar() {

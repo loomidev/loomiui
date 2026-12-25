@@ -1,5 +1,98 @@
 # @loomidev/components
 
+## 1.6.0
+
+### Patch Changes
+
+- Updated dependencies [8ab0692]
+- Updated dependencies [8f3b9ff]
+  - @loomidev/datepicker@1.6.0
+  - @loomidev/autocomplete@1.6.0
+  - @loomidev/resizable@1.6.0
+  - @loomidev/floating-panel@1.6.0
+  - @loomidev/data-grid@1.6.0
+  - @loomidev/lightbox@1.6.0
+  - @loomidev/core@1.6.0
+  - @loomidev/modal@1.6.0
+  - @loomidev/drawer@1.6.0
+  - @loomidev/select@1.6.0
+  - @loomidev/countries@1.6.0
+  - @loomidev/timezonepicker@1.6.0
+  - @loomidev/calendar@1.6.0
+  - @loomidev/table@1.6.0
+  - @loomidev/video@1.6.0
+  - @loomidev/theme@1.6.0
+  - @loomidev/tag@1.6.0
+  - @loomidev/accordion@1.6.0
+  - @loomidev/alert@1.6.0
+  - @loomidev/arc-meter@1.6.0
+  - @loomidev/avatar@1.6.0
+  - @loomidev/bell@1.6.0
+  - @loomidev/bottom-nav@1.6.0
+  - @loomidev/breadcrumb@1.6.0
+  - @loomidev/button@1.6.0
+  - @loomidev/button-group@1.6.0
+  - @loomidev/card@1.6.0
+  - @loomidev/centered-content@1.6.0
+  - @loomidev/chart@1.6.0
+  - @loomidev/chat@1.6.0
+  - @loomidev/checkbox@1.6.0
+  - @loomidev/checkcards@1.6.0
+  - @loomidev/clipboard@1.6.0
+  - @loomidev/code-block@1.6.0
+  - @loomidev/colorpicker@1.6.0
+  - @loomidev/command-palette@1.6.0
+  - @loomidev/contact-card@1.6.0
+  - @loomidev/context-menu@1.6.0
+  - @loomidev/creditcard@1.6.0
+  - @loomidev/date-range-picker@1.6.0
+  - @loomidev/divider@1.6.0
+  - @loomidev/dropmenu@1.6.0
+  - @loomidev/emoji-picker@1.6.0
+  - @loomidev/empty-state@1.6.0
+  - @loomidev/fab@1.6.0
+  - @loomidev/filepicker@1.6.0
+  - @loomidev/filter-builder@1.6.0
+  - @loomidev/horizontal-line-graph@1.6.0
+  - @loomidev/icon@1.6.0
+  - @loomidev/icons@1.6.0
+  - @loomidev/input@1.6.0
+  - @loomidev/listview@1.6.0
+  - @loomidev/map@1.6.0
+  - @loomidev/navbar@1.6.0
+  - @loomidev/notification@1.6.0
+  - @loomidev/number@1.6.0
+  - @loomidev/otp@1.6.0
+  - @loomidev/pagination@1.6.0
+  - @loomidev/password@1.6.0
+  - @loomidev/photo-gallery@1.6.0
+  - @loomidev/popover@1.6.0
+  - @loomidev/processing@1.6.0
+  - @loomidev/profile-menu@1.6.0
+  - @loomidev/progress@1.6.0
+  - @loomidev/progress-steps@1.6.0
+  - @loomidev/qrcode@1.6.0
+  - @loomidev/radio@1.6.0
+  - @loomidev/rating@1.6.0
+  - @loomidev/scroller@1.6.0
+  - @loomidev/side-nav@1.6.0
+  - @loomidev/skeleton@1.6.0
+  - @loomidev/slider@1.6.0
+  - @loomidev/sortable@1.6.0
+  - @loomidev/spinner@1.6.0
+  - @loomidev/split-button@1.6.0
+  - @loomidev/statistic@1.6.0
+  - @loomidev/tab@1.6.0
+  - @loomidev/tag-input@1.6.0
+  - @loomidev/text-editor@1.6.0
+  - @loomidev/textarea@1.6.0
+  - @loomidev/theme-switcher@1.6.0
+  - @loomidev/timeline@1.6.0
+  - @loomidev/timepicker@1.6.0
+  - @loomidev/timer@1.6.0
+  - @loomidev/toggle@1.6.0
+  - @loomidev/tooltip@1.6.0
+
 ## 1.5.0
 
 ### Patch Changes
