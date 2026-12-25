@@ -134,7 +134,10 @@ export class LoomiDatepicker extends LoomiElement {
   @property({ attribute: "label-position", reflect: true })
   labelPosition: LoomiTextFieldLabelPosition = "default";
   @property() locale = "";
+  /** Blocks submitting the form while no date is chosen, like a native `required` date input. */
   @property({ converter: booleanAttribute }) required = false;
+  /** Set while a required field is empty and has been checked. Styles the field as invalid. */
+  @property({ converter: booleanAttribute, reflect: true }) invalid = false;
   @property({ attribute: "week-starts" }) weekStarts: "sunday" | "monday" = "sunday";
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
@@ -148,6 +151,8 @@ export class LoomiDatepicker extends LoomiElement {
   @query(".loomi-cal:not(.inline)") private floatPanelEl?: HTMLElement;
   private floating?: LoomiFloatingPanelHandle;
   @state() private parsed = false;
+  /** Whether to show the invalid state yet: not until the user leaves the field or the form is checked. */
+  private validationVisible = false;
   @state() private calendarView: LoomiCalendarView = "days";
   @state() private yearRangeStart = Math.floor(new Date().getFullYear() / 12) * 12;
   /**
@@ -172,6 +177,8 @@ export class LoomiDatepicker extends LoomiElement {
     this.calendarView = "days";
     this.cleanup?.();
     this.cleanup = undefined;
+    this.validationVisible = false;
+    this.invalid = false;
   }
 
   override willUpdate(changed: PropertyValues<this>): void {
@@ -179,6 +186,36 @@ export class LoomiDatepicker extends LoomiElement {
       this.applySelectedValue(this.selectedValue);
     }
     this.internals.setFormValue(this.value);
+    this.syncValidity();
+  }
+
+  private syncValidity(showInvalid = this.validationVisible): boolean {
+    const empty = this.required && this.value === "";
+    this.invalid = empty && showInvalid;
+    const field = this.renderRoot?.querySelector<HTMLElement>(".loomi-field") ?? undefined;
+    this.internals.setValidity(
+      empty ? { valueMissing: true } : {},
+      empty ? loomiT("validation.selectDate", {}, this.locale) : "",
+      field,
+    );
+    return !empty;
+  }
+
+  /** Checks the field and shows the invalid state if a required date is missing. */
+  validate(): boolean {
+    this.validationVisible = true;
+    return this.syncValidity(true);
+  }
+
+  checkValidity(): boolean {
+    this.syncValidity();
+    return this.internals.checkValidity();
+  }
+
+  reportValidity(): boolean {
+    this.validationVisible = true;
+    this.syncValidity(true);
+    return this.internals.reportValidity();
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
@@ -241,6 +278,7 @@ export class LoomiDatepicker extends LoomiElement {
     this.selectedValue = start ? (end ? `${iso(start)} - ${iso(end)}` : iso(start)) : "";
     this.applySelectedValue(this.selectedValue);
     this.internals.setFormValue(this.value);
+    this.syncValidity();
   }
 
   /** The date(s) as shown in the field, formatted per `format` (range joined with " - "). */
@@ -275,8 +313,14 @@ export class LoomiDatepicker extends LoomiElement {
     if (this.open) {
       this.calendarView = "days";
       this.yearRangeStart = this.yearRangeFor(this.view.getFullYear());
-      this.cleanup = onClickOutside(this, () => (this.open = false));
-    } else this.cleanup?.();
+      this.cleanup = onClickOutside(this, () => {
+        this.open = false;
+        this.validate();
+      });
+    } else {
+      this.cleanup?.();
+      this.validate();
+    }
   }
 
   private pick(d: Date): void {
@@ -293,6 +337,7 @@ export class LoomiDatepicker extends LoomiElement {
       this.cleanup?.();
     }
     this.internals.setFormValue(this.value);
+    this.syncValidity();
     this.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
     this.dispatchEvent(
       new CustomEvent("change", {

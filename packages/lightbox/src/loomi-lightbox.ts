@@ -108,8 +108,11 @@ export class LoomiLightboxImage extends LoomiElement {
     this.previouslyFocused = deepActiveElement() as HTMLElement | null;
     this.reparent.moveToBody();
     this.open = true;
-    lockBodyScroll();
-    this.hasScrollLock = true;
+    // Once per open: a second show() must not take a second lock that hide() won't release.
+    if (!this.hasScrollLock) {
+      lockBodyScroll();
+      this.hasScrollLock = true;
+    }
     this.dispatchEvent(new Event("loomi-open", { bubbles: true, composed: true }));
     void this.updateComplete.then(() => {
       this.shadowRoot?.querySelector<HTMLElement>(".loomi-lightbox-dialog")?.focus();

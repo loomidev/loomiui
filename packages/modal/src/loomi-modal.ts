@@ -9,7 +9,7 @@ import {
   unlockBodyScroll,
   deepActiveElement,
   trapTabFocus,
-  FOCUSABLE_SELECTOR,
+  collectTabbable,
   OverlayReparent,
   onExitAnimationEnd,
   type LoomiColor,
@@ -271,7 +271,7 @@ export class LoomiModal extends LoomiElement {
   /** Focusable elements in template order: close button, slotted body, footer buttons. */
   private getFocusable(): HTMLElement[] {
     const before = Array.from(this.shadowRoot?.querySelectorAll<HTMLElement>(".loomi-close") ?? []);
-    const light = Array.from(this.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+    const light = collectTabbable(this);
     const after = Array.from(
       this.shadowRoot?.querySelectorAll<HTMLElement>(".loomi-footer loomi-button") ?? [],
     )

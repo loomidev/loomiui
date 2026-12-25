@@ -933,6 +933,20 @@
               ]
             },
             {
+              "kind": "field",
+              "name": "rowIndexFor",
+              "type": {
+                "text": "Row[] | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "rowIndex",
+              "privacy": "private",
+              "default": "new WeakMap<Row, number>()"
+            },
+            {
               "kind": "method",
               "name": "rowId",
               "privacy": "private",
@@ -954,7 +968,8 @@
                     "text": "number"
                   }
                 }
-              ]
+              ],
+              "description": "A row's id, or, when it has none, its position in `data` — never its position after\nsorting or filtering, which would make a checked row's id point at another row."
             },
             {
               "kind": "field",
@@ -1051,6 +1066,30 @@
               },
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "onSortKey",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "KeyboardEvent"
+                  }
+                },
+                {
+                  "name": "col",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",

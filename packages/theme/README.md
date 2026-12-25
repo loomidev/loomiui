@@ -128,6 +128,35 @@ dark-mode switch.
 }
 ```
 
+### Colours for your own page CSS
+
+The tokens above are what components read. For your own CSS outside any component, use
+the `--loomi-page-*` tokens instead of raw ramp steps such as `--loomi-gray-600`. A ramp
+step means the same colour in light and dark mode, so grey text stays dark on a dark page.
+The page tokens switch with dark mode:
+
+| Token                         | Light      | Dark       |
+| ----------------------------- | ---------- | ---------- |
+| `--loomi-page-surface`        | white      | `gray-800` |
+| `--loomi-page-surface-muted`  | `gray-50`  | `gray-900` |
+| `--loomi-page-border`         | `gray-200` | `gray-700` |
+| `--loomi-page-border-subtle`  | `gray-100` | `gray-700` |
+| `--loomi-page-text`           | `gray-900` | `gray-100` |
+| `--loomi-page-text-secondary` | `gray-700` | `gray-200` |
+| `--loomi-page-text-muted`     | `gray-600` | `gray-300` |
+| `--loomi-page-text-faint`     | `gray-500` | `gray-400` |
+
+```css
+.order-meta {
+  color: var(--loomi-page-text-muted);
+  border-top: 1px solid var(--loomi-page-border);
+}
+```
+
+They are in `defaults.css`, the file page CSS already needs for the ramp steps, so import
+it once (`import "@loomidev/theme/defaults.css"`). They switch on the element with
+`class="dark"` (usually `<html>`) and everything inside it.
+
 <!-- bundle-size:start -->
 
 ## Bundle size

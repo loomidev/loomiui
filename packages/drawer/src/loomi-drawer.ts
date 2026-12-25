@@ -1,6 +1,7 @@
 import { html, nothing, type PropertyValues, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import {
+  collectTabbable,
   LoomiElement,
   loomiStyles,
   loomiT,
@@ -34,9 +35,6 @@ const booleanAttribute = {
     return value ? "" : null;
   },
 };
-
-const FOCUSABLE_SELECTOR =
-  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Walks into nested shadow roots to find the actually-focused element. */
 function deepActiveElement(): Element | null {
@@ -272,7 +270,7 @@ export class LoomiDrawer extends LoomiElement {
   /** Focusable elements in template order: close button, then slotted body content. */
   private getFocusable(): HTMLElement[] {
     const before = Array.from(this.shadowRoot?.querySelectorAll<HTMLElement>(".loomi-close") ?? []);
-    const light = Array.from(this.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+    const light = collectTabbable(this);
     return [...before, ...light];
   }
 

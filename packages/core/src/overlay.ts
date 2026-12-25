@@ -10,6 +10,35 @@ export function deepActiveElement(): Element | null {
 }
 
 /**
+ * Tab-reachable elements under `root`'s children, in tab order, looking inside the shadow
+ * roots of custom elements (and through their slots). A light-DOM
+ * `querySelectorAll(FOCUSABLE_SELECTOR)` misses the real `<input>`/`<button>` inside
+ * controls such as `<loomi-input>`, so a focus trap built from it treats focus on them as
+ * "outside" and jumps back to the start.
+ */
+export function collectTabbable(root: ParentNode): HTMLElement[] {
+  const found: HTMLElement[] = [];
+  const visit = (el: Element): void => {
+    if (el instanceof HTMLElement) {
+      if (el.hidden || el.inert) return;
+      if (el.matches(FOCUSABLE_SELECTOR) && el.getClientRects().length > 0) found.push(el);
+    }
+    if (el.shadowRoot) {
+      for (const child of Array.from(el.shadowRoot.children)) visit(child);
+      return;
+    }
+    if (el instanceof HTMLSlotElement) {
+      const assigned = el.assignedElements({ flatten: true });
+      for (const child of assigned.length ? assigned : Array.from(el.children)) visit(child);
+      return;
+    }
+    for (const child of Array.from(el.children)) visit(child);
+  };
+  for (const child of Array.from(root.children)) visit(child);
+  return found;
+}
+
+/**
  * Keeps Tab/Shift+Tab cycling within `focusable` — the shared focus-trap logic behind
  * `@loomidev/modal`'s dialog and `@loomidev/lightbox`'s fullscreen viewer. Call this only
  * once you've already confirmed `event.key === "Tab"`; building the `focusable` list

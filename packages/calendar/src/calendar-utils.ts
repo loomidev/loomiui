@@ -38,6 +38,16 @@ export function addDays(date: Date, days: number) {
   return next;
 }
 
+/** Moves by whole months, keeping the day but clamping it (Jan 31 + 1 month = Feb 28/29). */
+export function addMonths(date: Date, months: number) {
+  const next = cloneDate(date);
+  const day = next.getDate();
+  next.setDate(1);
+  next.setMonth(next.getMonth() + months);
+  const lastDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
+  next.setDate(Math.min(day, lastDay));
+  return next;
+}
 export function addMinutes(date: Date, minutes: number) {
   const next = cloneDate(date);
   next.setMinutes(next.getMinutes() + minutes);

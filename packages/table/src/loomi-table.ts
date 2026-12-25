@@ -408,8 +408,22 @@ export class LoomiTable extends LoomiElement {
     return csv(sortableColumns).includes(col);
   }
 
+  private rowIndexFor?: Row[];
+  private rowIndex = new WeakMap<Row, number>();
+
+  /**
+   * A row's id, or, when it has none, its position in `data` — never its position after
+   * sorting or filtering, which would make a checked row's id point at another row.
+   */
   private rowId(row: Row, i: number): string {
-    return String(row[this.effectiveIdKey] ?? i);
+    const own = row[this.effectiveIdKey];
+    if (own != null) return String(own);
+    if (this.rowIndexFor !== this.data) {
+      this.rowIndex = new WeakMap();
+      this.data.forEach((r, j) => this.rowIndex.set(r, j));
+      this.rowIndexFor = this.data;
+    }
+    return String(this.rowIndex.get(row) ?? i);
   }
 
   private get processed(): Row[] {
@@ -538,6 +552,12 @@ export class LoomiTable extends LoomiElement {
       const slot = child.getAttribute("slot") || "";
       return slot !== "header" && slot !== "row" && slot !== "body";
     });
+  }
+
+  private onSortKey(e: KeyboardEvent, col: string): void {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    this.toggleSort(col);
   }
 
   private toggleSort(col: string): void {
@@ -805,7 +825,10 @@ export class LoomiTable extends LoomiElement {
     return html`<th
       class="${this.uppercasing ? "uppercasing" : ""} ${sortable ? "sortable" : ""}"
       style=${this.columnStyle(col)}
+      tabindex=${sortable ? 0 : nothing}
+      aria-sort=${active ? (this.sortDir === "asc" ? "ascending" : "descending") : sortable ? "none" : nothing}
       @click=${sortable ? () => this.toggleSort(col) : nothing}
+      @keydown=${sortable ? (e: KeyboardEvent) => this.onSortKey(e, col) : nothing}
     >
       <span class="loomi-th-inner">
         ${this.headingText(col)}

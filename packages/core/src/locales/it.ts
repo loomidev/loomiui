@@ -14,6 +14,7 @@ export const it: LoomiTranslations = {
     selectFile: "Seleziona un file.",
     enterNumber: "Inserisci un numero.",
     selectTime: "Seleziona un orario.",
+    selectDate: "Seleziona una data.",
   },
   datepicker: {
     placeholder: "Seleziona una data",

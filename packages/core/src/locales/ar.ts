@@ -14,6 +14,7 @@ export const ar: LoomiTranslations = {
     selectFile: "يرجى تحديد ملف.",
     enterNumber: "يرجى إدخال رقم.",
     selectTime: "يرجى تحديد وقت.",
+    selectDate: "يرجى تحديد تاريخ.",
   },
   datepicker: {
     placeholder: "اختر تاريخا",

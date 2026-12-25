@@ -415,8 +415,10 @@ export class LoomiResizablePanelGroup extends LoomiElement {
   }
 
   private loadSavedLayout(fallback: number[]): void {
-    if (!this.autoSaveId || typeof localStorage === "undefined") return;
+    if (!this.autoSaveId) return;
     try {
+      // Inside the try: in a sandboxed iframe even reading `localStorage` throws.
+      if (typeof localStorage === "undefined") return;
       const raw = localStorage.getItem(`loomi-resizable:${this.autoSaveId}`);
       if (!raw) return;
       const layout = JSON.parse(raw) as Record<string, number>;
@@ -438,8 +440,16 @@ export class LoomiResizablePanelGroup extends LoomiElement {
   }
 
   saveLayout(): void {
-    if (!this.autoSaveId || typeof localStorage === "undefined") return;
-    localStorage.setItem(`loomi-resizable:${this.autoSaveId}`, JSON.stringify(this.getLayoutMap()));
+    if (!this.autoSaveId) return;
+    try {
+      if (typeof localStorage === "undefined") return;
+      localStorage.setItem(
+        `loomi-resizable:${this.autoSaveId}`,
+        JSON.stringify(this.getLayoutMap()),
+      );
+    } catch {
+      // Storage blocked or full: the layout still works, it just isn't remembered.
+    }
   }
 
   getLayoutMap(): Record<string, number> {
