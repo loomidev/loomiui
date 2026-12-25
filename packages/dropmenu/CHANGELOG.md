@@ -1,5 +1,14 @@
 # @loomidev/dropmenu
 
+## 1.6.0
+
+### Patch Changes
+
+- Updated dependencies [8ab0692]
+- Updated dependencies [8f3b9ff]
+  - @loomidev/core@1.6.0
+  - @loomidev/icons@1.6.0
+
 ## 1.5.0
 
 ### Patch Changes
