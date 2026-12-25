@@ -8,6 +8,7 @@ export const zh_CN: LoomiTranslations = {
     selectFile: "请选择一个文件。",
     enterNumber: "请输入数字。",
     selectTime: "请选择时间。",
+    selectDate: "请选择日期。",
   },
   datepicker: {
     placeholder: "选择日期",

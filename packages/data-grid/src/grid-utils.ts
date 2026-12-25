@@ -86,7 +86,13 @@ export function aggregateValues(values: unknown[], aggregate: DataGridAggregate 
 }
 
 function escapeCsvCell(value: string): string {
-  if (/[",\n]/.test(value)) {
+  // A cell starting with = + - @ (or a tab/CR) runs as a formula when the file is opened
+  // in a spreadsheet, so user-entered text could execute there. Prefix a quote, as OWASP
+  // recommends; plain numbers such as -5 are left alone.
+  if (/^[=+\-@\t\r]/.test(value) && !/^[+-]?\d+(\.\d+)?$/.test(value)) {
+    value = `'${value}`;
+  }
+  if (/[",\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`;
   }
   return value;

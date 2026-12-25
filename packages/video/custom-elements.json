@@ -428,6 +428,25 @@
               "description": "Detaches listeners and aborts the underlying network/decode resources. Merely\nremoving a `<video>` from the DOM does not release those on its own — leaving\nenough un-aborted media elements behind (e.g. across many short-lived instances)\ncan exhaust the browser's media pipeline."
             },
             {
+              "kind": "method",
+              "name": "attachMedia",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "video",
+                  "type": {
+                    "text": "HTMLVideoElement"
+                  }
+                }
+              ],
+              "description": "Wires the media listeners; the inverse of `releaseMedia`."
+            },
+            {
               "kind": "field",
               "name": "paused",
               "type": {

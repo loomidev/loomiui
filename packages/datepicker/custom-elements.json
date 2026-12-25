@@ -229,7 +229,19 @@
                 "text": "boolean"
               },
               "default": "false",
+              "description": "Blocks submitting the form while no date is chosen, like a native `required` date input.",
               "attribute": "required"
+            },
+            {
+              "kind": "field",
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set while a required field is empty and has been checked. Styles the field as invalid.",
+              "attribute": "invalid",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -327,6 +339,16 @@
             },
             {
               "kind": "field",
+              "name": "validationVisible",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "Whether to show the invalid state yet: not until the user leaves the field or the form is checked."
+            },
+            {
+              "kind": "field",
               "name": "calendarView",
               "type": {
                 "text": "LoomiCalendarView"
@@ -373,6 +395,50 @@
               "return": {
                 "type": {
                   "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "showInvalid",
+                  "default": "this.validationVisible"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Checks the field and shows the invalid state if a required date is missing."
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
                 }
               }
             },
@@ -834,7 +900,17 @@
                 "text": "boolean"
               },
               "default": "false",
+              "description": "Blocks submitting the form while no date is chosen, like a native `required` date input.",
               "fieldName": "required"
+            },
+            {
+              "name": "invalid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set while a required field is empty and has been checked. Styles the field as invalid.",
+              "fieldName": "invalid"
             },
             {
               "name": "week-starts",

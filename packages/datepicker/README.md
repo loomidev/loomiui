@@ -48,7 +48,7 @@ dash, e.g. `2026-06-10 - 2026-06-30`.
 
 ### Required Fields
 
-An asterisk is appended to the label/placeholder when `required`.
+With `required`, an asterisk is added to the label or placeholder, and the form can't be submitted until a date is chosen.
 
 ```html
 <loomi-datepicker required></loomi-datepicker>
@@ -223,7 +223,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `label`          | _(blank)_       | Optional field label.                                                                                                                                                                                  |
 | `label-position` | `default`       | `default` floats the label onto the field's top border, like `<loomi-input>`; `inside` keeps a compact label inside the top of the field; `top` renders the label above the field, outside its border. |
 | `locale`         | _(global)_      | Override the shared Loomi locale for this datepicker.                                                                                                                                                  |
-| `required`       | `false`         | Append an asterisk. _(boolean)_                                                                                                                                                                        |
+| `required`       | `false`         | Block submitting the form until a date is chosen, and add an asterisk. _(boolean)_                                                                                                                     |
 | `size`           | `regular`       | `tiny` \| `small` \| `regular` \| `medium` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing).                                                       |
 | `variant`        | `default`       | `default` \| `minimal` (bottom border only, no box)                                                                                                                                                    |
 

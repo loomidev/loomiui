@@ -328,7 +328,29 @@ export class LoomiAutocomplete extends LoomiElement {
       }
     }
     this.internals.setFormValue(this.value);
-    this.invalid = this.required && !this.value.trim();
+    this.syncValidity();
+  }
+
+  /** Blocks submitting the form while a required field is empty, like a native input. */
+  private syncValidity(): boolean {
+    const empty = this.required && !this.value.trim();
+    this.invalid = empty;
+    this.internals.setValidity(
+      empty ? { valueMissing: true } : {},
+      empty ? loomiT("validation.requiredField", {}, this.locale) : "",
+      this.inputEl ?? undefined,
+    );
+    return !empty;
+  }
+
+  checkValidity(): boolean {
+    this.syncValidity();
+    return this.internals.checkValidity();
+  }
+
+  reportValidity(): boolean {
+    this.syncValidity();
+    return this.internals.reportValidity();
   }
 
   override focus(): void {

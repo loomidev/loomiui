@@ -132,3 +132,17 @@ describe("loomi-lightbox-image", () => {
     el.hide();
   });
 });
+
+describe("loomi-lightbox-image scroll lock", () => {
+  it("releases the page after show() twice and one hide()", async () => {
+    const el = await fixture<LoomiLightboxImage>(
+      html`<loomi-lightbox-image src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></loomi-lightbox-image>`,
+    );
+    el.show();
+    el.show();
+    await el.updateComplete;
+    el.hide();
+    await el.updateComplete;
+    expect(document.body.style.overflow).not.to.equal("hidden");
+  });
+});
