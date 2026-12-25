@@ -1,5 +1,12 @@
 # @loomidev/ssr
 
+## 1.6.0
+
+### Patch Changes
+
+- Updated dependencies [8f3b9ff]
+  - @loomidev/theme@1.6.0
+
 ## 1.5.0
 
 ### Patch Changes

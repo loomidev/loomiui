@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/core",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Shared runtime assets for loomi components: theme styles, palette, the accent helper and small DOM utilities.",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@loomidev/progress",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Progress indicators: <loomi-progress-bar>, <loomi-progress-circle>, <loomi-progress-arc>, and <loomi-progress-steps> with <loomi-progress-step>.",
   "repository": {
     "type": "git",
