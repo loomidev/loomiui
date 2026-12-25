@@ -142,11 +142,11 @@
 
 :where(:root, .dark) {
   --loomi-page-surface: var(--_loomi-dark-surface, var(--loomi-white, #ffffff));
-  --loomi-page-surface-muted: var(--_loomi-dark-surface-muted, var(--loomi-gray-50, var(--_loomi-gray-50-default, oklch(98.5% 0.002 247.839))));
-  --loomi-page-border: var(--_loomi-dark-surface-border, var(--loomi-gray-200, var(--_loomi-gray-200-default, oklch(92.8% 0.006 264.531))));
-  --loomi-page-border-subtle: var(--_loomi-dark-surface-border-subtle, var(--loomi-gray-100, var(--_loomi-gray-100-default, oklch(96.7% 0.003 264.542))));
-  --loomi-page-text: var(--_loomi-dark-text, var(--loomi-gray-900, var(--_loomi-gray-900-default, oklch(21% 0.034 264.665))));
-  --loomi-page-text-secondary: var(--_loomi-dark-text-secondary, var(--loomi-gray-700, var(--_loomi-gray-700-default, oklch(37.3% 0.034 259.733))));
-  --loomi-page-text-muted: var(--_loomi-dark-text-muted, var(--loomi-gray-600, var(--_loomi-gray-600-default, oklch(44.6% 0.03 256.802))));
-  --loomi-page-text-faint: var(--_loomi-dark-text-faint, var(--loomi-gray-500, var(--_loomi-gray-500-default, oklch(55.1% 0.027 264.364))));
+  --loomi-page-surface-muted: var(--_loomi-dark-surface-muted, var(--loomi-gray-50, oklch(98.5% 0.002 247.839)));
+  --loomi-page-border: var(--_loomi-dark-surface-border, var(--loomi-gray-200, oklch(92.8% 0.006 264.531)));
+  --loomi-page-border-subtle: var(--_loomi-dark-surface-border-subtle, var(--loomi-gray-100, oklch(96.7% 0.003 264.542)));
+  --loomi-page-text: var(--_loomi-dark-text, var(--loomi-gray-900, oklch(21% 0.034 264.665)));
+  --loomi-page-text-secondary: var(--_loomi-dark-text-secondary, var(--loomi-gray-700, oklch(37.3% 0.034 259.733)));
+  --loomi-page-text-muted: var(--_loomi-dark-text-muted, var(--loomi-gray-600, oklch(44.6% 0.03 256.802)));
+  --loomi-page-text-faint: var(--_loomi-dark-text-faint, var(--loomi-gray-500, oklch(55.1% 0.027 264.364)));
 }

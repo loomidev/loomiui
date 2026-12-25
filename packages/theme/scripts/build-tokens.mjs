@@ -266,15 +266,18 @@ ${Object.entries({ ...SEMANTIC_DARK_DOC, ...DARK_ONLY })
 // section would no longer reach the components inside it. Declared on :root and on every
 // `.dark` element at zero specificity, so a `.dark` container gets its dark values and an
 // app's own `:root { --loomi-page-text: ... }` still wins.
+// Light fallbacks skip the private `-default` step (only defaults.css declares it on the page)
+// to keep this CSS small: it ships inside every component bundle.
+const grayPage = (shade) => `var(${pub("gray", shade)}, ${defaultFor("gray", shade)})`;
 const PAGE_TOKENS = {
   surface: ["surface", `var(--${prefix}-white, #ffffff)`],
-  "surface-muted": ["surface-muted", grayDoc(50)],
-  border: ["surface-border", grayDoc(200)],
-  "border-subtle": ["surface-border-subtle", grayDoc(100)],
-  text: ["text", grayDoc(900)],
-  "text-secondary": ["text-secondary", grayDoc(700)],
-  "text-muted": ["text-muted", grayDoc(600)],
-  "text-faint": ["text-faint", grayDoc(500)],
+  "surface-muted": ["surface-muted", grayPage(50)],
+  border: ["surface-border", grayPage(200)],
+  "border-subtle": ["surface-border-subtle", grayPage(100)],
+  text: ["text", grayPage(900)],
+  "text-secondary": ["text-secondary", grayPage(700)],
+  "text-muted": ["text-muted", grayPage(600)],
+  "text-faint": ["text-faint", grayPage(500)],
 };
 const pageTokensCss = `:where(:root, .dark) {
 ${Object.entries(PAGE_TOKENS)
