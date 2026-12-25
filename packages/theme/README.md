@@ -153,9 +153,9 @@ The page tokens switch with dark mode:
 }
 ```
 
-They are added to the page by `@loomidev/core`, so they work as soon as any component is
-loaded, and are also in `defaults.css`. They switch on the element with `class="dark"`
-(usually `<html>`) and everything inside it.
+They are in `defaults.css`, the file page CSS already needs for the ramp steps, so import
+it once (`import "@loomidev/theme/defaults.css"`). They switch on the element with
+`class="dark"` (usually `<html>`) and everything inside it.
 
 <!-- bundle-size:start -->
 

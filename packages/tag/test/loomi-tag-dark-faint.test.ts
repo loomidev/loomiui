@@ -42,13 +42,19 @@ describe("loomi-tag faint in dark mode", () => {
 describe("page-level semantic tokens", () => {
   afterEach(() => document.documentElement.classList.remove("dark"));
 
-  it("lets page CSS use --loomi-page-text-muted in light and dark", async () => {
+  it("lets page CSS use --loomi-page-text-muted from defaults.css in light and dark", async () => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = new URL("../../theme/src/defaults.css", import.meta.url).href;
+    const loaded = new Promise((resolve) => (link.onload = resolve));
+    document.head.appendChild(link);
+    await loaded;
     const p = await fixture<HTMLElement>(
       html`<p style="color: var(--loomi-page-text-muted)">x</p>`,
     );
-    await fixture(html`<loomi-tag label="ensure core loaded"></loomi-tag>`);
     expect(lightness(getComputedStyle(p).color)).to.be.below(0.5);
     document.documentElement.classList.add("dark");
     expect(lightness(getComputedStyle(p).color)).to.be.above(0.6);
+    link.remove();
   });
 });

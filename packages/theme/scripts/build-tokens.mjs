@@ -213,10 +213,10 @@ ${dimensionLines}
 // aliases change; the --loomi-gray-* tokens (and any other color) are untouched, so a
 // per-instance accentVars() color renders the same in both modes. The literal fallback
 // covers elements with no private default in scope (anything that isn't a component).
-const grayDoc = (shade) =>
-  `var(${pub("gray", shade)}, var(${priv("gray", shade)}, ${defaultFor("gray", shade)}))`;
-const primaryDoc = (shade) =>
-  `var(${pub("primary", shade)}, var(${priv("primary", shade)}, ${defaultFor("primary", shade)}))`;
+// Page-level values skip the private `-default` step: only defaults.css declares it on the
+// page, and this CSS ships inside every component bundle, so every byte counts.
+const grayDoc = (shade) => `var(${pub("gray", shade)}, ${defaultFor("gray", shade)})`;
+const primaryDoc = (shade) => `var(${pub("primary", shade)}, ${defaultFor("primary", shade)})`;
 const SEMANTIC_DARK_DOC = {
   surface: grayDoc(800),
   "surface-border": grayDoc(700),
@@ -242,7 +242,7 @@ for (const name of Object.keys(SEMANTIC_DARK)) {
 //   text-primary, text-error  coloured text and icons on a surface
 //   selected                  background of the current or chosen item
 //   accent-lift, accent-tint  the same two for a per-instance `color` (see accentVars in core)
-const errorDoc = `var(${pub("error", 600)}, var(${priv("error", 600)}, ${defaultFor("error", 600)}))`;
+const errorDoc = `var(${pub("error", 600)}, ${defaultFor("error", 600)})`;
 const DARK_ONLY = {
   "text-primary": `color-mix(in oklab, ${primaryDoc(600)} 45%, white)`,
   "text-error": `color-mix(in oklab, ${errorDoc} 45%, white)`,
@@ -263,21 +263,20 @@ ${Object.entries({ ...SEMANTIC_DARK_DOC, ...DARK_ONLY })
 // for raw ramp steps (`--loomi-gray-600`) that stay dark-on-dark in dark mode. These get
 // their own `--loomi-page-*` names on purpose: declaring the component-facing names
 // (`--loomi-text`) here would fix their value at <html>, and a colour overridden on one
-// section would no longer reach the components inside it. Declared on :root and on every
+// section would no longer reach the components inside it. They live in defaults.css only,
+// next to the ramp defaults page CSS already needs, not in the CSS every component bundle
+// carries. Declared on :root and on every
 // `.dark` element at zero specificity, so a `.dark` container gets its dark values and an
 // app's own `:root { --loomi-page-text: ... }` still wins.
-// Light fallbacks skip the private `-default` step (only defaults.css declares it on the page)
-// to keep this CSS small: it ships inside every component bundle.
-const grayPage = (shade) => `var(${pub("gray", shade)}, ${defaultFor("gray", shade)})`;
 const PAGE_TOKENS = {
   surface: ["surface", `var(--${prefix}-white, #ffffff)`],
-  "surface-muted": ["surface-muted", grayPage(50)],
-  border: ["surface-border", grayPage(200)],
-  "border-subtle": ["surface-border-subtle", grayPage(100)],
-  text: ["text", grayPage(900)],
-  "text-secondary": ["text-secondary", grayPage(700)],
-  "text-muted": ["text-muted", grayPage(600)],
-  "text-faint": ["text-faint", grayPage(500)],
+  "surface-muted": ["surface-muted", grayDoc(50)],
+  border: ["surface-border", grayDoc(200)],
+  "border-subtle": ["surface-border-subtle", grayDoc(100)],
+  text: ["text", grayDoc(900)],
+  "text-secondary": ["text-secondary", grayDoc(700)],
+  "text-muted": ["text-muted", grayDoc(600)],
+  "text-faint": ["text-faint", grayDoc(500)],
 };
 const pageTokensCss = `:where(:root, .dark) {
 ${Object.entries(PAGE_TOKENS)
@@ -315,7 +314,7 @@ export const themeStyles = unsafeCSS(${JSON.stringify(minify(tokensCss))});
  * Flips when any ancestor (typically <html>) has class="dark", which is what
  * @loomidev/theme-switcher's applyLoomiTheme() toggles.
  */
-export const darkDocumentCss = ${JSON.stringify(minify(darkDocumentCss + pageTokensCss))};
+export const darkDocumentCss = ${JSON.stringify(minify(darkDocumentCss))};
 `;
 
 mkdirSync(resolve(pkgRoot, "src/generated"), { recursive: true });
