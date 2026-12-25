@@ -258,7 +258,9 @@ on the page.
 </script>
 ```
 
-Click a sortable column heading to sort by it; click again to reverse direction.
+Click a sortable column heading to sort by it; click again to reverse direction. Sortable
+headings are also reachable with Tab and sort with Enter or Space, and they tell screen
+readers the current order through `aria-sort`.
 
 ## Checkable Rows
 
