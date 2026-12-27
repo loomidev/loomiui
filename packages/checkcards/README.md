@@ -140,6 +140,36 @@ clicked off, so with the default `max="1"` it behaves like a required radio grou
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
 
+## Layout
+
+The cards are laid out by `<loomi-checkcards>` itself, so set `display: grid` or
+`display: flex` on it as you would on any container. This is supported: each card is
+a direct item of that grid or flex box. This puts the cards in two columns on wider
+screens and stacks them on phones:
+
+```html
+<style>
+  .role-cards {
+    display: grid;
+    gap: 0.5rem;
+  }
+  @media (min-width: 640px) {
+    .role-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+<loomi-checkcards class="role-cards" name="role">
+  <loomi-checkcard value="owner" title="Owner"></loomi-checkcard>
+  <loomi-checkcard value="manager" title="Manager"></loomi-checkcard>
+  <loomi-checkcard value="agent" title="Agent"></loomi-checkcard>
+  <loomi-checkcard value="tenant" title="Tenant"></loomi-checkcard>
+</loomi-checkcards>
+```
+
+Cards in the same row stretch to the same height. With Tailwind,
+`class="grid gap-2 sm:grid-cols-2"` does the same.
+
 ## Responsive behavior
 
 For the shared container and viewport rules, see [Foundations - Responsive behavior](https://loomiui.com/foundations/#responsive-behavior).

@@ -31,9 +31,8 @@ describe("loomi-datepicker", () => {
 
     expect(styles.whiteSpace).to.equal("nowrap");
     expect(styles.textOverflow).to.equal("ellipsis");
-    expect(el.shadowRoot!.querySelector<HTMLElement>(".loomi-field")!.scrollHeight).to.equal(
-      el.shadowRoot!.querySelector<HTMLElement>(".loomi-field")!.clientHeight,
-    );
+    // One line: the text box is no taller than its content needs.
+    expect(text.scrollHeight).to.be.at.most(text.clientHeight);
   });
 
   it("switches between month and year grids from the header", async () => {

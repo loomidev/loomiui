@@ -303,6 +303,35 @@ focusable element, otherwise the dialog itself) and traps <kbd>Tab</kbd> inside 
 open. Closing it restores focus to whatever was focused before - all automatic, no setup
 needed.
 
+<kbd>Escape</kbd> closes one layer at a time: with a select, autocomplete or other
+popup open inside the modal, it closes that popup and the modal stays open.
+
+## Opening on page load
+
+Add `open` in the markup to open a modal as soon as it loads, for example to show the
+errors when the server sends back a form that was in it:
+
+```html
+<loomi-modal name="invite" title="Invite someone" open>…</loomi-modal>
+```
+
+It opens exactly as `showLoomiModal("invite")` would: focus moves in and `loomi-open`
+fires. Setting `modal.open = true` later does the same.
+
+## Submitting a form
+
+Give the modal a `form` attribute with a form's id, as a native button's `form` does,
+and the OK button submits that form. It runs the form's validation first and stays open
+while the form is invalid, so the messages show. `loomi-ok` fires either way.
+
+```html
+<loomi-modal name="invite" title="Invite someone" ok-button-label="Send invite" form="invite-form">
+  <form id="invite-form" action="/invites" method="post">
+    <loomi-input name="email" type="email" label="Email" required></loomi-input>
+  </form>
+</loomi-modal>
+```
+
 ## Opening and closing motion
 
 The backdrop fades in and the dialog rises into place; closing plays both in reverse
@@ -339,12 +368,13 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `icon`                   | _(blank)_   | Custom icon name (overrides the type icon).                                                                                                             |
 | `icon-source`            | `heroicons` | Icon set for `icon` - `heroicons` \| `iconsax` \| `untitledui`.                                                                                         |
 | `size`                   | `regular`   | `tiny` \| `small` \| `regular` \| `big` \| `huge` \| `omg`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
-| `open`                   | `false`     | Open state (reflected). _(boolean)_                                                                                                                     |
+| `open`                   | `false`     | Open state (reflected). In the markup, opens the modal as soon as it loads; setting it opens or closes it like `show()` and `hide()`. _(boolean)_       |
 | `ok-button-label`        | `Okay`      | Primary button text (blank hides it).                                                                                                                   |
 | `cancel-button-label`    | `Cancel`    | Secondary button text (blank hides it).                                                                                                                 |
 | `show-action-buttons`    | `true`      | Show the footer buttons. _(boolean)_                                                                                                                    |
 | `show-close-icon`        | `false`     | Show the top-right close icon. _(boolean)_                                                                                                              |
 | `backdrop-can-close`     | `true`      | Backdrop click / Escape closes. _(boolean)_                                                                                                             |
+| `form`                   | _(blank)_   | The id of a `<form>` that OK submits, after checking it is valid.                                                                                       |
 | `close-after-action`     | `true`      | Close after OK is clicked. Cancel always closes. _(boolean)_                                                                                            |
 | `prevent-scroll`         | `true`      | Prevent document scrolling while open. _(boolean)_                                                                                                      |
 | `blur-size`              | `regular`   | `none` \| `small` \| `regular` \| `big` \| `huge` \| `omg`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |

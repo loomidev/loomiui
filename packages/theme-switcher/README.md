@@ -50,18 +50,23 @@ Style your dark theme against the `dark` class loomi adds to `<html>`:
 
 ## Avoiding a Flash of the Wrong Theme
 
-Since the saved theme is only applied once the component upgrades, call
-`applyLoomiTheme(getLoomiTheme())` as early as possible in your page - ideally in a
-blocking `<script>` in `<head>`, before first paint.
+The component applies the saved theme only once it loads, and a module script runs after
+the first paint, so a dark page would flash light first. Load the preload script as a
+plain, blocking `<script>` in `<head>` instead:
 
 ```html
 <head>
-  <script type="module">
-    import { applyLoomiTheme, getLoomiTheme } from "@loomidev/theme-switcher";
-    applyLoomiTheme(getLoomiTheme());
-  </script>
+  <script src="/node_modules/@loomidev/theme-switcher/preload.js"></script>
 </head>
 ```
+
+With a bundler, import `themePreloadScript` (the same code as a string) and inline it in
+your page template, for example `<script>${themePreloadScript}</script>`.
+
+The choice is saved in `localStorage` under the key `loomi-theme` (also exported as
+`LOOMI_THEME_STORAGE_KEY`), as `light`, `dark` or `system`. With no saved choice, or
+`system`, the page follows `prefers-color-scheme`. Dark mode is the `dark` class on
+`<html>`. These are stable, so your own script can read or write them too.
 
 ## Icon Position
 

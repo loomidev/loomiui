@@ -10,6 +10,7 @@ export const tr: LoomiTranslations = {
   },
   validation: {
     requiredField: "Lütfen bu alanı doldurun.",
+    pickFromList: "Lütfen listeden bir seçenek seçin.",
     selectOption: "Lütfen bir seçenek seçin.",
     selectFile: "Lütfen bir dosya seçin.",
     enterNumber: "Lütfen bir sayı girin.",

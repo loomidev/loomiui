@@ -74,6 +74,15 @@
             },
             {
               "kind": "field",
+              "name": "formValue",
+              "type": {
+                "text": "LoomiFormValue"
+              },
+              "description": "What this control sends with its form right now: a string, an array when it sends\nseveral entries, or `null` when it sends nothing. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "error",
               "type": {
                 "text": "string"

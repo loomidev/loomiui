@@ -3,8 +3,8 @@
 `<loomi-countries>` - a searchable country dropdown with a flag icon beside every name.
 Defaults to a full built-in country list (`mode="names"`); set `mode="phone"` to show
 just the selected country's flag + dial code beside a phone-number input instead.
-**Form-associated**: submits the ISO code under `name` in `names` mode, or the dial code
-and number concatenated in `phone` mode.
+**Form-associated**: submits the ISO code under `name` in `names` mode, or the number in
+E.164 form (`+233244123456`) in `phone` mode.
 
 ```bash
 npm install @loomidev/countries lit
@@ -69,19 +69,31 @@ input yourself with custom glue code.
 <loomi-countries mode="phone" name="phone" label="Phone number"></loomi-countries>
 ```
 
-Pre-select the country the same way as in `names` mode:
+Pre-select the country the same way as in `names` mode. This is the default country:
+the user can still pick another.
 
 ```html
-<loomi-countries mode="phone" selection="JP" label="Phone number"></loomi-countries>
+<loomi-countries mode="phone" selection="GH" label="Phone number"></loomi-countries>
 ```
 
 Picking a country from the panel automatically focuses the number field. The number
 field always accepts digits only - letters and punctuation are stripped as you type,
 the same way `<loomi-input numeric>` behaves. It also auto-formats those digits using
 the selected country's typical national number layout - pick Japan and type
-`312345678` and the field shows `(312)345-678`. The form-submitted value is the dial
-code and the (formatted) number concatenated, e.g. `+81(312)345-678`; read `.value`
-for just what's in the field.
+`312345678` and the field shows `(312)345-678`. Read `.value` for just what's in the
+field.
+
+### What is submitted
+
+The form gets the number in E.164 form, the format phone and SMS services expect: `+`,
+the dial code and the national digits, with no spaces or formatting. A leading trunk `0`
+is dropped, so a Ghanaian typing `024 412 3456` submits `+233244123456` (Italy, Vatican
+City and San Marino keep theirs, as their numbers require). `formValue` returns the same
+string.
+
+A number typed or pasted with its country code, as `+233 24 412 3456` or
+`00233 24 412 3456`, picks that country: at once for a paste, and when the field is left
+for typing. Setting `value` to an E.164 number from script does the same.
 
 ```js
 const el = document.querySelector("loomi-countries");
@@ -210,7 +222,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `aria-label`        | _(blank)_            | Accessible name in `names` mode when there's no `label`; forwarded to the trigger and country list.                                                                                                 |
 | `label-position`    | `default`            | `default` keeps the floating label; `inside` keeps a compact label inside the top of the field.                                                                                                     |
 | `selection`         | _(blank)_            | Country name, ISO alpha-2 code, or dial code. Resolves to the alpha-2 code.                                                                                                                         |
-| `value`             | _(blank)_            | The phone number portion, excluding the dial code (`phone` mode, digits only).                                                                                                                      |
+| `value`             | _(blank)_            | The phone number portion, excluding the dial code (`phone` mode). Setting an E.164 number (`+233…`) also picks the country.                                                                         |
 | `mask`              | _(blank)_            | Overrides the selected country's auto-detected formatting mask - `9`/`a`/`*` wildcards, same as `<loomi-input>` (`phone` mode only).                                                                |
 | `disabled`          | `false`              | Disable the control. _(boolean)_                                                                                                                                                                    |
 | `readonly`          | `false`              | Read-only (cannot open). _(boolean)_                                                                                                                                                                |

@@ -11,6 +11,11 @@ import {
   type LoomiTextFieldLabelPosition,
   insertTextAtCaret,
   toControlValue,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -52,7 +57,16 @@ export class LoomiTextarea extends LoomiElement {
   static override styles = [themeStyles, fieldStyles, componentStyles];
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private initialValue = "";
   private cleanupMentionOutside?: () => void;
@@ -465,3 +479,5 @@ declare global {
     "loomi-mention-select": CustomEvent<LoomiTextareaMentionSelectDetail>;
   }
 }
+
+submitValueOnSet(LoomiTextarea, ["value"]);

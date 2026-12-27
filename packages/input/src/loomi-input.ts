@@ -17,6 +17,11 @@ import {
   insertTextAtCaret,
   toControlValue,
   implicitlySubmit,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import "@loomidev/popover";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
@@ -79,7 +84,16 @@ export class LoomiInput extends LoomiElement {
   /** Counts as a field that blocks implicit submission, like a native text `<input>`. */
   static blocksImplicitSubmission = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private initialValue = "";
   /** Falls back to a stable per-instance id when `name` is blank, so a `loomi-notification` toast (see `syncValidity`) re-renders in place across repeated validation failures instead of stacking. */
@@ -653,3 +667,5 @@ declare global {
     "loomi-suffix-change": CustomEvent<{ value: string }>;
   }
 }
+
+submitValueOnSet(LoomiInput, ["value"]);

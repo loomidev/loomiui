@@ -54,6 +54,22 @@
             "name": "LoomiThemeChangeDetail",
             "module": "./loomi-theme-switcher.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "LOOMI_THEME_STORAGE_KEY",
+          "declaration": {
+            "name": "LOOMI_THEME_STORAGE_KEY",
+            "module": "./preload.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "themePreloadScript",
+          "declaration": {
+            "name": "themePreloadScript",
+            "module": "./preload.js"
+          }
         }
       ]
     },
@@ -438,6 +454,48 @@
           "declaration": {
             "name": "LoomiThemeSwitcher",
             "module": "src/loomi-theme-switcher.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/preload.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "LOOMI_THEME_STORAGE_KEY",
+          "type": {
+            "text": "string"
+          },
+          "default": "\"loomi-theme\"",
+          "description": "The localStorage key the saved theme is kept under. Stable: safe to read or write yourself."
+        },
+        {
+          "kind": "variable",
+          "name": "themePreloadScript",
+          "type": {
+            "text": "string"
+          },
+          "default": "'(function(){try{var t=localStorage.getItem(\"loomi-theme\")||\"system\";var d=t===\"dark\"||(t===\"system\"&&matchMedia(\"(prefers-color-scheme: dark)\").matches);document.documentElement.classList.toggle(\"dark\",d)}catch(e){}})();'",
+          "description": "A classic script that applies the saved theme before first paint: it sets the `dark`\nclass on `<html>` from `localStorage[\"loomi-theme\"]` (`light`, `dark` or `system`), and\nfrom `prefers-color-scheme` when the setting is `system` or missing. Inline it in a\n`<script>` in `<head>`, or load the same code from `@loomidev/theme-switcher/preload.js`."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "LOOMI_THEME_STORAGE_KEY",
+          "declaration": {
+            "name": "LOOMI_THEME_STORAGE_KEY",
+            "module": "src/preload.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "themePreloadScript",
+          "declaration": {
+            "name": "themePreloadScript",
+            "module": "src/preload.ts"
           }
         }
       ]

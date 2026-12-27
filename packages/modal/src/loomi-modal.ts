@@ -130,6 +130,11 @@ export class LoomiModal extends LoomiElement {
   @property() size: LoomiSize = "regular";
   @property() locale = "";
   @property({ converter: booleanAttribute, reflect: true }) open = false;
+  /**
+   * The id of a `<form>` that the OK button submits, as a native button's `form` attribute
+   * does. OK runs the form's validation first and keeps the modal open while it fails.
+   */
+  @property() form = "";
   @property({ attribute: "ok-button-label" }) okButtonLabel: string = DEFAULT_OK_LABEL;
   @property({ attribute: "cancel-button-label" }) cancelButtonLabel: string = DEFAULT_CANCEL_LABEL;
   @property({ type: Boolean, attribute: "show-action-buttons", converter: booleanAttribute })
@@ -176,8 +181,25 @@ export class LoomiModal extends LoomiElement {
     this.setClosing(false);
   }
 
+  /** True between `show()` and `hide()`, so an `open` set from outside can run them. */
+  private shown = false;
+
   protected override updated(changedProperties: PropertyValues<this>): void {
     super.updated(changedProperties);
+    // `open` in the markup, or set as a property, opens and closes the modal the same way
+    // `show()` and `hide()` do: moved into place, focus moved in, events sent.
+    if (changedProperties.has("open")) {
+      if (this.open && !this.shown) this.show();
+      else if (!this.open && this.shown) {
+        // Set from outside: close at once, without the exit animation, as documented.
+        this.shown = false;
+        this.releaseScrollLock();
+        this.dispatchEvent(new Event("loomi-close", { bubbles: true, composed: true }));
+        this.previouslyFocused?.focus();
+        this.previouslyFocused = null;
+        this.reparent.restore();
+      }
+    }
     if (changedProperties.has("open") || changedProperties.has("preventScroll")) {
       this.syncScrollLock();
     }
@@ -199,6 +221,7 @@ export class LoomiModal extends LoomiElement {
     this.cancelExit = undefined;
     this.setClosing(false);
     this.previouslyFocused = deepActiveElement() as HTMLElement | null;
+    this.shown = true;
     this.reparent.moveToBody();
     this.open = true;
     this.syncScrollLock();
@@ -214,6 +237,7 @@ export class LoomiModal extends LoomiElement {
   }
   hide(): void {
     if (!this.open) return;
+    this.shown = false;
     this.open = false;
     // The scroll lock, the `close` event and focus all release now — only the dialog's own
     // visibility waits, so nothing observable is delayed by the animation.
@@ -292,7 +316,13 @@ export class LoomiModal extends LoomiElement {
   private onKey = (e: KeyboardEvent): void => {
     if (!this.open) return;
     if (e.key === "Escape") {
-      if (this.backdropCanClose) this.hide();
+      // A field inside that closed its own popup marks the Escape as used: one Escape
+      // closes one layer. Field handlers run on the field, before this document listener.
+      if (e.defaultPrevented) return;
+      if (this.backdropCanClose) {
+        e.preventDefault();
+        this.hide();
+      }
       return;
     }
     if (e.key !== "Tab") return;
@@ -305,6 +335,14 @@ export class LoomiModal extends LoomiElement {
 
   private onOk = (): void => {
     this.dispatchEvent(new Event("loomi-ok", { bubbles: true, composed: true }));
+    if (this.form) {
+      const form = document.getElementById(this.form);
+      if (form instanceof HTMLFormElement) {
+        // An invalid form shows its messages and the modal stays open to fix them.
+        if (!form.reportValidity()) return;
+        form.requestSubmit();
+      }
+    }
     if (this.closeAfterAction) this.hide();
   };
   private onCancel = (): void => {

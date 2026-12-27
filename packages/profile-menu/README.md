@@ -213,7 +213,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 **Parts:** `trigger`, `avatar`, `copy`, `name`, `description`, `chevron`.
 **CSS custom properties:** `--loomi-profile-menu-min-width` (default `min(14rem, 100vw)`),
-`--loomi-profile-menu-radius`.
+`--loomi-profile-menu-radius`, `--loomi-profile-menu-gap` (space between the avatar and the name, default `10px`).
 
 ## Slots
 

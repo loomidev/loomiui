@@ -1,6 +1,14 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
 import { customElement, property, state, query } from "lit/decorators.js";
-import { LoomiElement, loomiDefaultText, loomiStyles, loomiT } from "@loomidev/core";
+import {
+  LoomiElement,
+  loomiDefaultText,
+  loomiStyles,
+  loomiT,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+} from "@loomidev/core";
 import "@loomidev/modal/loomi-modal.js";
 import type { LoomiModal } from "@loomidev/modal";
 import { componentStyles } from "./generated/styles.css.js";
@@ -98,7 +106,15 @@ export class LoomiFilepicker extends LoomiElement {
   static override styles = loomiStyles(componentStyles);
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private cropResolve: ((file: File | null) => void) | null = null;
   private cropImgRef: HTMLImageElement | null = null;

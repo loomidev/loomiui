@@ -18,6 +18,11 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   multiValueFormValue,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { loomiIcon } from "@loomidev/icons";
 import { componentStyles } from "./generated/styles.css.js";
@@ -76,7 +81,16 @@ export class LoomiSelect extends LoomiElement {
   static readonly supportedSizes = { size: LOOMI_CONTROL_SIZES } satisfies LoomiSizeSupport;
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private initialSelectedValue = "";
 
@@ -527,6 +541,8 @@ export class LoomiSelect extends LoomiElement {
 
   private onKeydown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") {
+      // Closing our own list uses up this Escape, so a surrounding modal stays open.
+      if (this.open) e.preventDefault();
       this.close(true);
       return;
     }
@@ -760,3 +776,5 @@ declare global {
     "loomi-select": LoomiSelect;
   }
 }
+
+submitValueOnSet(LoomiSelect, ["selectedValue"]);

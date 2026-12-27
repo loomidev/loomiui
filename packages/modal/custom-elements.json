@@ -257,6 +257,16 @@
             },
             {
               "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The id of a `<form>` that the OK button submits, as a native button's `form` attribute\ndoes. OK runs the form's validation first and keeps the modal open while it fails.",
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
               "name": "okButtonLabel",
               "type": {
                 "text": "string"
@@ -391,6 +401,16 @@
               "default": "new OverlayReparent(this, () => this.hide())"
             },
             {
+              "kind": "field",
+              "name": "shown",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "True between `show()` and `hide()`, so an `open` set from outside can run them."
+            },
+            {
               "kind": "method",
               "name": "setClosing",
               "privacy": "private",
@@ -502,17 +522,17 @@
           ],
           "events": [
             {
-              "name": "loomi-open",
-              "type": {
-                "text": "Event"
-              }
-            },
-            {
               "name": "loomi-close",
               "type": {
                 "text": "Event"
               },
               "description": "Dismissed."
+            },
+            {
+              "name": "loomi-open",
+              "type": {
+                "text": "Event"
+              }
             },
             {
               "description": "Primary button clicked.",
@@ -588,6 +608,15 @@
               },
               "default": "false",
               "fieldName": "open"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The id of a `<form>` that the OK button submits, as a native button's `form` attribute\ndoes. OK runs the form's validation first and keeps the modal open while it fails.",
+              "fieldName": "form"
             },
             {
               "name": "ok-button-label",

@@ -31,7 +31,9 @@ describe("loomi-profile-menu", () => {
     expect(avatar.pulseDot).to.be.true;
     expect(avatar.verified).to.be.true;
     const trigger = el.shadowRoot!.querySelector(".loomi-pm-trigger")!;
-    expect(getComputedStyle(trigger).columnGap).to.equal("6px");
+    expect(getComputedStyle(trigger).columnGap).to.equal("10px");
+    el.style.setProperty("--loomi-profile-menu-gap", "14px");
+    expect(getComputedStyle(trigger).columnGap).to.equal("14px");
   });
 
   it("slots menu items through to the internal dropmenu without moving them", async () => {

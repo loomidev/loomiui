@@ -110,6 +110,43 @@ document.querySelector("loomi-tags").addEventListener("change", (e) => {
 });
 ```
 
+Read or set the selection from script with `values` (an array) or `value` (comma-joined).
+A set is submitted with the form straight away and, like a native field, fires no event.
+
+### One Choice Only
+
+Add `single` for a row of chips where exactly one can be chosen, like a radio group.
+Choosing a tag clears the others, the group submits one value, and screen readers hear a
+radio group. Tab moves to the chosen tag, and the arrow keys move the choice.
+
+```html
+<loomi-tags name="category" single selected-value="plumbing" aria-label="Repair category">
+  <loomi-tag label="Plumbing" value="plumbing"></loomi-tag>
+  <loomi-tag label="Electrical" value="electrical"></loomi-tag>
+  <loomi-tag label="Air conditioning" value="ac"></loomi-tag>
+</loomi-tags>
+```
+
+In a group without `single`, each tag is a checkbox: Tab reaches every tag and Space or
+Enter toggles it.
+
+## Links
+
+Give a tag an `href` to make it a real link, for filter or section chips that go to
+another page. Add `current` to the one for the page you are on: it gets
+`aria-current="page"` and the selected look. A linked tag shows no close button.
+
+```html
+<loomi-tags scrollable aria-label="Sections">
+  <loomi-tag href="/homes" label="Homes" current></loomi-tag>
+  <loomi-tag href="/requests" label="Requests"></loomi-tag>
+  <loomi-tag href="/payments" label="Payments"></loomi-tag>
+</loomi-tags>
+```
+
+`scrollable` keeps the tags on one line that scrolls sideways on a narrow screen, with
+the `current` tag (or else the selected one) scrolled into view.
+
 ## Accessibility
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
@@ -137,6 +174,8 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `uppercasing`     | `false`   | Uppercase the text. _(boolean)_             |
 | `show-close-icon` | `false`   | Show a close button. _(boolean)_            |
 | `value`           | _(blank)_ | Submitted value when inside `<loomi-tags>`. |
+| `href`            | _(blank)_ | Makes the tag a link to this URL.           |
+| `current`         | `false`   | With `href`: the current page. _(boolean)_  |
 
 ### `<loomi-tags>` (selectable group)
 
@@ -147,6 +186,12 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `max`            | _(blank)_ | Max selectable tags (no limit by default).                                                                                                                                                          |
 | `selected-value` | _(blank)_ | Comma-separated values to pre-select.                                                                                                                                                               |
 | `required`       | `false`   | Marks the field required. _(boolean)_                                                                                                                                                               |
+| `single`         | `false`   | Only one tag can be chosen, as in a radio group; the group submits one value. _(boolean)_                                                                                                           |
+| `scrollable`     | `false`   | Keeps the tags on one line that scrolls sideways, with the current or selected tag in view. _(boolean)_                                                                                             |
+
+Properties: `value` (comma-joined) and `values` (array) read and set the selection;
+read-only `formValue` is what the group submits: an array, one string with `single`, or
+`null` when nothing is chosen.
 
 ## Slots
 

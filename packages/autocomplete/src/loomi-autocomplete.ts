@@ -20,6 +20,11 @@ import {
   toControlValue,
   implicitlySubmit,
   LoomiFieldErrorController,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import xCircleIcon from "@loomidev/icons/heroicons/outline/x-circle.js";
@@ -224,7 +229,16 @@ export class LoomiAutocomplete extends LoomiElement {
   /** Counts as a field that blocks implicit submission, like a native text `<input>`. */
   static blocksImplicitSubmission = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -261,6 +275,11 @@ export class LoomiAutocomplete extends LoomiElement {
   @property({ attribute: "description-key" }) descriptionKey = "description";
   @property({ attribute: "image-key" }) imageKey = "image";
   @property({ converter: booleanAttribute, reflect: true }) required = false;
+  /**
+   * Only an option from the list is accepted. Typed text that matches none blocks the form
+   * from submitting, with a message. Without it, the typed text is submitted as the value.
+   */
+  @property({ converter: booleanAttribute, reflect: true }) strict = false;
   /** Stops Enter in this field from submitting its form (native implicit submission). */
   @property({ converter: booleanAttribute, attribute: "no-implicit-submit" }) noImplicitSubmit =
     false;
@@ -287,7 +306,28 @@ export class LoomiAutocomplete extends LoomiElement {
   /** The value as of the last `change`; a blur after picking that same value is not a new commit. */
   private committedValue = "";
 
+  /** Options read from `<option>` children, used when `data` is empty. */
+  @state() private markupOptions: LoomiAutocompleteItem[] = [];
+  private optionObserver?: MutationObserver;
+
+  private readMarkupOptions = (): void => {
+    this.markupOptions = Array.from(this.querySelectorAll("option")).map((option) => ({
+      label: (option.textContent ?? "").trim() || option.value,
+      value: option.value,
+      description: option.dataset.description ?? "",
+      image: option.dataset.image ?? "",
+    }));
+  };
+
   override connectedCallback(): void {
+    this.readMarkupOptions();
+    this.optionObserver = new MutationObserver(this.readMarkupOptions);
+    this.optionObserver.observe(this, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+    });
     if (!this.hasUpdated) {
       this.initialSelectedValue = this.selectedValue;
       this.initialValue = this.value || this.selectedValue;
@@ -297,6 +337,8 @@ export class LoomiAutocomplete extends LoomiElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.optionObserver?.disconnect();
+    this.optionObserver = undefined;
     this.releaseFloatingPanel();
     this.cleanup?.();
   }
@@ -319,7 +361,8 @@ export class LoomiAutocomplete extends LoomiElement {
       changed.has("data") ||
       changed.has("labelKey") ||
       changed.has("valueKey") ||
-      changed.has("imageKey")
+      changed.has("imageKey") ||
+      (changed as Map<PropertyKey, unknown>).has("markupOptions")
     ) {
       if (this.suppressValueDisplaySync) {
         this.suppressValueDisplaySync = false;
@@ -334,13 +377,19 @@ export class LoomiAutocomplete extends LoomiElement {
   /** Blocks submitting the form while a required field is empty, like a native input. */
   private syncValidity(): boolean {
     const empty = this.required && !this.value.trim();
+    const unmatched = this.strict && !!this.value.trim() && !this.findOptionByValue();
+    // Only an empty required field turns red as you go; unmatched text is still being typed.
     this.invalid = empty;
     this.internals.setValidity(
-      empty ? { valueMissing: true } : {},
-      empty ? loomiT("validation.requiredField", {}, this.locale) : "",
+      empty ? { valueMissing: true } : unmatched ? { customError: true } : {},
+      empty
+        ? loomiT("validation.requiredField", {}, this.locale)
+        : unmatched
+          ? loomiT("validation.pickFromList", {}, this.locale)
+          : "",
       this.inputEl ?? undefined,
     );
-    return !empty;
+    return !empty && !unmatched;
   }
 
   checkValidity(): boolean {
@@ -387,6 +436,7 @@ export class LoomiAutocomplete extends LoomiElement {
   }
 
   private get options(): LoomiAutocompleteItem[] {
+    if (!this.data.length) return this.markupOptions.filter((item) => item.label);
     return this.data
       .map((row) => ({
         label: String(row[this.labelKey] ?? ""),
@@ -502,8 +552,11 @@ export class LoomiAutocomplete extends LoomiElement {
       this.show();
       return;
     }
-    if (event.key === "Escape") this.hide();
-    else if (event.key === "ArrowDown") {
+    if (event.key === "Escape") {
+      // Closing our own list uses up this Escape, so a surrounding modal stays open.
+      if (this.open) event.preventDefault();
+      this.hide();
+    } else if (event.key === "ArrowDown") {
       event.preventDefault();
       this.activeIndex = options.length ? (this.activeIndex + 1) % options.length : -1;
     } else if (event.key === "ArrowUp") {
@@ -647,3 +700,5 @@ declare global {
     "loomi-autocomplete": LoomiAutocomplete;
   }
 }
+
+submitValueOnSet(LoomiAutocomplete, ["value"]);

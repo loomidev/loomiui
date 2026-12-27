@@ -17,6 +17,11 @@ import {
   type LoomiSizeSupport,
   LoomiFieldErrorController,
   booleanAttribute,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -223,7 +228,16 @@ export class LoomiTimezonepicker extends LoomiElement {
   static readonly supportedSizes = { size: LOOMI_CONTROL_SIZES } satisfies LoomiSizeSupport;
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -300,7 +314,7 @@ export class LoomiTimezonepicker extends LoomiElement {
     if (changed.has("selection")) {
       this.selectedId = this.resolveZone(this.selection)?.id ?? "";
     }
-    this.internals.setFormValue(this.formValue);
+    this.internals.setFormValue(this.submitValue);
     this.syncValidity();
   }
 
@@ -328,7 +342,7 @@ export class LoomiTimezonepicker extends LoomiElement {
     );
   }
 
-  private get formValue(): string {
+  private get submitValue(): string {
     return this.selectedId;
   }
 
@@ -380,7 +394,7 @@ export class LoomiTimezonepicker extends LoomiElement {
   }
 
   private emitChange(): void {
-    this.internals.setFormValue(this.formValue);
+    this.internals.setFormValue(this.submitValue);
     this.syncValidity();
     this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
   }
@@ -437,6 +451,8 @@ export class LoomiTimezonepicker extends LoomiElement {
 
   private onKeydown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") {
+      // Closing our own list uses up this Escape, so a surrounding modal stays open.
+      if (this.open) e.preventDefault();
       this.close(true);
       return;
     }
@@ -667,3 +683,5 @@ declare global {
     "loomi-timezonepicker": LoomiTimezonepicker;
   }
 }
+
+submitValueOnSet(LoomiTimezonepicker, ["selection"]);
