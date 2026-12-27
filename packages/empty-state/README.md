@@ -53,7 +53,7 @@ document.querySelector("loomi-empty-state").addEventListener("loomi-action", () 
 ## Linking the Action, and Extra Actions
 
 Most empty states send the user somewhere. `button-href` (with optional `button-target`)
-renders the action as a link instead of a button that fires `action`. Anything placed
+renders the action as a link instead of a button that fires `loomi-action`. Anything placed
 inside the component is rendered in the same row, after the built-in button:
 
 ```html
@@ -143,7 +143,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `heading`       | _(blank)_ | Optional heading.                                                                                                                             |
 | `message`       | _(blank)_ | Main message text.                                                                                                                            |
 | `button-label`  | _(blank)_ | Action button text (omit to hide).                                                                                                            |
-| `button-href`   | _(blank)_ | Render the action as a link to this URL instead of a button that fires `action`.                                                              |
+| `button-href`   | _(blank)_ | Render the action as a link to this URL instead of a button that fires `loomi-action`.                                                        |
 | `button-target` | _(blank)_ | Link target for `button-href`.                                                                                                                |
 | `image`         | _(blank)_ | Custom image URL (defaults to a built-in illustration).                                                                                       |
 | `image-size`    | `regular` | `small` \| `regular` \| `big` \| `huge` \| `omg`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |
