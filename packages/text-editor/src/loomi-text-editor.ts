@@ -11,6 +11,11 @@ import {
   toControlValue,
   LoomiFieldErrorController,
   booleanAttribute,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import "@loomidev/filepicker/loomi-filepicker.js";
 import "@loomidev/icon/loomi-icon.js";
@@ -420,7 +425,16 @@ export class LoomiTextEditor extends LoomiElement {
   static override styles = loomiStyles(fieldStyles, componentStyles);
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -1489,3 +1503,5 @@ declare global {
     "loomi-tool": CustomEvent<LoomiTextEditorToolDetail>;
   }
 }
+
+submitValueOnSet(LoomiTextEditor, ["value"]);

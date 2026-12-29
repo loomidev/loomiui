@@ -15,6 +15,11 @@ import {
   type LoomiSizeSupport,
   toControlValue,
   implicitlySubmit,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -52,7 +57,16 @@ export class LoomiNumber extends LoomiElement {
   /** Counts as a field that blocks implicit submission, like a native text `<input>`. */
   static blocksImplicitSubmission = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private initialValue = "";
 
@@ -275,3 +289,5 @@ declare global {
     "loomi-number": LoomiNumber;
   }
 }
+
+submitValueOnSet(LoomiNumber, ["value"]);

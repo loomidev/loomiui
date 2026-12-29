@@ -113,3 +113,30 @@ loomi-icon.loomi-tag-icon {
   align-items: center;
   gap: 0.5rem;
 }
+
+/* linked tags (href) */
+a.loomi-tag {
+  text-decoration: none;
+  cursor: pointer;
+}
+a.loomi-tag:not(.selected):hover {
+  filter: brightness(0.94);
+}
+.loomi-tag:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--_loomi-accent-ring);
+}
+
+/* one scrolling row */
+:host([data-group][scrollable]) {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  position: relative;
+  padding-block: 2px;
+}
+:host([data-group][scrollable]) ::slotted(loomi-tag) {
+  flex-shrink: 0;
+}

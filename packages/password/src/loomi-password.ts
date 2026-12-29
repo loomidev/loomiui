@@ -19,6 +19,11 @@ import {
   insertTextAtCaret,
   toControlValue,
   implicitlySubmit,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { hasLoomiIcon, loomiIcon, provideLoomiIcons } from "@loomidev/icons";
 import chevronDownIcon from "@loomidev/icons/heroicons/outline/chevron-down.js";
@@ -81,7 +86,16 @@ export class LoomiPassword extends LoomiElement {
   /** Counts as a field that blocks implicit submission, like a native text `<input>`. */
   static blocksImplicitSubmission = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   private validationVisible = false;
   private initialValue = "";
   private readonly instanceId = randomSuffix();
@@ -349,7 +363,10 @@ export class LoomiPassword extends LoomiElement {
   }
 
   private onPrefixTriggerKeydown = (e: KeyboardEvent): void => {
-    if (e.key === "Escape") this.prefixOpen = false;
+    if (e.key === "Escape" && this.prefixOpen) {
+      e.preventDefault();
+      this.prefixOpen = false;
+    }
   };
 
   private renderPrefixDropdown(options: string[]): TemplateResult {
@@ -552,3 +569,5 @@ declare global {
     "loomi-prefix-change": CustomEvent<{ value: string }>;
   }
 }
+
+submitValueOnSet(LoomiPassword, ["value"]);

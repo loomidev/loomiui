@@ -45,6 +45,10 @@ function cleanName(raw) {
 // show in the list. Genuine English disambiguators (Congo (DRC) vs Congo (Republic),
 // Macedonia (FYROM), Falkland Islands (Islas Malvinas), Cocos (Keeling) Islands) are
 // deliberately left out of this map — they stay as cleanName() produced them.
+// The source data gives every +44 territory priority 0, so a bare "+44" number would
+// resolve to whichever comes first alphabetically (Guernsey). The UK itself should win.
+const PRIORITY_OVERRIDES = { GG: 1, IM: 1, JE: 1 };
+
 const NAME_OVERRIDES = {
   "Brazil (Brasil)": "Brazil",
   "Burundi (Uburundi)": "Burundi",
@@ -127,7 +131,7 @@ const records = allCountries.map((c) => {
     name: NAME_OVERRIDES[cleaned] ?? cleaned,
     code: c.iso2.toUpperCase(),
     dialCode: `+${c.dialCode}`,
-    priority: c.priority || 0,
+    priority: PRIORITY_OVERRIDES[c.iso2.toUpperCase()] ?? (c.priority || 0),
     mask: maskFromFormat(c.format),
     flag,
   };

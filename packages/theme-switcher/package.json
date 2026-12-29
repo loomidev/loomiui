@@ -1,7 +1,7 @@
 {
   "name": "@loomidev/theme-switcher",
   "version": "1.6.0",
-  "description": "<loomi-theme-switcher> — light/dark/system theme toggle.",
+  "description": "<loomi-theme-switcher> \u2014 light/dark/system theme toggle.",
   "repository": {
     "type": "git",
     "url": "https://github.com/loomidev/loomiui.git",
@@ -17,7 +17,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "custom-elements.json"
+    "custom-elements.json",
+    "preload.js"
   ],
   "sideEffects": [
     "./dist/index.js",
@@ -31,7 +32,8 @@
     "./loomi-theme-switcher.js": {
       "types": "./dist/loomi-theme-switcher.d.ts",
       "import": "./dist/loomi-theme-switcher.js"
-    }
+    },
+    "./preload.js": "./preload.js"
   },
   "scripts": {
     "build": "node scripts/build-styles.mjs && tsc -p tsconfig.json",

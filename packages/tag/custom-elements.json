@@ -55,7 +55,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-tag>` — a themeable label/badge. Faint or dark shade, optional outline,\nrounded, tiny, and a close button.",
+          "description": "`<loomi-tag>` — a themeable label/badge. Faint or dark shade, optional outline,\nrounded, tiny, and a close button.\n\nGive it an `href` to make it a link (a filter or section chip); `current` marks the\nlink for the page you are on.",
           "name": "LoomiTag",
           "slots": [
             {
@@ -190,6 +190,45 @@
             },
             {
               "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Makes the tag a real link to this URL. A linked tag shows no close button.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With `href`: the link to the page you are on. Sets `aria-current=\"page\"` and the selected look.",
+              "attribute": "current",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "choiceRole",
+              "type": {
+                "text": "\"checkbox\" | \"radio\" | \"\""
+              },
+              "default": "\"\"",
+              "description": "Set by the parent `<loomi-tags>`: `checkbox`, or `radio` when the group is `single`."
+            },
+            {
+              "kind": "field",
+              "name": "tabStop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Set by the parent `<loomi-tags>`: whether this tag is the group's Tab stop."
+            },
+            {
+              "kind": "field",
               "name": "iconPosition",
               "type": {
                 "text": "\"left\" | \"right\""
@@ -216,6 +255,30 @@
               "kind": "field",
               "name": "onTagClick",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Focuses the link, or the tag itself when it can be chosen in a `<loomi-tags>` group."
             }
           ],
           "events": [
@@ -339,6 +402,24 @@
               "fieldName": "icon"
             },
             {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Makes the tag a real link to this URL. A linked tag shows no close button.",
+              "fieldName": "href"
+            },
+            {
+              "name": "current",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "With `href`: the link to the page you are on. Sets `aria-current=\"page\"` and the selected look.",
+              "fieldName": "current"
+            },
+            {
               "name": "icon-position",
               "type": {
                 "text": "\"left\" | \"right\""
@@ -357,7 +438,7 @@
         },
         {
           "kind": "class",
-          "description": "`<loomi-tags>` — a flex container for `<loomi-tag>` elements, optionally functioning\nas a selectable checkbox-style group. Set `name` to enable selection; each child tag\nwith a `value` becomes togglable. Selected values are submitted comma-joined under `name`.",
+          "description": "`<loomi-tags>` — a flex container for `<loomi-tag>` elements, optionally functioning\nas a selectable group. Set `name` to enable selection; each child tag with a `value`\nbecomes togglable, and each selected value is submitted under `name`. Add `single`\nfor a radio-style group where exactly one tag is chosen.",
           "name": "LoomiTags",
           "slots": [
             {
@@ -379,6 +460,31 @@
               "kind": "field",
               "name": "internals",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "formValue",
+              "type": {
+                "text": "LoomiFormValue"
+              },
+              "description": "What this group sends with its form right now: an array of the selected values,\nthe one value with `single`, or `null` when it sends nothing. Read-only.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "The selected values, comma-joined. Setting it selects those tags, the same as `selectedValue`."
+            },
+            {
+              "kind": "field",
+              "name": "values",
+              "type": {
+                "text": "string[]"
+              },
+              "description": "The selected values. Setting it selects those tags, the same as setting `selectedValue`."
             },
             {
               "kind": "field",
@@ -446,6 +552,28 @@
             },
             {
               "kind": "field",
+              "name": "single",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Only one tag can be chosen, like a radio group: choosing a tag clears the others,\nthe group submits a single value, and arrow keys move the choice.",
+              "attribute": "single",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scrollable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the tags on one line that scrolls sideways, with the current or selected tag scrolled into view.",
+              "attribute": "scrollable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "_selected",
               "type": {
                 "text": "string[]"
@@ -502,6 +630,22 @@
             },
             {
               "kind": "method",
+              "name": "scrollToCurrent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls a `scrollable` row so the current link, or else the selected tag, is in view."
+            },
+            {
+              "kind": "field",
+              "name": "onKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "sync",
               "privacy": "private",
               "return": {
@@ -514,12 +658,34 @@
               "kind": "field",
               "name": "onTagClick",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "choose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Toggles a tag (or, with `single`, makes it the choice) and tells listeners."
             }
           ],
           "events": [
             {
-              "description": "`detail: { values: string[] }` when selection changes.",
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "`detail: { values: string[] }` when selection changes."
             }
           ],
           "attributes": [
@@ -572,6 +738,24 @@
               "default": "\"\"",
               "description": "Color propagated to child tags that have no explicit `color`.",
               "fieldName": "color"
+            },
+            {
+              "name": "single",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Only one tag can be chosen, like a radio group: choosing a tag clears the others,\nthe group submits a single value, and arrow keys move the choice.",
+              "fieldName": "single"
+            },
+            {
+              "name": "scrollable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the tags on one line that scrolls sideways, with the current or selected tag scrolled into view.",
+              "fieldName": "scrollable"
             }
           ],
           "superclass": {

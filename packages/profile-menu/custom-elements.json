@@ -33,6 +33,10 @@
             {
               "description": "Corner radius of the trigger and its menu.",
               "name": "--loomi-profile-menu-radius"
+            },
+            {
+              "description": "Space between the avatar and the name and role. Defaults to 10px.",
+              "name": "--loomi-profile-menu-gap"
             }
           ],
           "cssParts": [

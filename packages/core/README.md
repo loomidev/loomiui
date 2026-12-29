@@ -107,9 +107,8 @@ framework-specific code in the library.
 1. **A settable `value`** (`checked` for checkbox-like controls). Setting it from
    JavaScript updates what the control shows and what it submits with its `<form>`
    (through `ElementInternals`), and fires **no events**, just as setting `input.value`
-   doesn't. The form value is current once the control has rendered
-   (`await el.updateComplete`), and immediately for the controls whose `value` is a
-   hand-written setter. Like a native input, anything you assign is coerced to a string:
+   doesn't. The form value is current straight away: `new FormData(form)` or a submit on
+   the next line sends it, with no need to wait for a render. Like a native input, anything you assign is coerced to a string:
    `el.value = 7` reads back as `"7"`, and `null` or `undefined` as `""`. Controls do this
    with `toControlValue()` in their `value` setter.
 2. **`input` and `change` events**, both `bubbles: true, composed: true`. `input` fires
@@ -121,7 +120,23 @@ framework-specific code in the library.
    `change` fires when the user commits: on each pick for choice controls, and when focus
    leaves a text field whose content changed. Programmatic sets fire neither. A control's
    own inner fields never leak a second `input` onto the host.
-3. **A read-only `type`** on checkbox-like controls: `"checkbox"` on `<loomi-checkbox>`
+3. **A read-only `formValue`**: exactly what the control sends with its form right now,
+   read the same way on every control. It is a string for one value, an array when the
+   control sends several entries (a `multiple` select, `<loomi-tags>`), and `null` when it
+   sends nothing (an unchecked toggle, an empty multi-select). Use it to show or hide
+   other fields from what has been chosen:
+
+   ```js
+   form.addEventListener("change", () => {
+     const pets = form.querySelector("loomi-toggle[name=pets]").formValue;
+     form.querySelector("#pet-rules").hidden = pets === null;
+   });
+   ```
+
+   A field that is hidden still submits and still validates; give it `disabled` as well to
+   leave it out.
+
+4. **A read-only `type`** on checkbox-like controls: `"checkbox"` on `<loomi-checkbox>`
    and `<loomi-toggle>`, `"radio"` on `<loomi-radio>`. Bindings that branch on `type` use
    it to pick `checked` over `value`. Writes to it are ignored rather than thrown on.
 
@@ -136,6 +151,7 @@ framework-specific code in the library.
 | `<loomi-tag-input>`                  | `value`   | Tags, comma-joined (also `tags: string[]`)                                                                    | When a tag is added or removed              |
 | `<loomi-select>`                     | `value`   | Selected value; comma-joined when `multiple` (also `values: string[]`)                                        | On each pick                                |
 | `<loomi-checkcards>`                 | `value`   | Selected card values, comma-joined (also `values: string[]`)                                                  | On each card click                          |
+| `<loomi-tags>`                       | `value`   | Selected tag values, comma-joined (also `values: string[]`); one value with `single`                          | On each tag picked                          |
 | `<loomi-datepicker>`                 | `value`   | ISO `yyyy-mm-dd` whatever `format` shows (`displayValue` has the shown text); range as `start - end`          | On each day picked                          |
 | `<loomi-timepicker>`                 | `value`   | `h:mmAM`/`h:mmPM`, or `hh:mm` with `hour-format="24"`; setting accepts either                                 | When a pick completes a new time            |
 | `<loomi-slider>`                     | `value`   | Number as a string, range as `start - end`                                                                    | On releasing a handle, or a keyboard step   |
@@ -178,6 +194,11 @@ Every form control also behaves like a native field in these ways, through `Loom
   `formStateRestoreCallback`. Checkbox-like controls restore `checked`.
 - **Several values** submit one entry per value, like `<select multiple>`. Use
   `multiValueFormValue(name, values, multiple)` when building a control that holds a list.
+- **`formValue` and script sets** come from two helpers. `attachFormInternals(this)` in
+  place of `this.attachInternals()` records each value passed to `setFormValue`, which
+  `readFormValue(this.internals)` returns for the `formValue` getter. Calling
+  `submitValueOnSet(LoomiMyControl, ["value"])` once after the class makes a script set of
+  those properties update the form value at once.
 - **`error`**, an error supplied from outside, is on every control. New controls get it
   from `LoomiFieldErrorController`:
 
@@ -189,6 +210,20 @@ Every form control also behaves like a native field in these ways, through `Loom
   It renders the message as `part="error"`, sets `aria-invalid`/`aria-describedby` on the
   control's focusable element, sets a `customError` validity, adds the `error` custom state
   (`:host(:state(error))`), and clears when the control fires `input` or `change`.
+
+### Floating labels on any background
+
+A label that floats onto a field's top border sits in a gap cut out of the border, so it
+has no background of its own and looks right on any surface: a card, a tinted panel,
+dark mode or an image. `fieldStyles` draws the border of `.loomi-field` and
+`.loomi-trigger` on a `::before` layer that can take that gap, and
+`LoomiNotchController` measures the label and sets the gap's position and width:
+
+```ts
+protected readonly notch = new LoomiNotchController(this);
+```
+
+The gap follows the label's text and closes when the label moves back inside the field.
 
 ## Links and client-side routing
 

@@ -47,7 +47,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "`<loomi-countries>` — a searchable country dropdown with flag icons next to each\nname. Defaults to a full country list (`mode=\"names\"`); set `mode=\"phone\"` to show\njust the selected country's flag + dial code beside a phone-number input instead.\n\n`selection` accepts a country name, ISO 3166-1 alpha-2 code, or dial code, and the\nproperty reflects back to the resolved alpha-2 code once a match is found.\n\nForm-associated: submits the alpha-2 code under `name` in `names` mode, or\n`<dial code><number>` in `phone` mode. The phone-mode number field always accepts\ndigits only, and auto-formats them using the selected country's typical national\nnumber layout (e.g. picking Ghana formats \"241234567\" as `(241)234-567`) — set\n`mask` (same Alpine-style `9`/`a`/`*` syntax as `<loomi-input>`'s `mask`) to override it.",
+          "description": "`<loomi-countries>` — a searchable country dropdown with flag icons next to each\nname. Defaults to a full country list (`mode=\"names\"`); set `mode=\"phone\"` to show\njust the selected country's flag + dial code beside a phone-number input instead.\n\n`selection` accepts a country name, ISO 3166-1 alpha-2 code, or dial code, and the\nproperty reflects back to the resolved alpha-2 code once a match is found.\n\nForm-associated: submits the alpha-2 code under `name` in `names` mode, or the\nnumber in E.164 form (`+233244123456`: no spaces, formatting or trunk `0`) in `phone`\nmode. Typing or pasting a number with its country code (`+233…` or `00233…`) picks\nthat country. The phone-mode number field always accepts\ndigits only, and auto-formats them using the selected country's typical national\nnumber layout (e.g. picking Ghana formats \"241234567\" as `(241)234-567`) — set\n`mask` (same Alpine-style `9`/`a`/`*` syntax as `<loomi-input>`'s `mask`) to override it.",
           "name": "LoomiCountries",
           "cssProperties": [
             {
@@ -99,6 +99,22 @@
               "kind": "field",
               "name": "internals",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "notch",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new LoomiNotchController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "formValue",
+              "type": {
+                "text": "LoomiFormValue"
+              },
+              "description": "What this control sends with its form right now: a string, an array when it sends\nseveral entries, or `null` when it sends nothing. Read-only.",
+              "readonly": true
             },
             {
               "kind": "field",
@@ -421,11 +437,60 @@
             },
             {
               "kind": "field",
-              "name": "formValue",
+              "name": "typingInternational",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "description": "True while the user is typing a number that starts with `+` or `00`, until the field changes."
+            },
+            {
+              "kind": "method",
+              "name": "formatNational",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "raw",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Digits of a national number, without a trunk `0`, laid out with the mask."
+            },
+            {
+              "kind": "method",
+              "name": "takeInternational",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "raw",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "A number typed or pasted with its country code (`+233 24…`, `00233 24…`) picks that\ncountry and keeps only the national part in `value`. Returns whether it did."
+            },
+            {
+              "kind": "field",
+              "name": "submitValue",
               "type": {
                 "text": "string"
               },
               "privacy": "private",
+              "description": "Phone mode submits E.164: `+`, the dial code and the national digits, without formatting or a trunk `0`.",
               "readonly": true
             },
             {
@@ -566,6 +631,11 @@
             {
               "kind": "field",
               "name": "onPhoneInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPhoneChange",
               "privacy": "private"
             },
             {
