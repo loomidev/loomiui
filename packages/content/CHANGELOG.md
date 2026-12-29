@@ -1,5 +1,45 @@
 # @loomidev/content
 
+## 1.7.0
+
+### Patch Changes
+
+- Updated dependencies [42393ba]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/empty-state@1.7.0
+  - @loomidev/tag@1.7.0
+  - @loomidev/rating@1.7.0
+  - @loomidev/popover@1.7.0
+  - @loomidev/accordion@1.7.0
+  - @loomidev/arc-meter@1.7.0
+  - @loomidev/avatar@1.7.0
+  - @loomidev/calendar@1.7.0
+  - @loomidev/card@1.7.0
+  - @loomidev/centered-content@1.7.0
+  - @loomidev/chart@1.7.0
+  - @loomidev/chat@1.7.0
+  - @loomidev/code-block@1.7.0
+  - @loomidev/contact-card@1.7.0
+  - @loomidev/data-grid@1.7.0
+  - @loomidev/divider@1.7.0
+  - @loomidev/horizontal-line-graph@1.7.0
+  - @loomidev/lightbox@1.7.0
+  - @loomidev/listview@1.7.0
+  - @loomidev/map@1.7.0
+  - @loomidev/photo-gallery@1.7.0
+  - @loomidev/processing@1.7.0
+  - @loomidev/progress@1.7.0
+  - @loomidev/qrcode@1.7.0
+  - @loomidev/scroller@1.7.0
+  - @loomidev/sortable@1.7.0
+  - @loomidev/statistic@1.7.0
+  - @loomidev/timeline@1.7.0
+  - @loomidev/timer@1.7.0
+  - @loomidev/tooltip@1.7.0
+  - @loomidev/video@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

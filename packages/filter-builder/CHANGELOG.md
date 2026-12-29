@@ -1,5 +1,15 @@
 # @loomidev/filter-builder
 
+## 1.7.0
+
+### Patch Changes
+
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+  - @loomidev/select@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes
