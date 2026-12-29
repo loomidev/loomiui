@@ -122,6 +122,41 @@ export const fieldStyles: CSSResultGroup = css`
       border-color 0.15s ease,
       box-shadow 0.15s ease;
   }
+  /* The border is drawn on ::before so a floating label can sit in a gap cut out of it
+     (LoomiNotchController sets the gap); the box keeps its border width and colour, so
+     every colour rule still applies, but paints it transparent. */
+  .loomi-field,
+  .loomi-trigger {
+    background-clip: padding-box;
+    border-image-source: linear-gradient(transparent, transparent) !important;
+    border-image-slice: 1 !important;
+  }
+  .loomi-field::before,
+  .loomi-trigger::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--loomi-control-border-width, 2px));
+    border-style: inherit;
+    border-width: inherit;
+    border-color: inherit;
+    border-radius: inherit;
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(#000 0 0),
+      linear-gradient(#000 0 0) var(--_loomi-notch-x, 0px) 0 / var(--_loomi-notch-w, 0px)
+        calc(var(--loomi-control-border-width, 2px) + 1px) no-repeat;
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0),
+      linear-gradient(#000 0 0) var(--_loomi-notch-x, 0px) 0 / var(--_loomi-notch-w, 0px)
+        calc(var(--loomi-control-border-width, 2px) + 1px) no-repeat;
+    mask-composite: exclude;
+  }
+  /* A floating label sits in the gap, so it needs no background to hide the border. */
+  .loomi-label {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
   .loomi-field:focus-within,
   .open .loomi-field,
   .loomi-field.open,

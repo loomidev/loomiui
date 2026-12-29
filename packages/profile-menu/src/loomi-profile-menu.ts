@@ -72,6 +72,7 @@ function initials(name: string): string {
  * @cssprop --loomi-profile-menu-min-width - Minimum trigger width when not compact.
  *   Defaults to `min(14rem, 100vw)`; set `0` to let the name truncate in a tight container.
  * @cssprop --loomi-profile-menu-radius - Corner radius of the trigger and its menu.
+ * @cssprop --loomi-profile-menu-gap - Space between the avatar and the name and role. Defaults to 10px.
  */
 @customElement("loomi-profile-menu")
 export class LoomiProfileMenu extends LoomiElement {

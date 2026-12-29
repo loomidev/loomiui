@@ -277,6 +277,10 @@ export class LoomiDrawer extends LoomiElement {
   private onKey = (e: KeyboardEvent): void => {
     if (!this.open || this.closing) return;
     if (e.key === "Escape") {
+      // A field inside that closed its own popup marks the Escape as used: one Escape
+      // closes one layer. Field handlers run on the field, before this document listener.
+      if (e.defaultPrevented) return;
+      e.preventDefault();
       this.hide();
       return;
     }

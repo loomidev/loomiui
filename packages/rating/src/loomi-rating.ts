@@ -11,6 +11,10 @@ import {
   type LoomiSizeSupport,
   LoomiFieldErrorController,
   booleanAttribute,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 
@@ -36,7 +40,15 @@ export class LoomiRating extends LoomiElement {
   /** Size names this component supports, from the canonical `LoomiSize` scale. */
   static readonly supportedSizes = { size: RATING_SIZES } satisfies LoomiSizeSupport;
   static formAssociated = true;
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -125,3 +137,5 @@ declare global {
     "loomi-rating": LoomiRating;
   }
 }
+
+submitValueOnSet(LoomiRating, ["rating"]);

@@ -168,7 +168,7 @@ describe("loomi-countries", () => {
       expect(el.shadowRoot!.querySelector(".loomi-dial-code")!.textContent).to.equal("+233");
     });
 
-    it("typing a number updates .value (auto-masked) and the form-submitted value includes the dial code", async () => {
+    it("typing a number updates .value (auto-masked) and the form submits it in E.164 form", async () => {
       const form = await fixture<HTMLFormElement>(html`
         <form><loomi-countries mode="phone" selection="GH" name="phone"></loomi-countries></form>
       `);
@@ -179,7 +179,7 @@ describe("loomi-countries", () => {
       await el.updateComplete;
 
       expect(el.value).to.equal("(241)234-567");
-      expect(new FormData(form).get("phone")).to.equal("+233(241)234-567");
+      expect(new FormData(form).get("phone")).to.equal("+233241234567");
     });
 
     it("strips non-digit characters as the user types, independent of masking", async () => {

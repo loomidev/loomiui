@@ -18,8 +18,9 @@
    (see loomi-number.ts). The stepper buttons stretch full-height, so alignment stays local. */
 .loomi-field {
   align-items: stretch;
+  /* Narrow fields give the value room by shrinking the padding and steppers first. */
+  container-type: inline-size;
 }
-
 /* Static, so the floating label positions against the whole field (.loomi-field) rather
    than the narrow strip between the stepper buttons. */
 .loomi-inputwrap {
@@ -122,4 +123,22 @@
 .loomi-req {
   color: var(--_loomi-dark-text-error, var(--loomi-error-500));
   margin-inline-start: 0.15rem;
+}
+
+/* Narrow fields: shrink the padding and steppers so the value keeps its digits. */
+@container (max-width: 11rem) {
+  .loomi-input {
+    padding: 0 0.25rem;
+  }
+  .loomi-step {
+    width: calc(var(--loomi-control-height) * 0.7);
+  }
+}
+@container (max-width: 7.5rem) {
+  .loomi-input {
+    padding: 0 0.125rem;
+  }
+  .loomi-step {
+    width: calc(var(--loomi-control-height) * 0.55);
+  }
 }

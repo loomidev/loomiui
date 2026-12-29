@@ -16,6 +16,7 @@ export const en: LoomiTranslations = {
   },
   validation: {
     requiredField: "Please fill out this field.",
+    pickFromList: "Please pick an option from the list.",
     selectOption: "Please select an option.",
     selectFile: "Please select a file.",
     enterNumber: "Please enter a number.",

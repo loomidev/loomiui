@@ -53,7 +53,7 @@ document.querySelector("loomi-empty-state").addEventListener("loomi-action", () 
 ## Linking the Action, and Extra Actions
 
 Most empty states send the user somewhere. `button-href` (with optional `button-target`)
-renders the action as a link instead of a button that fires `action`. Anything placed
+renders the action as a link instead of a button that fires `loomi-action`. Anything placed
 inside the component is rendered in the same row, after the built-in button:
 
 ```html
@@ -106,23 +106,21 @@ READMEs for their respective `empty-placeholder` / `no-data-message` attributes.
 
 ## Replacing the Built-in Illustration
 
-The default illustration (shown whenever `image` is left blank) is a small WebP bundled
-with the package as a data URI, so it works the same whether the package is loaded from
-npm, a bundler, or a CDN, with no asset path to configure. It is loaded on first use, in
-its own chunk: importing the component, or using it with your own `image` or
-`show-image="false"`, doesn't add the illustration to your bundle. Its box is reserved
-while it loads, so nothing shifts.
+The default illustration (shown whenever `image` is left blank) is a hand-drawn open,
+empty box, which fits most "nothing here yet" cases: no results, no files, no messages.
+It is an inline SVG of about 2 kB, so there is no image to load and nothing shifts.
 
-If you're contributing to LoomiUI itself and want to change it, replace
-`src/assets/default-image.webp` with a same-named WebP and rebuild:
+Its lines take the colour of the illustration box and its fills are tints of it, so it
+follows dark mode and your theme. Change that colour from your own CSS:
 
-```bash
-cd /path/to/your-copy-of-loomiui/components
-pnpm --filter @loomidev/empty-state build
+```css
+loomi-empty-state {
+  --loomi-text-faint: #94a3b8;
+}
 ```
 
-`scripts/build-assets.mjs` re-encodes whatever PNG is at that path into
-`src/generated/default-image.ts` on every build - no code changes needed.
+The small sparkles use your primary colour. To use your own picture instead, set `image`
+to its URL.
 
 ## Accessibility
 
@@ -145,7 +143,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `heading`       | _(blank)_ | Optional heading.                                                                                                                             |
 | `message`       | _(blank)_ | Main message text.                                                                                                                            |
 | `button-label`  | _(blank)_ | Action button text (omit to hide).                                                                                                            |
-| `button-href`   | _(blank)_ | Render the action as a link to this URL instead of a button that fires `action`.                                                              |
+| `button-href`   | _(blank)_ | Render the action as a link to this URL instead of a button that fires `loomi-action`.                                                        |
 | `button-target` | _(blank)_ | Link target for `button-href`.                                                                                                                |
 | `image`         | _(blank)_ | Custom image URL (defaults to a built-in illustration).                                                                                       |
 | `image-size`    | `regular` | `small` \| `regular` \| `big` \| `huge` \| `omg`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing). |

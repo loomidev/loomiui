@@ -19,6 +19,11 @@ import {
   type LoomiSize,
   type LoomiSizeSupport,
   LoomiFieldErrorController,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import "@loomidev/modal/loomi-modal.js";
 import type { LoomiModal } from "@loomidev/modal";
@@ -116,7 +121,16 @@ export class LoomiTimepicker extends LoomiElement {
   /** Size names this component supports, from the canonical `LoomiSize` scale — shared by every form control. */
   static readonly supportedSizes = { size: LOOMI_CONTROL_SIZES } satisfies LoomiSizeSupport;
   static formAssociated = true;
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -541,3 +555,5 @@ declare global {
     "loomi-timepicker": LoomiTimepicker;
   }
 }
+
+submitValueOnSet(LoomiTimepicker, ["value"]);

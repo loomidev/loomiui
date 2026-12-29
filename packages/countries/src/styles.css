@@ -175,15 +175,18 @@
 .loomi-countries.mode-phone .loomi-label {
   left: calc(var(--loomi-control-pad-x) + 2.5rem);
 }
+/* Floats while focused, once a number is typed, and whenever a dial code is shown, so
+   the label never sits over the dial code. */
 .loomi-phone-field:focus-within + .loomi-label,
-.loomi-phone-input:not(:placeholder-shown) ~ .loomi-label {
+.loomi-phone-field:has(.loomi-phone-input:not(:placeholder-shown)) + .loomi-label,
+.loomi-phone-field:has(.loomi-dial-code) + .loomi-label {
   top: var(--loomi-control-border-width, 2px);
   left: var(--loomi-control-pad-x);
   transform: translateY(-50%) scale(0.85);
   color: var(--_loomi-dark-text-primary, var(--loomi-primary-600));
 }
-:host([invalid]) .loomi-phone-input:focus ~ .loomi-label,
-:host([invalid]) .loomi-phone-input:not(:placeholder-shown) ~ .loomi-label {
+:host([invalid]) .loomi-phone-field:focus-within + .loomi-label,
+:host([invalid]) .loomi-phone-field:has(.loomi-phone-input:not(:placeholder-shown)) + .loomi-label {
   color: var(--_loomi-dark-text-error, var(--loomi-error-500));
 }
 

@@ -332,7 +332,9 @@ export class LoomiDateRangePicker extends LoomiElement {
 
   connectedCallback() {
     super.connectedCallback();
-    document.addEventListener("keydown", this.handleDocumentKeydown);
+    // Capture phase: runs before a surrounding modal's document listener, so Escape closes
+    // this picker first and the modal sees the Escape as used.
+    document.addEventListener("keydown", this.handleDocumentKeydown, true);
 
     if (!this.startDate || !this.endDate) {
       const defaultPreset =
@@ -344,7 +346,7 @@ export class LoomiDateRangePicker extends LoomiElement {
   }
 
   disconnectedCallback() {
-    document.removeEventListener("keydown", this.handleDocumentKeydown);
+    document.removeEventListener("keydown", this.handleDocumentKeydown, true);
     this.cleanupOutside?.();
     this.cleanupPlacement?.();
     cancelAnimationFrame(this.placementFrame);
@@ -530,10 +532,11 @@ export class LoomiDateRangePicker extends LoomiElement {
   };
 
   private handleDocumentKeydown = (event: KeyboardEvent) => {
-    if (!this.open || event.key !== "Escape") {
+    if (!this.open || event.key !== "Escape" || event.defaultPrevented) {
       return;
     }
 
+    event.preventDefault();
     this.closePicker();
   };
 

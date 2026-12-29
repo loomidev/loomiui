@@ -106,6 +106,7 @@ export class LoomiPopover extends LoomiElement {
 
   private onKeyDown = (e: KeyboardEvent): void => {
     if (e.key === "Escape" && this.open) {
+      e.preventDefault();
       e.stopPropagation();
       this.hide();
     }

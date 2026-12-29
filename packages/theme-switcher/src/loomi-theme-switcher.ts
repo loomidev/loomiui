@@ -1,4 +1,5 @@
 import { html, nothing, type TemplateResult } from "lit";
+import { LOOMI_THEME_STORAGE_KEY as STORAGE_KEY } from "./preload.js";
 import { customElement, property, state } from "lit/decorators.js";
 import {
   LoomiElement,
@@ -29,7 +30,6 @@ provideLoomiIcons({
 
 export type LoomiTheme = "light" | "dark" | "system";
 export type LoomiThemeSwitcherVariant = "horizontal" | "dropmenu";
-const STORAGE_KEY = "loomi-theme";
 const DEFAULT_LIGHT_TEXT = "Light";
 const DEFAULT_DARK_TEXT = "Dark";
 const DEFAULT_SYSTEM_TEXT = "System";

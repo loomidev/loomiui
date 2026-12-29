@@ -9,10 +9,10 @@ import "@loomidev/components/modal";
 export const Modal: ForwardRefExoticComponent<
   Omit<
     JSX.IntrinsicElements["loomi-modal"],
-    "onLoomiOpen" | "onLoomiClose" | "onLoomiOk" | "onLoomiCancel"
+    "onLoomiClose" | "onLoomiOpen" | "onLoomiOk" | "onLoomiCancel"
   > & {
-    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
     onLoomiClose?: (e: LoomiModalEventMap["loomi-close"]) => void;
+    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
     onLoomiOk?: (e: LoomiModalEventMap["loomi-ok"]) => void;
     onLoomiCancel?: (e: LoomiModalEventMap["loomi-cancel"]) => void;
     iconSource?: JSX.IntrinsicElements["loomi-modal"]["icon-source"];
@@ -30,8 +30,8 @@ export const Modal: ForwardRefExoticComponent<
 > = createComponent(
   "loomi-modal",
   {
-    "loomi-open": "onLoomiOpen",
     "loomi-close": "onLoomiClose",
+    "loomi-open": "onLoomiOpen",
     "loomi-ok": "onLoomiOk",
     "loomi-cancel": "onLoomiCancel",
   },
@@ -51,10 +51,10 @@ export const Modal: ForwardRefExoticComponent<
 ) as unknown as ForwardRefExoticComponent<
   Omit<
     JSX.IntrinsicElements["loomi-modal"],
-    "onLoomiOpen" | "onLoomiClose" | "onLoomiOk" | "onLoomiCancel"
+    "onLoomiClose" | "onLoomiOpen" | "onLoomiOk" | "onLoomiCancel"
   > & {
-    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
     onLoomiClose?: (e: LoomiModalEventMap["loomi-close"]) => void;
+    onLoomiOpen?: (e: LoomiModalEventMap["loomi-open"]) => void;
     onLoomiOk?: (e: LoomiModalEventMap["loomi-ok"]) => void;
     onLoomiCancel?: (e: LoomiModalEventMap["loomi-cancel"]) => void;
     iconSource?: JSX.IntrinsicElements["loomi-modal"]["icon-source"];

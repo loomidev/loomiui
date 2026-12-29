@@ -18,6 +18,11 @@ import {
   type LoomiSizeSupport,
   LoomiFieldErrorController,
   booleanAttribute,
+  attachFormInternals,
+  readFormValue,
+  type LoomiFormValue,
+  submitValueOnSet,
+  LoomiNotchController,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { LOOMI_COUNTRIES, type LoomiCountryRecord } from "./generated/countries-data.js";
@@ -108,6 +113,42 @@ function normalizePhoneValue(raw: string, mask: string): string {
   return mask ? applyPhoneMask(digits, mask) : digits;
 }
 
+// Countries whose national numbers keep their leading 0 after the dial code (Italy,
+// Vatican City, San Marino); everywhere else a leading 0 is a trunk prefix dropped in E.164.
+const KEEPS_LEADING_ZERO = new Set(["+39", "+378"]);
+
+/** National digits to E.164 digits: drops a single leading trunk `0` where the country does. */
+function nationalDigits(value: string, dialCode: string): string {
+  const digits = sanitizePhoneNumber(value);
+  return digits.startsWith("0") && !KEEPS_LEADING_ZERO.has(dialCode) ? digits.slice(1) : digits;
+}
+
+/**
+ * Splits an international number (`+233 24…` or `00233 24…`) into its country and the
+ * national part. A dial code shared by several countries keeps `current` when it is one
+ * of them, else picks the most likely one.
+ */
+function splitInternational(
+  raw: string,
+  current?: LoomiCountryRecord,
+): { country: LoomiCountryRecord; national: string } | undefined {
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("+") && !trimmed.startsWith("00")) return undefined;
+  let digits = sanitizePhoneNumber(trimmed);
+  if (!trimmed.startsWith("+")) digits = digits.slice(2);
+  for (let len = Math.min(4, digits.length); len >= 1; len--) {
+    const dial = `+${digits.slice(0, len)}`;
+    const matches = LOOMI_COUNTRIES.filter((c) => c.dialCode === dial);
+    if (!matches.length) continue;
+    const country =
+      current && current.dialCode === dial
+        ? current
+        : [...matches].sort((a, b) => a.priority - b.priority)[0];
+    return { country, national: digits.slice(len) };
+  }
+  return undefined;
+}
+
 function resolveCountry(input: string): LoomiCountryRecord | undefined {
   const q = input.trim();
   if (!q) return undefined;
@@ -132,8 +173,10 @@ function resolveCountry(input: string): LoomiCountryRecord | undefined {
  * `selection` accepts a country name, ISO 3166-1 alpha-2 code, or dial code, and the
  * property reflects back to the resolved alpha-2 code once a match is found.
  *
- * Form-associated: submits the alpha-2 code under `name` in `names` mode, or
- * `<dial code><number>` in `phone` mode. The phone-mode number field always accepts
+ * Form-associated: submits the alpha-2 code under `name` in `names` mode, or the
+ * number in E.164 form (`+233244123456`: no spaces, formatting or trunk `0`) in `phone`
+ * mode. Typing or pasting a number with its country code (`+233…` or `00233…`) picks
+ * that country. The phone-mode number field always accepts
  * digits only, and auto-formats them using the selected country's typical national
  * number layout (e.g. picking Ghana formats "241234567" as `(241)234-567`) — set
  * `mask` (same Alpine-style `9`/`a`/`*` syntax as `<loomi-input>`'s `mask`) to override it.
@@ -156,7 +199,16 @@ export class LoomiCountries extends LoomiElement {
   static readonly supportedSizes = { size: LOOMI_CONTROL_SIZES } satisfies LoomiSizeSupport;
   static formAssociated = true;
 
-  private internals = this.attachInternals();
+  private internals = attachFormInternals(this);
+  protected readonly notch = new LoomiNotchController(this);
+
+  /**
+   * What this control sends with its form right now: a string, an array when it sends
+   * several entries, or `null` when it sends nothing. Read-only.
+   */
+  get formValue(): LoomiFormValue {
+    return readFormValue(this.internals);
+  }
   /**
    * An error supplied from outside (a server-side rejection). Shows below the control with
    * `aria-invalid`, blocks submission with a `customError` validity, and clears when the
@@ -245,9 +297,12 @@ export class LoomiCountries extends LoomiElement {
       this.mode === "phone" &&
       (changed.has("value") || changed.has("mask") || changed.has("selection"))
     ) {
-      this.value = normalizePhoneValue(this.value, this.effectiveMask);
+      if (!this.typingInternational) {
+        this.takeInternational(this.value);
+        this.value = this.formatNational(this.value);
+      }
     }
-    this.internals.setFormValue(this.formValue);
+    this.internals.setFormValue(this.submitValue);
     this.syncValidity();
   }
 
@@ -257,10 +312,35 @@ export class LoomiCountries extends LoomiElement {
     return this.mask || this.selectedRecord?.mask || "";
   }
 
-  private get formValue(): string {
+  /** True while the user is typing a number that starts with `+` or `00`, until the field changes. */
+  private typingInternational = false;
+
+  /** Digits of a national number, without a trunk `0`, laid out with the mask. */
+  private formatNational(raw: string): string {
+    const dial = this.selectedRecord?.dialCode ?? "";
+    return normalizePhoneValue(nationalDigits(raw, dial), this.effectiveMask);
+  }
+
+  /**
+   * A number typed or pasted with its country code (`+233 24…`, `00233 24…`) picks that
+   * country and keeps only the national part in `value`. Returns whether it did.
+   */
+  private takeInternational(raw: string): boolean {
+    const split = splitInternational(raw, this.selectedRecord);
+    if (!split) return false;
+    this.selectedCode = split.country.code;
+    this.selection = split.country.code;
+    this.value = split.national;
+    return true;
+  }
+
+  /** Phone mode submits E.164: `+`, the dial code and the national digits, without formatting or a trunk `0`. */
+  private get submitValue(): string {
     if (this.mode === "phone") {
-      const dial = this.selectedRecord?.dialCode ?? "";
-      return this.value ? `${dial}${this.value}` : "";
+      const split = splitInternational(this.value, this.selectedRecord);
+      const dial = split?.country.dialCode ?? this.selectedRecord?.dialCode ?? "";
+      const national = nationalDigits(split?.national ?? this.value, dial);
+      return national ? `${dial}${national}` : "";
     }
     return this.selectedCode;
   }
@@ -311,7 +391,7 @@ export class LoomiCountries extends LoomiElement {
   }
 
   private emitChange(): void {
-    this.internals.setFormValue(this.formValue);
+    this.internals.setFormValue(this.submitValue);
     this.syncValidity();
     this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
   }
@@ -371,16 +451,41 @@ export class LoomiCountries extends LoomiElement {
 
   private onPhoneInput = (e: Event): void => {
     const el = e.target as HTMLInputElement;
-    const clean = normalizePhoneValue(el.value, this.effectiveMask);
-    if (clean !== el.value) el.value = clean;
+    const raw = el.value.trim();
+    const international = raw.startsWith("+") || raw.startsWith("00");
+    const pasted = /^insert(FromPaste|FromDrop|ReplacementText)$/.test(
+      (e as InputEvent).inputType ?? "",
+    );
+    if (international && !pasted) {
+      // Still typing the country code: keep "+digits" as typed until the field changes.
+      this.typingInternational = true;
+      el.value = `${raw.startsWith("+") ? "+" : ""}${sanitizePhoneNumber(raw)}`;
+    } else {
+      this.typingInternational = false;
+      this.takeInternational(raw);
+      el.value = this.formatNational(international ? this.value : el.value);
+    }
     this.value = el.value;
     if (this.invalid) this.validate();
-    this.internals.setFormValue(this.formValue);
+    this.internals.setFormValue(this.submitValue);
     this.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+  };
+
+  private onPhoneChange = (): void => {
+    if (this.typingInternational) {
+      this.typingInternational = false;
+      this.takeInternational(this.value);
+      this.value = this.formatNational(this.value);
+      if (this.phoneInputEl) this.phoneInputEl.value = this.value;
+      this.internals.setFormValue(this.submitValue);
+    }
+    this.emitChange();
   };
 
   private onKeydown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") {
+      // Closing our own list uses up this Escape, so a surrounding modal stays open.
+      if (this.open) e.preventDefault();
       this.close(true);
       return;
     }
@@ -607,7 +712,7 @@ export class LoomiCountries extends LoomiElement {
           aria-label=${phoneLabel}
           aria-invalid=${this.invalid ? "true" : "false"}
           @input=${this.onPhoneInput}
-          @change=${() => this.emitChange()}
+          @change=${this.onPhoneChange}
           @blur=${this.showValidation}
         />
       </div>
@@ -674,3 +779,5 @@ declare global {
     "loomi-countries": LoomiCountries;
   }
 }
+
+submitValueOnSet(LoomiCountries, ["value"]);

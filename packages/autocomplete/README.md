@@ -37,7 +37,30 @@ with a form.
 Native `form.reset()` restores the initial submitted value and closes the suggestion
 panel.
 
+## Options in markup
+
+Instead of setting `data`, you can write the options as `<option>` children, so a page
+rendered on the server needs no script. `data-description` and `data-image` fill the
+same slots as the `description` and `image` keys. Adding, removing or editing the
+children updates the list. When `data` is set, it is used instead of the children.
+
+```html
+<loomi-autocomplete name="area" label="Area">
+  <option value="East Legon">East Legon</option>
+  <option value="Cantonments" data-description="2 homes">Cantonments</option>
+</loomi-autocomplete>
+```
+
 ## Forms
+
+With a `name`, the field submits its value with the form. That is the picked option's
+`value`, or the typed text when nothing is picked, so people can enter something new.
+Add `strict` when only an option from the list will do: text that matches no option
+then blocks the form from submitting and shows a message.
+
+```html
+<loomi-autocomplete name="assignee" label="Assignee" strict></loomi-autocomplete>
+```
 
 In `<loomi-autocomplete>` Enter picks the highlighted suggestion while the list is open. It submits the form only when no suggestion is highlighted.
 
@@ -119,6 +142,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 | Attribute            | Default       | Description                                                                                                                                                                                         |
 | -------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`               | _(blank)_     | The name the value is submitted under with a form: the picked option's `value`, or the typed text when nothing is picked.                                                                           |
 | `label`              | _(blank)_     | Floating label text.                                                                                                                                                                                |
 | `label-position`     | `default`     | `default` keeps the floating label; `inside` keeps a compact label inside the top of the field; `top` renders the label above the field, outside its border.                                        |
 | `placeholder`        | `Search...`   | Placeholder when no label is shown.                                                                                                                                                                 |
@@ -130,6 +154,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `description-key`    | `description` | Property name for helper text.                                                                                                                                                                      |
 | `image-key`          | `image`       | Property name for optional option images.                                                                                                                                                           |
 | `required`           | `false`       | Blocks submitting the form until a value is entered.                                                                                                                                                |
+| `strict`             | `false`       | Only accept an option from the list. Typed text that matches none blocks submitting the form. _(boolean)_                                                                                           |
 | `no-implicit-submit` | `false`       | Stops Enter in the field from submitting its form. _(boolean)_                                                                                                                                      |
 | `disabled`           | `false`       | Disables input and selection.                                                                                                                                                                       |
 | `error`              | _(blank)_     | An error supplied from outside (a server-side rejection). Shown below the control with `aria-invalid`, blocks submission with a `customError` validity, and clears when the user changes the value. |
