@@ -1,5 +1,21 @@
 # @loomidev/chat
 
+## 1.7.0
+
+### Patch Changes
+
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+  - @loomidev/avatar@1.7.0
+  - @loomidev/button@1.7.0
+  - @loomidev/dropmenu@1.7.0
+  - @loomidev/icon@1.7.0
+  - @loomidev/icons@1.7.0
+  - @loomidev/spinner@1.7.0
+  - @loomidev/tooltip@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

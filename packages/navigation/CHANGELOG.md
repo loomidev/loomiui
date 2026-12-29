@@ -1,5 +1,24 @@
 # @loomidev/navigation
 
+## 1.7.0
+
+### Patch Changes
+
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/theme-switcher@1.7.0
+  - @loomidev/profile-menu@1.7.0
+  - @loomidev/bottom-nav@1.7.0
+  - @loomidev/breadcrumb@1.7.0
+  - @loomidev/command-palette@1.7.0
+  - @loomidev/context-menu@1.7.0
+  - @loomidev/dropmenu@1.7.0
+  - @loomidev/navbar@1.7.0
+  - @loomidev/pagination@1.7.0
+  - @loomidev/progress-steps@1.7.0
+  - @loomidev/side-nav@1.7.0
+  - @loomidev/tab@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

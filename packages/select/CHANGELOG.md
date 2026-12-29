@@ -1,5 +1,38 @@
 # @loomidev/select
 
+## 1.7.0
+
+### Minor Changes
+
+- 830d1cf: Form controls: a value set from script is sent with the form straight away, as with a native field. Before, `new FormData(form)` or a submit on the next line still sent the old value until the control had rendered, and `<loomi-tags>` ignored a `selected-value` set after it loaded. As with native fields, a script set fires no `input` or `change` event.
+  
+  Every form control has a read-only `formValue`: exactly what it sends with its form, as a string, an array when it sends several entries, or `null` when it sends nothing. Core exports the helpers behind it, `attachFormInternals`, `readFormValue` and `submitValueOnSet`.
+  
+  Tags: `single` makes a group a radio-style choice of one tag that submits one value, with arrow-key navigation. Choosable tags can now be reached with Tab and toggled with Space or Enter, and screen readers hear them as checkboxes or radios. `<loomi-tags>` gains `value` and `values`. A tag with `href` is a real link, `current` marks the current page (`aria-current="page"`), and `scrollable` keeps a row of tags on one line that scrolls sideways with the current tag in view.
+  
+  Countries: phone mode submits the number in E.164 form (`+233244123456`), without formatting or a leading trunk `0`. Typing or pasting a number with its country code picks that country, and so does setting `value` to an E.164 number. A bare `+44` number now resolves to the United Kingdom rather than Guernsey.
+
+### Patch Changes
+
+- 830d1cf: Fields: a label that floats onto the top border now sits in a gap cut out of the border, instead of painting a background to hide it. Fields look right on any background (a card, a tinted panel, dark mode or an image), where before the label showed as a box whenever its colour differed from what was behind the field. Core exports the `LoomiNotchController` behind it.
+  
+  Countries: in phone mode the label now floats whenever a dial code is shown or a number is filled in, so it no longer sits over the dial code.
+- 830d1cf: Escape closes one layer at a time. With a select, autocomplete or other popup open inside a modal or drawer, Escape now closes just that popup and leaves the modal open. Fields mark the Escape they use (`preventDefault()`), and modals and drawers ignore an Escape that is already marked.
+  
+  Modal: `open` in the markup opens the modal as soon as it loads, the same way `show()` does. A new `form` attribute names a form by id: OK checks that form is valid, keeps the modal open while it isn't, then submits it.
+  
+  Autocomplete: options can be written as `<option>` children (with `data-description` and `data-image`), and the list follows changes to them. A new `strict` attribute only accepts an option from the list. The README now documents `name` and what is submitted: the picked option's value, or the typed text.
+  
+  Theme switcher: a new `preload.js` classic script applies the saved theme before first paint, so dark pages no longer flash light. The same code is exported as `themePreloadScript`, and the storage key and values are documented, with the key exported as `LOOMI_THEME_STORAGE_KEY`.
+  
+  Checkcards: the README shows how to lay cards out in a grid.
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+  - @loomidev/icons@1.7.0
+  - @loomidev/theme@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

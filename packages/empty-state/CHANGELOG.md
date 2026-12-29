@@ -1,5 +1,19 @@
 # @loomidev/empty-state
 
+## 1.7.0
+
+### Minor Changes
+
+- 830d1cf: Empty state: the built-in illustration is now a hand-drawn open, empty box that fits most "nothing here yet" cases. It is an inline SVG of about 2 kB instead of a 25 kB image loaded on demand, so it appears at once, and it takes its colours from the theme, so it follows dark mode.
+
+### Patch Changes
+
+- 42393ba: The README now names the button event `loomi-action` everywhere.
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes
