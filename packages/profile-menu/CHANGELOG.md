@@ -1,5 +1,23 @@
 # @loomidev/profile-menu
 
+## 1.7.0
+
+### Minor Changes
+
+- 830d1cf: Add `--loomi-profile-menu-gap` to set the space between the avatar and the name and role. The default is now 10px, up from 6px.
+
+### Patch Changes
+
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+  - @loomidev/avatar@1.7.0
+  - @loomidev/card@1.7.0
+  - @loomidev/dropmenu@1.7.0
+  - @loomidev/icons@1.7.0
+  - @loomidev/theme@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

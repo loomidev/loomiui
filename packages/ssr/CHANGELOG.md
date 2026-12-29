@@ -1,5 +1,11 @@
 # @loomidev/ssr
 
+## 1.7.0
+
+### Patch Changes
+
+- @loomidev/theme@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes

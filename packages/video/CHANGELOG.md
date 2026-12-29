@@ -1,5 +1,19 @@
 # @loomidev/video
 
+## 1.7.0
+
+### Patch Changes
+
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+- Updated dependencies [830d1cf]
+  - @loomidev/core@1.7.0
+  - @loomidev/slider@1.7.0
+  - @loomidev/button@1.7.0
+  - @loomidev/icon@1.7.0
+  - @loomidev/icons@1.7.0
+  - @loomidev/spinner@1.7.0
+
 ## 1.6.0
 
 ### Patch Changes
