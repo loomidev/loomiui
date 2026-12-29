@@ -620,12 +620,12 @@ export class LoomiDatepicker extends LoomiElement {
         role="button"
         aria-haspopup="dialog"
         aria-expanded=${this.open ? "true" : "false"}
-        aria-labelledby=${topLabel ? TOP_LABEL_ID : nothing}
-        aria-label=${hasLabel ? this.label : nothing}
+        aria-labelledby=${topLabel ? (this.value ? `${TOP_LABEL_ID} loomi-dp-value` : TOP_LABEL_ID) : nothing}
+        aria-label=${hasLabel ? (this.value ? `${this.label}, ${this.displayValue}` : this.label) : nothing}
         @click=${() => this.toggle()}
         @keydown=${this.onFieldKeydown}
       >
-        <span part="input" class="loomi-text ${this.value ? "" : "placeholder"} ${hidePlaceholder ? "hidden" : ""}">${this.displayValue || placeholder}${!this.value && this.required && !this.label ? html`<span class="loomi-req"> *</span>` : nothing}</span>
+        <span part="input" id="loomi-dp-value" class="loomi-text ${this.value ? "" : "placeholder"} ${hidePlaceholder ? "hidden" : ""}">${this.displayValue || placeholder}${!this.value && this.required && !this.label ? html`<span class="loomi-req"> *</span>` : nothing}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${CAL}</svg>
       </div>
       ${hasLabel ? html`<span class="loomi-label">${this.label}${this.required ? html`<span class="loomi-req">*</span>` : nothing}</span>` : nothing}

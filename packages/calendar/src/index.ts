@@ -1,4 +1,9 @@
-export { LoomiCalendar, type LoomiCalendarEventMap } from "./loomi-calendar.js";
+export {
+  LoomiCalendar,
+  loadCalendarEditors,
+  parseCalendarEvents,
+  type LoomiCalendarEventMap,
+} from "./loomi-calendar.js";
 export type {
   CalendarDateChangeDetail,
   CalendarEvent,

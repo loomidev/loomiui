@@ -230,6 +230,10 @@
 .loomi-btn.loomi-btn--outline-warning {
   border-color: var(--loomi-warning-300, var(--_loomi-warning-300-default));
 }
+/* Warning 600 is too light to read on white (3.2:1); its text takes the 700 step (4.5:1+). */
+.loomi-btn.loomi-btn--outline-warning:not(.is-dark) {
+  color: var(--loomi-warning-700, var(--_loomi-warning-700-default));
+}
 .loomi-btn.loomi-btn--outline-warning:hover {
   background: var(--loomi-warning-50, var(--_loomi-warning-50-default));
 }

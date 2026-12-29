@@ -169,7 +169,9 @@ describe("loomi-button", () => {
         expect(style.backgroundColor).not.to.equal(resolveColor(el, shade(color, 600)));
         expect(style.borderTopColor).to.equal(resolveColor(el, shade(color, 300)));
         expect(style.borderTopWidth).to.equal("1px");
-        expect(style.color).to.equal(resolveColor(el, shade(color, 600)));
+        expect(style.color).to.equal(
+          resolveColor(el, shade(color, color === "warning" ? 700 : 600)),
+        );
 
         // Same hover and focus treatment as `outline color="…"`.
         expect(btn.classList.contains(`loomi-btn--outline-${color}`)).to.be.true;

@@ -25,6 +25,7 @@
 }
 .loomi-side {
   order: 2;
+  flex: 1 1 auto;
   display: flex;
   gap: 0.85rem;
   min-width: 0;
@@ -38,7 +39,8 @@
 }
 .loomi-date-col {
   flex: none;
-  width: 6.5rem;
+  /* One width for every item keeps the dates lined up; `auto` fits each one instead. */
+  width: var(--loomi-timeline-date-width, 6.5rem);
   text-align: right;
   color: var(--loomi-text-faint);
   font-size: 0.8rem;
@@ -90,8 +92,26 @@
   display: none;
 }
 .loomi-body {
+  flex: 1 1 auto;
   padding-bottom: 1.4rem;
   min-width: 0;
+}
+.loomi-date-col,
+.loomi-date-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.loomi-date-col {
+  justify-content: flex-end;
+}
+:host([placement="right"]) .loomi-date-col {
+  justify-content: flex-start;
+}
+.loomi-date-col[hidden],
+.loomi-date-top[hidden] {
+  display: none;
 }
 .loomi-date-top {
   color: var(--loomi-text-faint);

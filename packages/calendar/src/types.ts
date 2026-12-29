@@ -47,6 +47,14 @@ export interface CalendarEvent {
   timezone?: string;
   editable?: boolean;
   draggable?: boolean;
+  /** A named icon shown before the title. */
+  icon?: string;
+  /** Clicking the event opens this URL, unless a `loomi-event-click` listener calls `preventDefault()`. */
+  href?: string;
+  /** Finished: the title is struck through and faded. */
+  done?: boolean;
+  /** Overdue: the event takes the error colour. */
+  late?: boolean;
 }
 
 export interface CalendarReminder {

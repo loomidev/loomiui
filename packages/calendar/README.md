@@ -140,22 +140,26 @@ Colors follow Loomi theme tokens (`--loomi-primary-*`, `--loomi-success-*`, etc.
 
 ### `CalendarEvent`
 
-| Field         | Type                        | Required | Notes                                                        |
-| ------------- | --------------------------- | -------- | ------------------------------------------------------------ |
-| `id`          | `string`                    | yes      | Stable unique id from your system                            |
-| `title`       | `string`                    | yes      | Shown on pills, timed blocks, and sidebar detail             |
-| `start`       | `Date`                      | yes      | Event start                                                  |
-| `end`         | `Date`                      | yes      | Event end (must be after `start`)                            |
-| `color`       | `CalendarEventColor`        | no       | Semantic palette token (see above)                           |
-| `description` | `string`                    | no       | Long-form notes; shown in sidebar “About this event”         |
-| `isAllDay`    | `boolean`                   | no       | Renders in all-day / spanning lanes                          |
-| `resourceId`  | `string`                    | no       | Links to `CalendarResource.id` for resource view             |
-| `recurrence`  | `{ frequency, label? }`     | no       | Display metadata (`daily` / `weekly` / `monthly` / `yearly`) |
-| `reminder`    | `{ label, minutesBefore? }` | no       | e.g. `{ label: "10 min before" }`                            |
-| `invitees`    | `CalendarEventInvitee[]`    | no       | Guest list with RSVP status for sidebar avatars              |
-| `timezone`    | `string`                    | no       | IANA zone for per-event time labels                          |
-| `editable`    | `boolean`                   | no       | Override global `editable` for this event                    |
-| `draggable`   | `boolean`                   | no       | Override drag behavior for this event                        |
+| Field         | Type                        | Required | Notes                                                                                                                         |
+| ------------- | --------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | `string`                    | yes      | Stable unique id from your system                                                                                             |
+| `title`       | `string`                    | yes      | Shown on pills, timed blocks, and sidebar detail                                                                              |
+| `start`       | `Date`                      | yes      | Event start                                                                                                                   |
+| `end`         | `Date`                      | yes      | Event end (must be after `start`)                                                                                             |
+| `color`       | `CalendarEventColor`        | no       | Semantic palette token (see above)                                                                                            |
+| `description` | `string`                    | no       | Long-form notes; shown in sidebar “About this event”                                                                          |
+| `isAllDay`    | `boolean`                   | no       | Renders in all-day / spanning lanes                                                                                           |
+| `resourceId`  | `string`                    | no       | Links to `CalendarResource.id` for resource view                                                                              |
+| `recurrence`  | `{ frequency, label? }`     | no       | Display metadata (`daily` / `weekly` / `monthly` / `yearly`)                                                                  |
+| `reminder`    | `{ label, minutesBefore? }` | no       | e.g. `{ label: "10 min before" }`                                                                                             |
+| `invitees`    | `CalendarEventInvitee[]`    | no       | Guest list with RSVP status for sidebar avatars                                                                               |
+| `timezone`    | `string`                    | no       | IANA zone for per-event time labels                                                                                           |
+| `editable`    | `boolean`                   | no       | Override global `editable` for this event                                                                                     |
+| `draggable`   | `boolean`                   | no       | Override drag behavior for this event                                                                                         |
+| `icon`        | `string`                    | no       | Named icon shown before the title                                                                                             |
+| `href`        | `string`                    | no       | Clicking the event opens this URL (Cmd/Ctrl-click opens a new tab). Call `preventDefault()` on `loomi-event-click` to stop it |
+| `done`        | `boolean`                   | no       | Finished: the title is struck through and faded                                                                               |
+| `late`        | `boolean`                   | no       | Overdue: a red edge and red title                                                                                             |
 
 ### `CalendarEventInvitee`
 
@@ -290,6 +294,32 @@ calendar.events = [
 <loomi-calendar view="resource" show-timezone start-hour="8" end-hour="18"></loomi-calendar>
 ```
 
+## Events in Markup
+
+A server can send the events with the page, as a JSON array in the `events` attribute or
+in a `<script type="application/json">` child. Dates are ISO strings. A date with no time
+is a whole-day event, and a missing `end` means the same day.
+
+```html
+<loomi-calendar view="month" compact-view="agenda">
+  <script type="application/json">
+    [
+      { "id": "1", "title": "Rent due", "start": "2027-01-04", "icon": "banknotes", "href": "/rent/1", "late": true },
+      { "id": "2", "title": "Inspection", "start": "2027-01-06", "icon": "home", "href": "/inspections/2", "done": true }
+    ]
+  </script>
+</loomi-calendar>
+```
+
+`parseCalendarEvents(json)` does the same conversion in your own script. On phones,
+`compact-view="agenda"` shows the month as a plain list.
+
+## Read-only Calendars
+
+A calendar without `editable` never downloads its editing parts: the event and reminder
+dialogs, the date and time pickers, and the other form fields. They load the first time a
+calendar is made editable. Call `loadCalendarEditors()` to load them ahead of time.
+
 ## Editing
 
 Enable `editable` to show the add menu. The `+` button opens a `<loomi-dropmenu>` with **Event** and **Reminder** options. Event uses the create/edit modal (title, schedule, color, resource, recurrence, reminder, invitees, description). Reminder uses its own modal with title, due date/time, color, done state, and description.
@@ -335,7 +365,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 | Attribute       | Type                                                   | Default          | Notes                                                                                                                                            |
 | --------------- | ------------------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `events`        | `CalendarEvent[]`                                      | `[]`             | JavaScript property.                                                                                                                             |
+| `events`        | `CalendarEvent[]`                                      | `[]`             | JavaScript property, or a JSON array as the attribute (see Events in Markup).                                                                    |
 | `reminders`     | `CalendarReminder[]`                                   | `[]`             | JavaScript property.                                                                                                                             |
 | `resources`     | `CalendarResource[]`                                   | `[]`             | Used by the resource view.                                                                                                                       |
 | `view`          | `"month" \| "week" \| "day" \| "agenda" \| "resource"` | `"month"`        | Reflected attribute.                                                                                                                             |

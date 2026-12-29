@@ -1,5 +1,5 @@
 import { html, nothing, svg, type TemplateResult } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import {
   LoomiElement,
   loomiStyles,
@@ -23,6 +23,8 @@ const CHECK = svg`<path stroke-linecap="round" stroke-linejoin="round" d="m4.5 1
  *
  * @slot - Custom content (overrides the `content` attribute).
  * @slot content - Alias for the default slot.
+ * @slot date - Rich date content (icons, a date and a time), in place of the `date` text.
+ * @cssprop --loomi-timeline-date-width - Width of the date column beside the content. Defaults to 6.5rem; `auto` fits each date.
  */
 @customElement("loomi-timeline-item")
 export class LoomiTimelineItem extends LoomiElement {
@@ -37,6 +39,25 @@ export class LoomiTimelineItem extends LoomiElement {
   @property() avatar = "";
   @property({ reflect: true }) placement: LoomiTimelinePlacement = "left";
   @property() color: LoomiColor = "primary" as LoomiColor;
+  @state() private hasDateSlot = false;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.hasDateSlot = !!this.querySelector(':scope > [slot="date"]');
+  }
+
+  private onDateSlotChange = (e: Event): void => {
+    this.hasDateSlot = (e.target as HTMLSlotElement).assignedNodes({ flatten: true }).length > 0;
+  };
+
+  private renderDate(className: string): TemplateResult | typeof nothing {
+    // An empty side column still holds its width, so items with and without dates line up.
+    if (!this.date && !this.hasDateSlot && className === "loomi-date-top") {
+      // Keep the slot in the tree so content added later is noticed.
+      return html`<div class="${className}" hidden><slot name="date" @slotchange=${this.onDateSlotChange}></slot></div>`;
+    }
+    return html`<div class="${className}" part="date"><slot name="date" @slotchange=${this.onDateSlotChange}>${this.date}</slot></div>`;
+  }
 
   private renderDot(): TemplateResult {
     const big = this.anchor === "big";
@@ -53,10 +74,10 @@ export class LoomiTimelineItem extends LoomiElement {
   }
 
   override render(): TemplateResult {
-    const dateCol = !this.stacked ? html`<div class="loomi-date-col">${this.date}</div>` : nothing;
+    const dateCol = !this.stacked ? this.renderDate("loomi-date-col") : nothing;
     const body = html`<div class="loomi-body">
       <div class="loomi-content"><slot name="content"><slot>${this.content}</slot></slot></div>
-      ${this.stacked && this.date ? html`<div class="loomi-date-top">${this.date}</div>` : nothing}
+      ${this.stacked ? this.renderDate("loomi-date-top") : nothing}
     </div>`;
 
     return html`<div class="loomi-item" style=${accentVars(this.color)}>

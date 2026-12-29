@@ -208,6 +208,7 @@ interface LoomiCheckcardsAttributes {
 interface LoomiClipboardAttributes {
   "copied-label"?: string;
   "copy-label"?: string;
+  "error-label"?: string;
 }
 
 interface LoomiCodeBlockAttributes {

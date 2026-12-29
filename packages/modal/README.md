@@ -332,6 +332,10 @@ while the form is invalid, so the messages show. `loomi-ok` fires either way.
 </loomi-modal>
 ```
 
+Pressing Enter in a field submits the form as OK does, however many fields it has. While
+the modal is open, a form with no submit button of its own gets a hidden one
+(`data-loomi-modal-submit`), removed again when the modal closes.
+
 ## Opening and closing motion
 
 The backdrop fades in and the dialog rises into place; closing plays both in reverse
@@ -398,6 +402,15 @@ Boolean attributes can be omitted, present, or set to `"false"` in HTML, for exa
 | --------------- | ------------------------------------- |
 | `ok-button`     | The OK button (a `loomi-button`).     |
 | `cancel-button` | The Cancel button (a `loomi-button`). |
+| `title`         | The heading.                          |
+| `body`          | The area holding your content.        |
+
+## Custom properties
+
+| Property                  | Default    | Description                                   |
+| ------------------------- | ---------- | --------------------------------------------- |
+| `--loomi-modal-title-gap` | `0.875rem` | Space between the title and the content.      |
+| `--loomi-modal-z-index`   |            | Stacking order of the modal and its backdrop. |
 
 ## Events
 
