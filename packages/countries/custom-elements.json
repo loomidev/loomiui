@@ -288,6 +288,16 @@
             },
             {
               "kind": "field",
+              "name": "validateLength",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Phone mode: mark a number that doesn't fill the country's usual format as incomplete,\nand block submitting it. A basic check only: in countries whose numbers vary in length,\nthe usual format can be longer than some real numbers, so the server should still validate.",
+              "attribute": "validate-length"
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "LoomiSize"
@@ -620,6 +630,17 @@
             },
             {
               "kind": "method",
+              "name": "isPhoneTooShort",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "`validate-length`: fewer digits than the country's usual format has."
+            },
+            {
+              "kind": "method",
               "name": "showValidation",
               "privacy": "private",
               "return": {
@@ -860,6 +881,15 @@
               },
               "default": "false",
               "fieldName": "required"
+            },
+            {
+              "name": "validate-length",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Phone mode: mark a number that doesn't fill the country's usual format as incomplete,\nand block submitting it. A basic check only: in countries whose numbers vary in length,\nthe usual format can be longer than some real numbers, so the server should still validate.",
+              "fieldName": "validateLength"
             },
             {
               "name": "size",

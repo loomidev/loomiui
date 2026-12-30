@@ -240,6 +240,12 @@ export class LoomiCountries extends LoomiElement {
   @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   @property({ converter: booleanAttribute, reflect: true }) required = false;
+  /**
+   * Phone mode: mark a number that doesn't fill the country's usual format as incomplete,
+   * and block submitting it. A basic check only: in countries whose numbers vary in length,
+   * the usual format can be longer than some real numbers, so the server should still validate.
+   */
+  @property({ attribute: "validate-length", converter: booleanAttribute }) validateLength = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property({ attribute: "empty-placeholder" }) emptyPlaceholder: string =
@@ -433,15 +439,31 @@ export class LoomiCountries extends LoomiElement {
       !this.isDisabled &&
       !this.readonly &&
       (this.mode === "phone" ? this.value.trim() === "" : this.selectedCode === "");
-    this.invalid = empty && showInvalid;
-    const validity = empty ? { valueMissing: true } : {};
-    const path = this.mode === "phone" ? "validation.requiredField" : "validation.selectOption";
-    const message = empty ? loomiT(path, {}, this.locale) : "";
+    const short = !empty && this.isPhoneTooShort();
+    this.invalid = (empty || short) && showInvalid;
+    const validity = empty ? { valueMissing: true } : short ? { tooShort: true } : {};
+    const path = short
+      ? "validation.phoneIncomplete"
+      : this.mode === "phone"
+        ? "validation.requiredField"
+        : "validation.selectOption";
+    const message = empty || short ? loomiT(path, {}, this.locale) : "";
     const anchor =
       this.mode === "phone" ? this.phoneInputEl : (this.triggerEl ?? this.flagTriggerEl);
     if (anchor) this.internals.setValidity(validity, message, anchor);
     else this.internals.setValidity(validity, message);
-    return !empty;
+    return !empty && !short;
+  }
+
+  /** `validate-length`: fewer digits than the country's usual format has. */
+  private isPhoneTooShort(): boolean {
+    if (!this.validateLength || this.mode !== "phone" || this.isDisabled || this.readonly)
+      return false;
+    const digits = this.value.replace(/\D/g, "").length;
+    if (digits === 0) return false;
+    const mask = this.effectiveMask;
+    const wanted = mask.replace(/[^9*]/g, "").length;
+    return wanted > 0 && digits < wanted;
   }
 
   private showValidation(): void {

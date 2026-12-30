@@ -83,6 +83,21 @@ the selected country's typical national number layout - pick Japan and type
 `312345678` and the field shows `(312)345-678`. Read `.value` for just what's in the
 field.
 
+### Incomplete numbers
+
+`validate-length` marks a number that doesn't fill the country's usual format as
+incomplete, shows "This phone number is incomplete." and blocks submitting it, as
+`required` does for an empty field. An empty field is left to `required`.
+
+```html
+<loomi-countries mode="phone" selection="GH" validate-length required label="Phone number"></loomi-countries>
+```
+
+This is a basic check, with no number rules or extra data: it counts digits against the
+usual format. In a country whose numbers come in several lengths, the usual format can be
+longer than some real numbers, so leave it off there, and always check numbers on your
+server.
+
 ### What is submitted
 
 The form gets the number in E.164 form, the format phone and SMS services expect: `+`,
@@ -226,6 +241,7 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 | `mask`              | _(blank)_            | Overrides the selected country's auto-detected formatting mask - `9`/`a`/`*` wildcards, same as `<loomi-input>` (`phone` mode only).                                                                |
 | `disabled`          | `false`              | Disable the control. _(boolean)_                                                                                                                                                                    |
 | `readonly`          | `false`              | Read-only (cannot open). _(boolean)_                                                                                                                                                                |
+| `validate-length`   | `false`              | Phone mode: block a number shorter than the country's usual format. _(boolean)_                                                                                                                     |
 | `required`          | `false`              | Marks the field required. _(boolean)_                                                                                                                                                               |
 | `size`              | `regular`            | `tiny` \| `small` \| `regular` \| `medium` \| `big`. See [Sizing](https://github.com/loomidev/loomiui/blob/main/packages/core/README.md#sizing).                                                    |
 | `empty-placeholder` | `No countries found` | Shown when a search matches nothing.                                                                                                                                                                |

@@ -13,6 +13,7 @@ export const Countries: ForwardRefExoticComponent<
     onInput?: (e: CustomEvent) => void;
     ariaLabel?: JSX.IntrinsicElements["loomi-countries"]["aria-label"];
     labelPosition?: JSX.IntrinsicElements["loomi-countries"]["label-position"];
+    validateLength?: JSX.IntrinsicElements["loomi-countries"]["validate-length"];
     emptyPlaceholder?: JSX.IntrinsicElements["loomi-countries"]["empty-placeholder"];
   }
 > = createComponent(
@@ -21,6 +22,7 @@ export const Countries: ForwardRefExoticComponent<
   {
     ariaLabel: "aria-label",
     labelPosition: "label-position",
+    validateLength: "validate-length",
     emptyPlaceholder: "empty-placeholder",
   },
 ) as unknown as ForwardRefExoticComponent<
@@ -30,6 +32,7 @@ export const Countries: ForwardRefExoticComponent<
     onInput?: (e: CustomEvent) => void;
     ariaLabel?: JSX.IntrinsicElements["loomi-countries"]["aria-label"];
     labelPosition?: JSX.IntrinsicElements["loomi-countries"]["label-position"];
+    validateLength?: JSX.IntrinsicElements["loomi-countries"]["validate-length"];
     emptyPlaceholder?: JSX.IntrinsicElements["loomi-countries"]["empty-placeholder"];
   }
 >;

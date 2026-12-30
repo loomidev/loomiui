@@ -247,6 +247,7 @@ interface LoomiCountriesAttributes {
   "aria-label"?: string;
   "empty-placeholder"?: string;
   "label-position"?: LoomiAttributeValue;
+  "validate-length"?: boolean;
 }
 
 interface LoomiCreditcardAttributes {
