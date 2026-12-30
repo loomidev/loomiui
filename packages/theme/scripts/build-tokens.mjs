@@ -247,7 +247,7 @@ const DARK_ONLY = {
   "text-primary": `color-mix(in oklab, ${primaryDoc(600)} 45%, white)`,
   "text-error": `color-mix(in oklab, ${errorDoc} 45%, white)`,
   selected: `color-mix(in oklab, ${primaryDoc(600)} 35%, ${grayDoc(800)})`,
-  "accent-lift": "55%",
+  "accent-lift": "65%",
   "accent-tint": "100%",
 };
 const darkDocumentCss = `/* @loomidev/theme dark mode (see darkDocumentCss in build-tokens.mjs). */

@@ -17,6 +17,14 @@
         },
         {
           "kind": "js",
+          "name": "loadCountryFlags",
+          "declaration": {
+            "name": "loadCountryFlags",
+            "module": "./loomi-countries.js"
+          }
+        },
+        {
+          "kind": "js",
           "name": "LoomiCountriesMode",
           "declaration": {
             "name": "LoomiCountriesMode",
@@ -45,6 +53,16 @@
       "kind": "javascript-module",
       "path": "src/loomi-countries.ts",
       "declarations": [
+        {
+          "kind": "function",
+          "name": "loadCountryFlags",
+          "return": {
+            "type": {
+              "text": "Promise<Readonly<Record<string, string>>>"
+            }
+          },
+          "description": "Loads the flag artwork ahead of time, e.g. before showing a form that uses it."
+        },
         {
           "kind": "class",
           "description": "`<loomi-countries>` — a searchable country dropdown with flag icons next to each\nname. Defaults to a full country list (`mode=\"names\"`); set `mode=\"phone\"` to show\njust the selected country's flag + dial code beside a phone-number input instead.\n\n`selection` accepts a country name, ISO 3166-1 alpha-2 code, or dial code, and the\nproperty reflects back to the resolved alpha-2 code once a match is found.\n\nForm-associated: submits the alpha-2 code under `name` in `names` mode, or the\nnumber in E.164 form (`+233244123456`: no spaces, formatting or trunk `0`) in `phone`\nmode. Typing or pasting a number with its country code (`+233…` or `00233…`) picks\nthat country. The phone-mode number field always accepts\ndigits only, and auto-formats them using the selected country's typical national\nnumber layout (e.g. picking Ghana formats \"241234567\" as `(241)234-567`) — set\n`mask` (same Alpine-style `9`/`a`/`*` syntax as `<loomi-input>`'s `mask`) to override it.",
@@ -285,6 +303,16 @@
               "default": "false",
               "attribute": "required",
               "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "validateLength",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Phone mode: mark a number that doesn't fill the country's usual format as incomplete,\nand block submitting it. A basic check only: in countries whose numbers vary in length,\nthe usual format can be longer than some real numbers, so the server should still validate.",
+              "attribute": "validate-length"
             },
             {
               "kind": "field",
@@ -620,6 +648,17 @@
             },
             {
               "kind": "method",
+              "name": "isPhoneTooShort",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "`validate-length`: fewer digits than the country's usual format has."
+            },
+            {
+              "kind": "method",
               "name": "showValidation",
               "privacy": "private",
               "return": {
@@ -637,6 +676,12 @@
               "kind": "field",
               "name": "onPhoneChange",
               "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "onPhoneKeydown",
+              "privacy": "private",
+              "description": "Enter in the number submits the form, as it does in a native text field."
             },
             {
               "kind": "field",
@@ -862,6 +907,15 @@
               "fieldName": "required"
             },
             {
+              "name": "validate-length",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Phone mode: mark a number that doesn't fill the country's usual format as incomplete,\nand block submitting it. A basic check only: in countries whose numbers vary in length,\nthe usual format can be longer than some real numbers, so the server should still validate.",
+              "fieldName": "validateLength"
+            },
+            {
               "name": "size",
               "type": {
                 "text": "LoomiSize"
@@ -896,6 +950,14 @@
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "loadCountryFlags",
+          "declaration": {
+            "name": "loadCountryFlags",
+            "module": "src/loomi-countries.ts"
+          }
+        },
         {
           "kind": "js",
           "name": "LoomiCountries",

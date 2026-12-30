@@ -1,5 +1,6 @@
 export {
   LoomiCountries,
+  loadCountryFlags,
   type LoomiCountriesMode,
   type LoomiCountriesSelectDetail,
   type LoomiCountriesEventMap,

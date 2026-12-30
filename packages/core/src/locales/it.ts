@@ -11,6 +11,7 @@ export const it: LoomiTranslations = {
   validation: {
     requiredField: "Compila questo campo.",
     pickFromList: "Scegli un'opzione dall'elenco.",
+    phoneIncomplete: "Il numero di telefono è incompleto.",
     selectOption: "Seleziona un'opzione.",
     selectFile: "Seleziona un file.",
     enterNumber: "Inserisci un numero.",

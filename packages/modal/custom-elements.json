@@ -152,6 +152,10 @@
           "name": "LoomiModal",
           "cssProperties": [
             {
+              "description": "Space between the title and the content. Defaults to 0.875rem.",
+              "name": "--loomi-modal-title-gap"
+            },
+            {
               "description": "Stacking order of the modal and its backdrop.",
               "name": "--loomi-modal-z-index"
             }
@@ -164,6 +168,14 @@
             {
               "description": "The Cancel button (a `loomi-button`).",
               "name": "cancel-button"
+            },
+            {
+              "description": "The heading.",
+              "name": "title"
+            },
+            {
+              "description": "The area holding the slotted content.",
+              "name": "body"
             }
           ],
           "slots": [
@@ -409,6 +421,50 @@
               "privacy": "private",
               "default": "false",
               "description": "True between `show()` and `hide()`, so an `open` set from outside can run them."
+            },
+            {
+              "kind": "field",
+              "name": "formSubmitter",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "default": "null",
+              "description": "OK sits outside the linked form, so the form has no submit button of its own and Enter\nin one of several fields would do nothing. While open, the modal gives the form a hidden\nnative submit button: Enter submits through it, the browser validates first, and the\nmodal then closes as it does after OK."
+            },
+            {
+              "kind": "field",
+              "name": "linkedForm",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "method",
+              "name": "syncFormSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "releaseFormSubmitter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onFormSubmit",
+              "privacy": "private"
             },
             {
               "kind": "method",

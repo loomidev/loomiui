@@ -11,6 +11,7 @@ export const ml: LoomiTranslations = {
   validation: {
     requiredField: "ദയവായി ഈ ഫീൽഡ് പൂരിപ്പിക്കുക.",
     pickFromList: "ലിസ്റ്റിൽ നിന്ന് ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക.",
+    phoneIncomplete: "ഫോൺ നമ്പർ പൂർണ്ണമല്ല.",
     selectOption: "ദയവായി ഒരു ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക.",
     selectFile: "ദയവായി ഒരു ഫയൽ തിരഞ്ഞെടുക്കുക.",
     enterNumber: "ദയവായി ഒരു നമ്പർ നൽകുക.",

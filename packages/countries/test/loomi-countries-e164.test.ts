@@ -45,7 +45,7 @@ describe("loomi-countries phone numbers", () => {
     expect(el.formValue).to.equal("+233244123456");
   });
 
-  it("picks the country from a typed international number when the field changes", async () => {
+  it("picks the country from a typed international number as soon as it is known", async () => {
     const el = await fixture<Phone>(
       html`<loomi-countries mode="phone" name="phone" selection="US"></loomi-countries>`,
     );
@@ -53,7 +53,7 @@ describe("loomi-countries phone numbers", () => {
     const input = el.shadowRoot!.querySelector(".loomi-phone-input") as HTMLInputElement;
     input.focus();
     await sendKeys({ type: "+233244123456" });
-    expect(input.value).to.equal("+233244123456");
+    expect(input.value).to.equal("24 412 3456");
     await sendKeys({ press: "Tab" });
     await el.updateComplete;
     expect(el.selection).to.equal("GH");

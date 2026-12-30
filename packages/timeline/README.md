@@ -39,6 +39,31 @@ the default slot instead; it overrides the `content` attribute.
 </loomi-timeline>
 ```
 
+## Rich Dates
+
+Put anything in the `date` slot, such as a date and a time with their own icons. It
+replaces the `date` text.
+
+```html
+<loomi-timeline>
+  <loomi-timeline-item content="Request approved">
+    <span slot="date"><loomi-icon name="calendar"></loomi-icon> 29 Dec</span>
+    <span slot="date"><loomi-icon name="clock"></loomi-icon> 03:09</span>
+  </loomi-timeline-item>
+</loomi-timeline>
+```
+
+Beside the content, the date column is 6.5rem wide so the dates line up. Set
+`--loomi-timeline-date-width` to change it, or to `auto` to fit each date:
+
+```css
+loomi-timeline-item {
+  --loomi-timeline-date-width: auto;
+}
+```
+
+The content fills the rest of the row.
+
 ## Bigger Anchors
 
 ```html
@@ -181,10 +206,11 @@ children.
 
 ## Slots
 
-| Slot        | Description                          |
-| ----------- | ------------------------------------ |
-| _(default)_ | Content placed inside the component. |
-| `content`   | Custom body content.                 |
+| Slot        | Description                                     |
+| ----------- | ----------------------------------------------- |
+| _(default)_ | Content placed inside the component.            |
+| `content`   | Custom body content.                            |
+| `date`      | Rich date content, in place of the `date` text. |
 
 ## Full Example
 
