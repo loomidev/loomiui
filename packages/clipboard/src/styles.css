@@ -112,7 +112,7 @@
   min-height: 2.75rem;
   max-width: 100%;
   padding: 0 0.75rem;
-  border: 1px solid var(--loomi-border);
+  border: 1px solid var(--loomi-surface-border);
   border-radius: 0.5rem;
   background: var(--loomi-surface);
   color: var(--loomi-text);

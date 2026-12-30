@@ -136,7 +136,7 @@
   --_loomi-dark-text-primary: color-mix(in oklab, var(--loomi-primary-600, oklch(51.1% 0.262 276.966)) 45%, white);
   --_loomi-dark-text-error: color-mix(in oklab, var(--loomi-error-600, oklch(57.7% 0.245 27.325)) 45%, white);
   --_loomi-dark-selected: color-mix(in oklab, var(--loomi-primary-600, oklch(51.1% 0.262 276.966)) 35%, var(--loomi-gray-800, oklch(27.8% 0.033 256.848)));
-  --_loomi-dark-accent-lift: 55%;
+  --_loomi-dark-accent-lift: 65%;
   --_loomi-dark-accent-tint: 100%;
 }
 

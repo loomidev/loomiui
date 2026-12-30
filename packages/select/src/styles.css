@@ -212,7 +212,7 @@
 .loomi-divider {
   height: 1px;
   margin: 0.25rem 0.6rem;
-  background: var(--loomi-select-divider-color, var(--loomi-border));
+  background: var(--loomi-select-divider-color, var(--loomi-surface-border));
 }
 .loomi-option img {
   width: 1.4rem;
