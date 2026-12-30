@@ -59,6 +59,20 @@ value is chosen.
 <loomi-countries readonly selection="JP" label="Country"></loomi-countries>
 ```
 
+## Flags Load on Demand
+
+The flag artwork is most of this component's size (about 36 KB gzipped), so it loads in a
+separate file once the first `<loomi-countries>` connects. Until then each flag shows as a
+plain disc of the same size. Bundlers split it out automatically. To start loading earlier,
+call `loadCountryFlags()`:
+
+```js
+import { loadCountryFlags } from "@loomidev/countries";
+loadCountryFlags();
+```
+
+Server-rendered HTML shows the disc, and the flags arrive after hydration.
+
 ## Phone Mode
 
 Set `mode="phone"` to show just the selected country's flag (plus its dial code) beside

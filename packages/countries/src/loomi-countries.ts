@@ -46,6 +46,30 @@ function flagMarkup(flag: string, uid: string): string {
   return flag.replaceAll("{{U}}", uid);
 }
 
+// A plain disc stands in while the flags load, the same size so nothing shifts.
+const LOADING_FLAG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="240" fill="currentColor" opacity="0.15"/></svg>`;
+
+// Flags are most of this component's weight (~40 KB gzipped), so they load on demand,
+// once for every instance on the page.
+let flagTable: Readonly<Record<string, string>> | undefined;
+let flagsLoading: Promise<Readonly<Record<string, string>>> | undefined;
+const waitingForFlags = new Set<{ requestUpdate(): void }>();
+
+/** Loads the flag artwork ahead of time, e.g. before showing a form that uses it. */
+export function loadCountryFlags(): Promise<Readonly<Record<string, string>>> {
+  flagsLoading ??= import("./generated/flags-data.js").then((m) => {
+    flagTable = m.LOOMI_FLAGS;
+    for (const el of waitingForFlags) el.requestUpdate();
+    waitingForFlags.clear();
+    return flagTable;
+  });
+  return flagsLoading;
+}
+
+function flagFor(code: string): string {
+  return flagTable?.[code] ?? LOADING_FLAG;
+}
+
 // Same character-stripping technique as @loomidev/input's `numeric` mode — `type="tel"`
 // has no built-in keyboard restriction, it just hints a numeric keypad on mobile, so
 // letters still pass through untouched without this.
@@ -270,6 +294,10 @@ export class LoomiCountries extends LoomiElement {
   private cleanupClickOutside?: () => void;
 
   override connectedCallback(): void {
+    if (!flagTable) {
+      waitingForFlags.add(this);
+      void loadCountryFlags();
+    }
     if (!this.hasUpdated) {
       this.initialSelection = this.selection;
       this.initialValue = this.value;
@@ -292,6 +320,7 @@ export class LoomiCountries extends LoomiElement {
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    waitingForFlags.delete(this);
     this.releaseFloatingPanel();
     this.cleanupClickOutside?.();
   }
@@ -613,7 +642,7 @@ export class LoomiCountries extends LoomiElement {
                   @mouseenter=${() => (this.activeIndex = i)}
                   @click=${() => this.choose(c)}
                 >
-                  <span class="loomi-flag">${unsafeSVG(flagMarkup(c.flag, `opt-${i}`))}</span>
+                  <span class="loomi-flag">${unsafeSVG(flagMarkup(flagFor(c.code), `opt-${i}`))}</span>
                   <span class="loomi-option-name">${c.name}</span>
                   ${this.mode === "phone" ? html`<span class="loomi-option-dial">${c.dialCode}</span>` : nothing}
                   ${
@@ -702,7 +731,7 @@ export class LoomiCountries extends LoomiElement {
         @click=${() => this.toggleOpen()}
         @blur=${this.showValidation}
       >
-        ${hasSelection && rec ? html`<span class="loomi-flag">${unsafeSVG(flagMarkup(rec.flag, "trigger"))}</span>` : nothing}
+        ${hasSelection && rec ? html`<span class="loomi-flag">${unsafeSVG(flagMarkup(flagFor(rec.code), "trigger"))}</span>` : nothing}
         <span id="loomi-value" class="loomi-value ${hasSelection ? "" : "placeholder"} ${reserveLabelSpace ? "sizer" : ""}">${displayText}</span>
         <svg class="loomi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${CHEVRON}</svg>
       </button>
@@ -734,7 +763,7 @@ export class LoomiCountries extends LoomiElement {
           @click=${() => this.toggleOpen()}
           @blur=${this.showValidation}
         >
-          <span class="loomi-flag">${unsafeSVG(flagMarkup(rec ? rec.flag : NO_FLAG, "trigger"))}</span>
+          <span class="loomi-flag">${unsafeSVG(flagMarkup(rec ? flagFor(rec.code) : NO_FLAG, "trigger"))}</span>
           <svg class="loomi-chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${CHEVRON}</svg>
         </button>
         ${rec ? html`<span class="loomi-dial-code">${rec.dialCode}</span>` : nothing}
