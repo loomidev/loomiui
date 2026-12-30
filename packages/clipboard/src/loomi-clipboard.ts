@@ -35,6 +35,13 @@ export class LoomiClipboard extends LoomiElement {
   /** Message shown briefly after a successful copy. */
   @property({ attribute: "copied-label" }) copiedLabel = "Copied";
 
+  /** Message shown briefly, and announced, when the browser refuses to copy. */
+  @property({ attribute: "error-label" }) errorLabel = "Couldn't copy";
+  /**
+   * What copies on click: `icon` (default) is the small icon button beside the content;
+   * `all` makes the whole component, text and icon, one button that is easier to tap.
+   */
+  @property({ reflect: true }) trigger: "icon" | "all" = "icon";
   /** Disable the copy button. */
   @property({ converter: booleanAttribute, reflect: true }) disabled = false;
 
@@ -74,10 +81,24 @@ export class LoomiClipboard extends LoomiElement {
 
   private async writeToClipboard(value: string): Promise<void> {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(value);
-      return;
+      try {
+        await navigator.clipboard.writeText(value);
+        return;
+      } catch (error) {
+        // Refused (no permission, an iframe without clipboard-write, …): the older
+        // command still works in many of those places, so try it before giving up.
+        try {
+          this.execCopy(value);
+          return;
+        } catch {
+          throw error;
+        }
+      }
     }
+    this.execCopy(value);
+  }
 
+  private execCopy(value: string): void {
     const textarea = document.createElement("textarea");
     textarea.value = value;
     textarea.setAttribute("readonly", "");
@@ -148,11 +169,39 @@ export class LoomiClipboard extends LoomiElement {
     </svg>`;
   }
 
+  private get feedbackText(): string {
+    if (this.status === "copied") return this.copiedLabel;
+    if (this.status === "error") return this.errorLabel;
+    return "";
+  }
+
   override render(): TemplateResult {
+    const feedback = html`<span
+      class="loomi-copy-feedback ${this.status}"
+      part="feedback"
+      aria-live="polite"
+      >${this.feedbackText}</span
+    >`;
+    if (this.trigger === "all") {
+      return html`
+        <button
+          class="loomi-copy-whole ${this.status}"
+          part="button"
+          type="button"
+          ?disabled=${this.disabled}
+          @click=${this.copy}
+        >
+          <span class="loomi-copy-content"><slot></slot></span>
+          <span class="loomi-copy-button ${this.status}" aria-hidden="true">${this.renderIcon()}</span>
+        </button>
+        ${feedback}
+      `;
+    }
     return html`
       <span class="loomi-copy-content"><slot></slot></span>
       <button
         class="loomi-copy-button ${this.status}"
+        part="button"
         type="button"
         aria-label=${this.isCopied ? this.copiedLabel : this.copyLabel}
         ?disabled=${this.disabled}
@@ -160,9 +209,7 @@ export class LoomiClipboard extends LoomiElement {
       >
         ${this.renderIcon()}
       </button>
-      <span class="loomi-copy-feedback ${this.status}" aria-live="polite">
-        ${this.isCopied ? this.copiedLabel : ""}
-      </span>
+      ${feedback}
     `;
   }
 }

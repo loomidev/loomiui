@@ -23,6 +23,7 @@ import {
   type LoomiFormValue,
   submitValueOnSet,
   LoomiNotchController,
+  implicitlySubmit,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { LOOMI_COUNTRIES, type LoomiCountryRecord } from "./generated/countries-data.js";
@@ -43,6 +44,30 @@ const NO_FLAG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><
 // highlighted row in an open panel) never collide over the same id.
 function flagMarkup(flag: string, uid: string): string {
   return flag.replaceAll("{{U}}", uid);
+}
+
+// A plain disc stands in while the flags load, the same size so nothing shifts.
+const LOADING_FLAG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><circle cx="256" cy="256" r="240" fill="currentColor" opacity="0.15"/></svg>`;
+
+// Flags are most of this component's weight (~40 KB gzipped), so they load on demand,
+// once for every instance on the page.
+let flagTable: Readonly<Record<string, string>> | undefined;
+let flagsLoading: Promise<Readonly<Record<string, string>>> | undefined;
+const waitingForFlags = new Set<{ requestUpdate(): void }>();
+
+/** Loads the flag artwork ahead of time, e.g. before showing a form that uses it. */
+export function loadCountryFlags(): Promise<Readonly<Record<string, string>>> {
+  flagsLoading ??= import("./generated/flags-data.js").then((m) => {
+    flagTable = m.LOOMI_FLAGS;
+    for (const el of waitingForFlags) el.requestUpdate();
+    waitingForFlags.clear();
+    return flagTable;
+  });
+  return flagsLoading;
+}
+
+function flagFor(code: string): string {
+  return flagTable?.[code] ?? LOADING_FLAG;
 }
 
 // Same character-stripping technique as @loomidev/input's `numeric` mode — `type="tel"`
@@ -240,6 +265,12 @@ export class LoomiCountries extends LoomiElement {
   @property({ converter: booleanAttribute, reflect: true }) disabled = false;
   @property({ converter: booleanAttribute, reflect: true }) readonly = false;
   @property({ converter: booleanAttribute, reflect: true }) required = false;
+  /**
+   * Phone mode: mark a number that doesn't fill the country's usual format as incomplete,
+   * and block submitting it. A basic check only: in countries whose numbers vary in length,
+   * the usual format can be longer than some real numbers, so the server should still validate.
+   */
+  @property({ attribute: "validate-length", converter: booleanAttribute }) validateLength = false;
   /** Size preset: `tiny` | `small` | `regular` | `medium` | `big`. Equal names give equal heights across every form control and `<loomi-button>`. */
   @property() size: LoomiSize = "regular";
   @property({ attribute: "empty-placeholder" }) emptyPlaceholder: string =
@@ -263,6 +294,10 @@ export class LoomiCountries extends LoomiElement {
   private cleanupClickOutside?: () => void;
 
   override connectedCallback(): void {
+    if (!flagTable) {
+      waitingForFlags.add(this);
+      void loadCountryFlags();
+    }
     if (!this.hasUpdated) {
       this.initialSelection = this.selection;
       this.initialValue = this.value;
@@ -285,6 +320,7 @@ export class LoomiCountries extends LoomiElement {
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    waitingForFlags.delete(this);
     this.releaseFloatingPanel();
     this.cleanupClickOutside?.();
   }
@@ -433,15 +469,31 @@ export class LoomiCountries extends LoomiElement {
       !this.isDisabled &&
       !this.readonly &&
       (this.mode === "phone" ? this.value.trim() === "" : this.selectedCode === "");
-    this.invalid = empty && showInvalid;
-    const validity = empty ? { valueMissing: true } : {};
-    const path = this.mode === "phone" ? "validation.requiredField" : "validation.selectOption";
-    const message = empty ? loomiT(path, {}, this.locale) : "";
+    const short = !empty && this.isPhoneTooShort();
+    this.invalid = (empty || short) && showInvalid;
+    const validity = empty ? { valueMissing: true } : short ? { tooShort: true } : {};
+    const path = short
+      ? "validation.phoneIncomplete"
+      : this.mode === "phone"
+        ? "validation.requiredField"
+        : "validation.selectOption";
+    const message = empty || short ? loomiT(path, {}, this.locale) : "";
     const anchor =
       this.mode === "phone" ? this.phoneInputEl : (this.triggerEl ?? this.flagTriggerEl);
     if (anchor) this.internals.setValidity(validity, message, anchor);
     else this.internals.setValidity(validity, message);
-    return !empty;
+    return !empty && !short;
+  }
+
+  /** `validate-length`: fewer digits than the country's usual format has. */
+  private isPhoneTooShort(): boolean {
+    if (!this.validateLength || this.mode !== "phone" || this.isDisabled || this.readonly)
+      return false;
+    const digits = this.value.replace(/\D/g, "").length;
+    if (digits === 0) return false;
+    const mask = this.effectiveMask;
+    const wanted = mask.replace(/[^9*]/g, "").length;
+    return wanted > 0 && digits < wanted;
   }
 
   private showValidation(): void {
@@ -456,7 +508,13 @@ export class LoomiCountries extends LoomiElement {
     const pasted = /^insert(FromPaste|FromDrop|ReplacementText)$/.test(
       (e as InputEvent).inputType ?? "",
     );
-    if (international && !pasted) {
+    // Country codes never begin with another country's code, so once one matches and a
+    // national digit follows it, the country is settled and the rest can be formatted.
+    const settled =
+      international &&
+      !pasted &&
+      (splitInternational(raw, this.selectedRecord)?.national ?? "") !== "";
+    if (international && !pasted && !settled) {
       // Still typing the country code: keep "+digits" as typed until the field changes.
       this.typingInternational = true;
       el.value = `${raw.startsWith("+") ? "+" : ""}${sanitizePhoneNumber(raw)}`;
@@ -482,6 +540,13 @@ export class LoomiCountries extends LoomiElement {
     this.emitChange();
   };
 
+  /** Enter in the number submits the form, as it does in a native text field. */
+  private onPhoneKeydown = (e: KeyboardEvent): void => {
+    if (e.key !== "Enter") return;
+    this.internals.setFormValue(this.submitValue);
+    implicitlySubmit(e, this.internals, { disabled: this.isDisabled });
+  };
+
   private onKeydown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") {
       // Closing our own list uses up this Escape, so a surrounding modal stays open.
@@ -490,6 +555,9 @@ export class LoomiCountries extends LoomiElement {
       return;
     }
     if (!this.open) {
+      // Keys typed in the phone number belong to the number: Space is part of how people
+      // write it, and Enter submits the form. Only the flag button opens the list.
+      if (this.phoneInputEl && e.composedPath().includes(this.phoneInputEl)) return;
       if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
         e.preventDefault();
         this.toggleOpen();
@@ -574,7 +642,7 @@ export class LoomiCountries extends LoomiElement {
                   @mouseenter=${() => (this.activeIndex = i)}
                   @click=${() => this.choose(c)}
                 >
-                  <span class="loomi-flag">${unsafeSVG(flagMarkup(c.flag, `opt-${i}`))}</span>
+                  <span class="loomi-flag">${unsafeSVG(flagMarkup(flagFor(c.code), `opt-${i}`))}</span>
                   <span class="loomi-option-name">${c.name}</span>
                   ${this.mode === "phone" ? html`<span class="loomi-option-dial">${c.dialCode}</span>` : nothing}
                   ${
@@ -663,7 +731,7 @@ export class LoomiCountries extends LoomiElement {
         @click=${() => this.toggleOpen()}
         @blur=${this.showValidation}
       >
-        ${hasSelection && rec ? html`<span class="loomi-flag">${unsafeSVG(flagMarkup(rec.flag, "trigger"))}</span>` : nothing}
+        ${hasSelection && rec ? html`<span class="loomi-flag">${unsafeSVG(flagMarkup(flagFor(rec.code), "trigger"))}</span>` : nothing}
         <span id="loomi-value" class="loomi-value ${hasSelection ? "" : "placeholder"} ${reserveLabelSpace ? "sizer" : ""}">${displayText}</span>
         <svg class="loomi-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${CHEVRON}</svg>
       </button>
@@ -695,7 +763,7 @@ export class LoomiCountries extends LoomiElement {
           @click=${() => this.toggleOpen()}
           @blur=${this.showValidation}
         >
-          <span class="loomi-flag">${unsafeSVG(flagMarkup(rec ? rec.flag : NO_FLAG, "trigger"))}</span>
+          <span class="loomi-flag">${unsafeSVG(flagMarkup(rec ? flagFor(rec.code) : NO_FLAG, "trigger"))}</span>
           <svg class="loomi-chevron-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${CHEVRON}</svg>
         </button>
         ${rec ? html`<span class="loomi-dial-code">${rec.dialCode}</span>` : nothing}
@@ -713,6 +781,7 @@ export class LoomiCountries extends LoomiElement {
           aria-invalid=${this.invalid ? "true" : "false"}
           @input=${this.onPhoneInput}
           @change=${this.onPhoneChange}
+          @keydown=${this.onPhoneKeydown}
           @blur=${this.showValidation}
         />
       </div>

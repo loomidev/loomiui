@@ -208,6 +208,7 @@ interface LoomiCheckcardsAttributes {
 interface LoomiClipboardAttributes {
   "copied-label"?: string;
   "copy-label"?: string;
+  "error-label"?: string;
 }
 
 interface LoomiCodeBlockAttributes {
@@ -246,6 +247,7 @@ interface LoomiCountriesAttributes {
   "aria-label"?: string;
   "empty-placeholder"?: string;
   "label-position"?: LoomiAttributeValue;
+  "validate-length"?: boolean;
 }
 
 interface LoomiCreditcardAttributes {

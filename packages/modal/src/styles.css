@@ -147,7 +147,8 @@
   color: var(--loomi-text);
 }
 .loomi-body {
-  padding-top: 0.5rem;
+  /* Room between the title and the first thing under it, often a bordered control. */
+  padding-top: var(--loomi-modal-title-gap, 0.875rem);
   color: var(--loomi-text-secondary);
   text-align: left;
   line-height: 1.6;

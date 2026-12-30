@@ -11,6 +11,7 @@ export const ar: LoomiTranslations = {
   validation: {
     requiredField: "يرجى ملء هذا الحقل.",
     pickFromList: "يرجى اختيار خيار من القائمة.",
+    phoneIncomplete: "رقم الهاتف غير مكتمل.",
     selectOption: "يرجى تحديد خيار.",
     selectFile: "يرجى تحديد ملف.",
     enterNumber: "يرجى إدخال رقم.",

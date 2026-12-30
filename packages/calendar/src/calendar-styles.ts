@@ -1701,4 +1701,34 @@ export const calendarStyles = css`
       padding-inline: 6px;
     }
   }
+
+  /* Event icon, finished (done), overdue (late) and link states. */
+  .event-icon {
+    width: 0.95em;
+    height: 0.95em;
+    flex: none;
+    margin-inline-end: 0.3em;
+    vertical-align: -0.12em;
+  }
+  .is-done .event-title-text {
+    text-decoration: line-through;
+  }
+  .is-done {
+    opacity: 0.72;
+  }
+  .is-late:not(.selected) {
+    box-shadow: inset 3px 0 0 var(--loomi-error-600, var(--_loomi-error-600-default));
+  }
+  .is-late .event-title-text {
+    color: var(--_loomi-dark-text-error, var(--loomi-error-700, var(--_loomi-error-700-default)));
+  }
+  .is-link {
+    cursor: pointer;
+  }
+  .is-link:hover .event-title-text {
+    text-decoration: underline;
+  }
+  .is-done.is-link:hover .event-title-text {
+    text-decoration: line-through underline;
+  }
 `;

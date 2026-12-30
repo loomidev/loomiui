@@ -37,6 +37,19 @@ Use `value` when the visible content differs from the clipboard value.
 </loomi-clipboard>
 ```
 
+## The Whole Thing as a Button
+
+`trigger="all"` turns the text and the icon into one button, at least 44px tall, so it's
+easy to tap on a phone. Its accessible name is the text, so write it as the action.
+
+```html
+<loomi-clipboard trigger="all" value="https://example.com/r/8f2k">Copy the link</loomi-clipboard>
+```
+
+When the browser refuses to write to the clipboard, the component tries the older copy
+command before it gives up. If both fail it shows `error-label`, announces it, and fires
+`loomi-copy-error`.
+
 ## Accessibility
 
 For the library-wide baseline, see [Foundations - Accessibility](https://loomiui.com/foundations/#accessibility).
@@ -51,12 +64,14 @@ For theme activation, token overrides, and contrast guidance, see [Foundations -
 
 ## Attributes
 
-| Attribute      | Default             | Description                                                   |
-| -------------- | ------------------- | ------------------------------------------------------------- |
-| `value`        | _(blank)_           | Explicit clipboard value. Falls back to slotted text content. |
-| `copy-label`   | `Copy to clipboard` | Accessible label before copy.                                 |
-| `copied-label` | `Copied`            | Feedback text and accessible label after copy.                |
-| `disabled`     | `false`             | Disables the copy button. _(boolean)_                         |
+| Attribute      | Default             | Description                                                                          |
+| -------------- | ------------------- | ------------------------------------------------------------------------------------ |
+| `value`        | _(blank)_           | Explicit clipboard value. Falls back to slotted text content.                        |
+| `copy-label`   | `Copy to clipboard` | Accessible label before copy.                                                        |
+| `copied-label` | `Copied`            | Feedback text and accessible label after copy.                                       |
+| `error-label`  | `Couldn't copy`     | Feedback text, announced, when the browser refuses to copy.                          |
+| `trigger`      | `icon`              | `icon`: only the icon button copies. `all`: the text and icon are one larger button. |
+| `disabled`     | `false`             | Disables the copy button. _(boolean)_                                                |
 
 ## Slots
 

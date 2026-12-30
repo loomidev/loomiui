@@ -11,16 +11,18 @@ export const Clipboard: ForwardRefExoticComponent<
     onLoomiCopyError?: (e: CustomEvent) => void;
     copyLabel?: JSX.IntrinsicElements["loomi-clipboard"]["copy-label"];
     copiedLabel?: JSX.IntrinsicElements["loomi-clipboard"]["copied-label"];
+    errorLabel?: JSX.IntrinsicElements["loomi-clipboard"]["error-label"];
   }
 > = createComponent(
   "loomi-clipboard",
   { "loomi-copied": "onLoomiCopied", "loomi-copy-error": "onLoomiCopyError" },
-  { copyLabel: "copy-label", copiedLabel: "copied-label" },
+  { copyLabel: "copy-label", copiedLabel: "copied-label", errorLabel: "error-label" },
 ) as unknown as ForwardRefExoticComponent<
   Omit<JSX.IntrinsicElements["loomi-clipboard"], "onLoomiCopied" | "onLoomiCopyError"> & {
     onLoomiCopied?: (e: CustomEvent) => void;
     onLoomiCopyError?: (e: CustomEvent) => void;
     copyLabel?: JSX.IntrinsicElements["loomi-clipboard"]["copy-label"];
     copiedLabel?: JSX.IntrinsicElements["loomi-clipboard"]["copied-label"];
+    errorLabel?: JSX.IntrinsicElements["loomi-clipboard"]["error-label"];
   }
 >;

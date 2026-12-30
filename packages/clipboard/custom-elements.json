@@ -88,6 +88,27 @@
             },
             {
               "kind": "field",
+              "name": "errorLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Couldn't copy\"",
+              "description": "Message shown briefly, and announced, when the browser refuses to copy.",
+              "attribute": "error-label"
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "\"icon\" | \"all\""
+              },
+              "default": "\"icon\"",
+              "description": "What copies on click: `icon` (default) is the small icon button beside the content;\n`all` makes the whole component, text and icon, one button that is easier to tap.",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "type": {
                 "text": "boolean"
@@ -179,6 +200,24 @@
             },
             {
               "kind": "method",
+              "name": "execCopy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "copy",
               "privacy": "private",
               "return": {
@@ -196,6 +235,15 @@
                   "text": "TemplateResult | typeof nothing"
                 }
               }
+            },
+            {
+              "kind": "field",
+              "name": "feedbackText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "events": [
@@ -241,6 +289,24 @@
               "default": "\"Copied\"",
               "description": "Message shown briefly after a successful copy.",
               "fieldName": "copiedLabel"
+            },
+            {
+              "name": "error-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"Couldn't copy\"",
+              "description": "Message shown briefly, and announced, when the browser refuses to copy.",
+              "fieldName": "errorLabel"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "\"icon\" | \"all\""
+              },
+              "default": "\"icon\"",
+              "description": "What copies on click: `icon` (default) is the small icon button beside the content;\n`all` makes the whole component, text and icon, one button that is easier to tap.",
+              "fieldName": "trigger"
             },
             {
               "name": "disabled",

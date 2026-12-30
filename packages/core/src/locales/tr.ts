@@ -11,6 +11,7 @@ export const tr: LoomiTranslations = {
   validation: {
     requiredField: "Lütfen bu alanı doldurun.",
     pickFromList: "Lütfen listeden bir seçenek seçin.",
+    phoneIncomplete: "Telefon numarası eksik.",
     selectOption: "Lütfen bir seçenek seçin.",
     selectFile: "Lütfen bir dosya seçin.",
     enterNumber: "Lütfen bir sayı girin.",

@@ -178,7 +178,7 @@ describe("loomi-countries", () => {
       input.dispatchEvent(new Event("input"));
       await el.updateComplete;
 
-      expect(el.value).to.equal("(241)234-567");
+      expect(el.value).to.equal("24 123 4567");
       expect(new FormData(form).get("phone")).to.equal("+233241234567");
     });
 
@@ -278,7 +278,7 @@ describe("loomi-countries", () => {
       el.selection = "GH";
       await el.updateComplete;
 
-      expect(el.value).to.equal("(212)555-123");
+      expect(el.value).to.equal("21 255 5123");
     });
 
     it("strips non-digit characters set programmatically via the .value property", async () => {

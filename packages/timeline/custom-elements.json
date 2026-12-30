@@ -41,6 +41,12 @@
           "kind": "class",
           "description": "`<loomi-timeline-item>` — a single timeline entry. Group inside `<loomi-timeline>`.\n\nThere's nothing to set per-item: the connecting line hides itself on the last item,\nand `alternate` placement resolves from the item's position among its siblings -\nboth purely in CSS, from the real DOM order.",
           "name": "LoomiTimelineItem",
+          "cssProperties": [
+            {
+              "description": "Width of the date column beside the content. Defaults to 6.5rem; `auto` fits each date.",
+              "name": "--loomi-timeline-date-width"
+            }
+          ],
           "slots": [
             {
               "description": "Custom content (overrides the `content` attribute).",
@@ -49,6 +55,10 @@
             {
               "description": "Alias for the default slot.",
               "name": "content"
+            },
+            {
+              "description": "Rich date content (icons, a date and a time), in place of the `date` text.",
+              "name": "date"
             }
           ],
           "members": [
@@ -133,6 +143,38 @@
               },
               "default": "\"primary\"",
               "attribute": "color"
+            },
+            {
+              "kind": "field",
+              "name": "hasDateSlot",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "onDateSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderDate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "className",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
             },
             {
               "kind": "method",

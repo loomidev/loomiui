@@ -10,6 +10,7 @@ import {
   deepActiveElement,
   trapTabFocus,
   collectTabbable,
+  defaultButtonOf,
   OverlayReparent,
   onExitAnimationEnd,
   type LoomiColor,
@@ -109,6 +110,9 @@ if (typeof window !== "undefined") {
  * @fires loomi-close - Dismissed.
  * @csspart ok-button - The OK button (a `loomi-button`).
  * @csspart cancel-button - The Cancel button (a `loomi-button`).
+ * @csspart title - The heading.
+ * @csspart body - The area holding the slotted content.
+ * @cssprop --loomi-modal-title-gap - Space between the title and the content. Defaults to 0.875rem.
  * @cssprop --loomi-modal-z-index - Stacking order of the modal and its backdrop.
  */
 @customElement("loomi-modal")
@@ -175,6 +179,7 @@ export class LoomiModal extends LoomiElement {
     if (this.name) registry.delete(this.name);
     document.removeEventListener("keydown", this.onKey);
     if (this.reparent.isMovingInDom) return;
+    this.releaseFormSubmitter();
     this.releaseScrollLock();
     this.cancelExit?.();
     this.cancelExit = undefined;
@@ -203,7 +208,48 @@ export class LoomiModal extends LoomiElement {
     if (changedProperties.has("open") || changedProperties.has("preventScroll")) {
       this.syncScrollLock();
     }
+    if (changedProperties.has("open") || changedProperties.has("form")) this.syncFormSubmitter();
   }
+
+  /**
+   * OK sits outside the linked form, so the form has no submit button of its own and Enter
+   * in one of several fields would do nothing. While open, the modal gives the form a hidden
+   * native submit button: Enter submits through it, the browser validates first, and the
+   * modal then closes as it does after OK.
+   */
+  private formSubmitter: HTMLButtonElement | null = null;
+  private linkedForm: HTMLFormElement | null = null;
+
+  private syncFormSubmitter(): void {
+    const form = this.open && this.form ? document.getElementById(this.form) : null;
+    const target = form instanceof HTMLFormElement ? form : null;
+    if (target === this.linkedForm && (!target || this.formSubmitter?.isConnected)) return;
+    this.releaseFormSubmitter();
+    if (!target || defaultButtonOf(target)) return;
+    const button = document.createElement("button");
+    button.type = "submit";
+    button.hidden = true;
+    button.tabIndex = -1;
+    button.setAttribute("aria-hidden", "true");
+    button.dataset.loomiModalSubmit = "";
+    target.append(button);
+    target.addEventListener("submit", this.onFormSubmit);
+    this.formSubmitter = button;
+    this.linkedForm = target;
+  }
+
+  private releaseFormSubmitter(): void {
+    this.linkedForm?.removeEventListener("submit", this.onFormSubmit);
+    this.formSubmitter?.remove();
+    this.formSubmitter = null;
+    this.linkedForm = null;
+  }
+
+  private onFormSubmit = (e: SubmitEvent): void => {
+    if (e.submitter !== this.formSubmitter) return;
+    this.dispatchEvent(new Event("loomi-ok", { bubbles: true, composed: true }));
+    if (this.closeAfterAction) this.hide();
+  };
 
   /**
    * `open` is reflected and is what `:host` keys its `display` off; while the exit plays,
@@ -232,7 +278,13 @@ export class LoomiModal extends LoomiElement {
       .then(() => this.waitForActionButtons())
       .then(() => {
         const focusable = this.getFocusable();
-        (focusable[0] ?? this.shadowRoot?.querySelector<HTMLElement>(".loomi-dialog"))?.focus();
+        // Without preventScroll, focusing a control further down (a form's own Save
+        // button, say) opens the dialog scrolled past its title on a small screen.
+        (focusable[0] ?? this.shadowRoot?.querySelector<HTMLElement>(".loomi-dialog"))?.focus({
+          preventScroll: true,
+        });
+        const content = this.shadowRoot?.querySelector<HTMLElement>(".loomi-content");
+        if (content) content.scrollTop = 0;
       });
   }
   hide(): void {
@@ -405,8 +457,8 @@ export class LoomiModal extends LoomiElement {
               : nothing
           }
           <div class="loomi-main">
-            ${this.title ? html`<div class="loomi-title">${this.title}</div>` : nothing}
-            <div class="loomi-body"><slot></slot></div>
+            ${this.title ? html`<div class="loomi-title" part="title">${this.title}</div>` : nothing}
+            <div class="loomi-body" part="body"><slot></slot></div>
           </div>
         </div>
         ${
