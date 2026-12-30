@@ -1,5 +1,15 @@
 # @loomidev/datepicker
 
+## 1.8.0
+
+### Patch Changes
+
+- 3d24960: Screen readers now hear the chosen date with the label, such as "Starts, Tue 29 Dec, 2026".
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

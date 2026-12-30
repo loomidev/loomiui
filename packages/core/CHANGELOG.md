@@ -1,5 +1,17 @@
 # @loomidev/core
 
+## 1.8.0
+
+### Minor Changes
+
+- 89f4731: Phone mode gets `validate-length`: a number shorter than the country's usual format is marked incomplete and blocks the form. The message is translated in all nine locales.
+
+### Patch Changes
+
+- be7ab1b: In dark mode, accent text on a tint (faint tags and similar) is a little lighter, so it keeps 4.5:1 contrast with brand palettes too.
+- Updated dependencies [be7ab1b]
+  - @loomidev/theme@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

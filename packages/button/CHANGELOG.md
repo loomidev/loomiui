@@ -1,5 +1,16 @@
 # @loomidev/button
 
+## 1.8.0
+
+### Patch Changes
+
+- 3d24960: Outlined warning buttons use darker text on light backgrounds, so they meet the 4.5:1 contrast minimum.
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/theme@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

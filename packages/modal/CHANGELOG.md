@@ -1,5 +1,21 @@
 # @loomidev/modal
 
+## 1.8.0
+
+### Minor Changes
+
+- 3d24960: Enter in a field submits a modal's linked form, however many fields it has. New `title` and `body` parts and `--loomi-modal-title-gap`, with more room under the title by default. A modal now opens at the top instead of scrolling to its first focusable control.
+
+### Patch Changes
+
+- Updated dependencies [3d24960]
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/button@1.8.0
+  - @loomidev/core@1.8.0
+  - @loomidev/icon@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

@@ -1,5 +1,16 @@
 # @loomidev/select
 
+## 1.8.0
+
+### Patch Changes
+
+- be7ab1b: The select divider is visible again, and the clipboard's `trigger="all"` button has its border. Both used a colour token that does not exist.
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/theme@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes
