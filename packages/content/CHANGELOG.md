@@ -1,5 +1,43 @@
 # @loomidev/content
 
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies [3d24960]
+- Updated dependencies [3d24960]
+  - @loomidev/calendar@1.8.0
+  - @loomidev/timeline@1.8.0
+  - @loomidev/accordion@1.8.0
+  - @loomidev/arc-meter@1.8.0
+  - @loomidev/avatar@1.8.0
+  - @loomidev/card@1.8.0
+  - @loomidev/centered-content@1.8.0
+  - @loomidev/chart@1.8.0
+  - @loomidev/chat@1.8.0
+  - @loomidev/code-block@1.8.0
+  - @loomidev/contact-card@1.8.0
+  - @loomidev/data-grid@1.8.0
+  - @loomidev/divider@1.8.0
+  - @loomidev/empty-state@1.8.0
+  - @loomidev/horizontal-line-graph@1.8.0
+  - @loomidev/lightbox@1.8.0
+  - @loomidev/listview@1.8.0
+  - @loomidev/map@1.8.0
+  - @loomidev/photo-gallery@1.8.0
+  - @loomidev/popover@1.8.0
+  - @loomidev/processing@1.8.0
+  - @loomidev/progress@1.8.0
+  - @loomidev/qrcode@1.8.0
+  - @loomidev/rating@1.8.0
+  - @loomidev/scroller@1.8.0
+  - @loomidev/sortable@1.8.0
+  - @loomidev/statistic@1.8.0
+  - @loomidev/tag@1.8.0
+  - @loomidev/timer@1.8.0
+  - @loomidev/tooltip@1.8.0
+  - @loomidev/video@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

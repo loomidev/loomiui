@@ -1,5 +1,32 @@
 # @loomidev/calendar
 
+## 1.8.0
+
+### Minor Changes
+
+- 3d24960: Events can have an `icon`, an `href`, and `done` and `late` looks. Events can come from markup, as a JSON `events` attribute or a JSON script child, and `parseCalendarEvents()` is exported. A read-only calendar no longer downloads its editing dialogs and fields; `loadCalendarEditors()` loads them ahead of time.
+
+### Patch Changes
+
+- Updated dependencies [be7ab1b]
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+- Updated dependencies [3d24960]
+- Updated dependencies [3d24960]
+  - @loomidev/select@1.8.0
+  - @loomidev/core@1.8.0
+  - @loomidev/datepicker@1.8.0
+  - @loomidev/modal@1.8.0
+  - @loomidev/context-menu@1.8.0
+  - @loomidev/dropmenu@1.8.0
+  - @loomidev/icons@1.8.0
+  - @loomidev/input@1.8.0
+  - @loomidev/tag-input@1.8.0
+  - @loomidev/textarea@1.8.0
+  - @loomidev/timepicker@1.8.0
+  - @loomidev/toggle@1.8.0
+  - @loomidev/tooltip@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

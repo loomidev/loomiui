@@ -1,5 +1,18 @@
 # @loomidev/profile-menu
 
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/theme@1.8.0
+  - @loomidev/avatar@1.8.0
+  - @loomidev/card@1.8.0
+  - @loomidev/dropmenu@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

@@ -1,5 +1,19 @@
 # @loomidev/clipboard
 
+## 1.8.0
+
+### Minor Changes
+
+- 3d24960: `trigger="all"` makes the text and icon one larger button. `error-label` is shown and announced when copying fails, and the older copy command is tried when the browser refuses the clipboard.
+
+### Patch Changes
+
+- be7ab1b: The select divider is visible again, and the clipboard's `trigger="all"` button has its border. Both used a colour token that does not exist.
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

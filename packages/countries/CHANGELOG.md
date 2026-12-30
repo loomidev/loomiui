@@ -1,5 +1,20 @@
 # @loomidev/countries
 
+## 1.8.0
+
+### Minor Changes
+
+- 3d87874: Flags now load on demand in their own file, so the component itself is about 36 KB gzipped lighter. A plain disc shows until they arrive. `loadCountryFlags()` starts loading early.
+- 89f4731: Phone mode gets `validate-length`: a number shorter than the country's usual format is marked incomplete and blocks the form. The message is translated in all nine locales.
+
+### Patch Changes
+
+- f18df06: Phone mode: Space and Enter in the number no longer open the country list; Enter submits the form. A typed international number such as `+44 7700 900123` switches country and formats as soon as the country code is known. Ghanaian numbers use the local layout, `24 412 3456`.
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/theme@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

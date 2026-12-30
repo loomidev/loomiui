@@ -1,5 +1,11 @@
 # @loomidev/theme
 
+## 1.8.0
+
+### Patch Changes
+
+- be7ab1b: In dark mode, accent text on a tint (faint tags and similar) is a little lighter, so it keeps 4.5:1 contrast with brand palettes too.
+
 ## 1.7.0
 
 No changes in this release.
