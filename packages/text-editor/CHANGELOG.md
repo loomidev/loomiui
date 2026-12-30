@@ -1,5 +1,24 @@
 # @loomidev/text-editor
 
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies [be7ab1b]
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+- Updated dependencies [3d24960]
+  - @loomidev/select@1.8.0
+  - @loomidev/core@1.8.0
+  - @loomidev/theme@1.8.0
+  - @loomidev/modal@1.8.0
+  - @loomidev/filepicker@1.8.0
+  - @loomidev/icon@1.8.0
+  - @loomidev/icons@1.8.0
+  - @loomidev/input@1.8.0
+  - @loomidev/notification@1.8.0
+  - @loomidev/tooltip@1.8.0
+
 ## 1.7.0
 
 ### Minor Changes

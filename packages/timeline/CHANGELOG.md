@@ -1,5 +1,18 @@
 # @loomidev/timeline
 
+## 1.8.0
+
+### Minor Changes
+
+- 3d24960: A `date` slot takes rich date content, `--loomi-timeline-date-width` sets the date column (`auto` fits it), and the content fills the rest of the row.
+
+### Patch Changes
+
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

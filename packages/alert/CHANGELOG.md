@@ -1,5 +1,14 @@
 # @loomidev/alert
 
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/core@1.8.0
+  - @loomidev/icons@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes

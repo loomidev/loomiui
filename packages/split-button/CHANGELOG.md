@@ -1,5 +1,16 @@
 # @loomidev/split-button
 
+## 1.8.0
+
+### Patch Changes
+
+- Updated dependencies [3d24960]
+- Updated dependencies [89f4731]
+- Updated dependencies [be7ab1b]
+  - @loomidev/button@1.8.0
+  - @loomidev/core@1.8.0
+  - @loomidev/dropmenu@1.8.0
+
 ## 1.7.0
 
 ### Patch Changes
