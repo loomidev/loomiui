@@ -48,6 +48,8 @@ function cleanName(raw) {
 // The source data gives every +44 territory priority 0, so a bare "+44" number would
 // resolve to whichever comes first alphabetically (Guernsey). The UK itself should win.
 const PRIORITY_OVERRIDES = { GG: 1, IM: 1, JE: 1 };
+// Where the upstream format isn't how people there write their numbers.
+const MASK_OVERRIDES = { GH: "99 999 9999" };
 
 const NAME_OVERRIDES = {
   "Brazil (Brasil)": "Brazil",
@@ -132,7 +134,7 @@ const records = allCountries.map((c) => {
     code: c.iso2.toUpperCase(),
     dialCode: `+${c.dialCode}`,
     priority: PRIORITY_OVERRIDES[c.iso2.toUpperCase()] ?? (c.priority || 0),
-    mask: maskFromFormat(c.format),
+    mask: MASK_OVERRIDES[c.iso2.toUpperCase()] ?? maskFromFormat(c.format),
     flag,
   };
 });

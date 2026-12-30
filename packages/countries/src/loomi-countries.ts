@@ -23,6 +23,7 @@ import {
   type LoomiFormValue,
   submitValueOnSet,
   LoomiNotchController,
+  implicitlySubmit,
 } from "@loomidev/core";
 import { componentStyles } from "./generated/styles.css.js";
 import { LOOMI_COUNTRIES, type LoomiCountryRecord } from "./generated/countries-data.js";
@@ -478,7 +479,13 @@ export class LoomiCountries extends LoomiElement {
     const pasted = /^insert(FromPaste|FromDrop|ReplacementText)$/.test(
       (e as InputEvent).inputType ?? "",
     );
-    if (international && !pasted) {
+    // Country codes never begin with another country's code, so once one matches and a
+    // national digit follows it, the country is settled and the rest can be formatted.
+    const settled =
+      international &&
+      !pasted &&
+      (splitInternational(raw, this.selectedRecord)?.national ?? "") !== "";
+    if (international && !pasted && !settled) {
       // Still typing the country code: keep "+digits" as typed until the field changes.
       this.typingInternational = true;
       el.value = `${raw.startsWith("+") ? "+" : ""}${sanitizePhoneNumber(raw)}`;
@@ -504,6 +511,13 @@ export class LoomiCountries extends LoomiElement {
     this.emitChange();
   };
 
+  /** Enter in the number submits the form, as it does in a native text field. */
+  private onPhoneKeydown = (e: KeyboardEvent): void => {
+    if (e.key !== "Enter") return;
+    this.internals.setFormValue(this.submitValue);
+    implicitlySubmit(e, this.internals, { disabled: this.isDisabled });
+  };
+
   private onKeydown = (e: KeyboardEvent): void => {
     if (e.key === "Escape") {
       // Closing our own list uses up this Escape, so a surrounding modal stays open.
@@ -512,6 +526,9 @@ export class LoomiCountries extends LoomiElement {
       return;
     }
     if (!this.open) {
+      // Keys typed in the phone number belong to the number: Space is part of how people
+      // write it, and Enter submits the form. Only the flag button opens the list.
+      if (this.phoneInputEl && e.composedPath().includes(this.phoneInputEl)) return;
       if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
         e.preventDefault();
         this.toggleOpen();
@@ -735,6 +752,7 @@ export class LoomiCountries extends LoomiElement {
           aria-invalid=${this.invalid ? "true" : "false"}
           @input=${this.onPhoneInput}
           @change=${this.onPhoneChange}
+          @keydown=${this.onPhoneKeydown}
           @blur=${this.showValidation}
         />
       </div>
