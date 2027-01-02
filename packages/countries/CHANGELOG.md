@@ -1,5 +1,13 @@
 # @loomidev/countries
 
+## 1.8.1
+
+### Patch Changes
+
+- a0e163a: Phone mode no longer drops digits past a country's usual format, which cut off many mobile numbers such as Nigerian, German and UAE ones. Digits are kept up to the 15 E.164 allows. A `mask` now applies only to the country selected when it was set.
+- @loomidev/core@1.8.1
+  - @loomidev/theme@1.8.1
+
 ## 1.8.0
 
 ### Minor Changes

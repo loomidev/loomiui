@@ -1,5 +1,35 @@
 # @loomidev/forms
 
+## 1.8.1
+
+### Patch Changes
+
+- Updated dependencies [a0e163a]
+  - @loomidev/countries@1.8.1
+  - @loomidev/autocomplete@1.8.1
+  - @loomidev/checkbox@1.8.1
+  - @loomidev/checkcards@1.8.1
+  - @loomidev/colorpicker@1.8.1
+  - @loomidev/creditcard@1.8.1
+  - @loomidev/date-range-picker@1.8.1
+  - @loomidev/datepicker@1.8.1
+  - @loomidev/emoji-picker@1.8.1
+  - @loomidev/filepicker@1.8.1
+  - @loomidev/filter-builder@1.8.1
+  - @loomidev/input@1.8.1
+  - @loomidev/number@1.8.1
+  - @loomidev/otp@1.8.1
+  - @loomidev/password@1.8.1
+  - @loomidev/radio@1.8.1
+  - @loomidev/select@1.8.1
+  - @loomidev/slider@1.8.1
+  - @loomidev/tag-input@1.8.1
+  - @loomidev/text-editor@1.8.1
+  - @loomidev/textarea@1.8.1
+  - @loomidev/timepicker@1.8.1
+  - @loomidev/timezonepicker@1.8.1
+  - @loomidev/toggle@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes

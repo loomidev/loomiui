@@ -1,5 +1,14 @@
 # @loomidev/modal
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/button@1.8.1
+  - @loomidev/core@1.8.1
+  - @loomidev/icon@1.8.1
+  - @loomidev/icons@1.8.1
+
 ## 1.8.0
 
 ### Minor Changes

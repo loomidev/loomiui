@@ -1,5 +1,20 @@
 # @loomidev/text-editor
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/core@1.8.1
+  - @loomidev/filepicker@1.8.1
+  - @loomidev/icon@1.8.1
+  - @loomidev/icons@1.8.1
+  - @loomidev/input@1.8.1
+  - @loomidev/modal@1.8.1
+  - @loomidev/notification@1.8.1
+  - @loomidev/select@1.8.1
+  - @loomidev/theme@1.8.1
+  - @loomidev/tooltip@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes

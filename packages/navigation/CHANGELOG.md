@@ -1,5 +1,22 @@
 # @loomidev/navigation
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/bottom-nav@1.8.1
+  - @loomidev/breadcrumb@1.8.1
+  - @loomidev/command-palette@1.8.1
+  - @loomidev/context-menu@1.8.1
+  - @loomidev/dropmenu@1.8.1
+  - @loomidev/navbar@1.8.1
+  - @loomidev/pagination@1.8.1
+  - @loomidev/profile-menu@1.8.1
+  - @loomidev/progress-steps@1.8.1
+  - @loomidev/side-nav@1.8.1
+  - @loomidev/tab@1.8.1
+  - @loomidev/theme-switcher@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes
