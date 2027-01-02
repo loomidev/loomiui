@@ -1,5 +1,13 @@
 # @loomidev/select
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/core@1.8.1
+  - @loomidev/icons@1.8.1
+  - @loomidev/theme@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes

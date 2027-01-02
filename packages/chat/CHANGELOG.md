@@ -1,5 +1,18 @@
 # @loomidev/chat
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/avatar@1.8.1
+  - @loomidev/button@1.8.1
+  - @loomidev/core@1.8.1
+  - @loomidev/dropmenu@1.8.1
+  - @loomidev/icon@1.8.1
+  - @loomidev/icons@1.8.1
+  - @loomidev/spinner@1.8.1
+  - @loomidev/tooltip@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes

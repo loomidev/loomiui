@@ -1,5 +1,23 @@
 # @loomidev/calendar
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/context-menu@1.8.1
+  - @loomidev/core@1.8.1
+  - @loomidev/datepicker@1.8.1
+  - @loomidev/dropmenu@1.8.1
+  - @loomidev/icons@1.8.1
+  - @loomidev/input@1.8.1
+  - @loomidev/modal@1.8.1
+  - @loomidev/select@1.8.1
+  - @loomidev/tag-input@1.8.1
+  - @loomidev/textarea@1.8.1
+  - @loomidev/timepicker@1.8.1
+  - @loomidev/toggle@1.8.1
+  - @loomidev/tooltip@1.8.1
+
 ## 1.8.0
 
 ### Minor Changes

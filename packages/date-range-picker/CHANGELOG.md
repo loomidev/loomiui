@@ -1,5 +1,13 @@
 # @loomidev/date-range-picker
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/button@1.8.1
+  - @loomidev/core@1.8.1
+  - @loomidev/datepicker@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes
