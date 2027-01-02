@@ -1,5 +1,12 @@
 # @loomidev/react
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/components@1.8.1
+  - @loomidev/react-types@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes

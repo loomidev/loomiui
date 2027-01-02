@@ -1,5 +1,12 @@
 # @loomidev/code-block
 
+## 1.8.1
+
+### Patch Changes
+
+- @loomidev/clipboard@1.8.1
+  - @loomidev/core@1.8.1
+
 ## 1.8.0
 
 ### Patch Changes
