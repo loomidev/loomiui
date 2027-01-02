@@ -97,6 +97,10 @@ the selected country's typical national number layout - pick Japan and type
 `312345678` and the field shows `(312)345-678`. Read `.value` for just what's in the
 field.
 
+The layout is a guide, not a limit. Many countries' mobile numbers are longer than their
+usual layout, so digits past its end are kept and shown after it, up to the 15 digits
+E.164 allows with the country code. No digit is dropped.
+
 ### Incomplete numbers
 
 `validate-length` marks a number that doesn't fill the country's usual format as
@@ -144,8 +148,10 @@ other character in the template is a literal inserted automatically.
 <loomi-countries mode="phone" mask="999.999.9999" label="Phone number"></loomi-countries>
 ```
 
-`mask` only applies in `phone` mode; it's ignored in `names` mode. Leave it unset to use
-the selected country's own format.
+`mask` only applies in `phone` mode; it's ignored in `names` mode. It belongs to the
+country selected when it was set: when the user picks another country, or a number with a
+different country code is typed or pasted, that country's own format takes over. Leave it
+unset to use the selected country's own format.
 
 ## Searching
 

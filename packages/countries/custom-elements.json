@@ -455,12 +455,22 @@
             },
             {
               "kind": "field",
+              "name": "maskCountry",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "\"\"",
+              "description": "The country an explicit `mask` was written for: the one selected when it was set. Picking\nanother country goes back to that country's own format. Empty: the mask fits any country."
+            },
+            {
+              "kind": "field",
               "name": "effectiveMask",
               "type": {
                 "text": "string"
               },
               "privacy": "private",
-              "description": "An explicit `mask` always wins; otherwise fall back to the selected country's own\ntypical national-number format (empty for the ~20 territories with no known one).",
+              "description": "An explicit `mask` wins for its country; otherwise fall back to the selected country's\nown typical national-number format (empty for the ~20 territories with no known one).",
               "readonly": true
             },
             {

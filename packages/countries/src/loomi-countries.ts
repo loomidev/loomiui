@@ -133,9 +133,17 @@ function applyPhoneMask(raw: string, mask: string): string {
   return result;
 }
 
-function normalizePhoneValue(raw: string, mask: string): string {
-  const digits = sanitizePhoneNumber(raw);
-  return mask ? applyPhoneMask(digits, mask) : digits;
+/**
+ * Lays the digits out with the mask, treating it as a guide rather than a limit: a format
+ * is often shorter than real (mobile) numbers, so digits past its end are kept and added
+ * after it, up to `maxDigits` (E.164 allows 15 including the country code).
+ */
+function normalizePhoneValue(raw: string, mask: string, maxDigits = 15): string {
+  const digits = sanitizePhoneNumber(raw).slice(0, maxDigits);
+  if (!mask) return digits;
+  const masked = applyPhoneMask(digits, mask);
+  const used = sanitizePhoneNumber(masked).length;
+  return used < digits.length ? masked + digits.slice(used) : masked;
 }
 
 // Countries whose national numbers keep their leading 0 after the dial code (Italy,
@@ -329,6 +337,7 @@ export class LoomiCountries extends LoomiElement {
     if (changed.has("selection")) {
       this.selectedCode = resolveCountry(this.selection)?.code ?? "";
     }
+    if (changed.has("mask")) this.maskCountry = this.mask ? this.selectedCode : "";
     if (
       this.mode === "phone" &&
       (changed.has("value") || changed.has("mask") || changed.has("selection"))
@@ -342,10 +351,17 @@ export class LoomiCountries extends LoomiElement {
     this.syncValidity();
   }
 
-  /** An explicit `mask` always wins; otherwise fall back to the selected country's own
-   * typical national-number format (empty for the ~20 territories with no known one). */
+  /**
+   * The country an explicit `mask` was written for: the one selected when it was set. Picking
+   * another country goes back to that country's own format. Empty: the mask fits any country.
+   */
+  private maskCountry = "";
+
+  /** An explicit `mask` wins for its country; otherwise fall back to the selected country's
+   * own typical national-number format (empty for the ~20 territories with no known one). */
   private get effectiveMask(): string {
-    return this.mask || this.selectedRecord?.mask || "";
+    const ownMask = !this.maskCountry || this.selectedCode === this.maskCountry;
+    return (ownMask && this.mask) || this.selectedRecord?.mask || "";
   }
 
   /** True while the user is typing a number that starts with `+` or `00`, until the field changes. */
@@ -354,7 +370,8 @@ export class LoomiCountries extends LoomiElement {
   /** Digits of a national number, without a trunk `0`, laid out with the mask. */
   private formatNational(raw: string): string {
     const dial = this.selectedRecord?.dialCode ?? "";
-    return normalizePhoneValue(nationalDigits(raw, dial), this.effectiveMask);
+    const room = 15 - dial.replace(/\D/g, "").length;
+    return normalizePhoneValue(nationalDigits(raw, dial), this.effectiveMask, room);
   }
 
   /**
