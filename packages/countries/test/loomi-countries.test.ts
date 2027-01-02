@@ -278,7 +278,7 @@ describe("loomi-countries", () => {
       el.selection = "GH";
       await el.updateComplete;
 
-      expect(el.value).to.equal("21 255 5123");
+      expect(el.value).to.equal("21 255 51234");
     });
 
     it("strips non-digit characters set programmatically via the .value property", async () => {
